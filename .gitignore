@@ -1,0 +1,16 @@
+.DS_Store
+*.pdf
+
+# secrets — never commit these
+.env
+*.pem
+*.tfvars
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# Python
+__pycache__/
+.venv/
