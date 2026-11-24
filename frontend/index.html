@@ -1,15 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Phishing Detector</title>
   <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
+  <button id="lang-toggle" class="lang-toggle" type="button" data-current="en" aria-label="Switch to Hebrew">
+    <span data-lang="en">EN</span>
+    <span data-lang="he">עב</span>
+  </button>
+
   <main class="card">
-    <h1>Phishing Detector</h1>
-    <p>Hello World</p>
+    <h1 data-i18n="hello">Hello World</h1>
   </main>
 </body>
 </html>
