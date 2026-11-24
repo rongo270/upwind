@@ -1,12 +1,15 @@
-"""The main entry: splits one raw email into headers, content and files.
+"""The main entry: splits one raw email into headers, content, files and links.
 
-    split_email(raw_bytes) → {"headers": ..., "content": ..., "files": [...], "warnings": [...]}
+    split_email(raw_bytes) → {"headers", "content", "files", "links", "warnings"}
 
 Uses Python's built-in "email" library to read the email, then:
-  read_headers.py      → headers
-  read_body.py         → content (the message text)
-  read_attachments.py  → files
+  read_headers.py              → headers
+  read_body.py                 → content (the message text)
+  read_attachments.py          → files
+  ../link_finding/find_links.py → links (from every place a link can hide)
 Problems that don't stop the reading become "warnings" (parse_warnings.py).
+
+Called by:  api/parse_route.py — for every email sent to POST /api/parse
 """
 
 from email.parser import BytesParser
@@ -18,6 +21,7 @@ from email_parsing.read_attachments import read_attachments
 from email_parsing.read_body import make_content, read_body
 from email_parsing.read_headers import empty_headers, read_headers
 from email_parsing.walk_parts import walk_parts
+from link_finding.find_links import find_links, find_links_in_pasted_text
 
 # If none of these is present, the text isn't a full email (e.g. only the body was pasted).
 KNOWN_EMAIL_HEADERS = {
@@ -53,17 +57,21 @@ def split_email(raw_email: bytes) -> dict:
 
         if not has_email_headers(message):
             warnings.add("noHeaders")
+            text = decode_bytes(raw_email, None)
             return {
                 "headers": empty_headers(),
-                "content": make_content(decode_bytes(raw_email, None), "text"),
+                "content": make_content(text, "text"),
                 "files": [],
+                "links": find_links_in_pasted_text(text, warnings),
                 "warnings": warnings.as_list(),
             }
 
+        headers = read_headers(message, warnings)
         result = {
-            "headers": read_headers(message, warnings),
+            "headers": headers,
             "content": read_body(message, warnings),
             "files": read_attachments(message, warnings),
+            "links": find_links(message, headers["all"], warnings),
         }
         note_structure_problems(message, warnings)
     except RecursionError as error:

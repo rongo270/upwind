@@ -67,6 +67,8 @@
                   aria-selected="true" aria-controls="panel-headers" data-i18n="tabHeaders">Headers</button>
           <button id="tab-content" class="tab" type="button" role="tab" data-tab="content"
                   aria-selected="false" aria-controls="panel-content" data-i18n="tabContent">Content</button>
+          <button id="tab-links" class="tab" type="button" role="tab" data-tab="links"
+                  aria-selected="false" aria-controls="panel-links"><span data-i18n="tabLinks">Links</span><span id="links-count" class="tab-count">0</span></button>
           <button id="tab-files" class="tab" type="button" role="tab" data-tab="files"
                   aria-selected="false" aria-controls="panel-files"><span data-i18n="tabFiles">Files</span><span id="files-count" class="tab-count">0</span></button>
           <button id="tab-raw" class="tab" type="button" role="tab" data-tab="raw"
@@ -89,6 +91,13 @@
           <p id="content-source-note" class="panel-note" hidden></p>
           <p id="content-cut-note" class="panel-note" hidden></p>
           <pre id="content-text" class="text-box"></pre>
+        </div>
+
+        <!-- Links tab — result/links-tab.js -->
+        <div id="panel-links" role="tabpanel" aria-labelledby="tab-links" hidden>
+          <p class="panel-note" data-i18n="linksSafetyNote">Links are shown as text only, so they can't be opened by mistake.</p>
+          <p id="links-empty" class="panel-note" data-i18n="noLinks" hidden>No links were found in this email.</p>
+          <ul id="links-list" class="links-list"></ul>
         </div>
 
         <!-- Files tab — result/files-tab.js -->

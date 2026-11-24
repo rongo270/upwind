@@ -9,6 +9,7 @@ const TEXT_KEY_FOR_CODE = {
   tooManyHeaders: "warnTooManyHeaders",
   badCharset: "warnBadCharset",
   brokenStructure: "warnBrokenStructure",
+  tooManyLinks: "warnTooManyLinks",
 };
 
 export function showWarnings(warnings) {

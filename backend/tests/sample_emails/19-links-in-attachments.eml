@@ -1,0 +1,86 @@
+From: sender@example.com
+To: customer@example.com
+Subject: Links in attachments and headers
+Date: Wed, 25 Nov 2026 12:00:00 +0000
+List-Unsubscribe: <mailto:unsubscribe@list.example>, <https://unsubscribe.example/u?id=1>
+X-Campaign-Url: https://in-a-header.example/c
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="OUTER"
+
+--OUTER
+Content-Type: text/plain
+
+See the attached files.
+
+--OUTER
+Content-Type: text/html; name="login.html"
+Content-Disposition: attachment; filename="login.html"
+Content-Transfer-Encoding: base64
+
+PGZvcm0gYWN0aW9uPSJodHRwczovL2F0dGFjaGVkLWh0bWwtZm9ybS5leGFtcGxlL3Bvc3QiPjxpbnB1dCB0eXBlPXBhc3N3b3JkPjwvZm9ybT4=
+
+--OUTER
+Content-Type: application/octet-stream; name="page.htm"
+Content-Disposition: attachment; filename="page.htm"
+Content-Transfer-Encoding: base64
+
+PGEgaHJlZj0iaHR0cHM6Ly9odG1sLXdpdGgtZ2VuZXJpYy10eXBlLmV4YW1wbGUvIj5vcGVuPC9hPg==
+
+--OUTER
+Content-Type: text/plain; name="notes.txt"
+Content-Disposition: attachment; filename="notes.txt"
+
+Visit www.attached-text-example.com today
+
+--OUTER
+Content-Type: image/svg+xml; name="logo.svg"
+Content-Disposition: attachment; filename="logo.svg"
+
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><a xlink:href="https://svg-link.example/"><text>Logo</text></a></svg>
+
+--OUTER
+Content-Type: text/calendar; name="invite.ics"
+Content-Disposition: attachment; filename="invite.ics"
+
+BEGIN:VCALENDAR
+BEGIN:VEVENT
+URL:https://calendar-link.example/meet
+END:VEVENT
+END:VCALENDAR
+
+--OUTER
+Content-Type: message/rfc822
+Content-Disposition: attachment; filename="forwarded.eml"
+
+From: attacker@bad.example
+To: colleague@example.com
+Subject: Reset your password
+List-Unsubscribe: <https://inner-unsubscribe.example/u>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="INNER"
+
+--INNER
+Content-Type: text/html
+
+<a href="https://inside-attached-email.example/reset">Reset now</a>
+
+--INNER
+Content-Type: message/rfc822
+Content-Disposition: attachment; filename="deeper.eml"
+
+From: deeper@example.com
+Subject: Two levels down
+Content-Type: text/plain
+
+The deepest link: https://two-levels-down.example/
+
+--INNER--
+
+--OUTER
+Content-Type: application/pdf; name="document.pdf"
+Content-Disposition: attachment; filename="document.pdf"
+Content-Transfer-Encoding: base64
+
+JVBERi0xLjQgL1VSSSAoaHR0cHM6Ly9pbnNpZGUtYS1wZGYuZXhhbXBsZS8pICUlRU9G
+
+--OUTER--

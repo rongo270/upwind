@@ -1,0 +1,32 @@
+From: tester@example.com
+To: customer@example.com
+Subject: Links written in many ways
+Date: Wed, 25 Nov 2026 09:00:00 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+1. Full link: https://secure-login.example/verify?id=1.
+2. No scheme: login-verify-account-example.com/login
+3. www: www.bank-example.co.il
+4. IP: http://192.168.4.20/paypal
+5. IP without scheme: 10.20.30.40/admin
+6. IP as one number: http://3232235777/admin
+7. IP in hex: http://0xC0A80102/x
+8. IPv6: http://[2001:db8::1]:8080/login
+9. Russian: пример.рф/вход
+10. Hebrew: https://דוגמה.ישראל/כניסה
+11. Look-alike: https://аpple.com/id
+12. At-sign trick: http://google.com@at-trick.example/x
+13. Backslash trick: http://backslash-trick.example\@google.com/
+14. Encoded: http://%65ncoded-host.example/
+15. Full-width: http://ｆｕｌｌｗｉｄｔｈ．ｅｘａｍｐｌｅ/
+16. Defanged: hxxps://defanged-site[.]example/payload
+17. Invisible: pay​pal-login-example.com/verify
+18. In brackets: (see https://en.wikipedia.org/wiki/Foo_(bar)).
+19. Split over lines: <https://long-link.example/a/very/
+    long/path>
+20. Email link: mailto:support@mailto-target.example
+21. A file name that is also a web ending: invoice.zip
+22. A file name that is not: report.pdf
+23. An email address is not a link: someone@not-a-link.example

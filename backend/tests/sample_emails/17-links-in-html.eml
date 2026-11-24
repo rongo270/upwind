@@ -1,0 +1,31 @@
+From: newsletter@example.com
+To: customer@example.com
+Subject: Links hidden in HTML
+Date: Wed, 25 Nov 2026 10:00:00 +0000
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+
+<html><head>
+<base href="https://base-site.example/folder/">
+<meta http-equiv="refresh" content="5; url=https://auto-redirect.example/">
+<style>.x { background: url(https://css-in-style-tag.example/i.png) }</style>
+<script>var target = "https://in-script.example/steal";</script>
+</head>
+<body style="background:url('https://css-in-attribute.example/bg.png')">
+<p><a href="https://real-target.example/login">https://www.mybank-example.com/login</a></p>
+<p><a href="relative/page.html">relative link, made full by the base</a></p>
+<p><a href="//protocol-relative.example/x">no scheme, two slashes</a></p>
+<p><a href="javascript:window.location='https://in-javascript.example/x'">javascript link</a></p>
+<p><a href="data:text/html;base64,PGh0bWw+PGJvZHk+PGZvcm0gYWN0aW9uPSdodHRwczovL2luc2lkZS1kYXRhLWxpbmsuZXhhbXBsZS9wb3N0Jz48aW5wdXQgbmFtZT1wPjwvZm9ybT48L2JvZHk+PC9odG1sPg==">data link</a></p>
+<form action="https://form-target.example/collect"><input name="password"></form>
+<img src="https://image-src.example/pixel.gif" srcset="https://srcset-one.example/a.png 1x, https://srcset-two.example/b.png 2x">
+<iframe src="https://iframe-src.example/embed" srcdoc="&lt;a href='https://in-srcdoc.example/'&gt;x&lt;/a&gt;"></iframe>
+<div onclick="location.href='https://in-onclick.example/'">Click me</div>
+<div data-url="https://in-data-attribute.example/">x</div>
+<!--[if mso]><v:roundrect href="https://outlook-only-button.example/"></v:roundrect><![endif]-->
+<p>Written, not linked: www.visible-text-example.com and h&#116;tps://entity-coded.example/</p>
+<p><a href="  https://spaces-around.ex&#x61;mple/
+">tabs and entities</a></p>
+<p><a href="mailto:boss@evil-mail.example">mail</a> <a href="tel:+1-555-0100">call</a></p>
+<p><a href="#top">anchor — not a link</a> <img src="cid:logo123"></p>
+</body></html>

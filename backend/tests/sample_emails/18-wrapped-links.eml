@@ -1,0 +1,13 @@
+From: tester@example.com
+To: customer@example.com
+Subject: Links hidden inside other links
+Date: Wed, 25 Nov 2026 11:00:00 +0000
+Content-Type: text/plain; charset="utf-8"
+
+Safe Links: https://nam02.safelinks.protection.outlook.com/?url=https%3A%2F%2Fhidden-one.example%2Flogin&data=05%7C01
+Proofpoint v2: https://urldefense.proofpoint.com/v2/url?u=https-3A__hidden-2Dtwo.example_path&d=DwMF&c=x
+Proofpoint v3: https://urldefense.com/v3/__https://hidden-three.example/a__;!!ABC!xyz$
+Google: https://www.google.com/url?q=https://hidden-four.example/&sa=D
+Base64: https://tracker.example/r?go=aHR0cHM6Ly9oaWRkZW4tZml2ZS5leGFtcGxlLw==
+In the path: https://redirect.example/out/https://hidden-six.example/x
+Wrapped twice: https://www.google.com/url?q=https%3A%2F%2Fnam02.safelinks.protection.outlook.com%2F%3Furl%3Dhttps%253A%252F%252Fhidden-seven.example%252F

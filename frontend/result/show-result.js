@@ -1,10 +1,11 @@
 // Everything under the Scan button: the info line (or an error), the reading warnings,
-// and the four result tabs — Headers, Content, Files, Raw. Each tab has its own file here.
+// and the five result tabs — Headers, Content, Links, Files, Raw. Each tab has its own file here.
 import { setTranslatedText } from "../language/translate.js";
 import { formatSize } from "./format-size.js";
 import { showWarnings, hideWarnings } from "./warnings-list.js";
 import { showHeadersTab } from "./headers-tab.js";
 import { showContentTab } from "./content-tab.js";
+import { showLinksTab } from "./links-tab.js";
 import { showFilesTab } from "./files-tab.js";
 import { showRawTab } from "./raw-tab.js";
 
@@ -38,6 +39,7 @@ function showEmailDetails(email, rawText, rawSize) {
   showWarnings(email.warnings);
   showHeadersTab(email.headers);
   showContentTab(email.content);
+  showLinksTab(email.links);
   showFilesTab(email.files);
   showRawTab(rawText, rawSize);
   document.getElementById("result-details").hidden = false;

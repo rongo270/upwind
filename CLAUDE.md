@@ -16,7 +16,8 @@ has one obvious place, and everything about it is there.
 - **Import straight from the file that has the function** (ES modules / Python imports, no re-exports),
   so every import line tells you exactly where a function lives.
 - **`frontend/main.js` and `backend/main.py` are the tables of contents**: they only switch the parts on.
-- **Every file starts with a short comment** saying what it is for.
+- **Every file starts with a short comment** saying what it is for, **who calls it** ("Called by")
+  and **which of our files it uses** ("Uses"). Main call sites get a short `# → file.py` arrow.
 - **No "misc", "utils", "helpers" dumping grounds.**
 - **All page text lives in `frontend/language/texts.js`**, always in both English and Hebrew.
   Never write page text straight into JS — use `setTranslatedText` so it follows the language switch.
@@ -54,7 +55,7 @@ job/
 │   │   ├── read_upload.py          reads the uploaded email, stops at 25 MB
 │   │   └── health_route.py         GET /api/health — "ok" (for the launcher and the AWS load balancer)
 │   ├── email_parsing/              splitting an email into parts (uses Python's built-in "email" library)
-│   │   ├── split_email.py          THE ENTRY: split_email(bytes) → headers, content, files, warnings
+│   │   ├── split_email.py          THE ENTRY: split_email(bytes) → headers, content, files, links, warnings
 │   │   ├── limits.py               every safety limit (size, parts, depth, time…)
 │   │   ├── read_headers.py         main headers + all headers
 │   │   ├── decode_header_value.py  =?UTF-8?B?…?= / raw 8-bit / folded header → readable text
@@ -67,10 +68,21 @@ job/
 │   │   ├── walk_parts.py           safe walk over all parts (limits on count and depth)
 │   │   ├── decode_text.py          bytes → text with charset fallbacks; cleans unsafe characters
 │   │   └── parse_warnings.py       collects reading problems as codes
+│   ├── link_finding/               finding every link in an email (never opens or visits them)
+│   │   ├── find_links.py           THE ENTRY: headers + every text/HTML part + attachments + attached emails
+│   │   ├── find_links_in_text.py   links in plain text: scheme / www / IP / bare domains / defanged / split
+│   │   ├── find_links_in_html.py   links in HTML: every address attribute, base, refresh, CSS, scripts, comments
+│   │   ├── url_extract_finder.py   URLExtract (outside library) as a second opinion — with safety limits
+│   │   ├── tld_list.py             the official list of web-address endings (com, il, рф …)
+│   │   ├── real_address.py         where a link REALLY goes — read like a browser (WHATWG rules)
+│   │   ├── browser_ipv4.py         IP tricks: 3232235777 / 0xC0A80101 / 0300.0250… → 192.168.1.1
+│   │   ├── unwrap_redirects.py     Safe Links / Proofpoint / Google / ?url= / base64 → the hidden link
+│   │   ├── data_links.py           data: links that hold a whole page
+│   │   └── link_list.py            one list: merges duplicates, keeps every place found, adds hidden links
 │   └── tests/
-│       ├── sample_emails/          15 fake test emails, one per hard case (drag them into the page!)
+│       ├── sample_emails/          19 fake test emails, one per hard case (drag them into the page!)
 │       ├── conftest.py             shared test helpers
-│       ├── test_headers.py         test_content.py   test_files.py
+│       ├── test_headers.py         test_content.py   test_files.py   test_links.py
 │       ├── test_hard_cases.py      worst cases: nesting, thousands of parts, garbage, damaged copies
 │       └── test_api.py             the server: parse, too big, empty, garbage, health, page
 └── frontend/                       the web page (plain HTML/CSS/JS, no framework)
@@ -102,6 +114,7 @@ job/
         ├── warnings-list.js        yellow reading warnings
         ├── headers-tab.js          sender checks, main headers, "show all headers"
         ├── content-tab.js          the message text (+ notes: from HTML / none / cut)
+        ├── links-tab.js            every link: real site, as written, where found, notes (never clickable)
         ├── files-tab.js            the list of files
         ├── raw-tab.js              the email exactly as it is (cut to 200 KB)
         ├── format-size.js          bytes → "12 KB" / "25 MB" (formatSize)
@@ -109,6 +122,12 @@ job/
 ```
 
 Planned, not built yet: phishing checks (risk score), saving scan history, `terraform/` (AWS).
+
+## Reminders for Ron (say them at the right time)
+
+- **When we start checking attachments:** also find links INSIDE PDF / Word / Excel files
+  (Ron asked to be reminded). PDF needs one package (pypdf); Word/Excel are zip files (built in).
+- **Later step:** links hidden in QR-code images ("quishing") — needs an image-reading package.
 
 ## How to run
 

@@ -3,6 +3,10 @@
 The request body is the email itself: the raw bytes of a .eml/.txt file, or pasted text.
 It never answers with a crash (500): every problem becomes a clear error key
 that the page shows in English or Hebrew (frontend/language/texts.js).
+
+Called by:  the page — frontend/api/parse-email.js sends the email here
+Uses:       read_upload.py                — reads the email, stops at 25 MB
+            email_parsing/split_email.py  — splits it (and finds the links, via link_finding/find_links.py)
 """
 
 import asyncio

@@ -26,6 +26,14 @@
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
 }
 
+/* On a phone: five tabs must still fit in one row */
+@media (max-width: 480px) {
+  .tab {
+    padding: 8px 4px;
+    font-size: 13px;
+  }
+}
+
 .tab-count {
   display: inline-block;
   min-width: 20px;

@@ -3,7 +3,7 @@
 Each problem has a code (the page turns it into a sentence in English or Hebrew)
 and optional technical details. The same code is only reported once.
 
-Codes: noHeaders, tooManyParts, tooDeep, tooManyHeaders, badCharset, brokenStructure
+Codes: noHeaders, tooManyParts, tooDeep, tooManyHeaders, badCharset, brokenStructure, tooManyLinks
 """
 
 

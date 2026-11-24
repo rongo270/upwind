@@ -14,3 +14,13 @@ MAX_HEADER_VALUE_CHARS = 50_000      # cut a single header value after this many
 
 MAX_BODY_CHARS = 200 * 1024          # send at most this much body text to the page
 MAX_HTML_CHARS = 5 * 1024 * 1024     # turn at most this much HTML into text
+
+# Finding links (backend/link_finding/)
+MAX_LINKS = 1000                     # stop after this many different links
+MAX_LINK_CHARS = 2000                # longer links are cut when shown (they are still checked in full)
+MAX_TEXT_FOR_LINKS = 5 * 1024 * 1024 # search at most this much of one text / HTML part
+MAX_URLEXTRACT_CHARS = 1024 * 1024   # give URLExtract at most this much text per email (it is slow on junk)
+MAX_UNWRAP_DEPTH = 5                 # links hidden inside links inside links…
+MAX_HTML_DEPTH = 3                   # HTML inside HTML (comments, srcdoc frames, data: links)
+MAX_ATTACHED_EMAIL_DEPTH = 3         # emails attached inside attached emails…
+MAX_DATA_LINK_BYTES = 1024 * 1024    # read at most this much of a data: link
