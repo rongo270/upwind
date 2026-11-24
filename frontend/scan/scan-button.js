@@ -1,8 +1,11 @@
-// The Scan button: takes the email from the input area and shows the result.
-// For now the "result" is the email itself (info line + its text) —
-// the real phishing check will be added here later.
+// The Scan button: takes the email from the input area, sends it to the server
+// to be split into headers / content / files, and shows the result.
+// (The real phishing check will be added here later.)
 import { getEmailInput } from "../email-input/get-email-input.js";
+import { parseEmailOnServer } from "../api/parse-email.js";
 import { showFileResult, showPastedResult, showError } from "../result/show-result.js";
+import { setTranslatedText } from "../language/translate.js";
+import { switchToResultMode } from "./scan-mode.js";
 
 export function setupScanButton() {
   document.getElementById("scan-button").addEventListener("click", scan);
@@ -10,12 +13,31 @@ export function setupScanButton() {
 
 async function scan() {
   const input = await getEmailInput();
-
   if (input.errorKey) {
     showError(input.errorKey);
-  } else if (input.kind === "file") {
-    showFileResult(input.file, input.text);
-  } else {
-    showPastedResult(input.text);
+    return;
   }
+
+  setScanning(true);
+  const reply = await parseEmailOnServer(input.kind === "file" ? input.file : input.text);
+  setScanning(false);
+
+  if (reply.errorKey) {
+    showError(reply.errorKey, reply.values); // the input stays, so the user can fix it
+    return;
+  }
+
+  if (input.kind === "file") {
+    showFileResult(input.file, input.text, reply.email);
+  } else {
+    showPastedResult(input.text, reply.email);
+  }
+  switchToResultMode();
+}
+
+// While waiting for the server: "Scanning…" and the button can't be clicked again.
+function setScanning(isScanning) {
+  const button = document.getElementById("scan-button");
+  button.disabled = isScanning;
+  setTranslatedText(button, isScanning ? "scanning" : "scan");
 }

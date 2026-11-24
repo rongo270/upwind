@@ -1,0 +1,7 @@
+From: sender@example.com
+To: customer@example.com
+Subject: שלום raw header
+Date: Tue, 24 Nov 2026 21:00:00 +0000
+Content-Type: text/plain; charset="utf-8"
+
+The subject above was sent as raw UTF-8, without encoding.

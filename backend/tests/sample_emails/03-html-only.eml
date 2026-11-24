@@ -1,0 +1,12 @@
+From: IT Department <it@company-helpdesk.example>
+To: employee@example.com
+Subject: Password expires today
+Date: Tue, 24 Nov 2026 11:00:00 +0000
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+
+<html><head><title>Hidden title</title><style>p { color: red; }</style>
+<script>alert("this must never show or run")</script></head>
+<body><p>Your password expires today.</p>
+<p><a href="http://login.example-security.example/reset">https://www.microsoft.com/reset</a></p>
+<div>Thanks&nbsp;&amp; regards,<br>IT</div></body></html>

@@ -1,0 +1,37 @@
+From: colleague@example.com
+To: security-team@example.com
+Subject: Fwd: is this phishing?
+Date: Tue, 24 Nov 2026 15:00:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="OUTER"
+
+--OUTER
+Content-Type: text/plain; charset="utf-8"
+
+FYI, see the email below.
+
+--OUTER
+Content-Type: message/rfc822
+Content-Disposition: attachment; filename="suspicious.eml"
+
+From: attacker@bad.example
+To: colleague@example.com
+Subject: Reset your password now
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="INNER"
+
+--INNER
+Content-Type: text/plain
+
+Click the attachment.
+
+--INNER
+Content-Type: application/zip; name="payload.zip"
+Content-Disposition: attachment; filename="payload.zip"
+Content-Transfer-Encoding: base64
+
+UEsgZmFrZSB6aXA=
+
+--INNER--
+
+--OUTER--

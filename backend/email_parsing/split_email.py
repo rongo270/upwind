@@ -1,0 +1,90 @@
+"""The main entry: splits one raw email into headers, content and files.
+
+    split_email(raw_bytes) → {"headers": ..., "content": ..., "files": [...], "warnings": [...]}
+
+Uses Python's built-in "email" library to read the email, then:
+  read_headers.py      → headers
+  read_body.py         → content (the message text)
+  read_attachments.py  → files
+Problems that don't stop the reading become "warnings" (parse_warnings.py).
+"""
+
+from email.parser import BytesParser
+from email.policy import Compat32
+
+from email_parsing.decode_text import decode_bytes
+from email_parsing.parse_warnings import ParseWarnings
+from email_parsing.read_attachments import read_attachments
+from email_parsing.read_body import make_content, read_body
+from email_parsing.read_headers import empty_headers, read_headers
+from email_parsing.walk_parts import walk_parts
+
+# If none of these is present, the text isn't a full email (e.g. only the body was pasted).
+KNOWN_EMAIL_HEADERS = {
+    "from", "to", "subject", "date", "received", "message-id", "mime-version",
+    "content-type", "return-path", "delivered-to", "reply-to", "cc", "sender",
+}
+
+
+class EmailTooComplexError(Exception):
+    """The email is nested so deeply that it can't be read safely."""
+
+
+class KeepRawHeaders(Compat32):
+    """Python's older, simpler reading mode ("compat32"): it never fails on badly written headers.
+
+    One change: normally it turns header bytes that aren't plain English into "???".
+    This keeps them, so decode_header_value.py can decode them properly (e.g. Hebrew file names).
+    """
+
+    def header_fetch_parse(self, name, value):
+        return value
+
+
+READING_MODE = KeepRawHeaders()
+
+
+def split_email(raw_email: bytes) -> dict:
+    warnings = ParseWarnings()
+    raw_email = remove_junk_at_start(raw_email)
+
+    try:
+        message = BytesParser(policy=READING_MODE).parsebytes(raw_email)
+
+        if not has_email_headers(message):
+            warnings.add("noHeaders")
+            return {
+                "headers": empty_headers(),
+                "content": make_content(decode_bytes(raw_email, None), "text"),
+                "files": [],
+                "warnings": warnings.as_list(),
+            }
+
+        result = {
+            "headers": read_headers(message, warnings),
+            "content": read_body(message, warnings),
+            "files": read_attachments(message, warnings),
+        }
+        note_structure_problems(message, warnings)
+    except RecursionError as error:
+        raise EmailTooComplexError from error
+
+    result["warnings"] = warnings.as_list()
+    return result
+
+
+def remove_junk_at_start(raw_email: bytes) -> bytes:
+    """A UTF-8 "BOM" mark or empty lines at the very top would hide all the headers."""
+    raw_email = raw_email.removeprefix(b"\xef\xbb\xbf")
+    return raw_email.lstrip(b" \t\r\n")
+
+
+def has_email_headers(message) -> bool:
+    return any(name.lower() in KNOWN_EMAIL_HEADERS for name in message.keys())
+
+
+def note_structure_problems(message, warnings):
+    """Python notes the broken spots it worked around (missing dividers, bad base64, …)."""
+    for part, _depth in walk_parts(message, warnings):
+        for defect in part.defects:
+            warnings.add("brokenStructure", type(defect).__name__)

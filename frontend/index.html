@@ -6,6 +6,7 @@
   <title>Mail Detector</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="tabs/tabs.css">
   <link rel="stylesheet" href="language/language-switch.css">
   <link rel="stylesheet" href="email-input/email-input.css">
   <link rel="stylesheet" href="scan/scan-button.css">
@@ -22,16 +23,19 @@
   <main class="card">
     <h1 data-i18n="appName">Mail Detector</h1>
 
+    <!-- Everything for giving an email + the Scan button. Hidden while a result shows (scan/scan-mode.js) -->
+    <div id="email-input-area">
+
     <!-- Email input: two tabs, file upload, paste box — code in email-input/ -->
     <section class="email-input">
-      <div class="tabs" role="tablist">
+      <div id="input-tabs" class="tabs" role="tablist">
         <button id="tab-upload" class="tab" type="button" role="tab" data-tab="upload"
                 aria-selected="true" aria-controls="panel-upload" data-i18n="tabUpload">Upload file</button>
         <button id="tab-paste" class="tab" type="button" role="tab" data-tab="paste"
                 aria-selected="false" aria-controls="panel-paste" data-i18n="tabPaste">Paste text</button>
       </div>
 
-      <div id="panel-upload" class="tab-panel" role="tabpanel" aria-labelledby="tab-upload">
+      <div id="panel-upload" role="tabpanel" aria-labelledby="tab-upload">
         <div id="drop-zone" class="drop-zone">
           <p data-i18n="dropHint">Drop a .txt or .eml file here</p>
           <p class="drop-or" data-i18n="or">or</p>
@@ -41,7 +45,7 @@
         </div>
       </div>
 
-      <div id="panel-paste" class="tab-panel" role="tabpanel" aria-labelledby="tab-paste" hidden>
+      <div id="panel-paste" role="tabpanel" aria-labelledby="tab-paste" hidden>
         <textarea id="paste-box" class="paste-box" rows="10" data-i18n-placeholder="pastePlaceholder"
                   placeholder="Paste the full email here, including sender, recipient and subject…"></textarea>
       </div>
@@ -50,14 +54,59 @@
     <!-- Scan button — code in scan/ -->
     <button id="scan-button" class="scan-button" type="button" data-i18n="scan">Scan</button>
 
-    <!-- Scan result: one info line + the email's text — code in result/ -->
+    </div>
+
+    <!-- Scan result: info line, warnings, and four tabs — code in result/ -->
     <section id="result" class="result" hidden>
       <p id="result-line" class="result-line" role="status"></p>
-      <div id="email-content" class="email-content" hidden>
-        <p id="email-content-note" class="email-content-note" hidden></p>
-        <pre id="email-content-text" class="email-content-text"></pre>
+      <ul id="result-warnings" class="result-warnings" hidden></ul>
+
+      <div id="result-details" class="result-details" hidden>
+        <div id="result-tabs" class="tabs" role="tablist">
+          <button id="tab-headers" class="tab" type="button" role="tab" data-tab="headers"
+                  aria-selected="true" aria-controls="panel-headers" data-i18n="tabHeaders">Headers</button>
+          <button id="tab-content" class="tab" type="button" role="tab" data-tab="content"
+                  aria-selected="false" aria-controls="panel-content" data-i18n="tabContent">Content</button>
+          <button id="tab-files" class="tab" type="button" role="tab" data-tab="files"
+                  aria-selected="false" aria-controls="panel-files"><span data-i18n="tabFiles">Files</span><span id="files-count" class="tab-count">0</span></button>
+          <button id="tab-raw" class="tab" type="button" role="tab" data-tab="raw"
+                  aria-selected="false" aria-controls="panel-raw" data-i18n="tabRaw">Raw</button>
+        </div>
+
+        <!-- Headers tab — result/headers-tab.js -->
+        <div id="panel-headers" role="tabpanel" aria-labelledby="tab-headers">
+          <div id="auth-results" class="auth-results">
+            <span class="auth-title" data-i18n="authTitle">Sender checks:</span>
+          </div>
+          <p id="no-main-headers" class="panel-note" data-i18n="noMainHeaders" hidden>This email has none of the usual headers.</p>
+          <dl id="main-headers" class="header-list"></dl>
+          <button id="toggle-all-headers" class="link-button" type="button" data-i18n="showAllHeaders">Show all headers</button>
+          <dl id="all-headers" class="header-list all-headers" hidden></dl>
+        </div>
+
+        <!-- Content tab — result/content-tab.js -->
+        <div id="panel-content" role="tabpanel" aria-labelledby="tab-content" hidden>
+          <p id="content-source-note" class="panel-note" hidden></p>
+          <p id="content-cut-note" class="panel-note" hidden></p>
+          <pre id="content-text" class="text-box"></pre>
+        </div>
+
+        <!-- Files tab — result/files-tab.js -->
+        <div id="panel-files" role="tabpanel" aria-labelledby="tab-files" hidden>
+          <p id="files-empty" class="panel-note" data-i18n="noFiles" hidden>This email has no files.</p>
+          <ul id="files-list" class="files-list"></ul>
+        </div>
+
+        <!-- Raw tab — result/raw-tab.js -->
+        <div id="panel-raw" role="tabpanel" aria-labelledby="tab-raw" hidden>
+          <p id="raw-note" class="panel-note" hidden></p>
+          <pre id="raw-text" class="text-box"></pre>
+        </div>
       </div>
     </section>
+
+    <!-- Back to the start — code in scan/scan-mode.js -->
+    <button id="new-email-button" class="new-email-button" type="button" data-i18n="scanAnother" hidden>Scan another email</button>
   </main>
 </body>
 </html>

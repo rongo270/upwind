@@ -2,13 +2,13 @@
 //   { kind: "file", file, text }  — a file from the Upload tab, and the text inside it
 //   { kind: "text", text }        — text from the Paste tab
 //   { errorKey }                  — nothing usable (the key is a text in language/texts.js)
-import { getActiveTab } from "./tabs.js";
+import { getActiveTab } from "../tabs/tabs.js";
 import { getChosenFile } from "./file-picker.js";
 import { getPastedText } from "./paste-box.js";
 import { readEmailFile } from "./read-email-file.js";
 
 export async function getEmailInput() {
-  if (getActiveTab() === "upload") {
+  if (getActiveTab("input-tabs") === "upload") {
     const file = getChosenFile();
     if (!file) return { errorKey: "errorNoFile" };
 

@@ -1,0 +1,33 @@
+From: Billing <billing@invoices.example>
+Reply-To: payments@other-domain.example
+To: customer@example.com
+Subject: Invoice #4471
+Date: Tue, 24 Nov 2026 10:00:00 +0000
+Received-SPF: pass (example.com: domain of billing@invoices.example designates 203.0.113.5 as permitted sender)
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="MIXED-BOUNDARY"
+
+--MIXED-BOUNDARY
+Content-Type: multipart/alternative; boundary="ALT-BOUNDARY"
+
+--ALT-BOUNDARY
+Content-Type: text/plain; charset="utf-8"
+
+Hi,
+Please see the attached invoice.
+
+--ALT-BOUNDARY
+Content-Type: text/html; charset="utf-8"
+
+<html><body><p>Hi,</p><p>Please see the <a href="http://evil.example/invoice">attached invoice</a>.</p></body></html>
+
+--ALT-BOUNDARY--
+
+--MIXED-BOUNDARY
+Content-Type: application/pdf; name="invoice.pdf"
+Content-Disposition: attachment; filename="invoice.pdf"
+Content-Transfer-Encoding: base64
+
+JVBERi0xLjQKJSBmYWtlIFBERiBtYWRlIGZvciB0ZXN0cwoxIDAgb2JqIDw8IC9UeXBlIC9DYXRhbG9nID4+IGVuZG9iagolJUVPRgo=
+
+--MIXED-BOUNDARY--

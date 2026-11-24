@@ -1,0 +1,2 @@
+Important: your parcel is waiting.
+Dear customer, pay the 2 EUR customs fee here: http://parcel-fee.example/pay

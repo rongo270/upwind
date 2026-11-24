@@ -1,0 +1,25 @@
+From: friend@example.com
+To: customer@example.com
+Subject: Photo
+Date: Tue, 24 Nov 2026 19:00:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="M"
+
+--M
+Content-Type: text/plain; charset="utf-8"
+
+Part one, before the photo.
+
+--M
+Content-Type: image/jpeg; name="photo.jpg"
+Content-Disposition: inline; filename="photo.jpg"
+Content-Transfer-Encoding: base64
+
+/9j/4CBmYWtlIGpwZWc=
+
+--M
+Content-Type: text/plain; charset="utf-8"
+
+Part two, after the photo.
+
+--M--

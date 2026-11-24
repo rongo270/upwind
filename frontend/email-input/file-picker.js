@@ -1,5 +1,5 @@
 // Choosing an email file: with the "Choose file" button or by dropping it on the box.
-// Only .txt and .eml files are accepted. For now we keep the file but don't read it yet.
+// Only .txt and .eml files are accepted.
 import { setTranslatedText } from "../language/translate.js";
 
 const ALLOWED_EXTENSIONS = [".txt", ".eml"];
@@ -40,6 +40,14 @@ export function setupFilePicker() {
 // Returns the chosen file, or null if there is none.
 export function getChosenFile() {
   return chosenFile;
+}
+
+// Forgets the chosen file — back to "No file chosen".
+export function clearChosenFile() {
+  chosenFile = null;
+  const status = document.getElementById("file-status");
+  setTranslatedText(status, "noFileChosen");
+  status.classList.remove("is-error");
 }
 
 function useFile(file) {

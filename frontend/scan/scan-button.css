@@ -17,3 +17,27 @@
 .scan-button:hover {
   background: #323f4b;
 }
+
+.scan-button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+/* "Scan another email" — under the result, white so it looks different from Scan */
+.new-email-button {
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  border: 2px solid #1f2933;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #1f2933;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.new-email-button:hover {
+  background: #f4f6f8;
+}

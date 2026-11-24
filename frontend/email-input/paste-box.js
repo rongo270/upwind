@@ -3,3 +3,7 @@
 export function getPastedText() {
   return document.getElementById("paste-box").value;
 }
+
+export function clearPastedText() {
+  document.getElementById("paste-box").value = "";
+}

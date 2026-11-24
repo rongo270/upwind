@@ -1,0 +1,20 @@
+From: sender@example.com
+To: customer@example.com
+Subject: Broken attachment
+Date: Tue, 24 Nov 2026 17:00:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="B"
+
+--B
+Content-Type: text/plain
+
+The attachment below is broken on purpose.
+
+--B
+Content-Type: application/pdf; name="broken.pdf"
+Content-Disposition: attachment; filename="broken.pdf"
+Content-Transfer-Encoding: base64
+
+This is not valid base64 !!!@@@###
+
+--B--

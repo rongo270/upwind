@@ -13,13 +13,16 @@ has one obvious place, and everything about it is there.
 - **One feature = one folder.** Everything about that feature lives inside it — its JS and its CSS.
 - **One job per file.** The file name says what it does (`file-picker.js`, not `utils.js`).
 - **Clear function names** that say what they do (`getChosenFile`, not `handle`).
-- **Import straight from the file that has the function** (ES modules, no re-exports),
+- **Import straight from the file that has the function** (ES modules / Python imports, no re-exports),
   so every import line tells you exactly where a function lives.
-- **`main.js` is the table of contents**: it only turns each part of the page on.
-- **Every file starts with a 1–2 line comment** saying what it is for.
+- **`frontend/main.js` and `backend/main.py` are the tables of contents**: they only switch the parts on.
+- **Every file starts with a short comment** saying what it is for.
 - **No "misc", "utils", "helpers" dumping grounds.**
 - **All page text lives in `frontend/language/texts.js`**, always in both English and Hebrew.
   Never write page text straight into JS — use `setTranslatedText` so it follows the language switch.
+  The backend sends codes (`errorTooBig`, `noHeaders`), never sentences.
+- **Email data goes into the page as plain text only** (`textContent`), never as HTML.
+- **Every safety limit lives in `backend/email_parsing/limits.py`.**
 - **Keep the map below up to date** whenever a file is added, moved or removed.
 
 ## How we work
@@ -27,47 +30,90 @@ has one obvious place, and everything about it is there.
 - Go slowly, one small step at a time. **Ask Ron questions before starting each step.**
 - Explain in simple English. Ron wants to understand every piece.
 - Never commit or push — Ron does that himself.
+- Test emails must be fake (example domains) — the repo may become public.
 
 ## Where things are
 
 ```
 job/
-├── CLAUDE.md                     this file — rules + map
-├── Mail Detector.app             double-click → runs dev/open-app.sh
-├── .gitignore                    keeps secrets, Terraform state and the PDF out of git
-├── dev/                          tools for running the project on Ron's Mac
-│   ├── open-app.sh               starts the local server if needed, opens http://localhost:8000
-│   └── serve-frontend.py         tiny local server for frontend/ (no caching)
-└── frontend/                     the web page (plain HTML/CSS/JS, no framework)
-    ├── index.html                page layout only
-    ├── main.js                   table of contents: turns on each part of the page
-    ├── base.css                  page-wide look (font, background, card)
-    ├── language/                 English / Hebrew
-    │   ├── texts.js              EVERY text on the page, EN + HE
-    │   ├── translate.js          puts the right-language text into the page (setTranslatedText)
-    │   ├── language-switch.js    the EN | עב button + remembers the choice
+├── CLAUDE.md                       this file — rules + map
+├── Mail Detector.app               double-click → runs dev/open-app.sh
+├── .gitignore                      keeps secrets, .venv, logs, Terraform state and the PDF out of git
+├── dev/                            tools for running the project on Ron's Mac
+│   ├── open-app.sh                 installs if needed, (re)starts the backend, opens http://localhost:8000
+│   ├── setup-backend.sh            creates backend/.venv and installs packages (only when needed)
+│   └── run-tests.sh                runs all backend tests
+├── backend/                        Python server (FastAPI) — serves the page AND the API
+│   ├── main.py                     table of contents: creates the app, adds routes, serves frontend/
+│   ├── requirements.txt            packages the server needs (fastapi, uvicorn)
+│   ├── requirements-dev.txt        packages only for tests (pytest, httpx)
+│   ├── pytest.ini                  test settings
+│   ├── server.log                  the running server's log (not in git)
+│   ├── api/                        the web addresses (routes)
+│   │   ├── parse_route.py          POST /api/parse — email in → headers/content/files out
+│   │   ├── read_upload.py          reads the uploaded email, stops at 25 MB
+│   │   └── health_route.py         GET /api/health — "ok" (for the launcher and the AWS load balancer)
+│   ├── email_parsing/              splitting an email into parts (uses Python's built-in "email" library)
+│   │   ├── split_email.py          THE ENTRY: split_email(bytes) → headers, content, files, warnings
+│   │   ├── limits.py               every safety limit (size, parts, depth, time…)
+│   │   ├── read_headers.py         main headers + all headers
+│   │   ├── decode_header_value.py  =?UTF-8?B?…?= / raw 8-bit / folded header → readable text
+│   │   ├── auth_results.py         SPF / DKIM / DMARC results
+│   │   ├── read_body.py            the message text (text version wins; HTML only if no text)
+│   │   ├── html_to_text.py         HTML → plain text, shows real link targets [in brackets]
+│   │   ├── read_attachments.py     list of files: name, type, size, inline, attached email
+│   │   ├── is_file_part.py         the rule: is this part a file or message text?
+│   │   ├── safe_filename.py        decodes file names, removes paths, names nameless files
+│   │   ├── walk_parts.py           safe walk over all parts (limits on count and depth)
+│   │   ├── decode_text.py          bytes → text with charset fallbacks; cleans unsafe characters
+│   │   └── parse_warnings.py       collects reading problems as codes
+│   └── tests/
+│       ├── sample_emails/          15 fake test emails, one per hard case (drag them into the page!)
+│       ├── conftest.py             shared test helpers
+│       ├── test_headers.py         test_content.py   test_files.py
+│       ├── test_hard_cases.py      worst cases: nesting, thousands of parts, garbage, damaged copies
+│       └── test_api.py             the server: parse, too big, empty, garbage, health, page
+└── frontend/                       the web page (plain HTML/CSS/JS, no framework)
+    ├── index.html                  page layout only
+    ├── main.js                     table of contents: turns on each part of the page
+    ├── base.css                    page-wide look (font, background, card)
+    ├── tabs/                       reusable tabs (input tabs + result tabs)
+    │   ├── tabs.js                 setupTabs / getActiveTab / openTab
+    │   └── tabs.css
+    ├── language/                   English / Hebrew
+    │   ├── texts.js                EVERY text on the page, EN + HE
+    │   ├── translate.js            puts the right-language text into the page (setTranslatedText)
+    │   ├── language-switch.js      the EN | עב button + remembers the choice
     │   └── language-switch.css
-    ├── email-input/              how the user gives us an email
-    │   ├── tabs.js               "Upload file" / "Paste text" tabs (getActiveTab)
-    │   ├── file-picker.js        choose or drop a .txt/.eml file (getChosenFile)
-    │   ├── paste-box.js          the paste text box (getPastedText)
-    │   ├── read-email-file.js    reads the text inside a chosen file (readEmailFile)
-    │   ├── get-email-input.js    gives back the file + its text, or the pasted text, or what's missing (getEmailInput)
+    ├── email-input/                how the user gives us an email
+    │   ├── file-picker.js          choose or drop a .txt/.eml file (getChosenFile)
+    │   ├── paste-box.js            the paste text box (getPastedText)
+    │   ├── read-email-file.js      reads the text inside a chosen file (for the Raw tab)
+    │   ├── get-email-input.js      gives back the file + text, or the pasted text, or what's missing
     │   └── email-input.css
-    ├── scan/                     the Scan button — the real phishing check will start here
-    │   ├── scan-button.js
-    │   └── scan-button.css
-    └── result/                   what shows under the Scan button
-        ├── show-result.js        the info line: showFileResult / showPastedResult / showError
-        ├── email-content.js      the box with the email's raw text (cut to 200 KB for big emails)
-        ├── format-size.js        bytes → "12 KB" / "1.4 MB" (formatSize)
+    ├── api/                        talking to the backend
+    │   └── parse-email.js          parseEmailOnServer: POST /api/parse, turns failures into error keys
+    ├── scan/                       the Scan button — the real phishing check will start here
+    │   ├── scan-button.js          on Scan: get the email → send to server → show result
+    │   ├── scan-mode.js            input mode ↔ result mode, "Scan another email" (starts fresh)
+    │   └── scan-button.css         Scan + "Scan another email" buttons
+    └── result/                     everything under the Scan button
+        ├── show-result.js          info line / error + fills the four tabs
+        ├── warnings-list.js        yellow reading warnings
+        ├── headers-tab.js          sender checks, main headers, "show all headers"
+        ├── content-tab.js          the message text (+ notes: from HTML / none / cut)
+        ├── files-tab.js            the list of files
+        ├── raw-tab.js              the email exactly as it is (cut to 200 KB)
+        ├── format-size.js          bytes → "12 KB" / "25 MB" (formatSize)
         └── result.css
 ```
 
-Planned, not built yet: `backend/` (server + phishing checks), `terraform/` (AWS).
-When the backend exists it will serve `frontend/` itself, and `dev/serve-frontend.py` can go.
+Planned, not built yet: phishing checks (risk score), saving scan history, `terraform/` (AWS).
 
 ## How to run
 
-Double-click **Mail Detector.app**, or run `./dev/open-app.sh`. It opens http://localhost:8000.
-The server keeps running in the background; stop it with `pkill -f serve-frontend.py`.
+- **Open the app:** double-click **Mail Detector.app** (or `./dev/open-app.sh`). It opens http://localhost:8000.
+  The server keeps running in the background; stop it with `pkill -f "uvicorn main:app"`.
+- **API test page:** http://localhost:8000/docs
+- **Run the tests:** `./dev/run-tests.sh` (add `-v` to see every test's name).
+- **Server errors:** `backend/server.log`.

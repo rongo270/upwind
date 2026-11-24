@@ -1,0 +1,18 @@
+From: "PayPal Support" <support@paypa1-secure.example>
+To: customer@example.com
+Subject: Your account is limited
+Date: Mon, 23 Nov 2026 09:12:00 +0200
+Message-ID: <fake-01@paypa1-secure.example>
+Authentication-Results: mx.example.com;
+       spf=fail smtp.mailfrom=paypa1-secure.example;
+       dkim=none;
+       dmarc=fail header.from=paypa1-secure.example
+Content-Type: text/plain; charset="utf-8"
+
+Dear customer,
+
+We noticed unusual activity. Please verify your account within 24 hours:
+http://192.168.4.20/paypal/login?session=8f2a9c
+
+Thank you,
+PayPal Team

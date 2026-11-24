@@ -1,0 +1,54 @@
+From: sender@example.com
+To: customer@example.com
+Subject: Tricky file names
+Date: Tue, 24 Nov 2026 14:00:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="B"
+
+--B
+Content-Type: text/plain; charset="utf-8"
+
+See attachments.
+
+--B
+Content-Type: application/pdf
+Content-Disposition: attachment; filename*=utf-8''%D7%97%D7%A9%D7%91%D7%95%D7%A0%D7%99%D7%AA.pdf
+Content-Transfer-Encoding: base64
+
+JVBERi0xLjQKJSBmYWtlIFBERiBtYWRlIGZvciB0ZXN0cwoxIDAgb2JqIDw8IC9UeXBlIC9DYXRhbG9nID4+IGVuZG9iagolJUVPRgo=
+
+--B
+Content-Type: application/octet-stream; name="=?UTF-8?B?15PXldeXLnhsc3g=?="
+Content-Disposition: attachment; filename="=?UTF-8?B?15PXldeXLnhsc3g=?="
+Content-Transfer-Encoding: base64
+
+ZmFrZSB4bHN4
+
+--B
+Content-Type: text/plain
+Content-Disposition: attachment; filename="../../etc/passwd"
+
+root:x:0:0:root:/root:/bin/bash
+
+--B
+Content-Type: application/x-msdownload
+Content-Disposition: attachment; filename="C:\Windows\Temp\evil.exe"
+Content-Transfer-Encoding: base64
+
+TVogZmFrZSBleGU=
+
+--B
+Content-Type: application/octet-stream
+Content-Disposition: attachment
+Content-Transfer-Encoding: base64
+
+bm8gbmFtZSBhdCBhbGw=
+
+--B
+Content-Type: application/pdf
+Content-Disposition: attachment; filename="invoice‮fdp.exe"
+Content-Transfer-Encoding: base64
+
+TVogYWN0dWFsbHkgYW4gZXhl
+
+--B--
