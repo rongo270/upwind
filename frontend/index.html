@@ -3,18 +3,61 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Phishing Detector</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+  <title>Mail Detector</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="language/language-switch.css">
+  <link rel="stylesheet" href="email-input/email-input.css">
+  <link rel="stylesheet" href="scan/scan-button.css">
+  <link rel="stylesheet" href="result/result.css">
+  <script type="module" src="main.js"></script>
 </head>
 <body>
-  <button id="lang-toggle" class="lang-toggle" type="button" data-current="en" aria-label="Switch to Hebrew">
+  <!-- Language switch — code in language/ -->
+  <button id="language-switch" class="language-switch" type="button" data-current="en" data-i18n-label="switchLabel">
     <span data-lang="en">EN</span>
     <span data-lang="he">עב</span>
   </button>
 
   <main class="card">
-    <h1 data-i18n="hello">Hello World</h1>
+    <h1 data-i18n="appName">Mail Detector</h1>
+
+    <!-- Email input: two tabs, file upload, paste box — code in email-input/ -->
+    <section class="email-input">
+      <div class="tabs" role="tablist">
+        <button id="tab-upload" class="tab" type="button" role="tab" data-tab="upload"
+                aria-selected="true" aria-controls="panel-upload" data-i18n="tabUpload">Upload file</button>
+        <button id="tab-paste" class="tab" type="button" role="tab" data-tab="paste"
+                aria-selected="false" aria-controls="panel-paste" data-i18n="tabPaste">Paste text</button>
+      </div>
+
+      <div id="panel-upload" class="tab-panel" role="tabpanel" aria-labelledby="tab-upload">
+        <div id="drop-zone" class="drop-zone">
+          <p data-i18n="dropHint">Drop a .txt or .eml file here</p>
+          <p class="drop-or" data-i18n="or">or</p>
+          <button id="choose-file-button" class="choose-file-button" type="button" data-i18n="chooseFile">Choose file</button>
+          <input id="file-input" type="file" accept=".txt,.eml" hidden>
+          <p id="file-status" class="file-status" data-i18n="noFileChosen">No file chosen</p>
+        </div>
+      </div>
+
+      <div id="panel-paste" class="tab-panel" role="tabpanel" aria-labelledby="tab-paste" hidden>
+        <textarea id="paste-box" class="paste-box" rows="10" data-i18n-placeholder="pastePlaceholder"
+                  placeholder="Paste the full email here, including sender, recipient and subject…"></textarea>
+      </div>
+    </section>
+
+    <!-- Scan button — code in scan/ -->
+    <button id="scan-button" class="scan-button" type="button" data-i18n="scan">Scan</button>
+
+    <!-- Scan result: one info line + the email's text — code in result/ -->
+    <section id="result" class="result" hidden>
+      <p id="result-line" class="result-line" role="status"></p>
+      <div id="email-content" class="email-content" hidden>
+        <p id="email-content-note" class="email-content-note" hidden></p>
+        <pre id="email-content-text" class="email-content-text"></pre>
+      </div>
+    </section>
   </main>
 </body>
 </html>

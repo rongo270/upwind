@@ -1,0 +1,91 @@
+/* Look of the email input: the two tabs, the drop box and the paste box. */
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+  padding: 4px;
+  border-radius: 10px;
+  background: #eef2f6;
+}
+
+.tab {
+  flex: 1;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #52606d;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab[aria-selected="true"] {
+  background: #ffffff;
+  color: #1f2933;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* Drop box (Upload tab) */
+.drop-zone {
+  padding: 28px 16px;
+  border: 2px dashed #cbd2d9;
+  border-radius: 10px;
+  text-align: center;
+  color: #52606d;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.drop-zone.is-dragging {
+  border-color: #3b82f6;
+  background: #eff6ff;
+}
+
+.drop-zone p {
+  margin: 0;
+}
+
+.drop-zone .drop-or {
+  margin: 8px 0;
+  font-size: 13px;
+  color: #9aa5b1;
+}
+
+.choose-file-button {
+  padding: 8px 16px;
+  border: 1px solid #cbd2d9;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1f2933;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.choose-file-button:hover {
+  background: #f4f6f8;
+}
+
+.drop-zone .file-status {
+  margin-top: 12px;
+  font-size: 14px;
+  color: #1f2933;
+  overflow-wrap: anywhere;
+}
+
+.drop-zone .file-status.is-error {
+  color: #b42318;
+}
+
+/* Paste box (Paste tab) */
+.paste-box {
+  display: block;
+  width: 100%;
+  min-height: 200px;
+  padding: 12px;
+  border: 1px solid #cbd2d9;
+  border-radius: 10px;
+  font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace;
+  resize: vertical;
+  unicode-bidi: plaintext; /* an English email stays left-to-right even when the page is in Hebrew */
+}
