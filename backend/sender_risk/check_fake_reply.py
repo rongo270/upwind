@@ -9,13 +9,14 @@ conversation. Reply words in many languages are in data/reply_prefixes.txt ("RE"
 "FW:" is not judged — forwarding often starts a new conversation innocently.
 
 Called by:  score_sender.py
-Uses:       ../risk_common/risk_levels.py, sender_lists.py
+Uses:       ../risk_common/risk_levels.py, ../risk_common/hidden_characters.py, sender_lists.py
 """
 
 import re
 
 from risk_common.risk_levels import finding
-from sender_risk.sender_lists import has_hidden_characters, reply_prefixes
+from risk_common.hidden_characters import has_hidden_characters
+from sender_risk.sender_lists import reply_prefixes
 
 THREAD_HEADERS = ("in-reply-to", "references", "thread-index")
 PREFIX = re.compile(r"^\s*([^\s:：\[]+)\s*(?:\[\d+\])?\s*[:：]")

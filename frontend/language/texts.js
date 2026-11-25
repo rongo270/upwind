@@ -163,7 +163,7 @@ export const TEXTS = {
     readerAttachments: "Attachments:",
     hoverNoAddress: "This link has no real address — it doesn't lead anywhere.",
 
-    // The sender check (result/sender-check.js) — reasons come from backend/sender_risk/
+    // The sender check (result/check-box.js) — reasons come from backend/sender_risk/
     senderTitle: "Sender",
     senderNoWarnings: "No warning signs found in the sender (that doesn't prove it's safe).",
     aboutSenderDomain: "Sender's domain:",
@@ -200,6 +200,27 @@ export const TEXTS = {
     reasonSenderOnBehalf: "Sent on the sender's behalf by {address}",
     reasonFakeReply: "The subject starts with {prefix}, but the email isn't a reply to anything",
     reasonSubjectHiddenCharacters: "The subject has invisible characters hidden inside it",
+
+    // The wording check (result/check-box.js, result/text-marks.js) — reasons come from backend/content_risk/
+    wordingTitle: "Wording",
+    wordingNoWarnings: "No phishing wording found (that doesn't prove the email is safe).",
+    contentMarked: "Suspicious words are marked in the text below.",
+    reasonAsksForPrivateData: "Asks for private data (card, ID, bank or a code you received): {phrases}",
+    reasonLotteryScam: "A lottery or inheritance scam: {phrases}",
+    reasonAsksForLogin: "Asks you to log in or confirm your details: {phrases}",
+    reasonThreatens: "Threatens you: {phrases}",
+    reasonMoneyTrick: "A money trick: {phrases}",
+    reasonBossFraud: "Sounds like a fake request from a boss: {phrases}",
+    reasonPrizeClaim: "Says you won something: {phrases}",
+    reasonRewardOffer: "Offers you a reward or a gift: {phrases}",
+    reasonRewardWithClick: "Offers a reward or a gift AND asks you to click: {phrases}",
+    reasonFakeDelivery: "A fake delivery notice: {phrases}",
+    reasonHurries: "Pushes you to hurry: {phrases}",
+    reasonGenericGreeting: "Doesn't use your name: {phrases}",
+    reasonClickHere: "Asks you to click or open something: {phrases}",
+    reasonBrandWordLookAlike: "\"{word}\" mixes alphabets to look like {brand}",
+    reasonMixedAlphabetWord: "A word mixes alphabets ({alphabets}): {word}",
+    reasonHiddenCharactersInWords: "Invisible characters are hidden inside a word (so filters miss it): {word}",
 
     // Headers tab (result/headers-tab.js)
     authTitle: "Sender checks:",
@@ -389,7 +410,7 @@ export const TEXTS = {
     readerAttachments: "קבצים מצורפים:",
     hoverNoAddress: "לקישור הזה אין כתובת אמיתית — הוא לא מוביל לשום מקום.",
 
-    // The sender check (result/sender-check.js) — reasons come from backend/sender_risk/
+    // The sender check (result/check-box.js) — reasons come from backend/sender_risk/
     senderTitle: "השולח",
     senderNoWarnings: "לא נמצאו סימני אזהרה בשולח (זה לא מוכיח שהוא בטוח).",
     aboutSenderDomain: "הדומיין של השולח:",
@@ -426,6 +447,27 @@ export const TEXTS = {
     reasonSenderOnBehalf: "נשלח בשם השולח על ידי {address}",
     reasonFakeReply: "הנושא מתחיל ב-{prefix}, אבל המייל הוא לא תשובה לשום דבר",
     reasonSubjectHiddenCharacters: "בנושא מוסתרים תווים בלתי נראים",
+
+    // The wording check (result/check-box.js, result/text-marks.js) — reasons come from backend/content_risk/
+    wordingTitle: "ניסוח",
+    wordingNoWarnings: "לא נמצא ניסוח של פישינג (זה לא מוכיח שהמייל בטוח).",
+    contentMarked: "מילים חשודות מסומנות בטקסט למטה.",
+    reasonAsksForPrivateData: "מבקש מידע פרטי (כרטיס אשראי, תעודת זהות, בנק או קוד שקיבלת): {phrases}",
+    reasonLotteryScam: "הונאת לוטו או ירושה: {phrases}",
+    reasonAsksForLogin: "מבקש ממך להתחבר או לאשר את הפרטים שלך: {phrases}",
+    reasonThreatens: "מאיים עליך: {phrases}",
+    reasonMoneyTrick: "תרגיל כספי: {phrases}",
+    reasonBossFraud: "נשמע כמו בקשה מזויפת ממנהל: {phrases}",
+    reasonPrizeClaim: "טוען שזכית במשהו: {phrases}",
+    reasonRewardOffer: "מציע לך הטבה או מתנה: {phrases}",
+    reasonRewardWithClick: "מציע הטבה או מתנה וגם מבקש ממך ללחוץ: {phrases}",
+    reasonFakeDelivery: "הודעת משלוח מזויפת: {phrases}",
+    reasonHurries: "לוחץ עליך למהר: {phrases}",
+    reasonGenericGreeting: "לא פונה אליך בשם: {phrases}",
+    reasonClickHere: "מבקש ממך ללחוץ או לפתוח משהו: {phrases}",
+    reasonBrandWordLookAlike: "\"{word}\" מערבבת אלפביתים כדי להיראות כמו {brand}",
+    reasonMixedAlphabetWord: "מילה מערבבת אלפביתים ({alphabets}): {word}",
+    reasonHiddenCharactersInWords: "תווים בלתי נראים מוסתרים בתוך מילה (כדי שמסננים יפספסו אותה): {word}",
 
     // Headers tab (result/headers-tab.js)
     authTitle: "בדיקות שולח:",

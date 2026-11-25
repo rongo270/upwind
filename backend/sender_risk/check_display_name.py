@@ -21,7 +21,8 @@ The recipient's OWN company counts next to any name ("Dana Cohen | Upwind" is CE
 
 Called by:  score_sender.py
 Uses:       ../risk_common/look_alike_letters.py, ../risk_common/alphabets.py, ../risk_common/brand_match.py,
-            ../risk_common/risk_levels.py, sender_lists.py, ../email_parsing/limits.py
+            ../risk_common/risk_levels.py, ../risk_common/hidden_characters.py, sender_lists.py,
+            ../email_parsing/limits.py
 """
 
 import re
@@ -33,8 +34,8 @@ from risk_common.brand_match import is_owned_by
 from risk_common.look_alike_letters import skeleton
 from risk_common.owner_domain import owner_parts
 from risk_common.risk_levels import finding
-from sender_risk.sender_lists import (company_words, has_hidden_characters, is_free_mail, sending_service,
-                                      team_words)
+from risk_common.hidden_characters import has_hidden_characters
+from sender_risk.sender_lists import company_words, is_free_mail, sending_service, team_words
 
 WORD = re.compile(r"\w+")
 ADDRESS_IN_NAME = re.compile(r"[\w.+-]+@([\w-]+(?:\.[\w-]+)+)")

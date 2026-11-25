@@ -58,7 +58,8 @@ job/
 │   │   ├── read_upload.py          reads the uploaded email, stops at 25 MB
 │   │   └── health_route.py         GET /api/health — "ok" (for the launcher and the AWS load balancer)
 │   ├── email_parsing/              splitting an email into parts (uses Python's built-in "email" library)
-│   │   ├── split_email.py          THE ENTRY: split_email(bytes) → headers, sender, content, files, links, readerView, warnings
+│   │   ├── split_email.py          THE ENTRY: split_email(bytes) → headers, sender, content, wording, files, links,
+│   │   │                           readerView, warnings
 │   │   ├── limits.py               every safety limit (size, parts, depth, time…)
 │   │   ├── read_headers.py         main headers + all headers
 │   │   ├── decode_header_value.py  =?UTF-8?B?…?= / raw 8-bit / folded header → readable text
@@ -88,11 +89,12 @@ job/
 │   ├── risk_common/                SHARED by the link checks and the sender checks — the same rules for both
 │   │   ├── risk_levels.py          THE RULES: strong → High · 2 medium → High · 1 medium → Medium · else Low
 │   │   ├── brand_match.py          does a web address imitate a brand / your company? (look-alike, typo, wrong ending…)
-│   │   ├── alphabets.py            mixed alphabets (pаypal), all-Cyrillic look-alikes (аррӏе.com)
+│   │   ├── alphabets.py            mixed alphabets (pаypal), all-Cyrillic look-alikes (аррӏе.com), look_alike_mix for words
 │   │   ├── owner_domain.py         who owns a web address (publicsuffixlist: shop.co.uk, user.github.io)
 │   │   ├── look_alike_letters.py   "skeleton": а→a, 1→l, rn↔m (Unicode's confusables.txt); keep_case for names (PayPaI)
 │   │   ├── letters_apart.py        how many letters apart (add / remove / change / swap = 1)
 │   │   ├── recipient_company.py    the recipient's company from To/Cc (free mail skipped) — used as a brand
+│   │   ├── hidden_characters.py    invisible characters: which are tricks, which are innocent (emoji, Hebrew marks)
 │   │   ├── risk_lists.py           reads the lists in each folder's data/
 │   │   └── data/                   EDITABLE LISTS: brands.json (commonWords = whole word only), free_mail.txt,
 │   │                               security_words.txt, confusables.txt (Unicode 18)
@@ -118,6 +120,19 @@ job/
 │   │   ├── sender_lists.py         the lists below + free mail / sending service / hidden-character questions
 │   │   └── data/                   EDITABLE LISTS: sending_services.txt (Mailgun, SES, Comeet…), team_words.txt,
 │   │                               company_words.txt ("PayPal Support" vs "Dana Mizrahi"), reply_prefixes.txt
+│   ├── content_risk/               does the TEXT sound like phishing? (the "Wording" box) — English + Hebrew, no internet
+│   │   ├── score_content.py        THE ENTRY: runs the checks → level + reasons + highlights (where to mark the words)
+│   │   ├── content_text.py         which text: subject + the Content tab's text + the HTML version (main email only)
+│   │   ├── normalize_text.py       one simple form first: lower-case, no invisible chars / niqqud, links blanked,
+│   │   │                           "> quoted" lines skipped, "v e r i f y" joined — and where each letter came from
+│   │   ├── phrase_patterns.py      the phrase format ( | or · ~ up to 3 words · * any ending · =no Hebrew prefix )
+│   │   │                           → patterns; look-alike letters (acc0unt) and Hebrew prefixes (בחשבון) built in
+│   │   ├── negation.py             "we will NEVER ask…" cancels a phrase — but "IF you do not verify…" doesn't
+│   │   ├── check_phrases.py        the phrase kinds + KIND_STRENGTHS (login, private data, threat, money, boss,
+│   │   │                           prize = High, reward, lottery, delivery, hurry, greeting, click) +
+│   │   │                           COMBINATIONS: a reward + "click here" anywhere in the email → High
+│   │   ├── check_text_tricks.py    words mixing alphabets (PаyPal), invisible characters inside words
+│   │   └── data/                   EDITABLE LISTS: phrases_en.txt, phrases_he.txt (same sections in both)
 │   ├── reader_view/                the email shown like a mail app — a SAFE copy (nothing can run or load)
 │   │   ├── make_reader_view.py     THE ENTRY: picks the parts a mail app shows, makes the safe copy
 │   │   ├── safe_html.py            HTML rebuilt from an allow-list; links → data-link="N"; internet pictures blocked
@@ -131,6 +146,8 @@ job/
 │       ├── test_link_risk.py       every trick → High/Medium, and legitimate look-alikes must stay LOW
 │       ├── test_sender_risk.py     sender tricks → High/Medium; sending services, people on Gmail, real replies → LOW;
 │       │                           a fake "pass" is never believed
+│       ├── test_wording.py         every phrase kind in English AND Hebrew, disguised words, "never" / "if",
+│       │                           normal emails → LOW, marks on the right words, worst cases
 │       ├── test_reader_view.py     41 known attack tricks — none may survive the safe copy
 │       ├── test_hard_cases.py      worst cases: nesting, thousands of parts, garbage, damaged copies
 │       └── test_api.py             the server: parse, too big, empty, garbage, health, page
@@ -180,9 +197,10 @@ job/
         │                           link number, "found in" texts
         ├── link-copy-buttons.js    shared: "Copy safe" (defanged) / "Copy exact" for one link
         ├── warnings-list.js        yellow reading warnings
-        ├── sender-check.js         the sender box at the top of the Headers tab: level + reasons
+        ├── check-box.js            a check's box: level + reasons — Sender (Headers tab) and Wording (Content tab)
+        ├── text-marks.js           marks the found words in a text (as plain text nodes — never HTML)
         ├── headers-tab.js          SPF / DKIM / DMARC badges, main headers, "show all headers"
-        ├── content-tab.js          the message text (+ notes: from HTML / none / cut)
+        ├── content-tab.js          the message text with the phishing wording marked (+ notes: from HTML / none / cut)
         ├── links-tab.js            every link: risk + reasons, real site, as written, where found (never clickable)
         ├── links-filter.js         All · High · Medium · Low filter with counts (Copy / Download follow it)
         ├── files-tab.js            the list of files
@@ -194,8 +212,9 @@ job/
 Planned, not built yet:
 - **"Very high risk"** — a remote service with bad-link lists (URLhaus, OpenPhish, PhishTank), domain age,
   typosquatting against the top 1M domains; cached in ElastiCache. Never sends users' links out.
-- **A score for the whole EMAIL** — the sender (done) + wording + attachments + the links together,
+- **A score for the whole EMAIL** — the sender (done) + wording (done) + attachments + the links together,
   and a command-line script that prints it.
+- Wording: text inside pictures (OCR, with QR codes later); languages other than English and Hebrew.
 - Sender checks that need the internet (remote service): really proving DKIM signatures (DNS), domain age.
 - Saving scan history (RDS), `terraform/` (AWS).
 

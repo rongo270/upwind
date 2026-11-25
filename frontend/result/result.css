@@ -69,8 +69,8 @@
 }
 
 /* Headers tab */
-/* The sender check — result/sender-check.js */
-.sender-check {
+/* A check's box (Sender on the Headers tab, Wording on the Content tab) — result/check-box.js */
+.check-box {
   margin-bottom: 14px;
   padding: 10px 12px;
   border: 1px solid #e4e7eb;
@@ -78,14 +78,14 @@
   background: #fafbfc;
 }
 
-.sender-check-title {
+.check-box-title {
   display: flex;
   align-items: center;
   gap: 8px;
   font-weight: 600;
 }
 
-.sender-check .panel-note {
+.check-box .panel-note {
   margin: 6px 0 0;
 }
 
@@ -402,6 +402,25 @@
 /* "Sender's domain:" in front of a reason */
 .reason-about {
   font-weight: 600;
+}
+
+/* Phishing wording marked in the Content tab's text — result/text-marks.js */
+.text-mark {
+  padding: 0 1px;
+  border-radius: 3px;
+  color: inherit;
+}
+
+.text-mark.strength-strong {
+  background: #fdba74;
+}
+
+.text-mark.strength-medium {
+  background: #fde68a;
+}
+
+.text-mark.strength-weak {
+  background: #fef3c7;
 }
 
 .link-host-ascii {

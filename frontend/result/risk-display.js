@@ -7,7 +7,7 @@
 // For links also: the link's number and the "found in" texts. A link's number is its place in the
 // Links list + 1 — the same in the Links tab, the reader view's tags, the hover box and the copied text.
 //
-// Called by: result/links-tab.js, result/links-filter.js, result/sender-check.js,
+// Called by: result/links-tab.js, result/links-filter.js, result/check-box.js,
 //            reader-view/link-hover-box.js, reader-view/link-markers.js, tab-actions/tab-text.js
 import { setTranslatedText } from "../language/translate.js";
 

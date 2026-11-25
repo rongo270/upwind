@@ -90,10 +90,10 @@
             <button class="tab-action" type="button" data-action="copy" data-tab="headers"><span aria-hidden="true">⧉</span> <span data-i18n="copy">Copy</span></button>
             <button class="tab-action" type="button" data-action="download" data-tab="headers"><span aria-hidden="true">⤓</span> <span data-i18n="download">Download</span></button>
           </div>
-          <section id="sender-check" class="sender-check" hidden>
-            <div class="sender-check-title"><span data-i18n="senderTitle">Sender</span> <span id="sender-level"></span></div>
-            <ul id="sender-reasons" class="risk-reasons"></ul>
-            <p id="sender-no-warnings" class="panel-note" data-i18n="senderNoWarnings" hidden>No warning signs found in the sender.</p>
+          <section id="sender-check" class="check-box" hidden>
+            <div class="check-box-title"><span data-i18n="senderTitle">Sender</span> <span id="sender-check-level"></span></div>
+            <ul id="sender-check-reasons" class="risk-reasons"></ul>
+            <p id="sender-check-no-warnings" class="panel-note" data-i18n="senderNoWarnings" hidden>No warning signs found in the sender.</p>
           </section>
           <div id="auth-results" class="auth-results">
             <span class="auth-title" data-i18n="authTitle">Sender checks:</span>
@@ -110,6 +110,12 @@
             <button class="tab-action" type="button" data-action="copy" data-tab="content"><span aria-hidden="true">⧉</span> <span data-i18n="copy">Copy</span></button>
             <button class="tab-action" type="button" data-action="download" data-tab="content"><span aria-hidden="true">⤓</span> <span data-i18n="download">Download</span></button>
           </div>
+          <section id="wording-check" class="check-box" hidden>
+            <div class="check-box-title"><span data-i18n="wordingTitle">Wording</span> <span id="wording-check-level"></span></div>
+            <ul id="wording-check-reasons" class="risk-reasons"></ul>
+            <p id="wording-check-no-warnings" class="panel-note" data-i18n="wordingNoWarnings" hidden>No phishing wording found.</p>
+          </section>
+          <p id="content-marks-note" class="panel-note" data-i18n="contentMarked" hidden>Suspicious words are marked in the text.</p>
           <p id="content-source-note" class="panel-note" hidden></p>
           <p id="content-cut-note" class="panel-note" hidden></p>
           <pre id="content-text" class="text-box"></pre>

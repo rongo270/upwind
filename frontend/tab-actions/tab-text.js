@@ -19,7 +19,7 @@ export function textForTab(tab, { email, rawText }) {
   if (tab === "raw") return rawText;
   const text = {
     headers: () => headersText(email.headers, email.sender),
-    content: () => defangLinksInText(email.content.text),
+    content: () => checkText("wordingTitle", email.wording) + defangLinksInText(email.content.text),
     links: () => linksText(email.links),
     files: () => filesText(email.files),
   }[tab]();
@@ -29,18 +29,20 @@ export function textForTab(tab, { email, rawText }) {
 // "Sender: High risk", its reasons, the SPF / DKIM / DMARC results, then every header.
 function headersText(headers, sender) {
   const result = (value) => value ?? translate("authNotFound");
-  const lines = [];
-  if (sender) {
-    lines.push(`${translate("senderTitle")}: ${translate(levelKey(sender.level))}`);
-    for (const reason of sender.reasons) {
-      const about = aboutKey(reason) ? `${translate(aboutKey(reason))} ` : "";
-      lines.push(`   • ${about}${defangLinksInText(translate(...reasonText(reason)))}`);
-    }
-    lines.push("");
-  }
-  lines.push(`SPF: ${result(headers.auth.spf)}   DKIM: ${result(headers.auth.dkim)}   DMARC: ${result(headers.auth.dmarc)}`, "");
+  const lines = [`SPF: ${result(headers.auth.spf)}   DKIM: ${result(headers.auth.dkim)}   DMARC: ${result(headers.auth.dmarc)}`, ""];
   for (const header of headers.all) lines.push(`${header.name}: ${defangLinksInText(header.value)}`);
-  return lines.join("\n");
+  return checkText("senderTitle", sender) + lines.join("\n");
+}
+
+// A check box as text: "Wording: High risk", its reasons, an empty line. Nothing for a missing check.
+function checkText(titleKey, check) {
+  if (!check) return "";
+  const lines = [`${translate(titleKey)}: ${translate(levelKey(check.level))}`];
+  for (const reason of check.reasons) {
+    const about = aboutKey(reason) ? `${translate(aboutKey(reason))} ` : "";
+    lines.push(`   • ${about}${defangLinksInText(translate(...reasonText(reason)))}`);
+  }
+  return lines.join("\n") + "\n\n";
 }
 
 // Only the links the filter shows (result/links-filter.js) — each keeps its own number.

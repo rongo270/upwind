@@ -34,3 +34,10 @@ MAX_INLINE_IMAGES_BYTES = 5 * 1024 * 1024  # all pictures inside the email toget
 MAX_RECEIVED_TO_READ = 50            # read at most this many "Received" lines to find the receiving server
 MAX_SENDER_ADDRESSES = 10            # check at most this many addresses per From / Reply-To header
 MAX_NAME_WORDS = 30                  # look at most at this many words of a sender's display name
+
+# Checking the wording (backend/content_risk/)
+MAX_WORDING_CHARS = 100_000          # check at most this much text per piece (subject / body / HTML version)
+MAX_MATCHES_PER_KIND = 100           # stop counting one kind of phrase after this many in one piece
+MAX_EXAMPLES = 3                     # show at most this many found phrases in one reason
+MAX_EXAMPLE_CHARS = 80               # a found phrase longer than this is cut when shown
+MAX_HIGHLIGHTS = 300                 # mark at most this many phrases in the Content tab

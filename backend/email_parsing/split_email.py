@@ -1,11 +1,12 @@
 """The main entry: splits one raw email into headers, content, files, links and a reader view.
 
-    split_email(raw_bytes) → {"headers", "sender", "content", "files", "links", "readerView", "warnings"}
+    split_email(raw_bytes) → {"headers", "sender", "content", "wording", "files", "links", "readerView", "warnings"}
 
 Uses Python's built-in "email" library to read the email, then:
   read_headers.py                      → headers
   ../sender_risk/score_sender.py       → sender (is the sender who they say they are? low / medium / high + reasons)
   read_body.py                         → content (the message text)
+  ../content_risk/score_content.py     → wording (does the text sound like phishing? + where to mark it)
   read_attachments.py                  → files
   ../link_finding/find_links.py        → links (from every place a link can hide)
   ../link_risk/score_links.py          → each link's risk (low / medium / high + reasons)
@@ -18,6 +19,7 @@ Called by:  api/parse_route.py — for every email sent to POST /api/parse
 from email.parser import BytesParser
 from email.policy import Compat32
 
+from content_risk.score_content import score_content
 from email_parsing.decode_text import decode_bytes
 from email_parsing.parse_warnings import ParseWarnings
 from email_parsing.read_attachments import read_attachments
@@ -66,10 +68,12 @@ def split_email(raw_email: bytes) -> dict:
             text = decode_bytes(raw_email, None)
             links = find_links_in_pasted_text(text, warnings)
             score_links(links, [])
+            content = make_content(text, "text")
             return {
                 "headers": empty_headers(),
                 "sender": None,   # pasted text has no sender to check
-                "content": make_content(text, "text"),
+                "content": content,
+                "wording": score_content(None, [], content),
                 "files": [],
                 "links": links,
                 "readerView": make_text_reader_view(text, links),
@@ -80,10 +84,12 @@ def split_email(raw_email: bytes) -> dict:
         sender = score_sender(message, headers["all"])                 # → ../sender_risk/score_sender.py
         links = find_links(message, headers["all"], warnings)          # → ../link_finding/find_links.py
         score_links(links, headers["all"])                             # → ../link_risk/score_links.py
+        content = read_body(message, warnings)                         # → read_body.py
         result = {
             "headers": headers,
             "sender": sender,
-            "content": read_body(message, warnings),                   # → read_body.py
+            "content": content,
+            "wording": score_content(message, headers["all"], content), # → ../content_risk/score_content.py
             "files": read_attachments(message, warnings),              # → read_attachments.py
             "links": links,
             "readerView": make_reader_view(message, links, warnings),  # → ../reader_view/make_reader_view.py

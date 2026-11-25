@@ -1,0 +1,96 @@
+# Phrases that phishing emails use — ENGLISH. Edit freely. The format (../phrase_patterns.py):
+#   |  "or"       ~  up to 3 other words in between       *  any ending       # starts a comment
+#   words without ~ between them must stand right next to each other ("log in")
+#   every letter also matches its look-alikes (acc0unt, pаssword), so write normal spelling
+# Each [section] is one KIND. How strong each kind is: ../check_phrases.py (KIND_STRENGTHS).
+# Lines are written to avoid false alarms: receipts ("card number ending in 1234"), signup emails,
+# marketing ("buy gift cards for the holidays") must NOT match.
+
+[asksForLogin]
+verify|confirm|validate|reactivate|re-activate|unlock|restore|re-confirm ~ your ~ account|password|login|log-in|identity|credentials|mailbox|email account|apple id|account details|account information|login details|sign-in details
+update ~ your ~ account details|account information|login details|password|credentials|mailbox
+verify|confirm|validate|update ~ your ~ billing|payment|card ~ details|information|info|method
+enter|provide|submit|re-enter|type|fill in ~ your ~ password|username|login|credentials|passcode
+log in|login|sign in|signin|log on ~ to ~ verify|confirm|restore|unlock|reactivate|avoid|prevent|secure   # not "update" / "keep": newsletter footers
+your password ~ expires|expired|will expire|has expired|is expiring
+password expir*
+mailbox|inbox|email storage ~ is full|is almost full|quota|exceeded|storage limit
+reset your password ~ immediately|now|today|within|urgently
+account verification|identity verification ~ required|needed|pending|failed
+
+[asksForPrivateData]
+send|enter|provide|confirm|submit|fill in|reply with|share|type ~ your ~ card number|credit card number|debit card number|card details|credit card details|full card details|cvv|cvc|cvv2|security code|expiry date|expiration date
+send|enter|provide|confirm|submit|fill in|reply with|share|type ~ your ~ social security number|ssn|passport number|id number|national id number|bank account number|routing number|pin|pin code|atm pin|online banking password|bank password
+send|share|tell|give|forward|reply with|read ~ me|us ~ verification code|security code|one-time code|one time code|otp|code you received|code we sent|code sent to your phone|login code|authentication code
+share|forward|send|give ~ verification code|one-time code|otp|code you received ~ with me|to me|with us|to us
+
+[threatens]
+your ~ account|mailbox|email account|access|subscription|apple id|profile|credit card|debit card ~ will be|has been|have been|may be|could be ~ suspended|locked|closed|deactivated|disabled|terminated|blocked|limited|restricted|deleted|frozen|put on hold|placed on hold
+your ~ account|mailbox|credit card|debit card ~ is|was ~ suspended|locked|deactivated|disabled|blocked|frozen|on hold
+account ~ suspension|termination|deactivation|closure|restriction|limitation
+unusual|suspicious|unauthorized|unauthorised|unrecognized|unrecognised|irregular ~ activity|sign-in|sign in|login|log-in|access|transaction|transactions|attempt|attempts|payment
+legal action|lawsuit|arrest warrant|court order|criminal charges
+if you do not|if you don't|if you fail to|failure to|failing to|unless you ~ verify|confirm|validate|update|reactivate|respond   # not "sign in": Google's real "if you don't recognize this sign-in"
+lose|losing ~ access|your account|your data|your files|your emails
+
+[moneyTrick]
+bank details|account details|banking details|payment details|wire instructions|payment instructions|remittance details ~ have changed|has changed|changed|have been updated|has been updated|were updated|are changing|will change
+new|updated|different|changed ~ bank account|account number|iban|banking details|bank details ~ for|to ~ payment|payments|invoice|invoices|transfer|transfers|future
+wire|transfer ~ the ~ money|funds|payment|amount ~ today|now|urgently|immediately|asap|right away
+gift card|gift cards|itunes card|itunes cards|google play card|google play cards|steam card|steam cards|amazon card|amazon cards ~ scratch|photo|photos|picture|pictures|send me|send them|email me
+buy|purchase|get ~ gift card|gift cards|itunes cards|google play cards|steam cards ~ for me|and send|urgently|asap|right now|quickly|discreetly
+pay|send|transfer|deposit ~ in|via|using|with|through ~ bitcoin|btc|crypto|cryptocurrency|usdt|ethereum|gift cards
+overdue|unpaid|outstanding|past due ~ invoice|invoices|payment|balance|bill|amount
+pay|cover|only pay ~ a small|small|the small|a tiny|tiny|just ~ fee|shipping fee|shipping cost|handling fee|processing fee|delivery fee
+refund|tax refund|reimbursement ~ pending|waiting|available|due|approved ~ click|claim|confirm|verify|fill|submit|provide
+
+[bossFraud]
+are you available?|are you free?|are you at your desk?|are you around?|are you in the office?|are you busy?|got a minute?
+are you available|are you free|are you at your desk ~ now|right now|for a quick|for a task|for an urgent|to help|quickly|asap
+i need ~ a favor|a favour|a quick favor|a quick favour|your help|you to handle|you to complete|you to make ~ urgently|now|today|asap|quickly|discreetly|right away
+need ~ a favor|a favour ~ from you
+keep this|keep it|please keep this|this needs to be|this must be|this should be ~ confidential|between us|between you and me|private|discreet|to yourself|quiet
+i'm|i am ~ in a meeting|on a call|traveling|travelling|on a flight|at a conference ~ can't|cannot|unable to ~ talk|call|answer|pick up
+send me your ~ phone number|cell number|mobile number|whatsapp|whatsapp number|personal number|cell phone number
+
+[prizeClaim]
+you have won|you've won|you won|you are a winner|you're a winner|you are our winner|you are our lucky winner|you have been selected|you've been selected|you were selected|you are selected|you were chosen|you have been chosen ~ prize|reward|gift|iphone|ipad|voucher|giveaway|winner|cash|money|sweepstakes|draw|raffle|bonus|award|gift card
+congratulations|congrats ~ you|you've|you have|you are|you're ~ won|been selected|been chosen|winner|a winner|our winner|the winner|lucky winner
+claim your ~ prize|winnings|cash prize|award|iphone
+you are our lucky winner|you're our lucky winner|you are the lucky winner|you're the lucky winner|you are a lucky winner|you're a lucky winner|you are our winner|you're our winner|you are the winner|you're the winner|you have been selected as a winner|you've been selected as a winner|you have been selected as the winner|you've been selected as the winner|you were selected as the winner|you were selected as a winner
+your ~ prize|winnings|cash prize ~ is waiting|awaits|is ready|has been approved|to be claimed|unclaimed
+
+[rewardOffer]
+get|collect|receive|redeem|claim|grab|unlock ~ your|the|a ~ reward|rewards|free gift|gift|bonus|voucher|gift card|cashback|cash back|free iphone|free ipad
+your ~ reward|rewards|free gift|gift|bonus|voucher|gift card|cashback ~ is waiting|awaits|is ready|is available|is pending|will expire|expires
+free gift|exclusive reward|special reward|loyalty reward|surprise gift ~ for you|waiting for you
+
+[lotteryScam]
+lottery|lotto|jackpot|sweepstake|sweepstakes|lucky draw|promotion draw|award draw ~ winner|winners|winning|won|claim|prize|award ~ million|usd|dollars|us dollars|euros|eur|pounds|gbp|sum|amount
+lottery|lotto|jackpot|sweepstakes|lucky draw ~ million|usd|dollars|euros|pounds|gbp
+won|win|winner|winnings|awarded|winning|prize ~ sum of|amount of|total of|cash prize of|lump sum ~ usd|dollars|us dollars|euros|eur|pounds|gbp|million
+won|win|winning|awarded ~ usd|dollars|us dollars|euros|eur|pounds|gbp|million ~ lottery|lotto|jackpot|draw|sweepstakes|promotion
+you ~ as the|as our|are the|have been named ~ beneficiary|next of kin|heir|sole heir
+inheritance|next of kin|heir ~ million|funds|fund|estate|deceased|late|usd|dollars
+beneficiary ~ of the late|of late|of the deceased|deceased
+unclaimed ~ inheritance|fortune|winnings|consignment|lottery|prize
+
+[fakeDelivery]
+your ~ package|parcel|shipment|delivery|item|order ~ could not be|couldn't be|was not|wasn't|cannot be|can't be|has not been|hasn't been ~ delivered
+your ~ package|parcel|shipment|delivery ~ is on hold|has been held|is being held|was returned|has been returned|is pending|is waiting|awaits
+delivery|redelivery|shipping ~ attempt failed|failed|was unsuccessful|unsuccessful|on hold|suspended|problem|issue
+customs|redelivery|clearance|storage|delivery ~ fee|fees|charge|charges|duty|duties ~ unpaid|is required|required|outstanding|pending|must be paid|to be paid|has not been paid
+pay|settle ~ the ~ customs|delivery|redelivery|shipping|clearance ~ fee|fees|charge|duty
+reschedule|confirm|update|verify ~ your ~ delivery|shipping address|delivery address|delivery details|address details
+
+[hurries]
+urgent|urgently|immediately|asap|right away|act now|action required|immediate action|final notice|final warning|last warning|last chance|last reminder|expires today|expire today|expiring today|expires soon|time sensitive|time-sensitive|respond now|don't delay
+within ~ 1|2|3|5|6|12|24|48|72|one|two|three|twenty-four|twenty four ~ hours|hour|hrs|days|business days
+before ~ it's too late|it is too late|midnight|the end of the day|end of day
+
+[genericGreeting]
+dear customer|dear customers|dear client|dear user|dear users|dear member|dear members|dear account holder|dear account owner|dear subscriber|dear valued customer|dear valued member|dear valued client|dear beneficiary|dear email user|dear webmail user|dear mailbox user|dear sir|dear madam|dear sir or madam|dear sir/madam|dear friend|to whom it may concern|hello customer|hello user|hi customer|hi user|attention customer
+dear * customer|dear * user|dear * member|dear * client|dear * account holder|hello * customer|hello * user
+
+[clickHere]
+click here|click below|click the link|click on the link|click this link|click the button|click on the button|click the secure link|tap here|tap the link|follow the link|follow this link|use the link below|open the link|open the attached|open the attachment|open attached|download the attached|download the attachment|see attached document|view document|review document|view the document|access the document
