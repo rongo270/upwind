@@ -1,4 +1,4 @@
-"""Is a FILE NAME dangerous?  Shared: used for links now, and for attachments later.
+"""Is a FILE NAME dangerous?  Shared by links (a link to a file) and attachments.
 
   invoice.pdf.exe   → doubleExtension (strong)  a harmless-looking ending hides a program
   setup.exe         → programFile (strong)      a program or script
@@ -9,16 +9,12 @@ The endings are listed in data/file_endings.json.
 
 file_name_findings(name) → [finding, …]
 
-Called by:  check_file_link.py   (later also the attachment checks)
+Called by:  ../link_risk/check_file_link.py, ../file_risk/check_file_name.py, ../file_risk/archive_file.py
 Uses:       risk_lists.py, risk_levels.py
 """
 
-from pathlib import Path
-
 from risk_common.risk_levels import finding
-from risk_common.risk_lists import read_json
-
-LINK_DATA = Path(__file__).parent / "data"
+from risk_common.risk_lists import COMMON_DATA, read_json
 
 MOST_ENDINGS = 4
 
@@ -30,7 +26,7 @@ def file_name_findings(name: str) -> list[dict]:
         return []
     endings = pieces[1:][-MOST_ENDINGS:]
     last = endings[-1]
-    lists = read_json(LINK_DATA / "file_endings.json")
+    lists = read_json(COMMON_DATA / "file_endings.json")
     hides_behind_harmless = len(endings) >= 2 and endings[-2] in lists["harmlessLooking"]
 
     if last in lists["programs"]:

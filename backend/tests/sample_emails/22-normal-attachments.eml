@@ -1,0 +1,68 @@
+From: Accounts Team <billing@invoices-desk.example>
+To: customer@example.com
+Subject: Meeting notes and photos
+Date: Wed, 25 Nov 2026 12:00:00 +0000
+Message-ID: <22-normal-attachments.eml@invoices-desk.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============1927712460994089454=="
+
+--===============1927712460994089454==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hi,
+Notes, the report and a photo from the meeting.
+
+--===============1927712460994089454==
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="report.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjcKMSAwIG9iaiA8PCAvVHlwZSAvQ2F0YWxvZyA+PiBlbmRvYmogPDwgL1MgL1VSSSAv
+VVJJIChodHRwczovL3d3dy5leGFtcGxlLmNvbS9yZXBvcnQpID4+CnRyYWlsZXIgPDwgL1Jvb3Qg
+MSAwIFIgPj4KJSVFT0YK
+
+--===============1927712460994089454==
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="notes.docx"
+MIME-Version: 1.0
+
+UEsDBBQAAAAIAMereV3HHBc8CgAAAAgAAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbLMJqSxILda3
+AwBQSwMEFAAAAAgAx6t5XUfNzYUfAAAAKQAAABEAAAB3b3JkL2RvY3VtZW50LnhtbLMpt0rJTy7N
+Tc0rsbMptyqx80jNycm30QcxQSRcEgBQSwMEFAAAAAgAx6t5Xei9gy+SAAAAzwAAABwAAAB3b3Jk
+L19yZWxzL2RvY3VtZW50LnhtbC5yZWxzVc6xCsIwEMbxVynZ7VUHB2k76eDgIr7A0V6TYHIJlxPq
+2xsQoY5/+Pjx9XcKqD5xcT6Xsd9mc50HI3vTPN6ZBuNU8wmgTI4iljZl4jWGJUlErSkW0rL4ic5p
+ekVihUPXHUG2PrgqSfD8rCiKJf2ypbqRSD3bHSel0tKKMQcCtMQz/ta3NNcjl1VJGIOBsYf//x9Q
+SwECFAMUAAAACADHq3ldxxwXPAoAAAAIAAAAEwAAAAAAAAAAAAAAgAEAAAAAW0NvbnRlbnRfVHlw
+ZXNdLnhtbFBLAQIUAxQAAAAIAMereV1Hzc2FHwAAACkAAAARAAAAAAAAAAAAAACAATsAAAB3b3Jk
+L2RvY3VtZW50LnhtbFBLAQIUAxQAAAAIAMereV3ovYMvkgAAAM8AAAAcAAAAAAAAAAAAAACAAYkA
+AAB3b3JkL19yZWxzL2RvY3VtZW50LnhtbC5yZWxzUEsFBgAAAAADAAMAygAAAFUBAAAAAA==
+
+--===============1927712460994089454==
+Content-Type: image/png
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="photo.png"
+MIME-Version: 1.0
+
+iVBORw0KGgoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AA==
+
+--===============1927712460994089454==
+Content-Type: image/jpeg
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="photo2.jpg"
+MIME-Version: 1.0
+
+/9j/4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+
+--===============1927712460994089454==
+Content-Type: text/calendar
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="invite.ics"
+MIME-Version: 1.0
+
+QkVHSU46VkNBTEVOREFSClZFUlNJT046Mi4wCkVORDpWQ0FMRU5EQVIK
+
+--===============1927712460994089454==--

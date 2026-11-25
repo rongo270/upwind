@@ -1,0 +1,110 @@
+From: Accounts Team <billing@invoices-desk.example>
+To: customer@example.com
+Subject: Your documents
+Date: Wed, 25 Nov 2026 12:00:00 +0000
+Message-ID: <21-risky-attachments.eml@invoices-desk.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============7317575556228793970=="
+
+--===============7317575556228793970==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello,
+The documents are attached. The password for the ZIP is 1234.
+
+--===============7317575556228793970==
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="invoice.pdf"
+MIME-Version: 1.0
+
+TVoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAQAAAAFBFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==
+
+--===============7317575556228793970==
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="statement.docm"
+MIME-Version: 1.0
+
+UEsDBBQAAAAIAMereV3HHBc8CgAAAAgAAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbLMJqSxILda3
+AwBQSwMEFAAAAAgAx6t5XUfNzYUfAAAAKQAAABEAAAB3b3JkL2RvY3VtZW50LnhtbLMpt0rJTy7N
+Tc0rsbMptyqx80jNycm30QcxQSRcEgBQSwMEFAAAAAgAx6t5XTZjjXUGAAAAQAAAABMAAAB3b3Jk
+L3ZiYVByb2plY3QuYmluY2CgDAAAUEsBAhQDFAAAAAgAx6t5XcccFzwKAAAACAAAABMAAAAAAAAA
+AAAAAIABAAAAAFtDb250ZW50X1R5cGVzXS54bWxQSwECFAMUAAAACADHq3ldR83NhR8AAAApAAAA
+EQAAAAAAAAAAAAAAgAE7AAAAd29yZC9kb2N1bWVudC54bWxQSwECFAMUAAAACADHq3ldNmONdQYA
+AABAAAAAEwAAAAAAAAAAAAAAgAGJAAAAd29yZC92YmFQcm9qZWN0LmJpblBLBQYAAAAAAwADAMEA
+AADAAAAAAAA=
+
+--===============7317575556228793970==
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="contract.docx"
+MIME-Version: 1.0
+
+UEsDBBQAAAAIAMereV3HHBc8CgAAAAgAAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbLMJqSxILda3
+AwBQSwMEFAAAAAgAx6t5XUfNzYUfAAAAKQAAABEAAAB3b3JkL2RvY3VtZW50LnhtbLMpt0rJTy7N
+Tc0rsbMptyqx80jNycm30QcxQSRcEgBQSwMEFAAAAAgAx6t5XZwxGLOUAAAA1gAAABwAAAB3b3Jk
+L19yZWxzL3NldHRpbmdzLnhtbC5yZWxzVY8xDsIwDEWvUmUnLgwMqO0EQwcW1AtYjdtUauIoMVK5
+PZYAqYzv2376bh60oiwci19S6Zo9Vr1rTT6aanglao0XSReAMnoKWCwniltYJ84BRTHPwNO0jHTl
+8RkoCpzq+gx57wcUQb13A4WkOakb80zysRfVy3dy8FzE0oaKBGIdS/ht39lpn9smlCOuBroG/t94
+A1BLAQIUAxQAAAAIAMereV3HHBc8CgAAAAgAAAATAAAAAAAAAAAAAACAAQAAAABbQ29udGVudF9U
+eXBlc10ueG1sUEsBAhQDFAAAAAgAx6t5XUfNzYUfAAAAKQAAABEAAAAAAAAAAAAAAIABOwAAAHdv
+cmQvZG9jdW1lbnQueG1sUEsBAhQDFAAAAAgAx6t5XZwxGLOUAAAA1gAAABwAAAAAAAAAAAAAAIAB
+iQAAAHdvcmQvX3JlbHMvc2V0dGluZ3MueG1sLnJlbHNQSwUGAAAAAAMAAwDKAAAAVwEAAAAA
+
+--===============7317575556228793970==
+Content-Type: application/zip
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="docs.zip"
+MIME-Version: 1.0
+
+UEsDBBQAAAAIAMereV2DFtyMAwAAAAEAAAAPAAAAaW52b2ljZS5wZGYuZXhlqwAAUEsBAhQDFAAA
+AAgAx6t5XYMW3IwDAAAAAQAAAA8AAAAAAAAAAAAAAIABAAAAAGludm9pY2UucGRmLmV4ZVBLBQYA
+AAAAAQABAD0AAAAwAAAAAAA=
+
+--===============7317575556228793970==
+Content-Type: application/zip
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="payslip.zip"
+MIME-Version: 1.0
+
+UEsDBBQAAQAIAMereV2DFtyMAwAAAAEAAAALAAAAcGF5c2xpcC5wZGarAABQSwECFAMUAAEACADH
+q3ldgxbcjAMAAAABAAAACwAAAAAAAAAAAAAAgAEAAAAAcGF5c2xpcC5wZGZQSwUGAAAAAAEAAQA5
+AAAALAAAAAAA
+
+--===============7317575556228793970==
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="report.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjcKMSAwIG9iaiA8PCAvT3BlbkFjdGlvbiAyIDAgUiA+PiBlbmRvYmogMiAwIG9iaiA8
+PCAvUyAvSmF2YVNjcmlwdCAvSlMgKGFwcC5hbGVydCgxKSkgPj4gZW5kb2JqIDw8IC9TIC9VUkkg
+L1VSSSAoaHR0cHM6Ly9wYXlwYTEtc2VjdXJlLmV4YW1wbGUvbG9naW4pID4+CnRyYWlsZXIgPDwg
+L1Jvb3QgMSAwIFIgPj4KJSVFT0YK
+
+--===============7317575556228793970==
+Content-Type: text/html
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="login.html"
+MIME-Version: 1.0
+
+PGh0bWw+PGJvZHk+PGgyPlNpZ24gaW4gdG8gdmlldyB0aGUgZG9jdW1lbnQ8L2gyPjxmb3JtIGFj
+dGlvbj0iaHR0cHM6Ly9jb2xsZWN0LmV4YW1wbGUvIj48aW5wdXQgbmFtZT0idSI+PGlucHV0IHR5
+cGU9InBhc3N3b3JkIiBuYW1lPSJwIj48L2Zvcm0+PC9ib2R5PjwvaHRtbD4=
+
+--===============7317575556228793970==
+Content-Type: image/svg+xml
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="logo.svg"
+MIME-Version: 1.0
+
+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIG9ubG9hZD0ibG9jYXRpb249
+J2h0dHBzOi8veC5leGFtcGxlJyI+PGNpcmNsZSByPSI1Ii8+PC9zdmc+
+
+--===============7317575556228793970==--

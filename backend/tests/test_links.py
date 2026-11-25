@@ -225,10 +225,11 @@ def test_links_in_attachments(real_url, in_file):
     assert links[real_url]["foundIn"][0]["inFile"] == in_file
 
 
-def test_not_yet_pdf_and_svg_format_labels():
-    urls = " ".join(links_of("19-links-in-attachments.eml"))
-    assert "inside-a-pdf.example" not in urls   # PDF / Word / Excel come in a later step
-    assert "w3.org" not in urls                  # xmlns="http://www.w3.org/2000/svg" is not a link
+def test_pdf_links_are_found_and_svg_format_labels_are_not():
+    links = links_of("19-links-in-attachments.eml")
+    pdf_link = links["https://inside-a-pdf.example/"]   # read by ../file_risk/pdf_file.py
+    assert pdf_link["foundIn"][0]["where"] == "fileLink" and pdf_link["foundIn"][0]["inFile"].endswith(".pdf")
+    assert "w3.org" not in " ".join(links)       # xmlns="http://www.w3.org/2000/svg" is not a link
 
 
 def test_pasted_text_without_headers_has_links():

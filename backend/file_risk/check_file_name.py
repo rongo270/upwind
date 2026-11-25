@@ -1,0 +1,26 @@
+"""Check: is the attachment's NAME a trick?  (The same rule as for links: ../risk_common/file_name_risk.py)
+
+  strong  doubleExtension   invoice.pdf.exe — a harmless-looking ending hides a program
+  strong  fileIsProgram     setup.exe, run.js, report.lnk, page.hta
+  strong  nameHidesEnding   an invisible direction flip: "invoice[U+202E]fdp.exe" SHOWS as "invoiceexe.pdf"
+  medium  fileIsRisky       a disk image (.iso .img) or a document with macros (.docm .xlsm)
+  medium  fileIsArchive     .zip .rar .7z — an archive can hide anything
+
+Called by:  score_files.py
+Uses:       ../risk_common/file_name_risk.py, ../risk_common/hidden_characters.py, ../risk_common/risk_levels.py
+"""
+
+from risk_common.file_name_risk import file_name_findings
+from risk_common.hidden_characters import has_hidden_characters
+from risk_common.risk_levels import finding
+
+FILE_CODES = {"programFile": "fileIsProgram", "riskyFile": "fileIsRisky", "archiveFile": "fileIsArchive"}
+
+
+def check_file_name(facts) -> list[dict]:
+    found = []
+    if has_hidden_characters(facts.name):
+        found.append(finding("nameHidesEnding", "strong", file=facts.name))
+    for item in file_name_findings(facts.name):                     # → ../risk_common/file_name_risk.py
+        found.append({**item, "code": FILE_CODES.get(item["code"], item["code"])})
+    return found

@@ -1,0 +1,461 @@
+# Mail Detector — what we built
+
+*A detailed write-up of the work so far (up to 25 Nov 2026). The file map with every file is in `CLAUDE.md`.*
+
+**In short:** Mail Detector is a web app that takes an email (a `.eml` / `.txt` file or pasted text) and
+tells you how likely it is to be phishing — and **why**. It splits the email into its parts, finds every
+link (even hidden ones), shows the email safely "as the reader sees it", and runs four checks — **links,
+the sender, the wording, the attachments** — each giving **Low / Medium / High** with plain-language
+reasons, in **English and Hebrew**. Everything runs locally: no link is ever opened and nothing is sent
+to the internet. 540 backend tests and 208 browser checks pass.
+
+---
+
+## Contents
+
+1. [The assignment and where we are](#1-the-assignment-and-where-we-are)
+2. [How to run it and test it](#2-how-to-run-it-and-test-it)
+3. [How the project is organized](#3-how-the-project-is-organized)
+4. [What happens when you press Scan](#4-what-happens-when-you-press-scan)
+5. [The parts, one by one](#5-the-parts-one-by-one)
+   - 5.1 The page · 5.2 Splitting the email · 5.3 Finding links · 5.4 The reader view
+   - 5.5 Link risk · 5.6 The sender check · 5.7 The wording check · 5.8 The attachment check
+6. [The grading rules (the same everywhere)](#6-the-grading-rules-the-same-everywhere)
+7. [Safety rules we keep](#7-safety-rules-we-keep)
+8. [Outside packages — and why](#8-outside-packages--and-why)
+9. [Tests](#9-tests)
+10. [Decisions Ron made](#10-decisions-ron-made)
+11. [Known limits (honest list)](#11-known-limits-honest-list)
+12. [What is left](#12-what-is-left)
+
+---
+
+## 1. The assignment and where we are
+
+The Upwind "Cloud Monitoring Engineer" home assignment (the PDF in this folder) has two parts:
+**Part 1** — an email phishing detector with a simple UI; **Part 2** — deploy it on AWS with Terraform
+(2 EC2 behind a load balancer, RDS, CloudWatch monitoring).
+
+| Requirement | Status |
+|---|---|
+| Upload an email (.eml / .txt / paste) + a simple UI | ✅ done |
+| Suspicious links | ✅ done — very thorough (5.3, 5.5) |
+| Spoofed sender | ✅ done (5.6) |
+| Suspicious wording | ✅ done, English + Hebrew (5.7) |
+| Attachment analysis | ✅ done, incl. links inside PDF / Office files (5.8) |
+| Risk scoring | ✅ per link, sender, wording and file — ⏳ one verdict for the whole email |
+| A script that reads a file and prints a summary | ⏳ next step |
+| History of actions | ⏳ (a database → RDS on AWS) |
+| AWS: Terraform, 2 EC2, ALB, RDS, CloudWatch | ⏳ not started |
+| Bonus: ElastiCache, Gmail add-on | ⏳ |
+
+---
+
+## 2. How to run it and test it
+
+| What | How |
+|---|---|
+| Open the app | double-click **Mail Detector.app** (it runs `dev/open-app.sh`) → http://localhost:8000 |
+| What the launcher does | installs packages only when `requirements.txt` changed (`dev/setup-backend.sh`), stops any old server, starts a new one, waits for `/api/health`, opens the browser |
+| Stop the server | `pkill -f "uvicorn main:app"` |
+| API test page | http://localhost:8000/docs |
+| Backend tests | `./dev/run-tests.sh` (add `-v` for every test's name) |
+| Server errors | `backend/server.log` |
+| Try it | drag any file from `backend/tests/sample_emails/` into the page (22 fake test emails) |
+
+**The API:**
+- `POST /api/parse` — the raw email in → everything out (JSON). Refuses more than **25 MB**, gives up after
+  **10 seconds**. Errors are codes the page translates: `errorTooBig` (413), `errorEmptyFile`,
+  `errorTooComplex`, `errorCannotParse` (422).
+- `GET /api/health` — "ok" (for the launcher, and later for the AWS load balancer).
+
+---
+
+## 3. How the project is organized
+
+**Ron's #1 rule — structure:** you must always know *where to look*.
+- **One feature = one folder**, **one job per file**, clear names (`file-picker.js`, never `utils.js`).
+- **Import straight from the file that has the function** — every import line says where a function lives.
+- **Every file starts with a comment:** what it does, **"Called by"** and **"Uses"**; main call sites have a `# → file.py` arrow.
+- `frontend/main.js` and `backend/main.py` are **tables of contents** — they only switch the parts on.
+- **All page text** is in `frontend/language/texts.js`, always in English **and** Hebrew (241 texts each).
+  The backend sends **codes** (`brandLookAlike`), never sentences.
+- **Every safety limit** is in `backend/email_parsing/limits.py` (40 limits).
+- `CLAUDE.md` holds these rules and the full file map, kept up to date.
+
+**The folders:**
+
+| Folder | What it does |
+|---|---|
+| `frontend/` | the page — plain HTML / CSS / JavaScript, no framework, no build step |
+| `backend/api/` | the web addresses (`/api/parse`, `/api/health`) |
+| `backend/email_parsing/` | splits an email into headers, message text and files |
+| `backend/link_finding/` | finds every link, wherever it hides |
+| `backend/reader_view/` | the safe copy of the email, shown like a mail app |
+| `backend/risk_common/` | the rules SHARED by all checks (grading, brands, owners, look-alike letters …) |
+| `backend/link_risk/` | how risky each link is |
+| `backend/sender_risk/` | is the sender who they say they are? |
+| `backend/content_risk/` | does the text sound like phishing? |
+| `backend/file_risk/` | is each attachment dangerous? |
+| `backend/tests/` | 540 tests + 22 sample emails |
+| `dev/` | the launcher and test scripts for Ron's Mac |
+
+---
+
+## 4. What happens when you press Scan
+
+```
+the page (frontend/scan/scan-button.js)
+   │  POST /api/parse  (the raw email)
+   ▼
+backend/api/parse_route.py      — 25 MB limit, 10 s timeout, error codes
+   ▼
+backend/email_parsing/split_email.py   THE ENTRY — in this order:
+   1. read the email (Python's built-in "email" library)      pasted text with no headers → a shorter path
+   2. read_headers.py            → headers (main + all) + SPF / DKIM / DMARC
+   3. sender_risk/score_sender.py      → sender: level + reasons
+   4. link_finding/find_links.py        → every link (also inside PDF / Office files)
+   5. link_risk/score_links.py          → each link's level + reasons
+   6. read_body.py                      → content (the message text)
+   7. content_risk/score_content.py     → wording: level + reasons + where to mark the words
+   8. read_attachments.py + file_risk/score_files.py → files, each with level + reasons
+   9. reader_view/make_reader_view.py   → the safe copy of the email
+   ▼
+JSON: {headers, sender, content, wording, files, links, readerView, warnings}
+   ▼
+the page fills the tabs: Headers (+ Sender box) · Content (+ Wording box, marks) · Links (+ filter) · Files · Raw
+```
+Each attachment is read **once** (`file_risk/inspect_file.py` remembers it) — link finding needs its links,
+the attachment check needs its risks.
+
+---
+
+## 5. The parts, one by one
+
+### 5.1 The page
+
+- **Giving an email:** choose or drop a `.eml` / `.txt` file, or paste the text. After a scan the inputs hide;
+  **"Scan another email"** starts fresh.
+- **English / עברית** switch (top corner); Hebrew turns the whole page right-to-left. English names inside
+  Hebrew text stay readable (`<bdi>` and invisible "isolate" marks).
+- **Result tabs:** Headers · Content · Links (with count) · Files (with count) · Raw.
+- **Copy / Download** on every tab. Links that leave the page are **"defanged"** — `hxxps://evil[.]com` —
+  so they can't be clicked where they are pasted. The Raw tab copies the original email exactly.
+- **Email data always goes into the page as plain text** (`textContent`), never as HTML — an email can't
+  run code in our page. The only exception is the reader view's locked frame (5.4).
+
+### 5.2 Splitting the email (`backend/email_parsing/`)
+
+- Uses Python's built-in `email` library in its forgiving mode (**compat32**), changed so header bytes that
+  aren't English are kept (`KeepRawHeaders`) and decoded properly — Hebrew names and subjects work.
+- **Headers:** decodes `=?UTF-8?B?…?=`, raw 8-bit bytes and folded lines; unknown character sets still read;
+  invisible direction-flip characters are shown as visible markers (`[U+202E]`).
+- **Message text:** when an email has a text AND an HTML version, the Content tab shows the text version;
+  HTML-only emails are turned into text, with each link's real target in `[brackets]`.
+- **Files:** names decoded and made safe (`../../x` → `x`), size, type, inline pictures, attached emails.
+- **Problems that don't stop the reading become warnings** (codes): too many parts, too deep, broken base64,
+  bad character set, missing dividers …
+- **Worst cases:** thousands of parts, parts nested 3,000 deep, giant header values, random garbage bytes,
+  damaged copies of every sample — never a crash, never slow (see the limits in `limits.py`).
+
+### 5.3 Finding links (`backend/link_finding/`)
+
+A link can hide in many places; we look in all of them — and **never visit or open any link**.
+
+| Where | How |
+|---|---|
+| Headers | `List-Unsubscribe` & co, and any header with `://` |
+| Plain text | our own finders: `https://…`, `www.…`, IP addresses, bare domains (`paypal-secure.com/login`), "defanged" links (`hxxp`, `[.]`), links broken over lines |
+| HTML | every address attribute (`href`, `src`, `action`, `background` …), `<base>`, meta refresh, CSS `url()`, scripts, comments, `srcdoc` frames — up to 3 levels of HTML inside HTML |
+| Attachments | HTML / SVG pages, text files (`.txt .ics .url` …), attached emails (as full emails, 3 levels deep), and **inside PDF / Word / Excel / PowerPoint** (5.8) |
+| `data:` links | a whole page hidden inside a link is opened (in memory) and searched too |
+
+- **A second opinion:** the URLExtract package also searches the text (with a time/size budget, because it
+  is slow on junk). It uses the official list of web-address endings (`com`, `il`, `рф` …).
+- **Where a link REALLY goes** — read the way a **browser** reads it (the WHATWG URL rules), not the way it
+  looks: `http://google.com@evil.com` → evil.com · `http://3232235777/` → 192.168.1.1 · `%65vil.com` →
+  evil.com · full-width letters · other alphabets → the `xn--` form the browser really asks for.
+- **Wrapped links are unwrapped:** Microsoft Safe Links, Proofpoint (v2/v3), Google redirects, `?url=`,
+  base64 in the address, addresses in the path — up to 5 levels. The hidden link becomes its own link.
+- **Tracking pixels** (1–3 px, size 0, or hidden with CSS) are recognized — they tell the sender you opened
+  the email.
+- **One list:** the same link found in many places is ONE link, keeping every place it was found
+  ("Found in: HTML link · invoice.pdf") and the text shown on it.
+
+### 5.4 The reader view (`backend/reader_view/` + `frontend/reader-view/`)
+
+"👁 Show as the reader sees it" shows the email like a mail app — **safely**:
+- **The server makes a safe copy:** the HTML is rebuilt from an **allow-list** of harmless tags and
+  attributes; scripts, frames, forms' targets, event handlers (`onerror=`) are removed; CSS is cleaned
+  (escapes and comments decoded first, then `url()`, `@import`, `expression()` removed).
+  **41 known attack tricks** are tested — none survives.
+- **Pictures from the internet are blocked** (they could track you) — shown as 🖼 with where they would load
+  from. Pictures inside the email itself are shown (as `data:`). Tracking pixels get a visible **👁 badge**.
+- **The page shows it in a LOCKED frame:** `sandbox` without scripts + a rule that nothing may load from the
+  internet. (Tested with the browser's network log: no request leaves.)
+- **Every link gets a small number tag** (the same number as in the Links tab), coloured by its risk.
+  Hover / tap shows a box: where it really goes, its risk and reasons. Clicking **pins** the box with
+  **"Copy safe"** (defanged) / **"Copy exact"** buttons — a link is never opened.
+
+### 5.5 Link risk (`backend/link_risk/` + `backend/risk_common/`)
+
+Each link gets **Low / Medium / High** and the reasons. **Strong** signs (High by themselves):
+
+| Kind | Examples |
+|---|---|
+| Brand look-alikes | `paypa1.com`, `pаypal.com` (Russian а), `rnicrosoft.com`, `pay-pal.com`, `paypal.co` (wrong ending), `paypall.com` (1 letter off), `paypal-verify.com` (brand + security word) |
+| Your own company's look-alike | `upw1nd.io` for an email sent to someone at `upwind.io` |
+| Alphabet tricks | mixed alphabets in one name; an all-Cyrillic name that looks exactly like `apple` |
+| Address tricks | disguised IPs (`0xC0A80101`), `paypal.com@evil.com`, hidden characters, `%65vil`, `javascript:`, `data:` pages |
+| Dangerous files | `invoice.pdf.exe`, `setup.exe` (also hidden in `?file=` and encoded twice) |
+| The text shows another site | the link text says `mybank.com`, the link goes to another **owner** |
+| A wrapper hiding a risky link | Safe Links around `paypa1.com` → as risky as what it hides, and names it ("hides link #3") |
+
+**Medium** signs: the brand mentioned in the name / path (`paypal-fees-guide.com`, `evil.com/paypal/`),
+shorteners (`bit.ly`), free hosting (`*.github.io`), a login page over plain `http`, unusual ports, IP
+addresses, archives and disk images, `@` in a link. **Weak notes** (never raise the level): no `http://`,
+defanged, tracking pixel, `mailto:`, click-tracking services, plain http, risky endings, very long names.
+
+How it works, in short:
+- **Who OWNS an address:** the Public Suffix List (`login.paypal.com` → paypal.com; `shop.co.uk` → shop.co.uk;
+  `evil.github.io` → evil.github.io). Owners are compared, never full names.
+- **Look-alike letters:** Unicode's official look-alike table (`confusables.txt`, v18) + hacker digits
+  (3→e 4→a 5→s 7→t) give each name a "skeleton"; `paypa1` and `paypal` have the same skeleton.
+- **Letters apart:** adding / removing / changing / swapping one letter = 1 (Damerau–Levenshtein).
+- **48 brands** in `brands.json`, each with the domains it really owns (+ country endings). Short brands
+  (`ups`, `apple`) count only as a whole word, so `groups.google.com` and `pineapple.com` are fine; brand
+  words that are also normal words or surnames (`ledger`, `outlook`, `mizrahi`) too (`commonWords`).
+- **The Links tab:** each link with its number, risk badge, reasons, real site, how it was written, where it
+  was found — **never clickable**. A **filter** All · High · Medium · Low (with counts); Copy follows it.
+
+### 5.6 The sender check (`backend/sender_risk/`)
+
+The **Sender** box at the top of the Headers tab. Is the sender who they say they are?
+
+| | Strong | Medium | Weak (note) |
+|---|---|---|---|
+| **Proof (SPF / DKIM / DMARC)** | all three failed | DMARC / SPF / DKIM failed; DMARC checked another domain than the one shown | soft-fail, not set up, no results, a "pass" we couldn't confirm, mailing list, signed by a sending service, **DMARC confirms the sender** |
+| **The name** | `"PayPal" <service@paypa1.com>` · a company name from free mail (`"PayPal Support" <x@gmail.com>`) · your own company from outside · another address in the name · a name word mixing alphabets | a brand via a sending service that doesn't mention it · a team name from free mail (`"IT Support" <x@gmail.com>`) · invisible characters | sent by a service for the company (`Upwind` via Comeet) |
+| **The domain** | the same look-alike rules as links (`@paypa1.com`, `@upw1nd.io`) | brand in the name | sent from free mail |
+| **Replies & bounces** | replies go to free mail while From is a company · replies go to a look-alike (`cornpany`) | replies go to another domain | replies to a help-desk service, bounces elsewhere, "on behalf of" |
+| **Other** | | a fake "RE:" (no earlier email) · invisible characters in the subject · two From lines · unreadable address | two addresses in From |
+
+The important details:
+- **Can the SPF / DKIM / DMARC results be believed?** An attacker can write their own `dmarc=pass` line.
+  We use only the **top** line and check **who wrote it** against the server that received the email
+  (the top `Received: … by mx.google.com`). Unconfirmed → only **fails** are believed (a fake pass helps an
+  attacker, a fake fail never does). Microsoft writes no name — its servers are known.
+- **Addresses are read safely:** the raw header is split into name + address FIRST, then decoded — so an
+  encoded `"Smith, John"` doesn't become two addresses. The CVE-2023-27043 address shape is pinned by a test.
+- **Brands in names:** look-alike letters are undone twice — normally and **keeping capitals**, so `PayPaI`
+  (capital i) is PayPal. A brand counts only when the rest of the name is **company words**:
+  "Mizrahi Bank Support" → the bank; "Dana Mizrahi" → a person.
+- **Free mail is never a brand's official address** (gmail.com belongs to Google, but Google never sends
+  official mail from @gmail.com).
+- **Sending services** (Mailgun, Amazon SES, Comeet, Greenhouse … — 34 in a list) are recognized, so a real
+  company's newsletter or recruiting email isn't called a fake.
+- **Mailing lists** can break DMARC innocently — but an attacker can add `List-Id` too, so a list only turns
+  "all failed" from strong into medium; it never hides a failure.
+- **The reply words** "RE / AW / SV / השב / 回复 …" in 17 languages.
+
+### 5.7 The wording check (`backend/content_risk/`)
+
+The **Wording** box at the top of the Content tab, and the found phrases **marked in yellow / orange** in
+the text. English and Hebrew.
+
+| Kind | English example | Hebrew example | Strength |
+|---|---|---|---|
+| Asks for card / ID / bank data / a code you got | send your card number, CVV | שלחו את מספר כרטיס האשראי | **strong** |
+| Lottery / inheritance scam | won $1,500,000 USD in the international lottery | זכית ב-1,000,000 דולר בהגרלת הלוטו | **strong** |
+| "You won" | you have won an iPhone, you are our lucky winner | מזל טוב! זכית באייפון | **strong** |
+| A reward **+** "click here" (anywhere in the email) | your free gift is waiting … click here | המתנה שלך ממתינה … לחצו כאן | **strong** |
+| Asks you to log in / confirm details | verify your account, your password expires | אמת את החשבון, הסיסמה שלך תפוג | medium |
+| Threat | your account will be suspended, unusual sign-in activity | חשבונך יושעה, פעילות חשודה | medium |
+| Money trick | our bank details have changed, gift cards + send the codes, pay in bitcoin, pay a small fee | פרטי חשבון הבנק שלנו השתנו | medium |
+| Boss fraud | are you available? keep this between us | אתה זמין? שמרו את זה בינינו | medium |
+| A reward alone | collect your bonus | קבלו את הבונוס שלכם | medium |
+| Fake delivery | your package could not be delivered, customs fee unpaid | החבילה שלך לא נמסרה | medium |
+| Hurry / generic greeting / "click here" | within 24 hours · Dear customer · click here | תוך 24 שעות · לקוח יקר · לחצו כאן | weak (notes) |
+
+How it works:
+- **Which text:** the subject, the Content tab's text, **and the HTML version** (an attacker can keep the
+  plain text innocent and put the phishing in the HTML). Quoted lines (`> …`) and words inside web addresses
+  are skipped. Only the email itself (attached emails are files).
+- **Cleaning first**, so tricks can't hide words: lower-case and one form (`ｖｅｒｉｆｙ`), invisible
+  characters removed (`pass<zero-width space>word`), Hebrew vowel marks removed, `v e r i f y` joined back. Each cleaned
+  letter remembers where it came from — so the marks land on the **real** words, even after emoji.
+- **The phrase lists** (`phrases_en.txt`, 65 lines; `phrases_he.txt`, 56 lines) use a tiny format:
+  `verify|confirm ~ your ~ account|password` — `|` = or, `~` = up to 3 words between, `*` = any ending,
+  `=` = no Hebrew prefix. Every English letter also matches its look-alikes (`acc0unt`, `pаssword`);
+  every Hebrew word may carry up to 3 prefix letters (ו ה ב כ ל מ ש → `בחשבון`, `והחשבון`).
+- **"Never" cancels a phrase** — "We will **never** ask for your password" isn't counted (Hebrew: לא / אין /
+  מעולם). But a **condition** keeps it a threat: "**If** you do not verify your account, it will be closed".
+- **Words that mix alphabets** (`PаyPal` → strong when it imitates a brand) and **invisible characters
+  inside words** are found too; the innocent ones (emoji joiners, Hebrew direction marks, newsletter
+  padding between words) are allowed.
+- **False alarms avoided on purpose:** receipts ("card number ending in 1234"), signups ("confirm your email
+  address"), marketing ("buy gift cards for the holidays"), legal footers ("this email is confidential"),
+  newsletter footers ("log in to update your preferences", "היכנסו לאתר כדי לבטל"), Hebrew words with two
+  meanings ("האמת" = the truth, "אשר" = which, "קוד קופון").
+
+### 5.8 The attachment check (`backend/file_risk/`)
+
+Each file in the Files tab gets a badge and reasons. Files are read **in memory only — never saved, opened
+or run.** For each file: **is the name a trick? is it really what its name says? what is inside?**
+
+| | Strong (High) | Medium | Weak |
+|---|---|---|---|
+| **The name** | `invoice.pdf.exe`, `setup.exe` / `.js` / `.lnk` / `.hta`, a hidden direction flip (`invoice<right-to-left flip>fdp.exe` shows as "invoiceexe.pdf") | disk image (`.iso`), macro document (`.docm`), archive (`.zip`) | |
+| **The real type** (first bytes) | a program disguised as a PDF / picture / anything | another type than the name says (`photo.jpg` that is a ZIP, `.doc` that is RTF) | |
+| **Word / Excel / PowerPoint** | macros · a remote template (downloads code when opened) · auto-run DDE fields · a program hidden inside | | |
+| **Old .doc / .xls / .ppt** (light check) | | may contain macros · password-protected | |
+| **PDF** | JavaScript · launches a program · a program hidden inside | another file inside · a form that sends what you type | locked parts |
+| **ZIP** | a program inside (also ZIPs inside ZIPs, 3 deep) | password-protected · a disk image inside · too many files / too deep | |
+| **HTML / SVG** | a fake login page (password field) · code in a picture · builds and downloads a file ("HTML smuggling") | code that hides or moves the page | |
+| **Any file** | | | links inside (→ Links tab) · broken · **not fully checked** (a safety limit was reached) |
+
+How it works:
+- **"Magic bytes":** every file type starts with fixed bytes — `%PDF`, `PK` (ZIP, also .docx/.xlsx),
+  `MZ`…`PE` (Windows program), `D0 CF 11 E0` (old Office) … (`file_signatures.json`). Pictures are one family:
+  a `.png` that is really a JPEG is harmless. A text file that happens to start with "MZ" is not a program.
+- **Word / Excel / PowerPoint** are ZIP files of XML — read with Python's built-in `zipfile`; macros =
+  `vbaProject.bin` / Excel 4.0 macro sheets; remote templates and links from the "relationship" files.
+  No XML parser is used (attacker XML can attack parsers — "billion laughs") — small limited searches.
+- **PDF:** our own scanner, the way the well-known **pdfid** tool works — it searches the PDF's commands
+  (`/JavaScript`, `/Launch`, `/EmbeddedFile`, `/SubmitForm`, `/URI`), unpacks compressed parts with strict
+  limits, and undoes disguised names (`/J#61vaScript`) and escaped links. No PDF reader package (broken or
+  booby-trapped PDFs can make readers hang).
+- **ZIP:** only the **list of names** is read; the file count is read from the ZIP's last bytes **before**
+  opening it; inner ZIPs are opened only if small and not "bombs".
+- **One rule:** a password-protected ZIP says only "locked" (not also "an archive"), so it stays **Medium**.
+- **Links inside PDF / Office files go to the Links tab** ("a link inside the file · report.pdf") and get the
+  full link check.
+- **Worst cases:** zip bombs and PDF bombs are cut by limits (and the file says "not fully checked"); a ZIP
+  with 12,000 files isn't opened; 5,000 PDF parts; broken / empty / random files — never a crash, never slow.
+
+---
+
+## 6. The grading rules (the same everywhere)
+
+All four checks use **one** set of rules (`backend/risk_common/risk_levels.py`):
+
+| Level | When |
+|---|---|
+| **High** | any **strong** finding, or **2 different medium** findings |
+| **Medium** | 1 medium finding |
+| **Low** | nothing else — weak findings are shown as notes but never raise the level |
+| *Very high* | kept for later: links on known bad-link lists (a remote service) |
+
+We say **"Low", never "Safe"** — local checks can't prove something is safe, only that no warning signs were
+found. A check that crashes is logged and skipped — the scan always finishes. Reasons are shown strongest
+first, each with a coloured dot (strong / medium / weak).
+
+---
+
+## 7. Safety rules we keep
+
+- **Never open, visit or download any link.** Links are only read as text.
+- **No internet at all during a scan** — tested by blocking the network in the tests.
+- **Never send a user's email or links to an outside service.**
+- **Email data into the page only as plain text**; the reader view only in the locked frame (no scripts,
+  no internet), never loosened.
+- **Copied / downloaded links are defanged.**
+- **Attachments are read in memory only** — never saved, opened or run.
+- **Every limit in one file** (`limits.py`): size, time, parts, depth, links, ZIP entries, unpacking, PDF parts …
+- **Test emails and files are fake** (`.example` domains, no real malware) — the repo may become public.
+
+---
+
+## 8. Outside packages — and why
+
+| Package | Why |
+|---|---|
+| **FastAPI** 0.165.0 + **uvicorn** 0.54.0 | the web server: small, fast, gives the `/docs` test page for free |
+| **URLExtract** 1.10.0 | a second opinion for links written without `http://` (with a budget — it is slow on junk) |
+| **idna** 3.20 | other-alphabet web addresses, exactly as a browser reads them |
+| **publicsuffixlist** 1.1.2.20261125 | who OWNS an address (the Public Suffix List inside the package — no internet) |
+| **pytest** 9.2.0 + **httpx** 0.28.1 | tests only (not needed on the server) |
+
+Everything else is Python's own library: `email`, `zipfile`, `zlib`, `unicodedata`, `html.parser`, `re` …
+**Not used on purpose:** a PDF reader (pypdf — can hang on booby-trapped PDFs; our scanner can't),
+oletools (big; the light check was enough), an XML parser (attackable), a frontend framework (nothing to
+build or explain), any AI service (it would mean sending the user's email out).
+
+---
+
+## 9. Tests
+
+**Backend — 540 tests, all passing** (`./dev/run-tests.sh`, about 10 seconds):
+
+| File | Tests | What it proves |
+|---|---|---|
+| `test_wording.py` | 120 | every phrase kind in English AND Hebrew, disguised words, "never" / "if", normal emails stay Low, marks land on the right words, worst cases |
+| `test_link_risk.py` | 87 | every link trick → High / Medium; real look-alikes (`groups.google.com`, `pineapple.com`, Hebrew sites) stay Low |
+| `test_links.py` | 77 | links are found in every place, read like a browser, unwrapped |
+| `test_sender_risk.py` | 68 | sender tricks caught; sending services, people on Gmail, real replies stay Low; a fake "pass" is never believed |
+| `test_attachments.py` | 67 | fake programs / macros / PDF scripts / booby-trapped ZIPs (built in the test), normal files stay Low, bombs |
+| `test_reader_view.py` | 57 | 41 attack tricks — none survives the safe copy; links and pictures marked |
+| `test_hard_cases.py` | 32 | worst-case emails: nesting, thousands of parts, garbage, damaged copies of every sample |
+| `test_content.py` · `test_headers.py` · `test_files.py` · `test_api.py` | 32 | the basics of each part and the API |
+
+**Browser tests — 208 checks, all passing.** Headless Chrome drives the real page (tests 4–14): upload and
+paste, English / Hebrew, every tab, Copy / Download, the reader view (no network request leaves),
+link markers and the hover box, the Links filter, the Sender box, the Wording box and marks, the Files tab.
+They also check that email content never becomes HTML in the page.
+
+**22 sample emails** in `backend/tests/sample_emails/` — one per hard case, all fake:
+simple phishing · text + HTML + PDF · HTML only · Hebrew encoded · wrong charset · tricky file names ·
+forwarded email · inline image · broken base64 · missing boundary · text around a photo · mailbox "From " line ·
+calendar invite · raw 8-bit header · pasted body only · links in text · links in HTML · wrapped links ·
+links in attachments · tracking pixels · **risky attachments** · **normal attachments**.
+
+---
+
+## 10. Decisions Ron made
+
+| Topic | Decision |
+|---|---|
+| Frontend | plain HTML / CSS / JS, no framework — simple to deploy and to explain |
+| Name | "Mail Detector", English + Hebrew |
+| Risk | levels (Low / Medium / High, "very high" later), not a number; "Low", never "Safe" |
+| Links | a filter by risk level; copy a link on click, never open it |
+| Shared rules | move the shared building blocks to `risk_common/` |
+| Sender | the same grading as links; a mailing list never hides a failure |
+| Wording | a box + marks in the text; only the main email; "hurry" = a note only; everything in Hebrew too |
+| Prizes | "you won" = High by itself; a reward alone = Medium; a reward + "click here" anywhere = High |
+| PDF | our own scanner (no package) |
+| Macros | High |
+| Password-protected ZIP | Medium (HR and banks send payslips this way) |
+| Old .doc / .xls | the light check (no extra package) |
+| Git | Ron commits and pushes himself |
+
+---
+
+## 11. Known limits (honest list)
+
+- **No internet checks yet:** domain age, known-bad-link lists (URLhaus, OpenPhish …), top-1M typosquatting,
+  really proving DKIM signatures (needs DNS) — planned for a remote service ("very high").
+- **Hidden destinations:** a link shortener or redirect that only shows its target when visited can't be
+  followed (we never visit links).
+- **Locked files** (password-protected ZIPs / documents) can't be looked into; RAR / 7z aren't opened.
+- **Text inside pictures** (and QR codes — "quishing") isn't read yet.
+- **Wording** covers English and Hebrew, and the common wordings — not every possible sentence.
+- **PDF:** text written on the page (not a real link) isn't read; rarer packings (LZW, ASCII85) aren't unpacked.
+- **Attached emails** are listed and their links found, but not judged as a whole email yet.
+- **A receiving server that adds no SPF/DKIM/DMARC results of its own** (and doesn't remove fake ones) can
+  still be fooled.
+- **Your-company look-alike:** an email to `name@company.com` calls `company.org` High — a false alarm for
+  companies that own both (to review in the whole-email step).
+- **Public rules:** if the repo is public, attackers can read our lists — local rules are one layer, not all.
+
+---
+
+## 12. What is left
+
+1. **One verdict for the whole email** ("Likely phishing · High") from the sender, links, wording and files —
+   plus the **command-line script** that reads a file and prints the summary (the assignment asks for it).
+2. **History:** save every scan to a database and show a History list (→ RDS on AWS).
+3. **AWS (Part 2):** Terraform — 2 EC2 behind an ALB, RDS, and CloudWatch (EC2 health, CPU, ALB requests,
+   success / failure, logs), a dashboard and alarms; then `terraform destroy` (the $100 budget).
+4. **Bonus:** ElastiCache; a Gmail add-on.
+5. **Later:** QR codes in pictures; the remote service for "very high" (bad-link lists, domain age).

@@ -3,4 +3,4 @@ fastapi==0.165.0
 uvicorn==0.54.0
 urlextract==1.10.0   # finds links written without http:// (link_finding/url_extract_finder.py)
 idna==3.20           # other-alphabet web addresses, like a browser (link_finding/real_address.py)
-publicsuffixlist==1.1.2.20261125   # who OWNS a web address — the Public Suffix List, inside (link_risk/owner_domain.py)
+publicsuffixlist==1.1.2.20261125   # who OWNS a web address — the Public Suffix List, inside (risk_common/owner_domain.py)

@@ -38,7 +38,7 @@ CHECKS = [
 ]
 
 # Places where a reader can CLICK the link (not pictures, scripts or CSS inside the HTML).
-CLICKABLE_PLACES = {"text", "htmlLink", "htmlForm", "htmlRedirect", "htmlComment", "header"}
+CLICKABLE_PLACES = {"text", "htmlLink", "htmlForm", "htmlRedirect", "htmlComment", "header", "fileLink"}
 
 
 class RiskContext:

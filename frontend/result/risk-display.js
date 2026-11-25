@@ -7,7 +7,7 @@
 // For links also: the link's number and the "found in" texts. A link's number is its place in the
 // Links list + 1 — the same in the Links tab, the reader view's tags, the hover box and the copied text.
 //
-// Called by: result/links-tab.js, result/links-filter.js, result/check-box.js,
+// Called by: result/links-tab.js, result/links-filter.js, result/check-box.js, result/files-tab.js,
 //            reader-view/link-hover-box.js, reader-view/link-markers.js, tab-actions/tab-text.js
 import { setTranslatedText } from "../language/translate.js";
 
@@ -17,6 +17,7 @@ const WHERE_KEYS = {
   text: "whereText", htmlLink: "whereHtmlLink", htmlForm: "whereHtmlForm", htmlImage: "whereHtmlImage",
   htmlFrame: "whereHtmlFrame", htmlScript: "whereHtmlScript", htmlRedirect: "whereHtmlRedirect",
   htmlStyle: "whereHtmlStyle", htmlComment: "whereHtmlComment", htmlOther: "whereHtmlOther", header: "whereHeader",
+  fileLink: "whereFileLink",
 };
 
 export function levelOf(link) {

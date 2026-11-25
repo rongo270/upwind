@@ -41,6 +41,7 @@ has one obvious place, and everything about it is there.
 ```
 job/
 ├── CLAUDE.md                       this file — rules + map
+├── WHAT_WE_BUILT.md                a detailed write-up of everything built so far (update it after each step)
 ├── Mail Detector.app               double-click → runs dev/open-app.sh
 ├── .gitignore                      keeps secrets, .venv, logs, Terraform state and the PDF out of git
 ├── dev/                            tools for running the project on Ron's Mac
@@ -95,19 +96,19 @@ job/
 │   │   ├── letters_apart.py        how many letters apart (add / remove / change / swap = 1)
 │   │   ├── recipient_company.py    the recipient's company from To/Cc (free mail skipped) — used as a brand
 │   │   ├── hidden_characters.py    invisible characters: which are tricks, which are innocent (emoji, Hebrew marks)
+│   │   ├── file_name_risk.py       the file-name rule (double extension, programs, disk images, archives) — links + files
 │   │   ├── risk_lists.py           reads the lists in each folder's data/
 │   │   └── data/                   EDITABLE LISTS: brands.json (commonWords = whole word only), free_mail.txt,
-│   │                               security_words.txt, confusables.txt (Unicode 18)
+│   │                               security_words.txt, file_endings.json, confusables.txt (Unicode 18)
 │   ├── link_risk/                  how risky is each link? local checks only — no internet
 │   │   ├── score_links.py          THE ENTRY: runs every check → level + reasons; wrappers take hidden links' risk
 │   │   ├── check_address_tricks.py IP / disguised IP / @ tricks / hidden characters / javascript: / data:
 │   │   ├── check_file_link.py      a link to a dangerous file (path + ?parameters), clickable links only
-│   │   ├── file_name_risk.py       the file-name rule (double extension …) — SHARED with attachments later
 │   │   ├── check_alphabets.py      mixed alphabets → ../risk_common/alphabets.py
 │   │   ├── check_brand_lookalike.py  brand look-alikes → ../risk_common/brand_match.py, + the brand in the PATH
 │   │   ├── check_risky_places.py   shorteners, free hosting, risky endings, login on http, ports, odd names
 │   │   ├── check_text_mismatch.py  the link shows one site, goes to another OWNER
-│   │   └── data/                   EDITABLE LISTS: file_endings.json, shorteners.txt, free_hosting.txt,
+│   │   └── data/                   EDITABLE LISTS: shorteners.txt, free_hosting.txt,
 │   │                               risky_endings.txt, click_tracking.txt
 │   ├── sender_risk/                is the sender who they say they are? local checks only — no internet
 │   │   ├── score_sender.py         THE ENTRY: reads the facts once, runs every check → level + reasons
@@ -133,6 +134,20 @@ job/
 │   │   │                           COMBINATIONS: a reward + "click here" anywhere in the email → High
 │   │   ├── check_text_tricks.py    words mixing alphabets (PаyPal), invisible characters inside words
 │   │   └── data/                   EDITABLE LISTS: phrases_en.txt, phrases_he.txt (same sections in both)
+│   ├── file_risk/                  is each ATTACHMENT dangerous? read in memory only — never saved, opened or run
+│   │   ├── score_files.py          THE ENTRY: each file → level + reasons (a locked ZIP says only "locked" → Medium)
+│   │   ├── inspect_file.py         reads a file ONCE (InspectedFiles) and sends it to the right reader below
+│   │   ├── file_type.py            what it REALLY is from its first bytes ("magic bytes": %PDF, PK, MZ…PE, …)
+│   │   ├── zip_reading.py          safe ZIP reading: count first, never unpack big / bomb parts
+│   │   ├── archive_file.py         ZIP: names inside (programs, disk images), locked, nested up to 3 levels
+│   │   ├── office_file.py          Word/Excel/PowerPoint: macros, remote template, DDE, programs inside, links
+│   │   ├── old_office_file.py      .doc/.xls/.ppt light check: macro and password marks
+│   │   ├── pdf_file.py             PDF (pdfid-style): /JavaScript, /Launch, files inside, forms, /URI links
+│   │   ├── page_file.py            HTML/SVG: fake login page, code in a picture, "HTML smuggling"
+│   │   ├── check_file_name.py      the NAME (double extension, program, direction flip, archive)
+│   │   ├── check_real_type.py      the REAL type vs. the name (a program disguised as a PDF)
+│   │   ├── check_inside.py         facts → reasons (macros, scripts, hidden programs, locked, not fully checked …)
+│   │   └── data/                   file_signatures.json (magic bytes, endings → types, labels)
 │   ├── reader_view/                the email shown like a mail app — a SAFE copy (nothing can run or load)
 │   │   ├── make_reader_view.py     THE ENTRY: picks the parts a mail app shows, makes the safe copy
 │   │   ├── safe_html.py            HTML rebuilt from an allow-list; links → data-link="N"; internet pictures blocked
@@ -140,7 +155,8 @@ job/
 │   │   ├── inline_images.py        pictures inside the email (cid:) → data: so they show with no internet
 │   │   └── text_to_html.py         plain-text emails → escaped HTML with links marked
 │   └── tests/
-│       ├── sample_emails/          20 fake test emails, one per hard case (drag them into the page!)
+│       ├── sample_emails/          22 fake test emails, one per hard case (drag them into the page!)
+│       │                           21-risky-attachments / 22-normal-attachments: the attachment check
 │       ├── conftest.py             shared test helpers
 │       ├── test_headers.py         test_content.py   test_files.py   test_links.py
 │       ├── test_link_risk.py       every trick → High/Medium, and legitimate look-alikes must stay LOW
@@ -148,6 +164,8 @@ job/
 │       │                           a fake "pass" is never believed
 │       ├── test_wording.py         every phrase kind in English AND Hebrew, disguised words, "never" / "if",
 │       │                           normal emails → LOW, marks on the right words, worst cases
+│       ├── test_attachments.py     fake programs / macros / PDF scripts / booby-trapped ZIPs (all BUILT in the
+│       │                           test — no real malware), normal files → LOW, zip + PDF bombs, broken files
 │       ├── test_reader_view.py     41 known attack tricks — none may survive the safe copy
 │       ├── test_hard_cases.py      worst cases: nesting, thousands of parts, garbage, damaged copies
 │       └── test_api.py             the server: parse, too big, empty, garbage, health, page
@@ -203,7 +221,7 @@ job/
         ├── content-tab.js          the message text with the phishing wording marked (+ notes: from HTML / none / cut)
         ├── links-tab.js            every link: risk + reasons, real site, as written, where found (never clickable)
         ├── links-filter.js         All · High · Medium · Low filter with counts (Copy / Download follow it)
-        ├── files-tab.js            the list of files
+        ├── files-tab.js            the list of files, each with its risk badge + reasons
         ├── raw-tab.js              the email exactly as it is (cut to 200 KB)
         ├── format-size.js          bytes → "12 KB" / "25 MB" (formatSize)
         └── result.css
@@ -212,7 +230,7 @@ job/
 Planned, not built yet:
 - **"Very high risk"** — a remote service with bad-link lists (URLhaus, OpenPhish, PhishTank), domain age,
   typosquatting against the top 1M domains; cached in ElastiCache. Never sends users' links out.
-- **A score for the whole EMAIL** — the sender (done) + wording (done) + attachments + the links together,
+- **A score for the whole EMAIL** — the sender (done) + wording (done) + attachments (done) + the links together,
   and a command-line script that prints it.
 - Wording: text inside pictures (OCR, with QR codes later); languages other than English and Hebrew.
 - Sender checks that need the internet (remote service): really proving DKIM signatures (DNS), domain age.
@@ -220,8 +238,6 @@ Planned, not built yet:
 
 ## Reminders for Ron (say them at the right time)
 
-- **When we start checking attachments:** also find links INSIDE PDF / Word / Excel files
-  (Ron asked to be reminded). PDF needs one package (pypdf); Word/Excel are zip files (built in).
 - **Later step:** links hidden in QR-code images ("quishing") — needs an image-reading package.
 
 ## How to run

@@ -1,0 +1,52 @@
+{
+  "_about": "What a file REALLY is, read from its first bytes ('magic bytes'). signatures: the bytes (hex) a type starts with — 'offset' if they are further in, 'searchFirst' if they may come a little later (PDF readers allow junk before %PDF). 'MZ' (Windows programs) is checked in file_type.py, together with the 'PE' mark it points to. extensions: what a file name's ending promises. families: types that are harmless to mix up (a .png that is really a JPEG). programs: types that run.",
+  "signatures": [
+    {"type": "pdf", "hex": "255044462D", "searchFirst": 1024},
+    {"type": "zip", "hex": "504B0304"},
+    {"type": "zip", "hex": "504B0506"},
+    {"type": "zip", "hex": "504B0708"},
+    {"type": "linuxProgram", "hex": "7F454C46"},
+    {"type": "macProgram", "hex": "FEEDFACE"},
+    {"type": "macProgram", "hex": "FEEDFACF"},
+    {"type": "macProgram", "hex": "CEFAEDFE"},
+    {"type": "macProgram", "hex": "CFFAEDFE"},
+    {"type": "macProgram", "hex": "CAFEBABE"},
+    {"type": "shortcut", "hex": "4C0000000114020000000000C000000000000046"},
+    {"type": "oldOffice", "hex": "D0CF11E0A1B11AE1"},
+    {"type": "rar", "hex": "526172211A07"},
+    {"type": "7z", "hex": "377ABCAF271C"},
+    {"type": "gzip", "hex": "1F8B08"},
+    {"type": "cab", "hex": "4D53434600000000"},
+    {"type": "rtf", "hex": "7B5C727466"},
+    {"type": "png", "hex": "89504E470D0A1A0A"},
+    {"type": "jpeg", "hex": "FFD8FF"},
+    {"type": "gif", "hex": "474946383761"},
+    {"type": "gif", "hex": "474946383961"},
+    {"type": "tiff", "hex": "49492A00"},
+    {"type": "tiff", "hex": "4D4D002A"},
+    {"type": "diskImage", "hex": "4344303031", "offset": 32769}
+  ],
+  "extensions": {
+    "pdf": "pdf",
+    "zip": "zip", "zipx": "zip", "jar": "zip", "apk": "zip", "epub": "zip",
+    "docx": "zip", "docm": "zip", "dotx": "zip", "dotm": "zip", "xlsx": "zip", "xlsm": "zip", "xltx": "zip",
+    "xltm": "zip", "xlam": "zip", "pptx": "zip", "pptm": "zip", "potx": "zip", "ppsx": "zip", "odt": "zip",
+    "ods": "zip", "odp": "zip",
+    "doc": "oldOffice", "dot": "oldOffice", "xls": "oldOffice", "xlt": "oldOffice", "ppt": "oldOffice",
+    "pps": "oldOffice", "msg": "oldOffice", "msi": "oldOffice",
+    "exe": "windowsProgram", "dll": "windowsProgram", "scr": "windowsProgram", "sys": "windowsProgram",
+    "cpl": "windowsProgram", "ocx": "windowsProgram",
+    "lnk": "shortcut", "rar": "rar", "7z": "7z", "gz": "gzip", "tgz": "gzip", "cab": "cab", "rtf": "rtf",
+    "png": "png", "jpg": "jpeg", "jpeg": "jpeg", "jpe": "jpeg", "gif": "gif", "tif": "tiff", "tiff": "tiff",
+    "iso": "diskImage",
+    "html": "html", "htm": "html", "xhtml": "html", "shtml": "html", "svg": "svg"
+  },
+  "families": {"png": "picture", "jpeg": "picture", "gif": "picture", "tiff": "picture"},
+  "programs": ["windowsProgram", "linuxProgram", "macProgram", "shortcut"],
+  "labels": {
+    "pdf": "PDF", "zip": "ZIP", "windowsProgram": "Windows program (EXE)", "linuxProgram": "Linux program (ELF)",
+    "macProgram": "Mac program (Mach-O)", "shortcut": "Windows shortcut (LNK)", "oldOffice": "old Office / installer file (OLE)",
+    "rar": "RAR", "7z": "7z", "gzip": "GZIP", "cab": "CAB", "rtf": "RTF", "png": "PNG", "jpeg": "JPEG", "gif": "GIF",
+    "tiff": "TIFF", "diskImage": "disk image (ISO)", "html": "HTML", "svg": "SVG"
+  }
+}

@@ -6,6 +6,9 @@ with its subject. What's inside it is not split yet.
 
 Returns a list of
   {"name", "contentType", "size", "inline", "isEmail", "emailSubject"}
+(../file_risk/score_files.py then adds each file's "risk".)
+
+file_parts(message, warnings) → the parts that are files, in order — the SAME files, also for score_files.py
 """
 
 from email_parsing.decode_header_value import decode_header_value
@@ -15,11 +18,11 @@ from email_parsing.walk_parts import walk_parts
 
 
 def read_attachments(message, warnings) -> list[dict]:
-    files = []
-    for part, _depth in walk_parts(message, warnings):
-        if is_file_part(part):
-            files.append(describe_file(part, len(files) + 1, warnings))
-    return files
+    return [describe_file(part, number, warnings) for number, part in enumerate(file_parts(message, warnings), 1)]
+
+
+def file_parts(message, warnings) -> list:
+    return [part for part, _depth in walk_parts(message, warnings) if is_file_part(part)]
 
 
 def describe_file(part, file_number, warnings) -> dict:

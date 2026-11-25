@@ -5,15 +5,15 @@ read the browser's way):
   - the last part of the path:            https://evil.com/files/invoice.pdf.exe
   - ?parameter values that are file names: https://evil.com/download?file=invoice.pdf.exe
 Dots hidden as %2E — even twice, %252E — are decoded first (up to 3 times).
-The rule for the name itself is file_name_risk.py (shared with attachments later).
+The rule for the name itself is ../risk_common/file_name_risk.py (shared with attachments).
 
 Called by:  score_links.py
-Uses:       file_name_risk.py
+Uses:       ../risk_common/file_name_risk.py
 """
 
 from urllib.parse import parse_qsl, unquote, urlsplit
 
-from link_risk.file_name_risk import file_name_findings
+from risk_common.file_name_risk import file_name_findings
 
 FILE_SCHEMES = {"http", "https", "ftp", "file"}
 
@@ -27,7 +27,7 @@ def check_file_link(link: dict, context) -> list[dict]:
     found = []
     for name in names:
         if name and "." in name:
-            found += file_name_findings(name)   # → file_name_risk.py
+            found += file_name_findings(name)   # → ../risk_common/file_name_risk.py
     return found
 
 

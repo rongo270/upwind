@@ -1,6 +1,7 @@
 """The main entry: splits one raw email into headers, content, files, links and a reader view.
 
     split_email(raw_bytes) → {"headers", "sender", "content", "wording", "files", "links", "readerView", "warnings"}
+       (every link and every file has its "risk")
 
 Uses Python's built-in "email" library to read the email, then:
   read_headers.py                      → headers
@@ -8,6 +9,7 @@ Uses Python's built-in "email" library to read the email, then:
   read_body.py                         → content (the message text)
   ../content_risk/score_content.py     → wording (does the text sound like phishing? + where to mark it)
   read_attachments.py                  → files
+  ../file_risk/score_files.py          → each file's risk (name, real type, what's inside)
   ../link_finding/find_links.py        → links (from every place a link can hide)
   ../link_risk/score_links.py          → each link's risk (low / medium / high + reasons)
   ../reader_view/make_reader_view.py   → readerView (a safe copy, shown like a mail app)
@@ -25,6 +27,8 @@ from email_parsing.parse_warnings import ParseWarnings
 from email_parsing.read_attachments import read_attachments
 from email_parsing.read_body import make_content, read_body
 from email_parsing.read_headers import empty_headers, read_headers
+from file_risk.inspect_file import InspectedFiles
+from file_risk.score_files import score_files
 from email_parsing.walk_parts import walk_parts
 from link_finding.find_links import find_links, find_links_in_pasted_text
 from link_risk.score_links import score_links
@@ -82,15 +86,18 @@ def split_email(raw_email: bytes) -> dict:
 
         headers = read_headers(message, warnings)                       # → read_headers.py
         sender = score_sender(message, headers["all"])                 # → ../sender_risk/score_sender.py
-        links = find_links(message, headers["all"], warnings)          # → ../link_finding/find_links.py
+        inspected = InspectedFiles()                                   # each attachment is read once (../file_risk/)
+        links = find_links(message, headers["all"], warnings, inspected)  # → ../link_finding/find_links.py
         score_links(links, headers["all"])                             # → ../link_risk/score_links.py
         content = read_body(message, warnings)                         # → read_body.py
+        files = read_attachments(message, warnings)                    # → read_attachments.py
+        score_files(message, files, inspected)                         # → ../file_risk/score_files.py
         result = {
             "headers": headers,
             "sender": sender,
             "content": content,
             "wording": score_content(message, headers["all"], content), # → ../content_risk/score_content.py
-            "files": read_attachments(message, warnings),              # → read_attachments.py
+            "files": files,
             "links": links,
             "readerView": make_reader_view(message, links, warnings),  # → ../reader_view/make_reader_view.py
         }

@@ -78,6 +78,8 @@ function filesText(files) {
     let line = `${index + 1}. ${file.name} — ${file.contentType} — ${formatSize(file.size)}`;
     if (file.inline) line += ` — ${translate("fileInline")}`;
     if (file.isEmail) line += ` — ${translate("fileEmail", { subject: file.emailSubject || "—" })}`;
+    if (file.risk) line += ` — ${translate(levelKey(file.risk.level))}`;
+    for (const reason of file.risk?.reasons ?? []) line += `\n   • ${defangLinksInText(translate(...reasonText(reason)))}`;
     return line;
   }).join("\n");
 }

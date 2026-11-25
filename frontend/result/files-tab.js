@@ -1,7 +1,12 @@
-// The Files tab: the email's attachments — name, type and size. Files are only listed,
+// The Files tab: the email's attachments — name, type, size, and each file's RISK with its reasons
+// (from backend/file_risk/: the name, the real type, what is inside). Files are only listed,
 // never opened or downloaded. The number of files also shows on the tab itself.
+//
+// Called by: result/show-result.js
+// Uses:      result/risk-display.js (the same badge and reasons as links), result/format-size.js
 import { setTranslatedText } from "../language/translate.js";
 import { formatSize } from "./format-size.js";
+import { makeReasonList, makeRiskBadge } from "./risk-display.js";
 
 export function showFilesTab(files) {
   document.getElementById("files-count").textContent = files.length;
@@ -25,6 +30,7 @@ function makeFileItem(file) {
   const isolated = document.createElement("bdi");
   isolated.textContent = file.name;
   name.append(isolated);
+  if (file.risk) name.append(" ", makeRiskBadge(file));      // → risk-display.js
 
   const details = document.createElement("div");
   details.className = "file-details";
@@ -35,6 +41,7 @@ function makeFileItem(file) {
 
   if (file.inline) info.append(makeNote("fileInline"));
   if (file.isEmail) info.append(makeNote("fileEmail", { subject: file.emailSubject || "—" }));
+  if (file.risk?.reasons.length) info.append(makeReasonList(file));   // → risk-display.js
 
   item.append(icon, info);
   return item;
