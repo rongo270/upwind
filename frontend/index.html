@@ -90,6 +90,11 @@
             <button class="tab-action" type="button" data-action="copy" data-tab="headers"><span aria-hidden="true">⧉</span> <span data-i18n="copy">Copy</span></button>
             <button class="tab-action" type="button" data-action="download" data-tab="headers"><span aria-hidden="true">⤓</span> <span data-i18n="download">Download</span></button>
           </div>
+          <section id="sender-check" class="sender-check" hidden>
+            <div class="sender-check-title"><span data-i18n="senderTitle">Sender</span> <span id="sender-level"></span></div>
+            <ul id="sender-reasons" class="risk-reasons"></ul>
+            <p id="sender-no-warnings" class="panel-note" data-i18n="senderNoWarnings" hidden>No warning signs found in the sender.</p>
+          </section>
           <div id="auth-results" class="auth-results">
             <span class="auth-title" data-i18n="authTitle">Sender checks:</span>
           </div>

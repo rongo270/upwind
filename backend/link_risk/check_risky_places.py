@@ -13,9 +13,13 @@ Uses:       owner_domain.py, risk_lists.py
 
 from urllib.parse import unquote, urlsplit
 
-from link_risk.owner_domain import owner_parts
-from link_risk.risk_levels import finding
-from link_risk.risk_lists import ends_with_any, read_list
+from risk_common.owner_domain import owner_parts
+from risk_common.risk_levels import finding
+from pathlib import Path
+
+from risk_common.risk_lists import COMMON_DATA, ends_with_any, read_list
+
+LINK_DATA = Path(__file__).parent / "data"
 
 LONG_NAME = 50
 MANY_PARTS = 5
@@ -29,13 +33,13 @@ def check_risky_places(link: dict, context) -> list[dict]:
     clickable = context.is_clickable(link)
 
     if parts:
-        if clickable and parts.owner in read_list("shorteners.txt"):
+        if clickable and parts.owner in read_list(LINK_DATA / "shorteners.txt"):
             found.append(finding("shortener", "medium", service=parts.owner))
-        hosting = ends_with_any(host, read_list("free_hosting.txt"))
+        hosting = ends_with_any(host, read_list(LINK_DATA / "free_hosting.txt"))
         if clickable and hosting:
             found.append(finding("freeHosting", "medium", service=hosting))
         last_ending = host.rsplit(".", 1)[-1]
-        if last_ending in read_list("risky_endings.txt"):
+        if last_ending in read_list(LINK_DATA / "risky_endings.txt"):
             found.append(finding("riskyEnding", "weak", ending="." + last_ending))
         if len(host) > LONG_NAME:
             found.append(finding("longName", "weak", length=len(host)))
@@ -59,7 +63,7 @@ def check_risky_places(link: dict, context) -> list[dict]:
 
 
 def login_word_in(text: str) -> str | None:
-    for word in sorted(read_list("security_words.txt"), key=len, reverse=True):
+    for word in sorted(read_list(COMMON_DATA / "security_words.txt"), key=len, reverse=True):
         if word in text:
             return word
     return None

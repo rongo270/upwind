@@ -10,9 +10,9 @@ import pytest
 
 from email_parsing.split_email import split_email
 from link_risk.file_name_risk import file_name_findings
-from link_risk.letters_apart import letters_apart
-from link_risk.look_alike_letters import skeleton
-from link_risk.owner_domain import owner_parts
+from risk_common.letters_apart import letters_apart
+from risk_common.look_alike_letters import skeleton
+from risk_common.owner_domain import owner_parts
 
 
 def risk_of(url: str, text: str = "click", to: str = "customer@example.com") -> dict:

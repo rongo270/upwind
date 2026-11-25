@@ -4,10 +4,10 @@
 //
 // Called by: tab-actions/tab-actions.js
 // The Links tab gives only the links its filter shows (All / High / Medium / Low).
-// Uses:      tab-actions/defang.js, result/link-risk-display.js, result/links-filter.js,
+// Uses:      tab-actions/defang.js, result/risk-display.js, result/links-filter.js,
 //            result/format-size.js, language/translate.js
 import { translate } from "../language/translate.js";
-import { levelKey, levelOf, reasonText, whereKey } from "../result/link-risk-display.js";
+import { aboutKey, levelKey, levelOf, reasonText, whereKey } from "../result/risk-display.js";
 import { isShownByFilter } from "../result/links-filter.js";
 import { formatSize } from "../result/format-size.js";
 import { defangLinksInText, defangUrl } from "./defang.js";
@@ -18,7 +18,7 @@ const DIRECTION_MARKS = /[⁦-⁩]/g; // invisible marks used on screen — not 
 export function textForTab(tab, { email, rawText }) {
   if (tab === "raw") return rawText;
   const text = {
-    headers: () => headersText(email.headers),
+    headers: () => headersText(email.headers, email.sender),
     content: () => defangLinksInText(email.content.text),
     links: () => linksText(email.links),
     files: () => filesText(email.files),
@@ -26,12 +26,19 @@ export function textForTab(tab, { email, rawText }) {
   return text.replace(DIRECTION_MARKS, "");
 }
 
-function headersText(headers) {
+// "Sender: High risk", its reasons, the SPF / DKIM / DMARC results, then every header.
+function headersText(headers, sender) {
   const result = (value) => value ?? translate("authNotFound");
-  const lines = [
-    `SPF: ${result(headers.auth.spf)}   DKIM: ${result(headers.auth.dkim)}   DMARC: ${result(headers.auth.dmarc)}`,
-    "",
-  ];
+  const lines = [];
+  if (sender) {
+    lines.push(`${translate("senderTitle")}: ${translate(levelKey(sender.level))}`);
+    for (const reason of sender.reasons) {
+      const about = aboutKey(reason) ? `${translate(aboutKey(reason))} ` : "";
+      lines.push(`   • ${about}${defangLinksInText(translate(...reasonText(reason)))}`);
+    }
+    lines.push("");
+  }
+  lines.push(`SPF: ${result(headers.auth.spf)}   DKIM: ${result(headers.auth.dkim)}   DMARC: ${result(headers.auth.dmarc)}`, "");
   for (const header of headers.all) lines.push(`${header.name}: ${defangLinksInText(header.value)}`);
   return lines.join("\n");
 }

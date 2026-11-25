@@ -6,11 +6,11 @@
 // Called by: result/show-result.js (showLinksTab), after scan/scan-button.js got the server's
 //            reply through api/parse-email.js (POST /api/parse).
 // The links: made by backend/link_finding/link_list.py, their risk by backend/link_risk/score_links.py.
-// Uses: result/link-risk-display.js — number, risk badge, reasons, "found in" texts (shared),
+// Uses: result/risk-display.js — number, risk badge, reasons, "found in" texts (shared),
 //       result/link-copy-buttons.js — Copy safe / Copy exact on every link,
 //       result/links-filter.js — the All / High / Medium / Low filter.
 import { setTranslatedText } from "../language/translate.js";
-import { levelOf, makeLinkNumber, makeReasonList, makeRiskBadge, whereKey } from "./link-risk-display.js";
+import { levelOf, makeLinkNumber, makeReasonList, makeRiskBadge, whereKey } from "./risk-display.js";
 import { makeLinkCopyButtons } from "./link-copy-buttons.js";
 import { showLinksFilter } from "./links-filter.js";
 
@@ -37,11 +37,11 @@ function makeLinkItem(link, index) {
     ascii.append(isolated(link.hostAscii));
     title.append(" ", ascii);
   }
-  title.append(" ", makeRiskBadge(link));        // → link-risk-display.js
+  title.append(" ", makeRiskBadge(link));        // → risk-display.js
   title.append(makeLinkCopyButtons(link));       // → link-copy-buttons.js (Copy safe / Copy exact)
   item.append(title);
 
-  if (link.risk?.reasons?.length) item.append(makeReasonList(link));  // → link-risk-display.js
+  if (link.risk?.reasons?.length) item.append(makeReasonList(link));  // → risk-display.js
   item.append(makeRow("linkWritten", link.url));
   if (link.realUrl !== link.url) item.append(makeRow("linkGoesTo", link.realUrl));
   for (const text of link.linkTexts) item.append(makeRow("linkShownAs", text, false));

@@ -5,8 +5,8 @@
 //
 // Called by: reader-view/reader-frame.js (addLinkMarkers — once, when the email is shown),
 //            reader-view/reader-view.js (setLinkMarkersVisible — the switch, countMarkedLinks — the count)
-// Uses:      result/link-risk-display.js (levelOf, isAtLeast)
-import { isAtLeast, levelOf } from "../result/link-risk-display.js";
+// Uses:      result/risk-display.js (levelOf, isAtLeast)
+import { isAtLeast, levelOf } from "../result/risk-display.js";
 
 const TAG_STYLE = [
   "all: initial", "display: inline-block", "position: static", "visibility: visible", "opacity: 1",

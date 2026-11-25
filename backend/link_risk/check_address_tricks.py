@@ -15,7 +15,7 @@ Uses:       risk_levels.py, ../link_finding/tld_list.py
 import ipaddress
 
 from link_finding.tld_list import is_real_ending
-from link_risk.risk_levels import finding
+from risk_common.risk_levels import finding
 
 WEAK_NOTES = {
     "noScheme": "writtenWithoutScheme",

@@ -58,11 +58,12 @@ job/
 │   │   ├── read_upload.py          reads the uploaded email, stops at 25 MB
 │   │   └── health_route.py         GET /api/health — "ok" (for the launcher and the AWS load balancer)
 │   ├── email_parsing/              splitting an email into parts (uses Python's built-in "email" library)
-│   │   ├── split_email.py          THE ENTRY: split_email(bytes) → headers, content, files, links, readerView, warnings
+│   │   ├── split_email.py          THE ENTRY: split_email(bytes) → headers, sender, content, files, links, readerView, warnings
 │   │   ├── limits.py               every safety limit (size, parts, depth, time…)
 │   │   ├── read_headers.py         main headers + all headers
 │   │   ├── decode_header_value.py  =?UTF-8?B?…?= / raw 8-bit / folded header → readable text
-│   │   ├── auth_results.py         SPF / DKIM / DMARC results
+│   │   ├── auth_results.py         SPF / DKIM / DMARC results + can they be BELIEVED? (top line, written by the
+│   │   │                           receiving server; unconfirmed → only fails are believed)
 │   │   ├── message_parts.py        which parts are the MESSAGE, in order (prefer text or prefer HTML)
 │   │   ├── read_body.py            the message text for the Content tab (text version wins)
 │   │   ├── html_to_text.py         HTML → plain text, shows real link targets [in brackets]
@@ -84,24 +85,39 @@ job/
 │   │   ├── data_links.py           data: links that hold a whole page
 │   │   ├── tracking_pixel.py       the rule: is a picture an invisible tracking pixel? (1–3 px or hidden)
 │   │   └── link_list.py            one list: merges duplicates, keeps every place found, adds hidden links
+│   ├── risk_common/                SHARED by the link checks and the sender checks — the same rules for both
+│   │   ├── risk_levels.py          THE RULES: strong → High · 2 medium → High · 1 medium → Medium · else Low
+│   │   ├── brand_match.py          does a web address imitate a brand / your company? (look-alike, typo, wrong ending…)
+│   │   ├── alphabets.py            mixed alphabets (pаypal), all-Cyrillic look-alikes (аррӏе.com)
+│   │   ├── owner_domain.py         who owns a web address (publicsuffixlist: shop.co.uk, user.github.io)
+│   │   ├── look_alike_letters.py   "skeleton": а→a, 1→l, rn↔m (Unicode's confusables.txt); keep_case for names (PayPaI)
+│   │   ├── letters_apart.py        how many letters apart (add / remove / change / swap = 1)
+│   │   ├── recipient_company.py    the recipient's company from To/Cc (free mail skipped) — used as a brand
+│   │   ├── risk_lists.py           reads the lists in each folder's data/
+│   │   └── data/                   EDITABLE LISTS: brands.json (commonWords = whole word only), free_mail.txt,
+│   │                               security_words.txt, confusables.txt (Unicode 18)
 │   ├── link_risk/                  how risky is each link? local checks only — no internet
 │   │   ├── score_links.py          THE ENTRY: runs every check → level + reasons; wrappers take hidden links' risk
-│   │   ├── risk_levels.py          THE RULES: strong → High · 2 medium → High · 1 medium → Medium · else Low
 │   │   ├── check_address_tricks.py IP / disguised IP / @ tricks / hidden characters / javascript: / data:
 │   │   ├── check_file_link.py      a link to a dangerous file (path + ?parameters), clickable links only
 │   │   ├── file_name_risk.py       the file-name rule (double extension …) — SHARED with attachments later
-│   │   ├── check_alphabets.py      mixed alphabets (pаypal), all-Cyrillic look-alikes (аррӏе.com)
-│   │   ├── check_brand_lookalike.py  brands + the recipient's own company: look-alikes, typos, + security words
+│   │   ├── check_alphabets.py      mixed alphabets → ../risk_common/alphabets.py
+│   │   ├── check_brand_lookalike.py  brand look-alikes → ../risk_common/brand_match.py, + the brand in the PATH
 │   │   ├── check_risky_places.py   shorteners, free hosting, risky endings, login on http, ports, odd names
 │   │   ├── check_text_mismatch.py  the link shows one site, goes to another OWNER
-│   │   ├── owner_domain.py         who owns a web address (publicsuffixlist: shop.co.uk, user.github.io)
-│   │   ├── look_alike_letters.py   "skeleton": а→a, 1→l, rn↔m (Unicode's official confusables.txt)
-│   │   ├── letters_apart.py        how many letters apart (add / remove / change / swap = 1)
-│   │   ├── recipient_company.py    the recipient's company from To/Cc (free mail skipped) — used as a brand
-│   │   ├── risk_lists.py           reads the lists in data/
-│   │   └── data/                   EDITABLE LISTS: brands.json, file_endings.json, shorteners.txt,
-│   │                               free_hosting.txt, risky_endings.txt, security_words.txt,
-│   │                               click_tracking.txt, free_mail.txt, confusables.txt (Unicode 18)
+│   │   └── data/                   EDITABLE LISTS: file_endings.json, shorteners.txt, free_hosting.txt,
+│   │                               risky_endings.txt, click_tracking.txt
+│   ├── sender_risk/                is the sender who they say they are? local checks only — no internet
+│   │   ├── score_sender.py         THE ENTRY: reads the facts once, runs every check → level + reasons
+│   │   ├── sender_addresses.py     From / Reply-To / Sender / Return-Path read SAFELY (split raw, THEN decode)
+│   │   ├── check_authentication.py SPF / DKIM / DMARC failed, missing, unconfirmed; mailing lists; DMARC for another domain
+│   │   ├── check_display_name.py   the name vs. the address: "PayPal" <x@paypa1…>, company name from Gmail, your company
+│   │   ├── check_sender_domain.py  the From domain: brand look-alikes, alphabets (same rules as links), free mail
+│   │   ├── check_reply_paths.py    Reply-To to free mail / a look-alike / another domain; bounces; "on behalf of"
+│   │   ├── check_fake_reply.py     "RE:" with no earlier email; invisible characters in the subject
+│   │   ├── sender_lists.py         the lists below + free mail / sending service / hidden-character questions
+│   │   └── data/                   EDITABLE LISTS: sending_services.txt (Mailgun, SES, Comeet…), team_words.txt,
+│   │                               company_words.txt ("PayPal Support" vs "Dana Mizrahi"), reply_prefixes.txt
 │   ├── reader_view/                the email shown like a mail app — a SAFE copy (nothing can run or load)
 │   │   ├── make_reader_view.py     THE ENTRY: picks the parts a mail app shows, makes the safe copy
 │   │   ├── safe_html.py            HTML rebuilt from an allow-list; links → data-link="N"; internet pictures blocked
@@ -113,6 +129,8 @@ job/
 │       ├── conftest.py             shared test helpers
 │       ├── test_headers.py         test_content.py   test_files.py   test_links.py
 │       ├── test_link_risk.py       every trick → High/Medium, and legitimate look-alikes must stay LOW
+│       ├── test_sender_risk.py     sender tricks → High/Medium; sending services, people on Gmail, real replies → LOW;
+│       │                           a fake "pass" is never believed
 │       ├── test_reader_view.py     41 known attack tricks — none may survive the safe copy
 │       ├── test_hard_cases.py      worst cases: nesting, thousands of parts, garbage, damaged copies
 │       └── test_api.py             the server: parse, too big, empty, garbage, health, page
@@ -158,10 +176,12 @@ job/
     └── result/                     everything under the Scan button
         ├── show-result.js          info line / error + fills the five tabs
         ├── current-result.js       remembers the last scan (for Copy / Download and the reader view)
-        ├── link-risk-display.js    shared: link number, risk badge + colours, reasons list, "found in" texts
+        ├── risk-display.js         shared by links AND the sender: risk badge + colours, reasons list,
+        │                           link number, "found in" texts
         ├── link-copy-buttons.js    shared: "Copy safe" (defanged) / "Copy exact" for one link
         ├── warnings-list.js        yellow reading warnings
-        ├── headers-tab.js          sender checks, main headers, "show all headers"
+        ├── sender-check.js         the sender box at the top of the Headers tab: level + reasons
+        ├── headers-tab.js          SPF / DKIM / DMARC badges, main headers, "show all headers"
         ├── content-tab.js          the message text (+ notes: from HTML / none / cut)
         ├── links-tab.js            every link: risk + reasons, real site, as written, where found (never clickable)
         ├── links-filter.js         All · High · Medium · Low filter with counts (Copy / Download follow it)
@@ -174,8 +194,9 @@ job/
 Planned, not built yet:
 - **"Very high risk"** — a remote service with bad-link lists (URLhaus, OpenPhish, PhishTank), domain age,
   typosquatting against the top 1M domains; cached in ElastiCache. Never sends users' links out.
-- **A score for the whole EMAIL** — sender checks (SPF/DKIM/DMARC, Reply-To, display name), wording,
-  attachments, and the links together.
+- **A score for the whole EMAIL** — the sender (done) + wording + attachments + the links together,
+  and a command-line script that prints it.
+- Sender checks that need the internet (remote service): really proving DKIM signatures (DNS), domain age.
 - Saving scan history (RDS), `terraform/` (AWS).
 
 ## Reminders for Ron (say them at the right time)

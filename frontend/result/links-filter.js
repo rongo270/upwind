@@ -5,9 +5,9 @@
 //
 // Called by: result/links-tab.js (showLinksFilter — after the list is drawn),
 //            tab-actions/tab-text.js (isShownByFilter — Copy / Download take only what is shown)
-// Uses:      result/link-risk-display.js (levelOf, isAtLeast), language/translate.js
+// Uses:      result/risk-display.js (levelOf, isAtLeast), language/translate.js
 import { setTranslatedText } from "../language/translate.js";
-import { isAtLeast, levelOf } from "./link-risk-display.js";
+import { isAtLeast, levelOf } from "./risk-display.js";
 
 const FILTERS = [
   { name: "all", key: "filterAll", matches: () => true },

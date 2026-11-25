@@ -5,7 +5,7 @@
   letters_apart("paypaal1", "paypal") → 2
 It stops early once the words are more than `most` apart — so it stays fast even for long names.
 
-Called by:  check_brand_lookalike.py
+Called by:  brand_match.py, ../sender_risk/check_reply_paths.py
 Uses:       nothing
 """
 

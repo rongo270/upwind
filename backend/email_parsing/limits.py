@@ -29,3 +29,8 @@ MAX_DATA_LINK_BYTES = 1024 * 1024    # read at most this much of a data: link
 MAX_READER_VIEW_CHARS = 5 * 1024 * 1024    # the safe copy of the email is cut after this much
 MAX_INLINE_IMAGE_BYTES = 1024 * 1024       # pictures inside the email bigger than this are not shown
 MAX_INLINE_IMAGES_BYTES = 5 * 1024 * 1024  # all pictures inside the email together
+
+# Checking the sender (backend/sender_risk/ and auth_results.py)
+MAX_RECEIVED_TO_READ = 50            # read at most this many "Received" lines to find the receiving server
+MAX_SENDER_ADDRESSES = 10            # check at most this many addresses per From / Reply-To header
+MAX_NAME_WORDS = 30                  # look at most at this many words of a sender's display name

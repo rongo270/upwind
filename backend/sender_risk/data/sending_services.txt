@@ -1,0 +1,45 @@
+# Services that send email FOR other companies. A bounce address, a Reply-To or a DKIM signature at
+# one of these is normal ("sent through Mailgun"), so it is a NOTE — not a warning.
+# One domain per line; an address at the domain or under it counts (bounce.mailgun.org → mailgun.org).
+
+# Email delivery and newsletters
+mailgun.org
+mailgun.net
+amazonses.com
+sendgrid.net
+mcsv.net             # Mailchimp
+mcdlv.net            # Mailchimp
+rsgsv.net            # Mailchimp
+list-manage.com      # Mailchimp
+mandrillapp.com      # Mailchimp transactional
+sparkpostmail.com
+postmarkapp.com
+mtasv.net            # Postmark
+sendinblue.com
+brevo.com
+constantcontact.com
+exacttarget.com      # Salesforce Marketing Cloud
+hubspotemail.net
+klaviyomail.com
+mailjet.com
+customeriomail.com
+intercom-mail.com
+
+# Help desks
+zendesk.com
+freshdesk.com
+helpscout.net
+
+# Recruiting and HR
+comeet-notifications.com
+comeet.co
+greenhouse.io
+greenhouse-mail.io
+lever.co
+myworkday.com
+smartrecruiters.com
+
+# Signing and work tools
+docusign.net
+atlassian.net
+salesforce.com

@@ -13,8 +13,12 @@ Called by:  check_file_link.py   (later also the attachment checks)
 Uses:       risk_lists.py, risk_levels.py
 """
 
-from link_risk.risk_levels import finding
-from link_risk.risk_lists import read_json
+from pathlib import Path
+
+from risk_common.risk_levels import finding
+from risk_common.risk_lists import read_json
+
+LINK_DATA = Path(__file__).parent / "data"
 
 MOST_ENDINGS = 4
 
@@ -26,7 +30,7 @@ def file_name_findings(name: str) -> list[dict]:
         return []
     endings = pieces[1:][-MOST_ENDINGS:]
     last = endings[-1]
-    lists = read_json("file_endings.json")
+    lists = read_json(LINK_DATA / "file_endings.json")
     hides_behind_harmless = len(endings) >= 2 and endings[-2] in lists["harmlessLooking"]
 
     if last in lists["programs"]:

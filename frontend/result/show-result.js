@@ -3,12 +3,13 @@
 //
 // Called by: scan/scan-button.js (showFileResult / showPastedResult / showError),
 //            scan/scan-mode.js (hideResult)
-// Uses:      one file per tab (headers-tab.js, content-tab.js, links-tab.js, files-tab.js, raw-tab.js),
+// Uses:      one file per tab (headers-tab.js + sender-check.js, content-tab.js, links-tab.js, files-tab.js, raw-tab.js),
 //            warnings-list.js, current-result.js (so Copy / Download and the reader view can use the result)
 import { setTranslatedText } from "../language/translate.js";
 import { formatSize } from "./format-size.js";
 import { showWarnings, hideWarnings } from "./warnings-list.js";
 import { showHeadersTab } from "./headers-tab.js";
+import { showSenderCheck } from "./sender-check.js";
 import { showContentTab } from "./content-tab.js";
 import { showLinksTab } from "./links-tab.js";
 import { showFilesTab } from "./files-tab.js";
@@ -48,6 +49,7 @@ export function hideResult() {
 function showEmailDetails(email, rawText, rawSize) {
   showWarnings(email.warnings);      // → warnings-list.js
   showHeadersTab(email.headers);     // → headers-tab.js
+  showSenderCheck(email.sender);     // → sender-check.js
   showContentTab(email.content);     // → content-tab.js
   showLinksTab(email.links);         // → links-tab.js
   showFilesTab(email.files);         // → files-tab.js

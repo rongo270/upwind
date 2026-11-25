@@ -13,9 +13,13 @@ Uses:       owner_domain.py, risk_lists.py, ../link_finding/find_links_in_text.p
 
 from link_finding.find_links_in_text import find_links_in_text
 from link_finding.real_address import read_real_address
-from link_risk.owner_domain import owner_parts
-from link_risk.risk_levels import finding
-from link_risk.risk_lists import ends_with_any, read_list
+from risk_common.owner_domain import owner_parts
+from risk_common.risk_levels import finding
+from pathlib import Path
+
+from risk_common.risk_lists import ends_with_any, read_list
+
+LINK_DATA = Path(__file__).parent / "data"
 
 WEB = ("http", "https")
 
@@ -33,7 +37,7 @@ def check_text_mismatch(link: dict, context) -> list[dict]:
                 continue
             if owner_of(shown.host_ascii) in allowed_owners:
                 continue
-            tracking = ends_with_any(link["hostAscii"], read_list("click_tracking.txt"))
+            tracking = ends_with_any(link["hostAscii"], read_list(LINK_DATA / "click_tracking.txt"))
             if tracking:
                 return [finding("clickTracking", "weak", service=tracking)]
             return [finding("textShowsOtherSite", "strong", shown=shown.host, real=link["host"])]

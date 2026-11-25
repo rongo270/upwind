@@ -8,8 +8,8 @@ The list comes inside the package (updated 24 Nov 2026) — no internet is used.
 
 owner_parts(host) → OwnerParts, or None for an IP address / empty host
 
-Called by:  check_alphabets.py, check_brand_lookalike.py, check_risky_places.py,
-            check_text_mismatch.py, recipient_company.py
+Called by:  recipient_company.py,
+            ../link_risk/ checks, ../sender_risk/ checks
 Uses:       publicsuffixlist (outside package), ../link_finding/real_address.py (to_readable)
 """
 

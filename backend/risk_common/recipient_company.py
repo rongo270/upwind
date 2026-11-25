@@ -7,15 +7,15 @@ nobody's company. Very short names (under 4 letters) are skipped too — too man
 
 recipient_brands(all_headers) → [{"name": "upwind.io", "words": ["upwind"], "domains": ["upwind.io"], "isRecipient": True}]
 
-Called by:  score_links.py
+Called by:  brand_match.py (all_brands)
 Uses:       owner_domain.py, risk_lists.py, ../link_finding/real_address.py (to_ascii)
 """
 
 from email.utils import getaddresses
 
 from link_finding.real_address import to_ascii
-from link_risk.owner_domain import owner_parts
-from link_risk.risk_lists import read_list
+from risk_common.owner_domain import owner_parts
+from risk_common.risk_lists import COMMON_DATA, read_list
 
 RECIPIENT_HEADERS = {"to", "cc", "delivered-to", "x-original-to"}
 SHORTEST_NAME = 4
@@ -30,7 +30,7 @@ def recipient_brands(all_headers: list[dict]) -> list[dict]:
             continue
         domain = to_ascii(address.rsplit("@", 1)[1].strip().lower().rstrip("."))
         parts = owner_parts(domain)
-        if not parts or parts.owner in read_list("free_mail.txt") or len(parts.name) < SHORTEST_NAME:
+        if not parts or parts.owner in read_list(COMMON_DATA / "free_mail.txt") or len(parts.name) < SHORTEST_NAME:
             continue
         companies[parts.owner] = {
             "name": parts.owner,

@@ -1,9 +1,10 @@
 """The main entry: splits one raw email into headers, content, files, links and a reader view.
 
-    split_email(raw_bytes) → {"headers", "content", "files", "links", "readerView", "warnings"}
+    split_email(raw_bytes) → {"headers", "sender", "content", "files", "links", "readerView", "warnings"}
 
 Uses Python's built-in "email" library to read the email, then:
   read_headers.py                      → headers
+  ../sender_risk/score_sender.py       → sender (is the sender who they say they are? low / medium / high + reasons)
   read_body.py                         → content (the message text)
   read_attachments.py                  → files
   ../link_finding/find_links.py        → links (from every place a link can hide)
@@ -26,6 +27,7 @@ from email_parsing.walk_parts import walk_parts
 from link_finding.find_links import find_links, find_links_in_pasted_text
 from link_risk.score_links import score_links
 from reader_view.make_reader_view import make_reader_view, make_text_reader_view
+from sender_risk.score_sender import score_sender
 
 # If none of these is present, the text isn't a full email (e.g. only the body was pasted).
 KNOWN_EMAIL_HEADERS = {
@@ -66,6 +68,7 @@ def split_email(raw_email: bytes) -> dict:
             score_links(links, [])
             return {
                 "headers": empty_headers(),
+                "sender": None,   # pasted text has no sender to check
                 "content": make_content(text, "text"),
                 "files": [],
                 "links": links,
@@ -74,10 +77,12 @@ def split_email(raw_email: bytes) -> dict:
             }
 
         headers = read_headers(message, warnings)                       # → read_headers.py
+        sender = score_sender(message, headers["all"])                 # → ../sender_risk/score_sender.py
         links = find_links(message, headers["all"], warnings)          # → ../link_finding/find_links.py
         score_links(links, headers["all"])                             # → ../link_risk/score_links.py
         result = {
             "headers": headers,
+            "sender": sender,
             "content": read_body(message, warnings),                   # → read_body.py
             "files": read_attachments(message, warnings),              # → read_attachments.py
             "links": links,

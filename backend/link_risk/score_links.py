@@ -11,7 +11,7 @@ A check that crashes on a strange link is logged and skipped: the scan never bre
 Nothing here uses the internet.
 
 Called by:  ../email_parsing/split_email.py
-Uses:       the check_*.py files, risk_levels.py, risk_lists.py (brands), recipient_company.py
+Uses:       the check_*.py files, ../risk_common/risk_levels.py, ../risk_common/brand_match.py (all_brands)
 """
 
 import logging
@@ -23,9 +23,8 @@ from link_risk.check_brand_lookalike import check_brand_lookalike
 from link_risk.check_file_link import check_file_link
 from link_risk.check_risky_places import check_risky_places
 from link_risk.check_text_mismatch import check_text_mismatch
-from link_risk.recipient_company import recipient_brands
-from link_risk.risk_levels import decide_level, finding, is_more_risky, sort_findings, strength_of_level
-from link_risk.risk_lists import read_json
+from risk_common.brand_match import all_brands
+from risk_common.risk_levels import decide_level, finding, is_more_risky, sort_findings, strength_of_level
 
 logger = logging.getLogger("mail_detector.link_risk")
 
@@ -66,7 +65,7 @@ class RiskContext:
 
 
 def score_links(links: list[dict], all_headers: list[dict]) -> None:
-    brands = read_json("brands.json")["brands"] + recipient_brands(all_headers)  # → recipient_company.py
+    brands = all_brands(all_headers)  # → ../risk_common/brand_match.py (brands.json + the recipient's company)
     context = RiskContext(links, brands)
 
     for link in links:

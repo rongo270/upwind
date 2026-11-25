@@ -15,7 +15,8 @@ Level (decide_level):
   low      — nothing else (weak notes may still be shown). "Low", never "safe": local checks can't
              prove a link is safe — only that they found no warning signs.
 
-Called by:  score_links.py (decide_level, sort_findings, …), every check_*.py (finding)
+Called by:  ../link_risk/score_links.py and ../sender_risk/score_sender.py (decide_level, sort_findings, …),
+            every check_*.py (finding)
 Uses:       nothing of ours
 """
 

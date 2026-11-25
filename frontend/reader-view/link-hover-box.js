@@ -7,10 +7,10 @@
 // The box lives in OUR page (index.html: #link-hover-box), on top of the locked frame.
 //
 // Called by: reader-view/reader-frame.js, reader-view/reader-view.js (hideLinkBox)
-// Uses:      result/link-risk-display.js (number, risk badge, reasons), result/link-copy-buttons.js,
+// Uses:      result/risk-display.js (number, risk badge, reasons), result/link-copy-buttons.js,
 //            language/translate.js
 import { setTranslatedText } from "../language/translate.js";
-import { makeLinkNumber, makeReasonList, makeRiskBadge } from "../result/link-risk-display.js";
+import { makeLinkNumber, makeReasonList, makeRiskBadge } from "../result/risk-display.js";
 import { makeLinkCopyButtons } from "../result/link-copy-buttons.js";
 
 const GAP = 14;
@@ -68,7 +68,7 @@ function fillBox(box, link, index, isPicture) {
     inside.append(makeText("span", "hover-box-label", "linkInsideOf"), " ", isolated(link.insideOf, "hover-box-address"));
     box.append(inside);
   }
-  if (link.risk?.reasons?.length) box.append(makeReasonList(link));  // → result/link-risk-display.js
+  if (link.risk?.reasons?.length) box.append(makeReasonList(link));  // → result/risk-display.js
 }
 
 // x, y = mouse position inside the frame → turned into a position on our page, kept on screen.

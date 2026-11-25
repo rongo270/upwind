@@ -1,0 +1,19 @@
+# How mail programs start the subject of a REPLY, in many languages ("RE: Invoice", "AW: Rechnung").
+# One per line, without the ":".
+re
+aw          # German
+sv          # Swedish, Norwegian, Danish
+vs          # Finnish
+antw        # Dutch
+odp         # Polish
+ynt         # Turkish
+rif         # Italian
+r           # Italian (short)
+res         # Portuguese
+השב         # Hebrew (Outlook)
+תשובה       # Hebrew
+回复         # Chinese
+答复         # Chinese
+回覆         # Chinese (traditional)
+ответ       # Russian
+απ          # Greek

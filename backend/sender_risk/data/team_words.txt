@@ -1,0 +1,42 @@
+# Words that name a TEAM inside a company, not a person. A display name made only of these, sent
+# from free mail ("IT Support" <it.support.desk@gmail.com>), pretends to be a company team.
+# They also count as company words next to a brand ("PayPal Support"). One word per line.
+support
+helpdesk
+help
+desk
+it
+hr
+payroll
+security
+billing
+accounts
+account
+accounting
+finance
+department
+dept
+team
+service
+services
+customer
+customers
+care
+admin
+administrator
+administration
+verification
+fraud
+compliance
+legal
+management
+תמיכה
+שירות
+לקוחות
+צוות
+מוקד
+אבטחה
+חשבונות
+הנהלה
+מחלקה
+כספים

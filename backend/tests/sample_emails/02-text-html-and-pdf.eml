@@ -3,6 +3,8 @@ Reply-To: payments@other-domain.example
 To: customer@example.com
 Subject: Invoice #4471
 Date: Tue, 24 Nov 2026 10:00:00 +0000
+Received: from mail.invoices.example (mail.invoices.example [203.0.113.5])
+        by mx.example.com with ESMTP id 4471; Tue, 24 Nov 2026 10:00:01 +0000
 Received-SPF: pass (example.com: domain of billing@invoices.example designates 203.0.113.5 as permitted sender)
 MIME-Version: 1.0
 Content-Type: multipart/mixed; boundary="MIXED-BOUNDARY"
