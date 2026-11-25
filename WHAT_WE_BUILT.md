@@ -9,7 +9,7 @@ the sender, the wording, the attachments** — each giving **Low / Medium / High
 reasons, in **English and Hebrew**. The four are then combined into **one grade for the whole email** —
 a score 0–100 and **Low / Medium / High / Very High** — which a command-line script also prints.
 Everything runs locally: no link is ever opened and nothing is sent to the internet.
-614 backend tests and 208 browser checks pass.
+624 backend tests and 230 browser checks pass.
 
 ---
 
@@ -103,7 +103,7 @@ The Upwind "Cloud Monitoring Engineer" home assignment (the PDF in this folder) 
 | `backend/file_risk/` | is each attachment dangerous? |
 | `backend/verdict/` | ONE grade for the whole email (score 0–100 + level) |
 | `backend/cli/` + `backend/check_email.py` | the command-line script that prints the grade |
-| `backend/tests/` | 614 tests + 22 sample emails |
+| `backend/tests/` | 624 tests + 22 sample emails |
 | `dev/` | the launcher, the test script and `check-email.sh` for Ron's Mac |
 
 ---
@@ -222,6 +222,14 @@ Each link gets **Low / Medium / High** and the reasons. **Strong** signs (High b
 shorteners (`bit.ly`), free hosting (`*.github.io`), a login page over plain `http`, unusual ports, IP
 addresses, archives and disk images, `@` in a link. **Weak notes** (never raise the level): no `http://`,
 defanged, tracking pixel, `mailto:`, click-tracking services, plain http, risky endings, very long names.
+
+**Trackers hiding a real brand site** (found by Ron in a real job-digest email):
+`awstrack.me/L0/https://chromewebstore.google.com/…` (Amazon SES) used to be "Google named on a site that
+isn't Google's" (Medium), and so the whole email was "Suspicious". Now, on a **known** tracker or safe-link
+service (`click_tracking.txt` + `safe_link_services.txt`: SES, SendGrid, Mailchimp, Proofpoint …), the hidden
+link is cut out of the path before looking for a brand. It is judged by itself and passes its risk up, so a
+tracker hiding a fake site is still High. Any **other** site keeps the whole path:
+`evil-shop.example/https://www.paypal.com/signin` shows evil-shop's own page, so it stays Medium.
 
 How it works, in short:
 - **Who OWNS an address:** the Public Suffix List (`login.paypal.com` → paypal.com; `shop.co.uk` → shop.co.uk;
@@ -481,12 +489,12 @@ build or explain), any AI service (it would mean sending the user's email out).
 
 ## 9. Tests
 
-**Backend — 614 tests, all passing** (`./dev/run-tests.sh`, about 10 seconds):
+**Backend — 624 tests, all passing** (`./dev/run-tests.sh`, about 10 seconds):
 
 | File | Tests | What it proves |
 |---|---|---|
 | `test_wording.py` | 120 | every phrase kind in English AND Hebrew, disguised words, "never" / "if", normal emails stay Low, marks land on the right words, worst cases |
-| `test_link_risk.py` | 87 | every link trick → High / Medium; real look-alikes (`groups.google.com`, `pineapple.com`, Hebrew sites) stay Low |
+| `test_link_risk.py` | 97 | every link trick → High / Medium; real look-alikes (`groups.google.com`, `pineapple.com`, Hebrew sites) stay Low; trackers hiding a real brand site stay Low, hiding a fake are still caught |
 | `test_links.py` | 77 | links are found in every place, read like a browser, unwrapped |
 | `test_sender_risk.py` | 68 | sender tricks caught; sending services, people on Gmail, real replies stay Low; a fake "pass" is never believed |
 | `test_verdict.py` | 66 | the whole-email grade: the design's example table; the promises tried on EVERY combination of the four parts (a worse part never lowers it, a missing part counts like a clean one, always 0–100); stories, smoking guns, ranking, "not checked"; the trust discount and every way to abuse it |
@@ -496,7 +504,7 @@ build or explain), any AI service (it would mean sending the user's email out).
 | `test_hard_cases.py` | 32 | worst-case emails: nesting, thousands of parts, garbage, damaged copies of every sample |
 | `test_content.py` · `test_headers.py` · `test_files.py` · `test_api.py` | 32 | the basics of each part and the API |
 
-**Browser tests — 208 checks + 28 for the grade card, all passing.** Headless Chrome drives the real page (tests 4–14): upload and
+**Browser tests — 230 checks, all passing** (208 in tests 4–14 + 22 for the grade card in test 15). Headless Chrome drives the real page: upload and
 paste, English / Hebrew, every tab, Copy / Download, the reader view (no network request leaves),
 link markers and the hover box, the Links filter, the Sender box, the Wording box and marks, the Files tab.
 They also check that email content never becomes HTML in the page. The grade card's 28: level / score / bar /

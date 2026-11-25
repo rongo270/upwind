@@ -109,10 +109,12 @@ job/
 │   │   ├── check_file_link.py      a link to a dangerous file (path + ?parameters), clickable links only
 │   │   ├── check_alphabets.py      mixed alphabets → ../risk_common/alphabets.py
 │   │   ├── check_brand_lookalike.py  brand look-alikes → ../risk_common/brand_match.py, + the brand in the PATH
+│   │   │                           (a KNOWN tracker's hidden link is cut out of its path first — judged by itself)
 │   │   ├── check_risky_places.py   shorteners, free hosting, risky endings, login on http, ports, odd names
 │   │   ├── check_text_mismatch.py  the link shows one site, goes to another OWNER
 │   │   └── data/                   EDITABLE LISTS: shorteners.txt, free_hosting.txt,
-│   │                               risky_endings.txt, click_tracking.txt
+│   │                               risky_endings.txt, click_tracking.txt, safe_link_services.txt (Proofpoint,
+│   │                               Safe Links — kept apart: click_tracking.txt also softens "text shows another site")
 │   ├── sender_risk/                is the sender who they say they are? local checks only — no internet
 │   │   ├── score_sender.py         THE ENTRY: reads the facts once, runs every check → level + reasons
 │   │   ├── sender_addresses.py     From / Reply-To / Sender / Return-Path read SAFELY (split raw, THEN decode)
@@ -175,7 +177,8 @@ job/
 │       │                           21-risky-attachments / 22-normal-attachments: the attachment check
 │       ├── conftest.py             shared test helpers
 │       ├── test_headers.py         test_content.py   test_files.py   test_links.py
-│       ├── test_link_risk.py       every trick → High/Medium, and legitimate look-alikes must stay LOW
+│       ├── test_link_risk.py       every trick → High/Medium, and legitimate look-alikes must stay LOW;
+│       │                           trackers hiding a real brand site → LOW, hiding a fake → still caught
 │       ├── test_sender_risk.py     sender tricks → High/Medium; sending services, people on Gmail, real replies → LOW;
 │       │                           a fake "pass" is never believed
 │       ├── test_wording.py         every phrase kind in English AND Hebrew, disguised words, "never" / "if",

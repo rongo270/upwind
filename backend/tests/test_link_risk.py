@@ -142,6 +142,39 @@ def test_safe_links_around_a_safe_link_stays_low():
     assert {link["risk"]["level"] for link in split_email(email)["links"]} == {"low"}
 
 
+def levels_of(url: str) -> list[str]:
+    """Every link found for one written link: the link itself first, then the links hidden inside it."""
+    email = f"From: a@example.com\nContent-Type: text/html\n\n<a href=\"{url}\">click</a>".encode()
+    return [link["risk"]["level"] for link in split_email(email)["links"]]
+
+
+# A newsletter tracker / safe-link service with the REAL brand site hidden in its path: the brand is the
+# hidden link's own site, not "a brand named on another site". (Tracking codes are made up.)
+@pytest.mark.parametrize("url", [
+    "https://abc123.r.eu-west-1.awstrack.me/L0/https:%2F%2Fchromewebstore.google.com%2Fdetail%2Fsome-extension"
+    "%2Fabcdefghijklmnop%3Futm_source=news%26utm_medium=email/1/0102abcd-1234-5678-000000/AbCdEf123=473",
+    "https://abc123.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.apple.com%2Fshop/1/0102abcd-000000/AbCdEf=1",
+    "https://abc123.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.paypal.com%2Fsignin/1/0102abcd-000000/AbCdEf=1",
+    "https://abc123.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.microsoft.com%2Fen-us/1/0102abcd-000000/AbCdEf=1",
+    "https://abc123.r.us-east-1.awstrack.me/L0/https:%252F%252Fwww.paypal.com%252Fsignin/1/0102abcd-000000/A=1",  # coded twice
+    "https://urldefense.com/v3/__https://www.paypal.com/signin__;!!AbCdEf123!xyz$",                                  # Proofpoint
+])
+def test_tracker_hiding_a_real_brand_site_stays_low(url):
+    assert levels_of(url) == ["low", "low"]
+
+
+@pytest.mark.parametrize("url, level", [
+    # a tracker hiding a FAKE site: the hidden link is judged by itself and passes its risk up
+    ("https://abc123.r.us-east-1.awstrack.me/L0/https:%2F%2Fpaypa1-login.example%2Fsignin/1/0102abcd/A=1", "high"),
+    ("https://abc123.r.us-east-1.awstrack.me/L0/https:%2F%2Fevil-shop.example%2Fpaypal%2Flogin/1/0102abcd/A=1", "medium"),
+    # NOT a known tracker: the site shows its OWN page — PayPal's address pasted in its path is still a sign
+    ("https://evil-shop.example/https://www.paypal.com/signin", "medium"),
+    ("https://evil-shop.example/paypal/login/https://www.google.com/", "medium"),
+])
+def test_a_brand_hidden_behind_a_link_is_never_missed(url, level):
+    assert levels_of(url)[0] == level
+
+
 def test_tracking_pixel_is_a_note_not_a_risk():
     from conftest import split_sample
     pixel = next(link for link in split_sample("20-tracking-pixels.eml")["links"] if "open-tracker" in link["realUrl"])
