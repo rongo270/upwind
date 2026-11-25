@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="email-input/email-input.css">
   <link rel="stylesheet" href="scan/scan-button.css">
   <link rel="stylesheet" href="result/result.css">
+  <link rel="stylesheet" href="result/verdict-card.css">
   <link rel="stylesheet" href="tab-actions/tab-actions.css">
   <link rel="stylesheet" href="reader-view/reader-view.css">
   <script type="module" src="main.js"></script>
@@ -61,6 +62,35 @@
     <!-- Scan result: info line, warnings, and four tabs — code in result/ -->
     <section id="result" class="result" hidden>
       <p id="result-line" class="result-line" role="status"></p>
+
+      <!-- ONE grade for the whole email — result/verdict-card.js (made by backend/verdict/) -->
+      <section id="verdict-card" class="verdict-card" data-i18n-label="verdictTitle" aria-label="Overall" hidden>
+        <div class="tab-actions">
+          <button class="tab-action" type="button" data-action="copy" data-tab="verdict"><span aria-hidden="true">⧉</span> <span data-i18n="copy">Copy</span></button>
+          <button class="tab-action" type="button" data-action="download" data-tab="verdict"><span aria-hidden="true">⤓</span> <span data-i18n="download">Download</span></button>
+        </div>
+        <p class="verdict-headline">
+          <span id="verdict-icon" class="verdict-icon" aria-hidden="true"></span>
+          <span id="verdict-level" class="verdict-level"></span>
+          <span class="verdict-dot" aria-hidden="true">·</span>
+          <span id="verdict-score" class="verdict-score"></span>
+        </p>
+        <div class="verdict-bar" aria-hidden="true"><div id="verdict-bar-fill" class="verdict-bar-fill"></div></div>
+        <p id="verdict-words" class="verdict-words"></p>
+        <p id="verdict-why" class="verdict-why" hidden></p>
+        <ul id="verdict-notes" class="verdict-notes" hidden></ul>
+        <div id="verdict-chips" class="verdict-chips"></div>
+        <div id="verdict-signs-box" class="verdict-section" hidden>
+          <p class="verdict-subtitle" data-i18n="verdictTopReasons">The strongest signs:</p>
+          <ul id="verdict-signs" class="risk-reasons verdict-signs"></ul>
+          <p id="verdict-more" class="panel-note" hidden></p>
+        </div>
+        <div id="verdict-not-checked-box" class="verdict-section" hidden>
+          <p class="verdict-subtitle" data-i18n="verdictNotChecked">Not checked:</p>
+          <ul id="verdict-not-checked" class="verdict-not-checked"></ul>
+        </div>
+      </section>
+
       <ul id="result-warnings" class="result-warnings" hidden></ul>
 
       <div id="result-details" class="result-details" hidden>

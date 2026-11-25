@@ -1,7 +1,7 @@
 """The main entry: splits one raw email into headers, content, files, links and a reader view.
 
-    split_email(raw_bytes) → {"headers", "sender", "content", "wording", "files", "links", "readerView", "warnings"}
-       (every link and every file has its "risk")
+    split_email(raw_bytes) → {"headers", "sender", "content", "wording", "files", "links", "readerView",
+                              "warnings", "verdict"}   (every link and every file has its "risk")
 
 Uses Python's built-in "email" library to read the email, then:
   read_headers.py                      → headers
@@ -13,6 +13,7 @@ Uses Python's built-in "email" library to read the email, then:
   ../link_finding/find_links.py        → links (from every place a link can hide)
   ../link_risk/score_links.py          → each link's risk (low / medium / high + reasons)
   ../reader_view/make_reader_view.py   → readerView (a safe copy, shown like a mail app)
+  ../verdict/score_email.py            → verdict: ONE grade for the whole email (score 0–100 + level) — last
 Problems that don't stop the reading become "warnings" (parse_warnings.py).
 
 Called by:  api/parse_route.py — for every email sent to POST /api/parse
@@ -34,6 +35,7 @@ from link_finding.find_links import find_links, find_links_in_pasted_text
 from link_risk.score_links import score_links
 from reader_view.make_reader_view import make_reader_view, make_text_reader_view
 from sender_risk.score_sender import score_sender
+from verdict.score_email import score_email
 
 # If none of these is present, the text isn't a full email (e.g. only the body was pasted).
 KNOWN_EMAIL_HEADERS = {
@@ -73,7 +75,7 @@ def split_email(raw_email: bytes) -> dict:
             links = find_links_in_pasted_text(text, warnings)
             score_links(links, [])
             content = make_content(text, "text")
-            return {
+            result = {
                 "headers": empty_headers(),
                 "sender": None,   # pasted text has no sender to check
                 "content": content,
@@ -83,6 +85,8 @@ def split_email(raw_email: bytes) -> dict:
                 "readerView": make_text_reader_view(text, links),
                 "warnings": warnings.as_list(),
             }
+            result["verdict"] = score_email(result)                    # → ../verdict/score_email.py
+            return result
 
         headers = read_headers(message, warnings)                       # → read_headers.py
         sender = score_sender(message, headers["all"])                 # → ../sender_risk/score_sender.py
@@ -106,6 +110,7 @@ def split_email(raw_email: bytes) -> dict:
         raise EmailTooComplexError from error
 
     result["warnings"] = warnings.as_list()
+    result["verdict"] = score_email(result)                             # → ../verdict/score_email.py
     return result
 
 

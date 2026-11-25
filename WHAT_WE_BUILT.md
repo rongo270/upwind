@@ -6,8 +6,10 @@
 tells you how likely it is to be phishing — and **why**. It splits the email into its parts, finds every
 link (even hidden ones), shows the email safely "as the reader sees it", and runs four checks — **links,
 the sender, the wording, the attachments** — each giving **Low / Medium / High** with plain-language
-reasons, in **English and Hebrew**. Everything runs locally: no link is ever opened and nothing is sent
-to the internet. 540 backend tests and 208 browser checks pass.
+reasons, in **English and Hebrew**. The four are then combined into **one grade for the whole email** —
+a score 0–100 and **Low / Medium / High / Very High** — which a command-line script also prints.
+Everything runs locally: no link is ever opened and nothing is sent to the internet.
+614 backend tests and 208 browser checks pass.
 
 ---
 
@@ -20,6 +22,7 @@ to the internet. 540 backend tests and 208 browser checks pass.
 5. [The parts, one by one](#5-the-parts-one-by-one)
    - 5.1 The page · 5.2 Splitting the email · 5.3 Finding links · 5.4 The reader view
    - 5.5 Link risk · 5.6 The sender check · 5.7 The wording check · 5.8 The attachment check
+   - 5.9 The whole-email grade · 5.10 The command-line script
 6. [The grading rules (the same everywhere)](#6-the-grading-rules-the-same-everywhere)
 7. [Safety rules we keep](#7-safety-rules-we-keep)
 8. [Outside packages — and why](#8-outside-packages--and-why)
@@ -43,8 +46,8 @@ The Upwind "Cloud Monitoring Engineer" home assignment (the PDF in this folder) 
 | Spoofed sender | ✅ done (5.6) |
 | Suspicious wording | ✅ done, English + Hebrew (5.7) |
 | Attachment analysis | ✅ done, incl. links inside PDF / Office files (5.8) |
-| Risk scoring | ✅ per link, sender, wording and file — ⏳ one verdict for the whole email |
-| A script that reads a file and prints a summary | ⏳ next step |
+| Risk scoring | ✅ per link, sender, wording and file + ✅ one grade for the whole email, on the page and in the script (5.9) |
+| A script that reads a file and prints a summary | ✅ done (5.10) |
 | History of actions | ⏳ (a database → RDS on AWS) |
 | AWS: Terraform, 2 EC2, ALB, RDS, CloudWatch | ⏳ not started |
 | Bonus: ElastiCache, Gmail add-on | ⏳ |
@@ -60,6 +63,7 @@ The Upwind "Cloud Monitoring Engineer" home assignment (the PDF in this folder) 
 | Stop the server | `pkill -f "uvicorn main:app"` |
 | API test page | http://localhost:8000/docs |
 | Backend tests | `./dev/run-tests.sh` (add `-v` for every test's name) |
+| Grade one email in the terminal | `./dev/check-email.sh path/to/email.eml` (`--language he`, `--json`) |
 | Server errors | `backend/server.log` |
 | Try it | drag any file from `backend/tests/sample_emails/` into the page (22 fake test emails) |
 
@@ -78,9 +82,9 @@ The Upwind "Cloud Monitoring Engineer" home assignment (the PDF in this folder) 
 - **Import straight from the file that has the function** — every import line says where a function lives.
 - **Every file starts with a comment:** what it does, **"Called by"** and **"Uses"**; main call sites have a `# → file.py` arrow.
 - `frontend/main.js` and `backend/main.py` are **tables of contents** — they only switch the parts on.
-- **All page text** is in `frontend/language/texts.js`, always in English **and** Hebrew (241 texts each).
-  The backend sends **codes** (`brandLookAlike`), never sentences.
-- **Every safety limit** is in `backend/email_parsing/limits.py` (40 limits).
+- **All page text** is in `frontend/language/texts.js`, always in English **and** Hebrew (274 texts each).
+  The backend sends **codes** (`brandLookAlike`), never sentences. The command-line script reads the same file.
+- **Every safety limit** is in `backend/email_parsing/limits.py` (37 limits).
 - `CLAUDE.md` holds these rules and the full file map, kept up to date.
 
 **The folders:**
@@ -97,8 +101,10 @@ The Upwind "Cloud Monitoring Engineer" home assignment (the PDF in this folder) 
 | `backend/sender_risk/` | is the sender who they say they are? |
 | `backend/content_risk/` | does the text sound like phishing? |
 | `backend/file_risk/` | is each attachment dangerous? |
-| `backend/tests/` | 540 tests + 22 sample emails |
-| `dev/` | the launcher and test scripts for Ron's Mac |
+| `backend/verdict/` | ONE grade for the whole email (score 0–100 + level) |
+| `backend/cli/` + `backend/check_email.py` | the command-line script that prints the grade |
+| `backend/tests/` | 614 tests + 22 sample emails |
+| `dev/` | the launcher, the test script and `check-email.sh` for Ron's Mac |
 
 ---
 
@@ -120,8 +126,9 @@ backend/email_parsing/split_email.py   THE ENTRY — in this order:
    7. content_risk/score_content.py     → wording: level + reasons + where to mark the words
    8. read_attachments.py + file_risk/score_files.py → files, each with level + reasons
    9. reader_view/make_reader_view.py   → the safe copy of the email
+  10. verdict/score_email.py            → ONE grade for the whole email (last — it reads all the above)
    ▼
-JSON: {headers, sender, content, wording, files, links, readerView, warnings}
+JSON: {headers, sender, content, wording, files, links, readerView, warnings, verdict}
    ▼
 the page fills the tabs: Headers (+ Sender box) · Content (+ Wording box, marks) · Links (+ filter) · Files · Raw
 ```
@@ -333,6 +340,95 @@ How it works:
 - **Worst cases:** zip bombs and PDF bombs are cut by limits (and the file says "not fully checked"); a ZIP
   with 12,000 files isn't opened; 5,000 PDF parts; broken / empty / random files — never a crash, never slow.
 
+### 5.9 The whole-email grade (`backend/verdict/`)
+
+The four checks — **sender, wording, links, files** — become **one score 0–100 and one level**. Three ideas:
+**a missing part never lowers the grade** (no files → judged by what is there), **every bad part adds risk**,
+and **parts that tell one phishing story together add a bonus** — so a scam can be Very High with no link
+and no file.
+
+**Why not an average:** a CEO-fraud email (fake sender High + "buy gift cards" High, no links, no files)
+would average to "Medium". The grade only adds; it never averages.
+
+**1. Each part takes a share of what is left up to 100** (`grade_rules.py` — every number is there):
+
+| The part's level | It takes |
+|---|---|
+| Medium | 30% of what's left |
+| High | 60% |
+| High with 2+ different strong signs | 70% |
+| A **smoking gun** | 90% |
+| Low, or missing | nothing |
+
+One High part → 60. A Medium part on top takes 30% of the remaining 40 → 72. It can never pass 100.
+Links and files: the part is as risky as its **worst** link / file — one bad link among 200 counts fully.
+
+**2. The story bonus** (`stories.py`): phishing has three roles — the **disguise** (a fake sender), the
+**lure** (wording that pushes you, Medium or more) and the **hook** (a risky link or file). Each complete
+story adds **+10**, at most **+20**:
+- **link phishing** = lure + a risky link
+- **malware** = a risky file + (lure or disguise)
+- **scam / CEO fraud** = disguise + lure — no link or file needed
+
+**3. The level:** 80–100 **Very High** ("Phishing — dangerous") · 50–79 **High** ("Likely phishing") ·
+25–49 **Medium** ("Suspicious — be careful") · 0–24 **Low** ("No warning signs found" — never "safe").
+These match the part rules: one strong sign = 60 = High, one medium sign = 30 = Medium, two medium = 51 = High.
+
+**Smoking guns — Very High by themselves:** a program disguised as a document, a double extension or a
+direction flip in an attachment's name, a program hidden inside a document / PDF, a fake login page sent as a
+file, "HTML smuggling". (Later: a link on a known-bad list.)
+
+**The only way DOWN — a trusted sender** (`trust.py`): the **wording** counts one level lower when ALL are true:
+DMARC passed in results written by **your** mail server · the sender has no warning signs · no link or file
+has warning signs · every clickable link goes to the sender's own site, a well-known brand (footer Facebook /
+LinkedIn links) or a known mail service · the wording doesn't ask for card / ID / bank data.
+A real raffle's "you won" → Medium; a password reset you asked for → Low. **It can't be abused:** a fake
+"pass" isn't confirmed · a look-alike domain with a real DMARC already has a strong sender sign · a hacked
+real account that links to the attacker's site fails "its own links" — each of these is a test.
+
+**What it shows** (`score_email.py`): score, level, each part's level, the stories, **the 5 strongest signs**
+(`top_reasons.py` — smoking guns first, then the strongest sign of EACH part before any second one, the same
+sign only once), and **"Not checked"** (`coverage.py`) so a Low never looks more sure than it is: no headers
+(pasted text) · SPF / DKIM / DMARC missing or unconfirmed · locked / not fully checked files · too many links ·
+text cut · mostly pictures (we can't read pictures yet; invisible tracking pixels don't count) · an attached
+email · a check that crashed (each check now leaves a "checkCouldNotRun" note) · nothing to check.
+
+**The samples:** the PayPal phish 100 · risky attachments 96 · tricky file names 90 (a smoking gun) ·
+links in text / HTML only 89 / 70 · normal attachments, newsletter, calendar invite 0 · pasted text 30 +
+"the sender couldn't be checked".
+
+**On the page — the grade card** (`frontend/result/verdict-card.js`), above the tabs, the first thing you see:
+- **"⛔ VERY HIGH RISK · 94/100"**, a bar that fills in the level's colour, and what it means
+  ("Phishing — dangerous: don't click, don't reply, don't open its files").
+- **Why:** the stories ("a fake sender with wording that pushes you; …") and any notes.
+- **A chip per part** — `[Sender High risk] [Wording Medium risk] [Links High risk] [Files —]`. Clicking one
+  opens its tab (`verdict-chips.js`); the Links chip also sets the filter to the risky links. "—" = nothing
+  to check, can't be clicked.
+- **The strongest signs** — each with WHERE it is ("Links · link #2", "Files · invoice.pdf").
+- **Not checked** — so a Low never looks more sure than it is.
+- **Copy / Download** — the same summary the terminal script prints, links defanged (`tab-actions/verdict-text.js`).
+- The card's colour (grey / yellow / orange / dark red) follows the level; it follows the language switch, turns
+  right-to-left in Hebrew, and on a phone the buttons move to their own row. Everything goes in as plain text.
+
+### 5.10 The command-line script (`backend/check_email.py` + `backend/cli/`)
+
+The assignment's "a script that reads a text file and prints a summary":
+```
+$ ./dev/check-email.sh invoice.eml            (--language he · --json)
+VERY HIGH RISK · 100/100 — Phishing — dangerous: don't click, don't reply, don't open its files
+Why: it pushes you to act and gives you a risky link; a fake sender with wording that pushes you
+  Sender     High risk      SPF, DKIM and DMARC all failed: …
+  Wording    High risk      Asks you to log in or confirm your details: "verify your account"
+  Links      High risk      1 of 1 links have warning signs
+  Files      —              nothing to check
+The strongest signs: …        Not checked: …
+```
+- It runs the **same** checks as the page (`split_email`), locally.
+- Its words come from the page's own `texts.js` (`cli/page_texts.py`), so the two never disagree, in both languages.
+- Every link it prints is **defanged** (`cli/defang.py`, the same rules as the page's Copy / Download).
+- **The exit code is the level:** 0 Low · 1 Medium · 2 High · 3 Very High · 4 the file couldn't be read,
+  so other scripts can act on it.
+
 ---
 
 ## 6. The grading rules (the same everywhere)
@@ -344,7 +440,7 @@ All four checks use **one** set of rules (`backend/risk_common/risk_levels.py`):
 | **High** | any **strong** finding, or **2 different medium** findings |
 | **Medium** | 1 medium finding |
 | **Low** | nothing else — weak findings are shown as notes but never raise the level |
-| *Very high* | kept for later: links on known bad-link lists (a remote service) |
+| *Very high* | for one link: kept for later (known bad-link lists, a remote service). For the **whole email**: 80+ (5.9) |
 
 We say **"Low", never "Safe"** — local checks can't prove something is safe, only that no warning signs were
 found. A check that crashes is logged and skipped — the scan always finishes. Reasons are shown strongest
@@ -385,7 +481,7 @@ build or explain), any AI service (it would mean sending the user's email out).
 
 ## 9. Tests
 
-**Backend — 540 tests, all passing** (`./dev/run-tests.sh`, about 10 seconds):
+**Backend — 614 tests, all passing** (`./dev/run-tests.sh`, about 10 seconds):
 
 | File | Tests | What it proves |
 |---|---|---|
@@ -393,15 +489,20 @@ build or explain), any AI service (it would mean sending the user's email out).
 | `test_link_risk.py` | 87 | every link trick → High / Medium; real look-alikes (`groups.google.com`, `pineapple.com`, Hebrew sites) stay Low |
 | `test_links.py` | 77 | links are found in every place, read like a browser, unwrapped |
 | `test_sender_risk.py` | 68 | sender tricks caught; sending services, people on Gmail, real replies stay Low; a fake "pass" is never believed |
+| `test_verdict.py` | 66 | the whole-email grade: the design's example table; the promises tried on EVERY combination of the four parts (a worse part never lowers it, a missing part counts like a clean one, always 0–100); stories, smoking guns, ranking, "not checked"; the trust discount and every way to abuse it |
+| `test_check_email.py` | 8 | the command-line script: exit code = level, no live link printed, Hebrew, JSON, missing / empty file |
 | `test_attachments.py` | 67 | fake programs / macros / PDF scripts / booby-trapped ZIPs (built in the test), normal files stay Low, bombs |
 | `test_reader_view.py` | 57 | 41 attack tricks — none survives the safe copy; links and pictures marked |
 | `test_hard_cases.py` | 32 | worst-case emails: nesting, thousands of parts, garbage, damaged copies of every sample |
 | `test_content.py` · `test_headers.py` · `test_files.py` · `test_api.py` | 32 | the basics of each part and the API |
 
-**Browser tests — 208 checks, all passing.** Headless Chrome drives the real page (tests 4–14): upload and
+**Browser tests — 208 checks + 28 for the grade card, all passing.** Headless Chrome drives the real page (tests 4–14): upload and
 paste, English / Hebrew, every tab, Copy / Download, the reader view (no network request leaves),
 link markers and the hover box, the Links filter, the Sender box, the Wording box and marks, the Files tab.
-They also check that email content never becomes HTML in the page.
+They also check that email content never becomes HTML in the page. The grade card's 28: level / score / bar /
+stories / chips / signs on the phishing sample; each chip opens its tab (Links → the High filter); Copy text
+(no live link); Hebrew; pasted text (sender "—", "not checked"); a Low email; an attachment named
+`<img src=x onerror=…>` stays text; an error hides the card; no errors in the page.
 
 **22 sample emails** in `backend/tests/sample_emails/` — one per hard case, all fake:
 simple phishing · text + HTML + PDF · HTML only · Hebrew encoded · wrong charset · tricky file names ·
@@ -427,6 +528,10 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
 | Macros | High |
 | Password-protected ZIP | Medium (HR and banks send payslips this way) |
 | Old .doc / .xls | the light check (no extra package) |
+| The whole-email grade | a score 0–100 + 4 levels (Low / Medium / High / Very High); it only adds, never averages |
+| Trusted sender | lowers only the wording, one level, under strict conditions; card / ID / bank requests never |
+| Smoking guns | Very High by themselves (disguised program, double extension, direction flip, program inside, fake login page, HTML smuggling) |
+| Mostly pictures | a "couldn't read" note only, not a warning sign (QR codes later) |
 | Git | Ron commits and pushes himself |
 
 ---
@@ -447,15 +552,17 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
 - **Your-company look-alike:** an email to `name@company.com` calls `company.org` High — a false alarm for
   companies that own both (to review in the whole-email step).
 - **Public rules:** if the repo is public, attackers can read our lists — local rules are one layer, not all.
+- **A lure + a clean-looking link stays Medium:** "your parcel is waiting, pay the 2 EUR fee" + a brand-new
+  domain with no tricks = 30. The link has no sign we can see locally, so there's no story bonus — only the
+  future domain-age check can catch it.
+- **A reply quoting an old phishing email:** the quoted links still count.
 
 ---
 
 ## 12. What is left
 
-1. **One verdict for the whole email** ("Likely phishing · High") from the sender, links, wording and files —
-   plus the **command-line script** that reads a file and prints the summary (the assignment asks for it).
-2. **History:** save every scan to a database and show a History list (→ RDS on AWS).
-3. **AWS (Part 2):** Terraform — 2 EC2 behind an ALB, RDS, and CloudWatch (EC2 health, CPU, ALB requests,
+1. **History:** save every scan to a database and show a History list (→ RDS on AWS).
+2. **AWS (Part 2):** Terraform — 2 EC2 behind an ALB, RDS, and CloudWatch (EC2 health, CPU, ALB requests,
    success / failure, logs), a dashboard and alarms; then `terraform destroy` (the $100 budget).
-4. **Bonus:** ElastiCache; a Gmail add-on.
-5. **Later:** QR codes in pictures; the remote service for "very high" (bad-link lists, domain age).
+3. **Bonus:** ElastiCache; a Gmail add-on.
+4. **Later:** QR codes in pictures; the remote service for "very high" (bad-link lists, domain age).

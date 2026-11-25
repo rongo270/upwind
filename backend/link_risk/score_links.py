@@ -75,6 +75,7 @@ def score_links(links: list[dict], all_headers: list[dict]) -> None:
                 found += check(link, context)
             except Exception:
                 logger.exception("Link check %s failed on a link — skipped", check.__name__)
+                found.append(finding("checkCouldNotRun", "weak", check=check.__name__))   # → the grade lists it
         link["risk"] = {"level": decide_level(found), "reasons": sort_findings(found)}  # → risk_levels.py
 
     pass_risk_to_wrappers(links)

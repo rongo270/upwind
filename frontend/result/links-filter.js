@@ -4,6 +4,7 @@
 // A button with nothing to show (count 0) can't be clicked. A new scan starts again at "All".
 //
 // Called by: result/links-tab.js (showLinksFilter — after the list is drawn),
+//            result/verdict-chips.js (setLinksFilter — the grade card's Links chip),
 //            tab-actions/tab-text.js (isShownByFilter — Copy / Download take only what is shown)
 // Uses:      result/risk-display.js (levelOf, isAtLeast), language/translate.js
 import { setTranslatedText } from "../language/translate.js";
@@ -25,6 +26,15 @@ export function showLinksFilter(links) {
   const bar = document.getElementById("links-filter");
   bar.hidden = links.length === 0;
   bar.replaceChildren(...FILTERS.map((filter) => makeButton(filter, links)));
+  applyFilter();
+}
+
+// Picks a filter from code — the grade card's Links chip shows the risky links first.
+// A filter with nothing to show (its button can't be clicked) is ignored.
+export function setLinksFilter(name) {
+  const button = document.querySelector(`#links-filter .links-filter-button[data-filter="${name}"]`);
+  if (!button || button.disabled) return;
+  currentFilter = name;
   applyFilter();
 }
 

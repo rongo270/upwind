@@ -4,20 +4,24 @@
 //
 // Called by: tab-actions/tab-actions.js
 // The Links tab gives only the links its filter shows (All / High / Medium / Low).
-// Uses:      tab-actions/defang.js, result/risk-display.js, result/links-filter.js,
+// The grade card ("verdict") gives the same summary the terminal script prints → verdict-text.js.
+// Uses:      tab-actions/defang.js, tab-actions/verdict-text.js, result/risk-display.js, result/links-filter.js,
 //            result/format-size.js, language/translate.js
 import { translate } from "../language/translate.js";
 import { aboutKey, levelKey, levelOf, reasonText, whereKey } from "../result/risk-display.js";
 import { isShownByFilter } from "../result/links-filter.js";
 import { formatSize } from "../result/format-size.js";
 import { defangLinksInText, defangUrl } from "./defang.js";
+import { verdictText } from "./verdict-text.js";
 
 const DIRECTION_MARKS = /[⁦-⁩]/g; // invisible marks used on screen — not wanted in the copy
 
-// tab = "headers" | "content" | "links" | "files" | "raw"
-export function textForTab(tab, { email, rawText }) {
+// tab = "verdict" (the grade card) | "headers" | "content" | "links" | "files" | "raw"
+export function textForTab(tab, result) {
+  const { email, rawText } = result;
   if (tab === "raw") return rawText;
   const text = {
+    verdict: () => verdictText(result),
     headers: () => headersText(email.headers, email.sender),
     content: () => checkText("wordingTitle", email.wording) + defangLinksInText(email.content.text),
     links: () => linksText(email.links),

@@ -24,7 +24,7 @@ from email_parsing.read_attachments import file_parts
 from file_risk.check_file_name import check_file_name
 from file_risk.check_inside import check_inside
 from file_risk.check_real_type import check_real_type
-from risk_common.risk_levels import decide_level, sort_findings
+from risk_common.risk_levels import decide_level, finding, sort_findings
 
 CHECKS = [check_file_name, check_real_type, check_inside]
 log = logging.getLogger(__name__)
@@ -40,6 +40,7 @@ def score_files(message, files: list[dict], inspected) -> None:
                 findings += check(facts)
             except Exception:
                 log.exception("file check %s failed", check.__name__)
+                findings.append(finding("checkCouldNotRun", "weak", check=check.__name__))   # → the grade lists it
         if any(item["code"] == "lockedArchive" for item in findings):
             findings = [item for item in findings if item["code"] != "fileIsArchive"]
         findings = sort_findings(findings)

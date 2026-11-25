@@ -52,3 +52,6 @@ MAX_PDF_STREAMS = 2_000              # unpack at most this many compressed parts
 MAX_PDF_UNPACKED_BYTES = 20 * 1024 * 1024   # …and at most this much in total
 MAX_LINKS_IN_FILE = 500              # take at most this many links from one PDF / Office file
 MAX_PAGE_FILE_CHARS = 2 * 1024 * 1024    # read at most this much of an HTML / SVG attachment
+
+# The whole-email grade (backend/verdict/)
+FEW_WORDS = 15                       # an email with pictures and fewer words than this is "mostly pictures"

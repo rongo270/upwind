@@ -47,9 +47,12 @@ job/
 ├── dev/                            tools for running the project on Ron's Mac
 │   ├── open-app.sh                 installs if needed, (re)starts the backend, opens http://localhost:8000
 │   ├── setup-backend.sh            creates backend/.venv and installs packages (only when needed)
-│   └── run-tests.sh                runs all backend tests
+│   ├── run-tests.sh                runs all backend tests
+│   └── check-email.sh              grades ONE email in the terminal → backend/check_email.py
 ├── backend/                        Python server (FastAPI) — serves the page AND the API
 │   ├── main.py                     table of contents: creates the app, adds routes, serves frontend/
+│   ├── check_email.py              THE COMMAND-LINE SCRIPT: an email file → the grade printed (--language he, --json);
+│   │                               exit code = the level (0 Low · 1 Medium · 2 High · 3 Very High · 4 can't read)
 │   ├── requirements.txt            packages the server needs (fastapi, uvicorn, urlextract, idna, publicsuffixlist)
 │   ├── requirements-dev.txt        packages only for tests (pytest, httpx)
 │   ├── pytest.ini                  test settings
@@ -154,6 +157,19 @@ job/
 │   │   ├── clean_css.py            CSS without url() / @import / expression (decodes \72-style tricks first)
 │   │   ├── inline_images.py        pictures inside the email (cid:) → data: so they show with no internet
 │   │   └── text_to_html.py         plain-text emails → escaped HTML with links marked
+│   ├── verdict/                    ONE GRADE for the whole email: score 0–100 + Low / Medium / High / Very High
+│   │   ├── score_email.py          THE ENTRY: the parts → trust → shares → stories → level, top signs, not checked
+│   │   ├── grade_rules.py          EVERY NUMBER: shares (Medium 30% · High 60% · 2 strong 70% · smoking gun 90%),
+│   │   │                           story bonus (+10, at most +20), bands (80 / 50 / 25), the smoking-gun list
+│   │   ├── areas.py                the four parts (sender, wording, links, files) — links / files: the WORST one
+│   │   ├── trust.py                the only way down: a confirmed, consistent sender lowers the WORDING one level
+│   │   ├── stories.py              parts that work together: link phishing · malware · scam (no link / file needed)
+│   │   ├── top_reasons.py          the strongest signs, ranked (smoking guns first, one of each part first)
+│   │   └── coverage.py             what couldn't be checked (no headers, locked files, mostly pictures …) + notes
+│   ├── cli/                        the command-line script's parts
+│   │   ├── summary_text.py         the grade as plain text (the same words as the page)
+│   │   ├── page_texts.py           reads frontend/language/texts.js, so the script and the page say the same
+│   │   └── defang.py               links → hxxps://evil[.]com (the same rules as tab-actions/defang.js)
 │   └── tests/
 │       ├── sample_emails/          22 fake test emails, one per hard case (drag them into the page!)
 │       │                           21-risky-attachments / 22-normal-attachments: the attachment check
@@ -166,6 +182,10 @@ job/
 │       │                           normal emails → LOW, marks on the right words, worst cases
 │       ├── test_attachments.py     fake programs / macros / PDF scripts / booby-trapped ZIPs (all BUILT in the
 │       │                           test — no real malware), normal files → LOW, zip + PDF bombs, broken files
+│       ├── test_verdict.py         the whole-email grade: the design's example table, the promises on EVERY
+│       │                           combination (a worse part never lowers it, missing = clean), stories, smoking
+│       │                           guns, ranking, "not checked", the trust discount + every way to abuse it
+│       ├── test_check_email.py     the command-line script: exit code = level, links defanged, Hebrew, JSON
 │       ├── test_reader_view.py     41 known attack tricks — none may survive the safe copy
 │       ├── test_hard_cases.py      worst cases: nesting, thousands of parts, garbage, damaged copies
 │       └── test_api.py             the server: parse, too big, empty, garbage, health, page
@@ -193,9 +213,10 @@ job/
     │   ├── scan-button.js          on Scan: get the email → send to server → show result
     │   ├── scan-mode.js            input mode ↔ result mode, "Scan another email" (starts fresh)
     │   └── scan-button.css         Scan + "Scan another email" buttons
-    ├── tab-actions/                the Copy / Download buttons on every result tab
+    ├── tab-actions/                the Copy / Download buttons on every result tab (and on the grade card)
     │   ├── tab-actions.js          the buttons: copy to clipboard / save as a file
     │   ├── tab-text.js             each tab as plain text (links defanged; Raw = the original email)
+    │   ├── verdict-text.js         the grade card as text — the same summary the terminal script prints
     │   ├── defang.js               https://evil.com → hxxps://evil[.]com
     │   ├── copy-to-clipboard.js    clipboard (with a fallback for plain http://)
     │   ├── download-file.js        saves text or the original file to Downloads
@@ -209,8 +230,14 @@ job/
     │   ├── link-hover-box.js       the box: where a link goes / a picture would load from (+ risk score later)
     │   └── reader-view.css
     └── result/                     everything under the Scan button
-        ├── show-result.js          info line / error + fills the five tabs
+        ├── show-result.js          info line / error + the grade card + fills the five tabs
         ├── current-result.js       remembers the last scan (for Copy / Download and the reader view)
+        ├── verdict-card.js         THE GRADE CARD above the tabs: level + score + bar, why (the stories), notes,
+        │                           the strongest signs, "not checked"
+        ├── verdict-chips.js        the card's part chips [Sender High] … — click → that part's tab
+        │                           (Links → the High / Medium filter)
+        ├── verdict-display.js      shared by the card and its Copy text: which text key for each part of the grade
+        ├── verdict-card.css        the card's look (colour follows the level; phone layout)
         ├── risk-display.js         shared by links AND the sender: risk badge + colours, reasons list,
         │                           link number, "found in" texts
         ├── link-copy-buttons.js    shared: "Copy safe" (defanged) / "Copy exact" for one link
@@ -220,7 +247,8 @@ job/
         ├── headers-tab.js          SPF / DKIM / DMARC badges, main headers, "show all headers"
         ├── content-tab.js          the message text with the phishing wording marked (+ notes: from HTML / none / cut)
         ├── links-tab.js            every link: risk + reasons, real site, as written, where found (never clickable)
-        ├── links-filter.js         All · High · Medium · Low filter with counts (Copy / Download follow it)
+        ├── links-filter.js         All · High · Medium · Low filter with counts (Copy / Download follow it);
+        │                           setLinksFilter for the grade card's Links chip
         ├── files-tab.js            the list of files, each with its risk badge + reasons
         ├── raw-tab.js              the email exactly as it is (cut to 200 KB)
         ├── format-size.js          bytes → "12 KB" / "25 MB" (formatSize)
@@ -230,8 +258,6 @@ job/
 Planned, not built yet:
 - **"Very high risk"** — a remote service with bad-link lists (URLhaus, OpenPhish, PhishTank), domain age,
   typosquatting against the top 1M domains; cached in ElastiCache. Never sends users' links out.
-- **A score for the whole EMAIL** — the sender (done) + wording (done) + attachments (done) + the links together,
-  and a command-line script that prints it.
 - Wording: text inside pictures (OCR, with QR codes later); languages other than English and Hebrew.
 - Sender checks that need the internet (remote service): really proving DKIM signatures (DNS), domain age.
 - Saving scan history (RDS), `terraform/` (AWS).
@@ -246,4 +272,5 @@ Planned, not built yet:
   The server keeps running in the background; stop it with `pkill -f "uvicorn main:app"`.
 - **API test page:** http://localhost:8000/docs
 - **Run the tests:** `./dev/run-tests.sh` (add `-v` to see every test's name).
+- **Grade one email in the terminal:** `./dev/check-email.sh path/to/email.eml` (`--language he`, `--json`).
 - **Server errors:** `backend/server.log`.

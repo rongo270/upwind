@@ -26,7 +26,7 @@ from content_risk.check_text_tricks import check_text_tricks
 from content_risk.content_text import content_pieces
 from email_parsing.limits import MAX_HIGHLIGHTS
 from risk_common.brand_match import all_brands
-from risk_common.risk_levels import STRENGTHS, decide_level, sort_findings
+from risk_common.risk_levels import STRENGTHS, decide_level, finding, sort_findings
 
 CHECKS = [check_phrases, check_text_tricks]
 log = logging.getLogger(__name__)
@@ -49,6 +49,7 @@ def score_content(message, all_headers: list[dict], content: dict) -> dict:
             highlights += marks
         except Exception:
             log.exception("wording check %s failed", check.__name__)
+            findings.append(finding("checkCouldNotRun", "weak", check=check.__name__))   # → the grade lists it
     findings = sort_findings(findings)
     return {"level": decide_level(findings), "reasons": findings, "highlights": keep_apart(highlights)}
 

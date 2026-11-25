@@ -67,6 +67,7 @@ def score_sender(message, all_headers: list[dict]) -> dict:
             findings += check(facts)
         except Exception:
             log.exception("sender check %s failed", check.__name__)
+            findings.append(finding("checkCouldNotRun", "weak", check=check.__name__))   # → the grade lists it
     findings = sort_findings(findings)
     return {"level": decide_level(findings), "reasons": findings}
 

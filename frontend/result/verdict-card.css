@@ -1,0 +1,157 @@
+/* The grade card at the top of the result — result/verdict-card.js + verdict-chips.js.
+   Its colour follows the whole email's level (the same colours as the risk badges in result.css). */
+
+.verdict-card {
+  --verdict-accent: #7b8794;
+  --verdict-tint: #f8fafc;
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border: 1px solid #e4e7eb;
+  border-inline-start: 6px solid var(--verdict-accent);   /* the left edge — the right edge in Hebrew */
+  border-radius: 10px;
+  background: var(--verdict-tint);
+}
+
+.verdict-card.level-medium   { --verdict-accent: #ca8a04; --verdict-tint: #fefce8; }
+.verdict-card.level-high     { --verdict-accent: #ea580c; --verdict-tint: #fff7ed; }
+.verdict-card.level-veryHigh { --verdict-accent: #b91c1c; --verdict-tint: #fef2f2; }
+
+/* Copy / Download sit in the top corner, beside the headline */
+.verdict-card .tab-actions {
+  float: inline-end;
+  margin: 0;
+  margin-inline-start: 8px;
+}
+
+/* On a phone the buttons get their own row, so the headline keeps the whole width */
+@media (max-width: 520px) {
+  .verdict-card .tab-actions {
+    float: none;
+    margin: 0 0 8px;
+  }
+
+  .verdict-headline {
+    font-size: 17px;
+  }
+
+  .verdict-dot {
+    display: none;     /* the score may wrap to its own line — no lonely "·" */
+  }
+}
+
+/* "⛔ VERY HIGH RISK · 94/100" */
+.verdict-headline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0;
+  color: var(--verdict-accent);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.verdict-level {
+  text-transform: uppercase;   /* English only — Hebrew has no capitals */
+}
+
+.verdict-score {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The bar: how full = the score */
+.verdict-bar {
+  clear: both;
+  height: 8px;
+  margin: 8px 0 10px;
+  border-radius: 999px;
+  background: #e4e7eb;
+  overflow: hidden;
+}
+
+.verdict-bar-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: var(--verdict-accent);
+}
+
+/* "Phishing — dangerous: …" */
+.verdict-words {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.verdict-why {
+  margin: 0 0 4px;
+  font-size: 14px;
+}
+
+.verdict-notes {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  color: #334e68;
+  font-size: 13px;
+}
+
+/* The four part chips: [Sender  High risk] … — click → that part's tab */
+.verdict-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 4px;
+}
+
+.verdict-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid #cbd2d9;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #1f2933;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.verdict-chip:hover:not(:disabled) {
+  border-color: var(--verdict-accent);
+}
+
+.verdict-chip:disabled {
+  color: #7b8794;
+  cursor: default;
+}
+
+.verdict-chip-none {
+  font-weight: 400;
+}
+
+/* "The strongest signs:" and "Not checked:" */
+.verdict-section {
+  margin-top: 10px;
+}
+
+.verdict-subtitle {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.verdict-sign-place {
+  flex: none;
+  max-width: 45%;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.verdict-not-checked {
+  margin: 4px 0 0;
+  padding-inline-start: 20px;
+  color: #52606d;
+  font-size: 13px;
+}
