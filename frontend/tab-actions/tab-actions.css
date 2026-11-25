@@ -1,0 +1,31 @@
+/* Look of the small Copy / Download buttons at the top of every result tab. */
+
+.tab-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.tab-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border: 1px solid #cbd2d9;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #3e4c59;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab-action:hover {
+  background: #f4f6f8;
+}
+
+.tab-action.is-done {
+  border-color: #1b6b35;
+  color: #1b6b35;
+}

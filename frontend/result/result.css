@@ -199,6 +199,25 @@
   overflow-wrap: anywhere;
 }
 
+/* A link's number — the same number as the tag in the reader view (also used in the hover box) */
+.link-number {
+  display: inline-block;
+  min-width: 20px;
+  padding: 0 5px;
+  border-radius: 6px;
+  background: #7b8794;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  vertical-align: 1px;
+}
+
+.link-number.is-warning {
+  background: #ea580c;
+}
+
 .link-host-ascii {
   font-size: 13px;
   font-weight: 400;

@@ -20,6 +20,7 @@ Called by:  find_links.py  — HTML parts of the email, .html/.svg attachments
             data_links.py  — HTML inside data: links
             itself         — HTML inside comments and srcdoc="…" (up to MAX_HTML_DEPTH)
 Uses:       find_links_in_text.py — for the visible text, scripts and onclick="…"
+            tracking_pixel.py     — is a picture an invisible tracking pixel? (note "trackingPixel")
             Python's built-in HTMLParser — reads the HTML tag by tag
 """
 
@@ -29,6 +30,7 @@ from urllib.parse import urljoin
 
 from email_parsing.limits import MAX_HTML_DEPTH, MAX_TEXT_FOR_LINKS
 from link_finding.find_links_in_text import BARE_ADDRESS, WWW_ADDRESS, find_links_in_text
+from link_finding.tracking_pixel import is_tracking_pixel
 
 ADDRESS_ATTRIBUTES = {
     "href", "src", "action", "formaction", "data", "poster", "background", "cite", "longdesc",
@@ -56,7 +58,7 @@ def find_links_in_html(html: str, budget=None, depth: int = 0, forced_where: str
     for item in collector.attribute_links:
         link = resolve(item["written"], collector.base)
         if link:
-            results.append((link, forced_where or item["where"], item["text"], frozenset()))
+            results.append((link, forced_where or item["where"], item["text"], frozenset(item["notes"])))
 
     for code, where in collector.code_pieces:
         for link, notes in find_links_in_text(code, None):
@@ -103,7 +105,7 @@ class LinkCollector(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)  # &amp; &#116; … become real characters
         self.base = None
-        self.attribute_links = []   # {"written", "where", "text"}
+        self.attribute_links = []   # {"written", "where", "text", "notes"}
         self.code_pieces = []       # (script / style / onclick text, where)
         self.inner_html = []        # (HTML inside a comment or srcdoc, where)
         self.visible_text = []
@@ -111,13 +113,14 @@ class LinkCollector(HTMLParser):
         self.open_link = None       # (the <a>'s link record, where its text starts)
 
     def add(self, written, where):
-        record = {"written": written, "where": where, "text": None}
+        record = {"written": written, "where": where, "text": None, "notes": set()}
         self.attribute_links.append(record)
         return record
 
     def handle_starttag(self, tag, attrs):
         values = {name: value for name, value in attrs if value is not None}
         link_record = None
+        first_new_record = len(self.attribute_links)
 
         if tag == "base" and "href" in values and self.base is None:
             base = values["href"].strip()
@@ -155,6 +158,11 @@ class LinkCollector(HTMLParser):
                 self.code_pieces.append((value, "htmlOther"))
             elif name == "content" and tag == "meta" and "://" in value and not is_refresh:
                 self.code_pieces.append((value, "htmlOther"))
+
+        # An invisible picture that reports "the email was opened" → note on its address.
+        if tag in ("img", "image") and is_tracking_pixel(values):  # → tracking_pixel.py
+            for record in self.attribute_links[first_new_record:]:
+                record["notes"].add("trackingPixel")
 
         if tag == "a":
             self.open_link = (link_record, len(self.visible_text))

@@ -150,6 +150,32 @@ def test_anchors_and_inline_images_are_not_links():
     assert "#top" not in urls and "cid:" not in urls
 
 
+# ---------- tracking pixels ----------
+
+@pytest.mark.parametrize("real_url, is_pixel", [
+    ("https://open-tracker.example/o/abc123", True),    # width="1" height="1"
+    ("https://hidden-tracker.example/p.gif", True),     # style="display:none"
+    ("https://css-tracker.example/p.gif", True),        # style="width:1px; height:1px"
+    ("https://banner.example/banner.png", False),       # a normal 600 × 200 picture
+    ("https://logo.example/logo.png", False),           # no size given
+])
+def test_tracking_pixels_are_noted(real_url, is_pixel):
+    link = links_of("20-tracking-pixels.eml")[real_url]
+    assert ("trackingPixel" in link["notes"]) == is_pixel
+    assert places(link) == {"htmlImage"}
+
+
+@pytest.mark.parametrize("attributes, expected", [
+    ({"width": "1", "height": "1"}, True), ({"width": "3px", "height": "2"}, True), ({"width": "0"}, True),
+    ({"style": "visibility: hidden"}, True), ({"style": "opacity:0;"}, True),
+    ({"style": "max-width:1px; max-height:1px"}, False), ({"width": "1"}, False),
+    ({"width": "600", "height": "1"}, False), ({}, False), ({"style": "opacity: 0.5"}, False),
+])
+def test_tracking_pixel_rule(attributes, expected):
+    from link_finding.tracking_pixel import is_tracking_pixel
+    assert is_tracking_pixel(attributes) is expected
+
+
 # ---------- links hidden inside links ----------
 
 @pytest.mark.parametrize("hidden", [

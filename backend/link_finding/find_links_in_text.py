@@ -70,6 +70,20 @@ def find_links_in_text(text: str, budget=None) -> list[tuple[str, frozenset]]:
     return [(link, frozenset(notes)) for link, (_position, notes) in in_order]
 
 
+def find_link_positions(text: str) -> list[tuple[int, int, str]]:
+    """Where each link is in the text: [(start, end, written link)], in order, never overlapping.
+    Used by ../reader_view/text_to_html.py to mark the links of a plain-text email."""
+    text = text[:MAX_TEXT_FOR_LINKS]
+    spans = sorted(((start, -end, link) for link, start, end in run_all_finders(text, None)))
+    positions, last_end = [], 0
+    for start, negative_end, link in spans:
+        end = -negative_end
+        if start >= last_end and end > start:
+            positions.append((start, end, link))
+            last_end = end
+    return positions
+
+
 def run_all_finders(text: str, budget):
     """Yields (link, start, end)."""
     covered_starts, covered_ends = [], []

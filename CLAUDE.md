@@ -23,6 +23,9 @@ has one obvious place, and everything about it is there.
   Never write page text straight into JS — use `setTranslatedText` so it follows the language switch.
   The backend sends codes (`errorTooBig`, `noHeaders`), never sentences.
 - **Email data goes into the page as plain text only** (`textContent`), never as HTML.
+  The ONE exception is the reader view: the server's safe copy (`backend/reader_view/`), shown only
+  inside the locked frame (sandbox without scripts + a no-internet rule). Never loosen that frame.
+- **Links that leave the page are defanged** (`hxxps://evil[.]com`) — Copy / Download (`tab-actions/defang.js`).
 - **Every safety limit lives in `backend/email_parsing/limits.py`.**
 - **Keep the map below up to date** whenever a file is added, moved or removed.
 
@@ -46,7 +49,7 @@ job/
 │   └── run-tests.sh                runs all backend tests
 ├── backend/                        Python server (FastAPI) — serves the page AND the API
 │   ├── main.py                     table of contents: creates the app, adds routes, serves frontend/
-│   ├── requirements.txt            packages the server needs (fastapi, uvicorn)
+│   ├── requirements.txt            packages the server needs (fastapi, uvicorn, urlextract, idna)
 │   ├── requirements-dev.txt        packages only for tests (pytest, httpx)
 │   ├── pytest.ini                  test settings
 │   ├── server.log                  the running server's log (not in git)
@@ -55,18 +58,19 @@ job/
 │   │   ├── read_upload.py          reads the uploaded email, stops at 25 MB
 │   │   └── health_route.py         GET /api/health — "ok" (for the launcher and the AWS load balancer)
 │   ├── email_parsing/              splitting an email into parts (uses Python's built-in "email" library)
-│   │   ├── split_email.py          THE ENTRY: split_email(bytes) → headers, content, files, links, warnings
+│   │   ├── split_email.py          THE ENTRY: split_email(bytes) → headers, content, files, links, readerView, warnings
 │   │   ├── limits.py               every safety limit (size, parts, depth, time…)
 │   │   ├── read_headers.py         main headers + all headers
 │   │   ├── decode_header_value.py  =?UTF-8?B?…?= / raw 8-bit / folded header → readable text
 │   │   ├── auth_results.py         SPF / DKIM / DMARC results
-│   │   ├── read_body.py            the message text (text version wins; HTML only if no text)
+│   │   ├── message_parts.py        which parts are the MESSAGE, in order (prefer text or prefer HTML)
+│   │   ├── read_body.py            the message text for the Content tab (text version wins)
 │   │   ├── html_to_text.py         HTML → plain text, shows real link targets [in brackets]
 │   │   ├── read_attachments.py     list of files: name, type, size, inline, attached email
 │   │   ├── is_file_part.py         the rule: is this part a file or message text?
 │   │   ├── safe_filename.py        decodes file names, removes paths, names nameless files
 │   │   ├── walk_parts.py           safe walk over all parts (limits on count and depth)
-│   │   ├── decode_text.py          bytes → text with charset fallbacks; cleans unsafe characters
+│   │   ├── decode_text.py          bytes → text with charset fallbacks (part_text: the text of one part)
 │   │   └── parse_warnings.py       collects reading problems as codes
 │   ├── link_finding/               finding every link in an email (never opens or visits them)
 │   │   ├── find_links.py           THE ENTRY: headers + every text/HTML part + attachments + attached emails
@@ -78,11 +82,19 @@ job/
 │   │   ├── browser_ipv4.py         IP tricks: 3232235777 / 0xC0A80101 / 0300.0250… → 192.168.1.1
 │   │   ├── unwrap_redirects.py     Safe Links / Proofpoint / Google / ?url= / base64 → the hidden link
 │   │   ├── data_links.py           data: links that hold a whole page
+│   │   ├── tracking_pixel.py       the rule: is a picture an invisible tracking pixel? (1–3 px or hidden)
 │   │   └── link_list.py            one list: merges duplicates, keeps every place found, adds hidden links
+│   ├── reader_view/                the email shown like a mail app — a SAFE copy (nothing can run or load)
+│   │   ├── make_reader_view.py     THE ENTRY: picks the parts a mail app shows, makes the safe copy
+│   │   ├── safe_html.py            HTML rebuilt from an allow-list; links → data-link="N"; internet pictures blocked
+│   │   ├── clean_css.py            CSS without url() / @import / expression (decodes \72-style tricks first)
+│   │   ├── inline_images.py        pictures inside the email (cid:) → data: so they show with no internet
+│   │   └── text_to_html.py         plain-text emails → escaped HTML with links marked
 │   └── tests/
-│       ├── sample_emails/          19 fake test emails, one per hard case (drag them into the page!)
+│       ├── sample_emails/          20 fake test emails, one per hard case (drag them into the page!)
 │       ├── conftest.py             shared test helpers
 │       ├── test_headers.py         test_content.py   test_files.py   test_links.py
+│       ├── test_reader_view.py     41 known attack tricks — none may survive the safe copy
 │       ├── test_hard_cases.py      worst cases: nesting, thousands of parts, garbage, damaged copies
 │       └── test_api.py             the server: parse, too big, empty, garbage, health, page
 └── frontend/                       the web page (plain HTML/CSS/JS, no framework)
@@ -109,8 +121,24 @@ job/
     │   ├── scan-button.js          on Scan: get the email → send to server → show result
     │   ├── scan-mode.js            input mode ↔ result mode, "Scan another email" (starts fresh)
     │   └── scan-button.css         Scan + "Scan another email" buttons
+    ├── tab-actions/                the Copy / Download buttons on every result tab
+    │   ├── tab-actions.js          the buttons: copy to clipboard / save as a file
+    │   ├── tab-text.js             each tab as plain text (links defanged; Raw = the original email)
+    │   ├── defang.js               https://evil.com → hxxps://evil[.]com
+    │   ├── copy-to-clipboard.js    clipboard (with a fallback for plain http://)
+    │   ├── download-file.js        saves text or the original file to Downloads
+    │   └── tab-actions.css
+    ├── reader-view/                "Show as the reader sees it" window
+    │   ├── reader-view.js          the window: open / close, headers, markers switch, count line, attachments
+    │   ├── reader-frame.js         the LOCKED frame (sandbox + no-internet rule) + hover / click / keyboard
+    │   ├── link-markers.js         number tag after every link (same numbers as the Links tab)
+    │   ├── picture-markers.js      🖼 in blocked pictures + visible "👁 tracking pixel" badges
+    │   ├── link-hover-box.js       the box: where a link goes / a picture would load from (+ risk score later)
+    │   └── reader-view.css
     └── result/                     everything under the Scan button
-        ├── show-result.js          info line / error + fills the four tabs
+        ├── show-result.js          info line / error + fills the five tabs
+        ├── current-result.js       remembers the last scan (for Copy / Download and the reader view)
+        ├── link-notes.js           shared: note badges, link numbers, "found in" texts, hasWarning
         ├── warnings-list.js        yellow reading warnings
         ├── headers-tab.js          sender checks, main headers, "show all headers"
         ├── content-tab.js          the message text (+ notes: from HTML / none / cut)
@@ -121,7 +149,8 @@ job/
         └── result.css
 ```
 
-Planned, not built yet: phishing checks (risk score), saving scan history, `terraform/` (AWS).
+Planned, not built yet: phishing checks (risk score — also per link, shown in the reader view's
+hover box), saving scan history, `terraform/` (AWS).
 
 ## Reminders for Ron (say them at the right time)
 

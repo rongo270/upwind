@@ -10,7 +10,7 @@ def test_parse_a_file(client):
     reply = client.post("/api/parse", content=sample_bytes("02-text-html-and-pdf.eml"))
     assert reply.status_code == 200
     body = reply.json()
-    assert set(body) == {"headers", "content", "files", "links", "warnings"}
+    assert set(body) == {"headers", "content", "files", "links", "readerView", "warnings"}
     assert body["files"][0]["name"] == "invoice.pdf"
     assert body["links"][0]["realUrl"] == "http://evil.example/invoice"
 

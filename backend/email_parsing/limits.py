@@ -24,3 +24,8 @@ MAX_UNWRAP_DEPTH = 5                 # links hidden inside links inside links…
 MAX_HTML_DEPTH = 3                   # HTML inside HTML (comments, srcdoc frames, data: links)
 MAX_ATTACHED_EMAIL_DEPTH = 3         # emails attached inside attached emails…
 MAX_DATA_LINK_BYTES = 1024 * 1024    # read at most this much of a data: link
+
+# Reader view — the email shown like a mail app shows it (backend/reader_view/)
+MAX_READER_VIEW_CHARS = 5 * 1024 * 1024    # the safe copy of the email is cut after this much
+MAX_INLINE_IMAGE_BYTES = 1024 * 1024       # pictures inside the email bigger than this are not shown
+MAX_INLINE_IMAGES_BYTES = 5 * 1024 * 1024  # all pictures inside the email together

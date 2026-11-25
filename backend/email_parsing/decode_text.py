@@ -2,6 +2,10 @@
 
 Order: the charset the email declares → UTF-8 → Windows-1252 (never fails).
 Also cleans the text so it is always safe to send to the page.
+
+Called by:  almost every reader of the email — read_body.py, read_headers (via decode_header_value.py),
+            read_attachments.py, ../link_finding/…, ../reader_view/…
+            part_text() is the one to use for "the text inside this part of the email".
 """
 
 import re
@@ -24,6 +28,14 @@ LONE_SURROGATES = re.compile(r"[\ud800-\udfff]")
 # Invisible characters that flip the order of text, e.g. "invoice‮fdp.exe" looks like
 # "invoiceexe.pdf". We show them as visible markers instead of letting them trick the reader.
 DIRECTION_TRICKS = re.compile(r"[‪-‮⁦-⁩]")
+
+
+def part_text(part, warnings) -> str:
+    """The decoded text of one part of the email (base64 / quoted-printable undone, charset applied)."""
+    payload = part.get_payload(decode=True)
+    if payload is None:
+        payload = b""
+    return decode_bytes(payload, part.get_content_charset(), warnings)
 
 
 def decode_bytes(data: bytes, charset: str | None, warnings=None) -> str:

@@ -18,11 +18,10 @@ Not yet: PDF / Word / Excel attachments and QR codes in images (later steps).
 
 import re
 
-from email_parsing.decode_text import decode_bytes
+from email_parsing.decode_text import decode_bytes, part_text
 from email_parsing.is_file_part import is_file_part
 from email_parsing.limits import MAX_ATTACHED_EMAIL_DEPTH
 from email_parsing.read_attachments import attached_email
-from email_parsing.read_body import part_text
 from email_parsing.read_headers import read_headers
 from email_parsing.safe_filename import safe_filename
 from email_parsing.walk_parts import walk_parts

@@ -90,7 +90,36 @@ export const TEXTS = {
     noteDataLink: "holds a whole page inside the link (data:)",
     noteEmail: "email address (mailto:)",
     notePhone: "phone number (tel:)",
+    noteTrackingPixel: "tracking pixel — tells the sender you opened the email",
     noteOther: "unusual",
+    linkNotes: "Notes:",
+
+    // Copy / Download buttons (tab-actions/)
+    copy: "Copy",
+    download: "Download",
+    copied: "Copied ✓",
+    copyFailed: "Couldn't copy",
+
+    // "As the reader sees it" window (reader-view/)
+    openReaderView: "Show as the reader sees it",
+    readerTitle: "As the reader sees it",
+    readerNote: "Pictures from the internet are blocked and links can't be opened. Hover over or click a link to see where it really goes.",
+    readerShowMarkers: "Show link markers",
+    readerNoLinks: "No links in the message",
+    readerOneLink: "1 link in the message",
+    readerLinkCount: "{count} links in the message",
+    readerOneWarning: "1 with a warning",
+    readerWarnings: "{count} with warnings",
+    close: "Close",
+    readerFrameTitle: "The email, shown safely",
+    readerImageBlocked: "Picture from the internet — not loaded",
+    readerTrackingPixel: "tracking pixel",
+    readerOnePixel: "1 tracking pixel",
+    readerPixels: "{count} tracking pixels",
+    pictureLoadsFrom: "Would load from:",
+    readerNoMessage: "This email has no message to show.",
+    readerAttachments: "Attachments:",
+    hoverNoAddress: "This link has no real address — it doesn't lead anywhere.",
 
     // Headers tab (result/headers-tab.js)
     authTitle: "Sender checks:",
@@ -207,7 +236,36 @@ export const TEXTS = {
     noteDataLink: "מכיל עמוד שלם בתוך הקישור (⁦data:⁩)",
     noteEmail: "כתובת מייל (⁦mailto:⁩)",
     notePhone: "מספר טלפון (⁦tel:⁩)",
+    noteTrackingPixel: "פיקסל מעקב — מודיע לשולח שפתחת את המייל",
     noteOther: "חריג",
+    linkNotes: "הערות:",
+
+    // Copy / Download buttons (tab-actions/)
+    copy: "העתקה",
+    download: "הורדה",
+    copied: "הועתק ✓",
+    copyFailed: "ההעתקה נכשלה",
+
+    // "As the reader sees it" window (reader-view/)
+    openReaderView: "הצגה כפי שהקורא רואה",
+    readerTitle: "כפי שהקורא רואה את המייל",
+    readerNote: "תמונות מהאינטרנט חסומות והקישורים לא נפתחים. העבירו את העכבר על קישור או לחצו עליו כדי לראות לאן הוא באמת מוביל.",
+    readerShowMarkers: "הצגת סימוני קישורים",
+    readerNoLinks: "אין קישורים בהודעה",
+    readerOneLink: "קישור אחד בהודעה",
+    readerLinkCount: "{count} קישורים בהודעה",
+    readerOneWarning: "אחד עם אזהרה",
+    readerWarnings: "{count} עם אזהרות",
+    close: "סגירה",
+    readerFrameTitle: "המייל, מוצג בצורה בטוחה",
+    readerImageBlocked: "תמונה מהאינטרנט — לא נטענה",
+    readerTrackingPixel: "פיקסל מעקב",
+    readerOnePixel: "פיקסל מעקב אחד",
+    readerPixels: "{count} פיקסלי מעקב",
+    pictureLoadsFrom: "הייתה נטענת מ:",
+    readerNoMessage: "אין במייל הזה הודעה להצגה.",
+    readerAttachments: "קבצים מצורפים:",
+    hoverNoAddress: "לקישור הזה אין כתובת אמיתית — הוא לא מוביל לשום מקום.",
 
     // Headers tab (result/headers-tab.js)
     authTitle: "בדיקות שולח:",

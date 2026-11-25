@@ -5,27 +5,9 @@
 // Called by: result/show-result.js (showLinksTab), after scan/scan-button.js got the server's
 //            reply through api/parse-email.js (POST /api/parse).
 // The links: made by backend/link_finding/link_list.py.  Texts: language/texts.js.
+// Uses: result/link-notes.js — the note badges and the "found in" texts (shared with the reader view).
 import { setTranslatedText } from "../language/translate.js";
-
-// Notes that are typical phishing tricks get an orange colour; the rest are grey.
-const ALERT_NOTES = new Set([
-  "ipAddress", "ipv6", "ipTrick", "otherAlphabet", "disguisedHost", "atSign",
-  "hiddenCharacters", "textShowsOtherSite", "javascript", "dataLink", "defanged",
-]);
-
-// Codes from the server (backend/link_finding/) → texts in language/texts.js
-const NOTE_KEYS = {
-  noScheme: "noteNoScheme", ipAddress: "noteIpAddress", ipv6: "noteIpv6", ipTrick: "noteIpTrick",
-  otherAlphabet: "noteOtherAlphabet", disguisedHost: "noteDisguisedHost", atSign: "noteAtSign",
-  hiddenCharacters: "noteHiddenCharacters", defanged: "noteDefanged", wrapper: "noteWrapper",
-  hiddenInside: "noteHiddenInside", textShowsOtherSite: "noteTextShowsOtherSite",
-  javascript: "noteJavascript", dataLink: "noteDataLink", email: "noteEmail", phone: "notePhone",
-};
-const WHERE_KEYS = {
-  text: "whereText", htmlLink: "whereHtmlLink", htmlForm: "whereHtmlForm", htmlImage: "whereHtmlImage",
-  htmlFrame: "whereHtmlFrame", htmlScript: "whereHtmlScript", htmlRedirect: "whereHtmlRedirect",
-  htmlStyle: "whereHtmlStyle", htmlComment: "whereHtmlComment", htmlOther: "whereHtmlOther", header: "whereHeader",
-};
+import { makeLinkNumber, makeNoteBadges, whereKey } from "./link-notes.js";
 
 export function showLinksTab(links) {
   document.getElementById("links-count").textContent = links.length;
@@ -33,12 +15,13 @@ export function showLinksTab(links) {
   document.getElementById("links-list").replaceChildren(...links.map(makeLinkItem));
 }
 
-function makeLinkItem(link) {
+function makeLinkItem(link, index) {
   const item = make("li", "link-item");
 
-  // Title: the website — or the kind of link when there is no website (javascript:, tel:, …)
+  // Title: the link's number (same as the reader view's tags) + the website —
+  // or the kind of link when there is no website (javascript:, tel:, …)
   const title = make("div", "link-host");
-  title.append(isolated(link.host || `${link.scheme}:`));
+  title.append(makeLinkNumber(index, link), " ", isolated(link.host || `${link.scheme}:`));
   if (link.hostAscii && link.hostAscii !== link.host) {
     const ascii = make("span", "link-host-ascii");
     ascii.append(isolated(link.hostAscii));
@@ -51,7 +34,7 @@ function makeLinkItem(link) {
   for (const text of link.linkTexts) item.append(makeRow("linkShownAs", text, false));
   if (link.insideOf) item.append(makeRow("linkInsideOf", link.insideOf));
   item.append(makeFoundInRow(link.foundIn));
-  if (link.notes.length) item.append(makeNotes(link.notes));
+  if (link.notes.length) item.append(makeNoteBadges(link.notes));  // → link-notes.js
   return item;
 }
 
@@ -76,7 +59,7 @@ function makeFoundInRow(places) {
   places.forEach((place, index) => {
     if (index > 0) row.append(", ");
     const where = make("span");
-    setTranslatedText(where, WHERE_KEYS[place.where] ?? "whereHtmlOther");
+    setTranslatedText(where, whereKey(place.where));
     row.append(where);
     if (place.detail) row.append(" (", isolated(place.detail), ")");
     if (place.inFile) {
@@ -86,16 +69,6 @@ function makeFoundInRow(places) {
     }
   });
   return row;
-}
-
-function makeNotes(notes) {
-  const box = make("div", "link-notes");
-  for (const note of notes) {
-    const badge = make("span", "link-note" + (ALERT_NOTES.has(note) ? " is-alert" : ""));
-    setTranslatedText(badge, NOTE_KEYS[note] ?? "noteOther");
-    box.append(badge);
-  }
-  return box;
 }
 
 function make(tag, className) {
