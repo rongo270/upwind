@@ -20,7 +20,9 @@ Each link in the list:
    "foundIn":   [{"where": "htmlLink", "inFile": "invoice.html" | None, "detail": "List-Unsubscribe" | None}]
    "linkTexts": the text shown on the link (HTML links)
    "insideOf":  the link it was hidden in, or None
-   "notes":     ["ipAddress", "otherAlphabet", …]}
+   "beforeAt":  what was written before an @ in the address, or None
+   "notes":     facts about how it is written: ["ipAddress", "otherAlphabet", …]}
+Then ../link_risk/score_links.py adds "risk": {"level", "reasons"} to every link.
 """
 
 from email_parsing.limits import MAX_HTML_DEPTH, MAX_LINK_CHARS, MAX_LINKS, MAX_UNWRAP_DEPTH
@@ -58,6 +60,7 @@ class LinkList:
                 "foundIn": [],
                 "linkTexts": [],
                 "insideOf": None,
+                "beforeAt": cut(real.user_part) or None,  # for ../link_risk/check_address_tricks.py
                 "notes": set(),
             }
             self._links[real.url] = link
@@ -70,9 +73,7 @@ class LinkList:
             link["notes"].add("hiddenInside")
             link["insideOf"] = link["insideOf"] or cut(inside_of)
         if link_text and link_text not in link["linkTexts"] and len(link["linkTexts"]) < 3:
-            link["linkTexts"].append(link_text)
-            if text_shows_other_site(link_text, real):
-                link["notes"].add("textShowsOtherSite")
+            link["linkTexts"].append(link_text)  # compared with the destination in ../link_risk/check_text_mismatch.py
 
         if is_new and depth < MAX_UNWRAP_DEPTH:
             hidden = self.hidden_links(real, depth)
@@ -93,17 +94,6 @@ class LinkList:
 
     def as_list(self) -> list[dict]:
         return [{**link, "notes": sorted(link["notes"])} for link in self._links.values()]
-
-
-def text_shows_other_site(link_text: str, real) -> bool:
-    """The link SAYS "www.mybank.com" but really goes to evil.com."""
-    if "." not in link_text or not real.host_ascii:
-        return False
-    for shown, _notes in find_links_in_text(link_text, None):
-        shown_address = read_real_address(shown)
-        if shown_address and shown_address.host_ascii and shown_address.host_ascii != real.host_ascii:
-            return True
-    return False
 
 
 def cut(text: str) -> str:

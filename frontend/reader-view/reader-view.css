@@ -110,11 +110,6 @@ body.has-open-window {
   color: #52606d;
 }
 
-.reader-view-link-warnings {
-  color: #c2410c;
-  font-weight: 700;
-}
-
 .reader-view-pixels {
   color: #92400e;
   font-weight: 700;
@@ -200,8 +195,14 @@ body.has-open-window {
   color: #d9e2ec;
 }
 
-.link-hover-box .link-notes {
+/* The reasons inside the dark box: light text, same coloured dots */
+.link-hover-box .risk-reasons {
   margin-top: 8px;
+  color: #e4e7eb;
+}
+
+.link-hover-box .strength-weak {
+  color: #9aa5b1;
 }
 
 /* A pinned box (after a click) can be clicked — for its Copy buttons */

@@ -3,9 +3,12 @@
 // wherever the text is pasted. The Raw tab is the only exception: it is the original email.
 //
 // Called by: tab-actions/tab-actions.js
-// Uses:      tab-actions/defang.js, result/link-notes.js, result/format-size.js, language/translate.js
+// The Links tab gives only the links its filter shows (All / High / Medium / Low).
+// Uses:      tab-actions/defang.js, result/link-risk-display.js, result/links-filter.js,
+//            result/format-size.js, language/translate.js
 import { translate } from "../language/translate.js";
-import { noteKey, whereKey } from "../result/link-notes.js";
+import { levelKey, levelOf, reasonText, whereKey } from "../result/link-risk-display.js";
+import { isShownByFilter } from "../result/links-filter.js";
 import { formatSize } from "../result/format-size.js";
 import { defangLinksInText, defangUrl } from "./defang.js";
 
@@ -33,17 +36,20 @@ function headersText(headers) {
   return lines.join("\n");
 }
 
+// Only the links the filter shows (result/links-filter.js) — each keeps its own number.
 function linksText(links) {
   if (!links.length) return translate("noLinks");
-  return links.map((link, index) => {
-    const lines = [`${index + 1}. ${defangUrl(link.realUrl)}`];
+  const shown = links.map((link, index) => [link, index]).filter(([link]) => isShownByFilter(link));
+  return shown.map(([link, index]) => {
+    // "3. hxxps://paypa1[.]com — High risk", then its reasons, then the details
+    const lines = [`${index + 1}. ${defangUrl(link.realUrl)} — ${translate(levelKey(levelOf(link)))}`];
+    for (const reason of link.risk?.reasons ?? []) {
+      lines.push(`   • ${defangLinksInText(translate(...reasonText(reason)))}`);
+    }
     if (link.url !== link.realUrl) lines.push(`   ${translate("linkWritten")} ${defangUrl(link.url)}`);
     for (const text of link.linkTexts) lines.push(`   ${translate("linkShownAs")} ${defangLinksInText(text)}`);
     if (link.insideOf) lines.push(`   ${translate("linkInsideOf")} ${defangUrl(link.insideOf)}`);
     lines.push(`   ${translate("linkFoundIn")} ${placesText(link.foundIn)}`);
-    if (link.notes.length) {
-      lines.push(`   ${translate("linkNotes")} ${link.notes.map((note) => translate(noteKey(note))).join(", ")}`);
-    }
     return lines.join("\n");
   }).join("\n\n");
 }

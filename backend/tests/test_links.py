@@ -134,7 +134,8 @@ def test_links_in_html_every_hiding_place():
 def test_link_text_that_shows_another_site():
     link = links_of("17-links-in-html.eml")["https://real-target.example/login"]
     assert link["linkTexts"] == ["https://www.mybank-example.com/login"]
-    assert "textShowsOtherSite" in link["notes"]
+    assert "textShowsOtherSite" in {reason["code"] for reason in link["risk"]["reasons"]}
+    assert link["risk"]["level"] == "high"
 
 
 def test_links_hidden_in_javascript_and_data_links():

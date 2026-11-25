@@ -246,8 +246,137 @@
   vertical-align: 1px;
 }
 
-.link-number.is-warning {
+/* Risk colours — the same everywhere: number, badge, tag in the reader view */
+.link-number.level-medium {
+  background: #eab308;
+  color: #422006;
+}
+
+.link-number.level-high {
   background: #ea580c;
+}
+
+.link-number.level-veryHigh {
+  background: #dc2626;
+}
+
+/* "High risk" badge */
+.risk-badge {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.risk-badge.level-low {
+  background: #eef2f6;
+  color: #52606d;
+}
+
+.risk-badge.level-medium {
+  background: #fef9c3;
+  color: #854d0e;
+}
+
+.risk-badge.level-high {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+.risk-badge.level-veryHigh {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* The risk filter on top of the Links tab: All · High · Medium · Low */
+.links-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 10px;
+}
+
+.links-filter-button {
+  padding: 4px 12px;
+  border: 1px solid #cbd2d9;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #3e4c59;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.links-filter-button:hover:not(:disabled) {
+  background: #f4f6f8;
+}
+
+.links-filter-button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* The chosen filter is filled in with its risk colour */
+.links-filter-button[aria-pressed="true"] {
+  border-color: #1f2933;
+  background: #1f2933;
+  color: #ffffff;
+}
+
+.links-filter-button.filter-high[aria-pressed="true"] {
+  border-color: #ea580c;
+  background: #ea580c;
+}
+
+.links-filter-button.filter-medium[aria-pressed="true"] {
+  border-color: #eab308;
+  background: #eab308;
+  color: #422006;
+}
+
+.links-filter-button.filter-low[aria-pressed="true"] {
+  border-color: #7b8794;
+  background: #7b8794;
+}
+
+/* The reasons for a link's risk — a coloured dot per strength */
+.risk-reasons {
+  margin: 6px 0 2px;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+
+.risk-reasons li {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  margin-top: 2px;
+  overflow-wrap: anywhere;
+}
+
+.reason-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #9aa5b1;
+  transform: translateY(-1px);
+}
+
+.strength-strong .reason-dot {
+  background: #ea580c;
+}
+
+.strength-medium .reason-dot {
+  background: #eab308;
+}
+
+.strength-weak {
+  color: #616e7c;
 }
 
 .link-host-ascii {
@@ -271,26 +400,6 @@
 
 .link-address {
   font-family: ui-monospace, Menlo, Consolas, monospace;
-}
-
-.link-notes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 8px;
-}
-
-.link-note {
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: #eef2f6;
-  color: #52606d;
-  font-size: 12px;
-}
-
-.link-note.is-alert {
-  background: #fff1e6;
-  color: #9a3412;
 }
 
 /* On a phone the header names go above their values */

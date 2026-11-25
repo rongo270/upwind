@@ -1,27 +1,35 @@
-// The Links tab: every link the server found in the email — the website it really goes to,
-// how it was written, where in the email it was found, and notes about how it is written.
+// The Links tab: every link the server found in the email — its RISK (level + reasons), the website
+// it really goes to, how it was written, and where in the email it was found.
+// On top: the risk filter — All · High · Medium · Low, with counts (links-filter.js).
 // Links are shown as plain text only (textContent) — never clickable.
 //
 // Called by: result/show-result.js (showLinksTab), after scan/scan-button.js got the server's
 //            reply through api/parse-email.js (POST /api/parse).
-// The links: made by backend/link_finding/link_list.py.  Texts: language/texts.js.
-// Uses: result/link-notes.js — the note badges and the "found in" texts (shared with the reader view),
-//       result/link-copy-buttons.js — Copy safe / Copy exact on every link.
+// The links: made by backend/link_finding/link_list.py, their risk by backend/link_risk/score_links.py.
+// Uses: result/link-risk-display.js — number, risk badge, reasons, "found in" texts (shared),
+//       result/link-copy-buttons.js — Copy safe / Copy exact on every link,
+//       result/links-filter.js — the All / High / Medium / Low filter.
 import { setTranslatedText } from "../language/translate.js";
-import { makeLinkNumber, makeNoteBadges, whereKey } from "./link-notes.js";
+import { levelOf, makeLinkNumber, makeReasonList, makeRiskBadge, whereKey } from "./link-risk-display.js";
 import { makeLinkCopyButtons } from "./link-copy-buttons.js";
+import { showLinksFilter } from "./links-filter.js";
 
 export function showLinksTab(links) {
   document.getElementById("links-count").textContent = links.length;
   document.getElementById("links-empty").hidden = links.length > 0;
   document.getElementById("links-list").replaceChildren(...links.map(makeLinkItem));
+  showLinksFilter(links);  // → links-filter.js (after the list exists)
+
+  // "No warning signs found in the links" — only when nothing is medium or high.
+  const noWarnings = links.length > 0 && links.every((link) => levelOf(link) === "low");
+  document.getElementById("links-no-warnings").hidden = !noWarnings;
 }
 
 function makeLinkItem(link, index) {
   const item = make("li", "link-item");
 
   // Title: the link's number (same as the reader view's tags) + the website —
-  // or the kind of link when there is no website (javascript:, tel:, …)
+  // or the kind of link when there is no website (javascript:, tel:, …) — + its risk level.
   const title = make("div", "link-host");
   title.append(makeLinkNumber(index, link), " ", isolated(link.host || `${link.scheme}:`));
   if (link.hostAscii && link.hostAscii !== link.host) {
@@ -29,15 +37,16 @@ function makeLinkItem(link, index) {
     ascii.append(isolated(link.hostAscii));
     title.append(" ", ascii);
   }
-  title.append(makeLinkCopyButtons(link));  // → link-copy-buttons.js (Copy safe / Copy exact)
+  title.append(" ", makeRiskBadge(link));        // → link-risk-display.js
+  title.append(makeLinkCopyButtons(link));       // → link-copy-buttons.js (Copy safe / Copy exact)
   item.append(title);
 
+  if (link.risk?.reasons?.length) item.append(makeReasonList(link));  // → link-risk-display.js
   item.append(makeRow("linkWritten", link.url));
   if (link.realUrl !== link.url) item.append(makeRow("linkGoesTo", link.realUrl));
   for (const text of link.linkTexts) item.append(makeRow("linkShownAs", text, false));
   if (link.insideOf) item.append(makeRow("linkInsideOf", link.insideOf));
   item.append(makeFoundInRow(link.foundIn));
-  if (link.notes.length) item.append(makeNoteBadges(link.notes));  // → link-notes.js
   return item;
 }
 

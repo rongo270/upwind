@@ -118,6 +118,8 @@
           </div>
           <p class="panel-note" data-i18n="linksSafetyNote">Links are shown as text only, so they can't be opened by mistake.</p>
           <p id="links-empty" class="panel-note" data-i18n="noLinks" hidden>No links were found in this email.</p>
+          <div id="links-filter" class="links-filter" role="group" data-i18n-label="linksFilterLabel" hidden></div>
+          <p id="links-no-warnings" class="panel-note" data-i18n="linksNoWarnings" hidden>No warning signs found in the links (that doesn't prove they're safe).</p>
           <ul id="links-list" class="links-list"></ul>
         </div>
 
@@ -161,7 +163,7 @@
           <span data-i18n="readerShowMarkers">Show link markers</span>
         </label>
         <span class="reader-view-link-count">
-          <span id="reader-view-link-total"></span><span id="reader-view-link-warnings" hidden> · <span id="reader-view-link-warnings-text" class="reader-view-link-warnings"></span></span><span id="reader-view-pixels" hidden> · <span id="reader-view-pixels-text" class="reader-view-pixels"></span></span>
+          <span id="reader-view-link-total"></span><span id="reader-view-high" hidden> · <span id="reader-view-high-text" class="risk-badge level-high"></span></span><span id="reader-view-medium" hidden> · <span id="reader-view-medium-text" class="risk-badge level-medium"></span></span><span id="reader-view-pixels" hidden> · <span id="reader-view-pixels-text" class="reader-view-pixels"></span></span>
         </span>
       </div>
       <dl id="reader-view-headers" class="reader-view-headers"></dl>

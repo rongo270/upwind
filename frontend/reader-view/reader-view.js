@@ -76,8 +76,8 @@ function applyMarkersSwitch() {
   setPictureMarkersVisible(page, visible);  // → picture-markers.js
 }
 
-// "9 links in the message · 3 with warnings · 1 tracking pixel"
-function showCounts({ count, warnings }, pixels) {
+// "9 links in the message · 2 high risk · 3 medium risk · 1 tracking pixel"
+function showCounts({ count, high, medium }, pixels) {
   document.getElementById("reader-view-pixels").hidden = pixels === 0;
   const pixelsText = document.getElementById("reader-view-pixels-text");
   if (pixels === 1) setTranslatedText(pixelsText, "readerOnePixel");
@@ -88,10 +88,10 @@ function showCounts({ count, warnings }, pixels) {
   else if (count === 1) setTranslatedText(total, "readerOneLink");
   else setTranslatedText(total, "readerLinkCount", { count });
 
-  document.getElementById("reader-view-link-warnings").hidden = warnings === 0;
-  const warningsText = document.getElementById("reader-view-link-warnings-text");
-  if (warnings === 1) setTranslatedText(warningsText, "readerOneWarning");
-  else if (warnings > 1) setTranslatedText(warningsText, "readerWarnings", { count: warnings });
+  document.getElementById("reader-view-high").hidden = high === 0;
+  setTranslatedText(document.getElementById("reader-view-high-text"), "countHighRisk", { count: high });
+  document.getElementById("reader-view-medium").hidden = medium === 0;
+  setTranslatedText(document.getElementById("reader-view-medium-text"), "countMediumRisk", { count: medium });
 }
 
 // From / To / Subject / Date on top, like a mail app.

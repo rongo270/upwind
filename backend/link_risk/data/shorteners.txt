@@ -1,0 +1,24 @@
+# Link shorteners — they hide where a link really goes. Matched on the owner domain.
+bit.ly
+bitly.com
+tinyurl.com
+goo.gl
+ow.ly
+is.gd
+v.gd
+buff.ly
+rebrand.ly
+cutt.ly
+shorturl.at
+rb.gy
+t.ly
+s.id
+tiny.cc
+tiny.one
+shorte.st
+adf.ly
+bl.ink
+short.io
+qrco.de
+urlz.fr
+x.gd

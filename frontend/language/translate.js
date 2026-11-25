@@ -18,12 +18,13 @@ export function setLanguage(language) {
   fillPageTexts();
 }
 
-// Returns the text for a key, with blanks like {name} filled in.
+// Returns the text for a key, with blanks like {name} filled in — EVERY time a blank appears
+// ("… isn't {brand}'s" can use {brand} twice).
 export function translate(key, values = {}) {
   let text = TEXTS[currentLanguage][key] ?? key;
   for (const [name, value] of Object.entries(values)) {
     // ⁨ … ⁩ keep an English file name readable inside Hebrew text.
-    text = text.replace(`{${name}}`, `⁨${value}⁩`);
+    text = text.replaceAll(`{${name}}`, `⁨${value}⁩`);
   }
   return text;
 }

@@ -1,0 +1,36 @@
+# Words that phishing puts next to a brand name ("paypal-verify.com"), and login words that
+# should never travel over plain http. One word per line; matched inside the name.
+verify
+verification
+secure
+security
+login
+logon
+signin
+account
+accounts
+update
+confirm
+confirmation
+support
+billing
+payment
+wallet
+unlock
+recover
+recovery
+alert
+suspend
+suspended
+validate
+validation
+authenticate
+authentication
+password
+reset
+helpdesk
+refund
+restore
+locked
+blocked
+limited

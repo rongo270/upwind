@@ -7,6 +7,7 @@ Uses Python's built-in "email" library to read the email, then:
   read_body.py                         → content (the message text)
   read_attachments.py                  → files
   ../link_finding/find_links.py        → links (from every place a link can hide)
+  ../link_risk/score_links.py          → each link's risk (low / medium / high + reasons)
   ../reader_view/make_reader_view.py   → readerView (a safe copy, shown like a mail app)
 Problems that don't stop the reading become "warnings" (parse_warnings.py).
 
@@ -23,6 +24,7 @@ from email_parsing.read_body import make_content, read_body
 from email_parsing.read_headers import empty_headers, read_headers
 from email_parsing.walk_parts import walk_parts
 from link_finding.find_links import find_links, find_links_in_pasted_text
+from link_risk.score_links import score_links
 from reader_view.make_reader_view import make_reader_view, make_text_reader_view
 
 # If none of these is present, the text isn't a full email (e.g. only the body was pasted).
@@ -61,6 +63,7 @@ def split_email(raw_email: bytes) -> dict:
             warnings.add("noHeaders")
             text = decode_bytes(raw_email, None)
             links = find_links_in_pasted_text(text, warnings)
+            score_links(links, [])
             return {
                 "headers": empty_headers(),
                 "content": make_content(text, "text"),
@@ -72,6 +75,7 @@ def split_email(raw_email: bytes) -> dict:
 
         headers = read_headers(message, warnings)                       # → read_headers.py
         links = find_links(message, headers["all"], warnings)          # → ../link_finding/find_links.py
+        score_links(links, headers["all"])                             # → ../link_risk/score_links.py
         result = {
             "headers": headers,
             "content": read_body(message, warnings),                   # → read_body.py

@@ -1,0 +1,29 @@
+# Web endings that are cheap and much more often used for abuse (Spamhaus / Interisle reports).
+# Only a weak sign — many good sites use them too.
+zip
+mov
+top
+xyz
+icu
+click
+link
+work
+rest
+cam
+cyou
+buzz
+monster
+sbs
+cfd
+bond
+quest
+lol
+tk
+ml
+ga
+cf
+gq
+country
+loan
+win
+review

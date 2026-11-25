@@ -1,15 +1,16 @@
 // The small box that shows where a link really goes, in the reader view:
-// the link's number (same as in the Links tab), the website, the full address and the notes.
-// (Later: the link's risk score.)
+// the link's number (same as in the Links tab), the website, its RISK level, the full address,
+// and the reasons for the risk.
 //   hover a link  → the box follows the mouse
 //   click / tap   → the box is "pinned": it stays (needed on phones) until a click elsewhere,
 //                   and gets the Copy safe / Copy exact buttons (the link is never opened)
 // The box lives in OUR page (index.html: #link-hover-box), on top of the locked frame.
 //
 // Called by: reader-view/reader-frame.js, reader-view/reader-view.js (hideLinkBox)
-// Uses:      result/link-notes.js (number + note badges), result/link-copy-buttons.js, language/translate.js
+// Uses:      result/link-risk-display.js (number, risk badge, reasons), result/link-copy-buttons.js,
+//            language/translate.js
 import { setTranslatedText } from "../language/translate.js";
-import { makeLinkNumber, makeNoteBadges } from "../result/link-notes.js";
+import { makeLinkNumber, makeReasonList, makeRiskBadge } from "../result/link-risk-display.js";
 import { makeLinkCopyButtons } from "../result/link-copy-buttons.js";
 
 const GAP = 14;
@@ -52,7 +53,7 @@ function fillBox(box, link, index, isPicture) {
 
   const site = document.createElement("div");
   site.className = "hover-box-site";
-  site.append(makeLinkNumber(index, link), " ", isolated(link.host || `${link.scheme}:`));
+  site.append(makeLinkNumber(index, link), " ", isolated(link.host || `${link.scheme}:`), " ", makeRiskBadge(link));
   box.append(site);
 
   const goesTo = document.createElement("div");
@@ -67,7 +68,7 @@ function fillBox(box, link, index, isPicture) {
     inside.append(makeText("span", "hover-box-label", "linkInsideOf"), " ", isolated(link.insideOf, "hover-box-address"));
     box.append(inside);
   }
-  if (link.notes.length) box.append(makeNoteBadges(link.notes));  // → result/link-notes.js
+  if (link.risk?.reasons?.length) box.append(makeReasonList(link));  // → result/link-risk-display.js
 }
 
 // x, y = mouse position inside the frame → turned into a position on our page, kept on screen.

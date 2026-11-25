@@ -51,6 +51,7 @@ class RealAddress:
     host: str = ""           # the website, readable (may contain other alphabets)
     host_ascii: str = ""     # the website as the browser really asks for it (xn--… for other alphabets)
     notes: set = field(default_factory=set)
+    user_part: str = ""      # what was written before an @ ("paypal.com" in paypal.com@evil.xyz)
 
 
 def read_real_address(written: str) -> RealAddress | None:
@@ -107,6 +108,7 @@ def read_web_address(scheme: str, rest: str, notes: set) -> RealAddress | None:
     query_start = min([i for i in (after.find("?"), after.find("#")) if i != -1], default=len(after))
     after = after[:query_start].replace("\\", "/") + after[query_start:]
 
+    user_part = ""
     if "@" in authority:
         user_part, authority = authority.rsplit("@", 1)
         if user_part:
@@ -127,6 +129,7 @@ def read_web_address(scheme: str, rest: str, notes: set) -> RealAddress | None:
         host=host_readable,
         host_ascii=host_ascii,
         notes=notes,
+        user_part=user_part,
     )
 
 

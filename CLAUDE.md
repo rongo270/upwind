@@ -49,7 +49,7 @@ job/
 │   └── run-tests.sh                runs all backend tests
 ├── backend/                        Python server (FastAPI) — serves the page AND the API
 │   ├── main.py                     table of contents: creates the app, adds routes, serves frontend/
-│   ├── requirements.txt            packages the server needs (fastapi, uvicorn, urlextract, idna)
+│   ├── requirements.txt            packages the server needs (fastapi, uvicorn, urlextract, idna, publicsuffixlist)
 │   ├── requirements-dev.txt        packages only for tests (pytest, httpx)
 │   ├── pytest.ini                  test settings
 │   ├── server.log                  the running server's log (not in git)
@@ -84,6 +84,24 @@ job/
 │   │   ├── data_links.py           data: links that hold a whole page
 │   │   ├── tracking_pixel.py       the rule: is a picture an invisible tracking pixel? (1–3 px or hidden)
 │   │   └── link_list.py            one list: merges duplicates, keeps every place found, adds hidden links
+│   ├── link_risk/                  how risky is each link? local checks only — no internet
+│   │   ├── score_links.py          THE ENTRY: runs every check → level + reasons; wrappers take hidden links' risk
+│   │   ├── risk_levels.py          THE RULES: strong → High · 2 medium → High · 1 medium → Medium · else Low
+│   │   ├── check_address_tricks.py IP / disguised IP / @ tricks / hidden characters / javascript: / data:
+│   │   ├── check_file_link.py      a link to a dangerous file (path + ?parameters), clickable links only
+│   │   ├── file_name_risk.py       the file-name rule (double extension …) — SHARED with attachments later
+│   │   ├── check_alphabets.py      mixed alphabets (pаypal), all-Cyrillic look-alikes (аррӏе.com)
+│   │   ├── check_brand_lookalike.py  brands + the recipient's own company: look-alikes, typos, + security words
+│   │   ├── check_risky_places.py   shorteners, free hosting, risky endings, login on http, ports, odd names
+│   │   ├── check_text_mismatch.py  the link shows one site, goes to another OWNER
+│   │   ├── owner_domain.py         who owns a web address (publicsuffixlist: shop.co.uk, user.github.io)
+│   │   ├── look_alike_letters.py   "skeleton": а→a, 1→l, rn↔m (Unicode's official confusables.txt)
+│   │   ├── letters_apart.py        how many letters apart (add / remove / change / swap = 1)
+│   │   ├── recipient_company.py    the recipient's company from To/Cc (free mail skipped) — used as a brand
+│   │   ├── risk_lists.py           reads the lists in data/
+│   │   └── data/                   EDITABLE LISTS: brands.json, file_endings.json, shorteners.txt,
+│   │                               free_hosting.txt, risky_endings.txt, security_words.txt,
+│   │                               click_tracking.txt, free_mail.txt, confusables.txt (Unicode 18)
 │   ├── reader_view/                the email shown like a mail app — a SAFE copy (nothing can run or load)
 │   │   ├── make_reader_view.py     THE ENTRY: picks the parts a mail app shows, makes the safe copy
 │   │   ├── safe_html.py            HTML rebuilt from an allow-list; links → data-link="N"; internet pictures blocked
@@ -94,6 +112,7 @@ job/
 │       ├── sample_emails/          20 fake test emails, one per hard case (drag them into the page!)
 │       ├── conftest.py             shared test helpers
 │       ├── test_headers.py         test_content.py   test_files.py   test_links.py
+│       ├── test_link_risk.py       every trick → High/Medium, and legitimate look-alikes must stay LOW
 │       ├── test_reader_view.py     41 known attack tricks — none may survive the safe copy
 │       ├── test_hard_cases.py      worst cases: nesting, thousands of parts, garbage, damaged copies
 │       └── test_api.py             the server: parse, too big, empty, garbage, health, page
@@ -139,20 +158,25 @@ job/
     └── result/                     everything under the Scan button
         ├── show-result.js          info line / error + fills the five tabs
         ├── current-result.js       remembers the last scan (for Copy / Download and the reader view)
-        ├── link-notes.js           shared: note badges, link numbers, "found in" texts, hasWarning
+        ├── link-risk-display.js    shared: link number, risk badge + colours, reasons list, "found in" texts
         ├── link-copy-buttons.js    shared: "Copy safe" (defanged) / "Copy exact" for one link
         ├── warnings-list.js        yellow reading warnings
         ├── headers-tab.js          sender checks, main headers, "show all headers"
         ├── content-tab.js          the message text (+ notes: from HTML / none / cut)
-        ├── links-tab.js            every link: real site, as written, where found, notes (never clickable)
+        ├── links-tab.js            every link: risk + reasons, real site, as written, where found (never clickable)
+        ├── links-filter.js         All · High · Medium · Low filter with counts (Copy / Download follow it)
         ├── files-tab.js            the list of files
         ├── raw-tab.js              the email exactly as it is (cut to 200 KB)
         ├── format-size.js          bytes → "12 KB" / "25 MB" (formatSize)
         └── result.css
 ```
 
-Planned, not built yet: phishing checks (risk score — also per link, shown in the reader view's
-hover box), saving scan history, `terraform/` (AWS).
+Planned, not built yet:
+- **"Very high risk"** — a remote service with bad-link lists (URLhaus, OpenPhish, PhishTank), domain age,
+  typosquatting against the top 1M domains; cached in ElastiCache. Never sends users' links out.
+- **A score for the whole EMAIL** — sender checks (SPF/DKIM/DMARC, Reply-To, display name), wording,
+  attachments, and the links together.
+- Saving scan history (RDS), `terraform/` (AWS).
 
 ## Reminders for Ron (say them at the right time)
 

@@ -1,0 +1,25 @@
+# Free email providers — an address there is nobody's company, so it is not used as
+# "the recipient's own company" (see recipient_company.py).
+gmail.com
+googlemail.com
+outlook.com
+hotmail.com
+live.com
+msn.com
+yahoo.com
+ymail.com
+icloud.com
+me.com
+mac.com
+aol.com
+proton.me
+protonmail.com
+gmx.com
+gmx.net
+mail.com
+zoho.com
+yandex.com
+yandex.ru
+mail.ru
+walla.co.il
+walla.com

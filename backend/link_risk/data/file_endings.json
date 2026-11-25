@@ -1,0 +1,17 @@
+{
+  "_about": "File endings for the 'link to a dangerous file' check (and later for attachments). 'com' is NOT a program here on purpose: a path ending in a web address (/go/paypal.com) would look like one.",
+  "programs": [
+    "exe", "scr", "msi", "msp", "msix", "appx", "appinstaller", "pif", "cpl", "bat", "cmd", "js", "jse",
+    "vbs", "vbe", "wsf", "wsh", "hta", "ps1", "psm1", "psd1", "jar", "lnk", "reg", "dll", "apk", "app",
+    "pkg", "deb", "rpm", "sh", "command", "gadget", "inf", "scf", "chm", "msc", "xll", "iqy", "slk",
+    "url", "website", "library-ms", "settingcontent-ms", "application", "one", "xbap"
+  ],
+  "diskImages": ["iso", "img", "vhd", "vhdx", "dmg"],
+  "macroDocuments": ["docm", "dotm", "xlsm", "xltm", "xlam", "xlsb", "pptm", "potm", "ppam", "sldm"],
+  "archives": ["zip", "rar", "7z", "cab", "ace", "arj", "gz", "tgz", "tar", "bz2", "xz", "lzh", "z", "zipx"],
+  "harmlessLooking": [
+    "pdf", "doc", "docx", "xls", "xlsx", "ppt", "pptx", "txt", "rtf", "csv", "odt", "ods", "odp",
+    "jpg", "jpeg", "png", "gif", "bmp", "tif", "tiff", "webp", "heic", "mp3", "mp4", "mov", "avi",
+    "wav", "html", "htm"
+  ]
+}
