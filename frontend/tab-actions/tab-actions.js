@@ -5,12 +5,12 @@
 //
 // Called by: main.js (setupTabActions)
 // Uses:      result/current-result.js (what was scanned), tab-text.js (the text),
-//            copy-to-clipboard.js, download-file.js
+//            copy-to-clipboard.js, download-file.js, button-feedback.js ("Copied ✓")
 import { getCurrentResult } from "../result/current-result.js";
-import { setTranslatedText } from "../language/translate.js";
 import { textForTab } from "./tab-text.js";
 import { copyToClipboard } from "./copy-to-clipboard.js";
 import { downloadBlob, downloadText } from "./download-file.js";
+import { showButtonDone } from "./button-feedback.js";
 
 export function setupTabActions() {
   document.querySelectorAll(".tab-action").forEach((button) => {
@@ -25,7 +25,7 @@ async function runAction(button) {
 
   if (button.dataset.action === "copy") {
     const copied = await copyToClipboard(textForTab(tab, result));  // → tab-text.js, copy-to-clipboard.js
-    showDone(button, copied ? "copied" : "copyFailed");
+    showButtonDone(button, copied ? "copied" : "copyFailed");  // → button-feedback.js
     return;
   }
 
@@ -40,17 +40,4 @@ async function runAction(button) {
 function fileNameFor(tab, result) {
   const base = result.file ? result.file.name.replace(/\.[^.]*$/, "") : "pasted-email";
   return tab === "raw" ? `${base}.txt` : `${base}-${tab}.txt`;
-}
-
-// "Copied ✓" for a moment, then back to "Copy".
-function showDone(button, key) {
-  const label = button.querySelector("[data-i18n]");
-  button.dataset.labelKey ??= label.dataset.i18n;
-  setTranslatedText(label, key);
-  button.classList.add("is-done");
-  clearTimeout(button.doneTimer);
-  button.doneTimer = setTimeout(() => {
-    setTranslatedText(label, button.dataset.labelKey);
-    button.classList.remove("is-done");
-  }, 1500);
 }

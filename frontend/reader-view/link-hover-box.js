@@ -2,13 +2,15 @@
 // the link's number (same as in the Links tab), the website, the full address and the notes.
 // (Later: the link's risk score.)
 //   hover a link  → the box follows the mouse
-//   click / tap   → the box is "pinned": it stays (needed on phones) until a click elsewhere
+//   click / tap   → the box is "pinned": it stays (needed on phones) until a click elsewhere,
+//                   and gets the Copy safe / Copy exact buttons (the link is never opened)
 // The box lives in OUR page (index.html: #link-hover-box), on top of the locked frame.
 //
 // Called by: reader-view/reader-frame.js, reader-view/reader-view.js (hideLinkBox)
-// Uses:      result/link-notes.js (number + note badges), language/translate.js
+// Uses:      result/link-notes.js (number + note badges), result/link-copy-buttons.js, language/translate.js
 import { setTranslatedText } from "../language/translate.js";
 import { makeLinkNumber, makeNoteBadges } from "../result/link-notes.js";
+import { makeLinkCopyButtons } from "../result/link-copy-buttons.js";
 
 const GAP = 14;
 let pinned = false;
@@ -18,6 +20,8 @@ let pinned = false;
 export function showLinkBox(link, index, frame, x, y, pin = false, isPicture = false) {
   const box = document.getElementById("link-hover-box");
   fillBox(box, link, index, isPicture);
+  if (pin && link) box.append(makeLinkCopyButtons(link));  // → result/link-copy-buttons.js
+  box.classList.toggle("is-pinned", pin);                   // a pinned box can be clicked
   box.hidden = false;
   pinned = pin;
   placeBox(box, frame, x, y);
@@ -29,7 +33,9 @@ export function moveLinkBox(frame, x, y) {
 }
 
 export function hideLinkBox() {
-  document.getElementById("link-hover-box").hidden = true;
+  const box = document.getElementById("link-hover-box");
+  box.hidden = true;
+  box.classList.remove("is-pinned");
   pinned = false;
 }
 

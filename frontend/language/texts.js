@@ -99,11 +99,13 @@ export const TEXTS = {
     download: "Download",
     copied: "Copied ✓",
     copyFailed: "Couldn't copy",
+    copySafe: "Copy safe",
+    copyExact: "Copy exact",
 
     // "As the reader sees it" window (reader-view/)
     openReaderView: "Show as the reader sees it",
     readerTitle: "As the reader sees it",
-    readerNote: "Pictures from the internet are blocked and links can't be opened. Hover over or click a link to see where it really goes.",
+    readerNote: "Pictures from the internet are blocked and links can't be opened. Hover over a link to see where it really goes — click it to copy it.",
     readerShowMarkers: "Show link markers",
     readerNoLinks: "No links in the message",
     readerOneLink: "1 link in the message",
@@ -245,11 +247,13 @@ export const TEXTS = {
     download: "הורדה",
     copied: "הועתק ✓",
     copyFailed: "ההעתקה נכשלה",
+    copySafe: "העתקה בטוחה",
+    copyExact: "העתקה מדויקת",
 
     // "As the reader sees it" window (reader-view/)
     openReaderView: "הצגה כפי שהקורא רואה",
     readerTitle: "כפי שהקורא רואה את המייל",
-    readerNote: "תמונות מהאינטרנט חסומות והקישורים לא נפתחים. העבירו את העכבר על קישור או לחצו עליו כדי לראות לאן הוא באמת מוביל.",
+    readerNote: "תמונות מהאינטרנט חסומות והקישורים לא נפתחים. העבירו את העכבר על קישור כדי לראות לאן הוא באמת מוביל — לחצו עליו כדי להעתיק אותו.",
     readerShowMarkers: "הצגת סימוני קישורים",
     readerNoLinks: "אין קישורים בהודעה",
     readerOneLink: "קישור אחד בהודעה",

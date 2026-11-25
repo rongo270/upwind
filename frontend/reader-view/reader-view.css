@@ -204,6 +204,32 @@ body.has-open-window {
   margin-top: 8px;
 }
 
+/* A pinned box (after a click) can be clicked — for its Copy buttons */
+.link-hover-box.is-pinned {
+  pointer-events: auto;
+}
+
+.link-hover-box .link-copy-buttons {
+  display: flex;
+  margin-top: 10px;
+}
+
+.link-hover-box .link-copy-button {
+  border-color: #52606d;
+  background: #323f4b;
+  color: #ffffff;
+  font-size: 12px;
+}
+
+.link-hover-box .link-copy-button:hover {
+  background: #3e4c59;
+}
+
+.link-hover-box .link-copy-button.is-done {
+  border-color: #4ade80;
+  color: #4ade80;
+}
+
 @media (max-width: 480px) {
   .reader-view {
     padding: 0;

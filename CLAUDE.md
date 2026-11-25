@@ -127,6 +127,7 @@ job/
     │   ├── defang.js               https://evil.com → hxxps://evil[.]com
     │   ├── copy-to-clipboard.js    clipboard (with a fallback for plain http://)
     │   ├── download-file.js        saves text or the original file to Downloads
+    │   ├── button-feedback.js      "Copied ✓" on a button for a moment (shared)
     │   └── tab-actions.css
     ├── reader-view/                "Show as the reader sees it" window
     │   ├── reader-view.js          the window: open / close, headers, markers switch, count line, attachments
@@ -139,6 +140,7 @@ job/
         ├── show-result.js          info line / error + fills the five tabs
         ├── current-result.js       remembers the last scan (for Copy / Download and the reader view)
         ├── link-notes.js           shared: note badges, link numbers, "found in" texts, hasWarning
+        ├── link-copy-buttons.js    shared: "Copy safe" (defanged) / "Copy exact" for one link
         ├── warnings-list.js        yellow reading warnings
         ├── headers-tab.js          sender checks, main headers, "show all headers"
         ├── content-tab.js          the message text (+ notes: from HTML / none / cut)

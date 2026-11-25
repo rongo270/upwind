@@ -195,8 +195,40 @@
 }
 
 .link-host {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
   font-weight: 700;
   overflow-wrap: anywhere;
+}
+
+/* Copy safe / Copy exact (Links tab, and the reader view's box) */
+.link-copy-buttons {
+  display: inline-flex;
+  gap: 4px;
+  margin-inline-start: auto;
+}
+
+.link-copy-button {
+  padding: 2px 8px;
+  border: 1px solid #cbd2d9;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #3e4c59;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.link-copy-button:hover {
+  background: #f4f6f8;
+}
+
+.link-copy-button.is-done {
+  border-color: #1b6b35;
+  color: #1b6b35;
 }
 
 /* A link's number — the same number as the tag in the reader view (also used in the hover box) */

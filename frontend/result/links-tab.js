@@ -5,9 +5,11 @@
 // Called by: result/show-result.js (showLinksTab), after scan/scan-button.js got the server's
 //            reply through api/parse-email.js (POST /api/parse).
 // The links: made by backend/link_finding/link_list.py.  Texts: language/texts.js.
-// Uses: result/link-notes.js — the note badges and the "found in" texts (shared with the reader view).
+// Uses: result/link-notes.js — the note badges and the "found in" texts (shared with the reader view),
+//       result/link-copy-buttons.js — Copy safe / Copy exact on every link.
 import { setTranslatedText } from "../language/translate.js";
 import { makeLinkNumber, makeNoteBadges, whereKey } from "./link-notes.js";
+import { makeLinkCopyButtons } from "./link-copy-buttons.js";
 
 export function showLinksTab(links) {
   document.getElementById("links-count").textContent = links.length;
@@ -27,6 +29,7 @@ function makeLinkItem(link, index) {
     ascii.append(isolated(link.hostAscii));
     title.append(" ", ascii);
   }
+  title.append(makeLinkCopyButtons(link));  // → link-copy-buttons.js (Copy safe / Copy exact)
   item.append(title);
 
   item.append(makeRow("linkWritten", link.url));
