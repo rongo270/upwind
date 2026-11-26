@@ -46,16 +46,32 @@ job/
 ├── WHAT_WE_BUILT.md                a detailed write-up of everything built so far (update it after each step)
 ├── Mail Detector.app               double-click → runs dev/open-app.sh
 ├── .gitignore                      keeps secrets, .venv, logs, Terraform state and the PDF out of git
+├── Dockerfile                      THE BOX the AWS servers run: Python 3.12 + packages + backend/ + frontend/,
+│                                   as user mailapp (no rights), AWS's database certificate inside; NO secrets
+├── .dockerignore                   an ALLOW-LIST: only backend/ + frontend/ go into the box (no tests, .venv, logs)
 ├── terraform/                      THE AWS SETUP AS CODE (Part 2) — run from here: init → plan → apply → destroy
 │   ├── setup.tf                    the AWS add-on, region eu-north-1, the Project tag on everything, shared ports
 │   ├── network.tf                  VPC, 2 zones, public subnets (load balancer + NAT), private subnets (servers +
-│   │                               database), internet gateway, ONE NAT, routes, the default guard emptied
-│   └── security-groups.tf          THE GUARDS, all on one page: anyone →80→ load balancer →8000→ servers
-│                                   →5432→ database; servers →443 out. No SSH
+│   │                               database), internet gateway, ONE NAT, routes, the default guard emptied,
+│   │                               a free private path to S3 (the box's pieces skip the NAT)
+│   ├── security-groups.tf          THE GUARDS, all on one page: anyone →80→ load balancer →8000→ servers
+│   │                               →5432→ database; servers →443 out. No SSH
+│   ├── database.tf                 RDS PostgreSQL 16 (one zone, 7 days of backups, SSL required) + TWO users:
+│   │                               the main one (password kept by AWS) only sets up; the app runs as
+│   │                               mail_detector_app (only read / add / delete rows) — its password in Secrets Manager
+│   ├── container-registry.tf       THE SHELF (ECR) for the Docker box: scanned, names never reused, last 5 kept;
+│   │                               the box's name = a fingerprint of its files → built + uploaded during apply
+│   ├── push-image.sh               builds the box on the Mac and uploads it (run BY Terraform, only on new code)
+│   ├── server-permissions.tf       THE SERVERS' BADGE (IAM role): our box, our 2 secrets, Session Manager — nothing else
+│   ├── servers.tf                  the launch template (Amazon Linux ARM, t4g.micro, the badge, hop limit 1, encrypted
+│   │                               disk) + the Auto Scaling group: ALWAYS 2 (zone a + b), replaced one at a time on new code
+│   └── server-startup.sh           each server's FIRST-DAY CHECKLIST: Docker → the box → the 2 secrets → the setup
+│                                   (main user, once) → the app as the limited user (read-only, restarts by itself)
 ├── dev/                            tools for running the project on Ron's Mac
 │   ├── open-app.sh                 installs if needed, starts the database, (re)starts the backend, opens http://localhost:8000
 │   ├── setup-backend.sh            creates backend/.venv and installs packages (only when needed)
 │   ├── start-database.sh           starts PostgreSQL 16 (Homebrew) + creates mail_detector / mail_detector_test
+│   │                               + sets both up (database/setup_database.py) — like an AWS server at start
 │   ├── run-tests.sh                runs all backend tests
 │   └── check-email.sh              grades ONE email in the terminal → backend/check_email.py
 ├── backend/                        Python server (FastAPI) — serves the page AND the API
@@ -187,9 +203,12 @@ job/
 │   │   └── defang.py               links → hxxps://evil[.]com (the same rules as tab-actions/defang.js)
 │   ├── database/                   PostgreSQL — on the Mac now, AWS RDS later (only DATABASE_URL changes)
 │   │   ├── connect.py              THE ENTRY: database_connection() from a pool; DatabaseUnavailableError when down
-│   │   │                           (then no retry for 15 s, so scans stay fast); DATABASE_URL picks the database
+│   │   │                           (then no retry for 15 s, so scans stay fast); DATABASE_URL picks the database;
+│   │   │                           the app connects as its LIMITED user mail_detector_app — it never makes tables
+│   │   ├── setup_database.py       THE SETUP, run BEFORE the app with the MAIN user: the tables + mail_detector_app
+│   │   │                           + exactly SELECT / INSERT / DELETE on the 2 tables (a lock; safe to run again)
 │   │   ├── tables.sql              THE TWO TABLES: saved_emails + activity_log (every column explained)
-│   │   ├── create_tables.py        runs tables.sql once (a lock, so two AWS servers can't clash)
+│   │   ├── create_tables.py        runs tables.sql (one step of setup_database.py)
 │   │   ├── delete_old_rows.py      the 60-day cleanup: at start, then every 24 hours
 │   │   └── safe_text.py            NUL / broken letters → "�" (PostgreSQL refuses them)
 │   ├── visitor/
@@ -209,8 +228,8 @@ job/
 │   └── tests/
 │       ├── sample_emails/          22 fake test emails, one per hard case (drag them into the page!)
 │       │                           21-risky-attachments / 22-normal-attachments: the attachment check
-│       ├── conftest.py             shared test helpers; points DATABASE_URL at mail_detector_test;
-│       │                           browser (a new cookie), empty_history, database_down
+│       ├── conftest.py             shared test helpers; sets up mail_detector_test, then the tests run as the
+│       │                           LIMITED user; browser (a new cookie), empty_history, database_down, setup_connection
 │       ├── test_headers.py         test_content.py   test_files.py   test_links.py
 │       ├── test_link_risk.py       every trick → High/Medium, and legitimate look-alikes must stay LOW;
 │       │                           trackers hiding a real brand site → LOW, hiding a fake → still caught
@@ -228,6 +247,8 @@ job/
 │       ├── test_hard_cases.py      worst cases: nesting, thousands of parts, garbage, damaged copies
 │       ├── test_history.py         the cookie; saved, listed, opened as it was; another browser sees NOTHING;
 │       │                           delete; 60-day cleanup; the database down → the scan still works
+│       ├── test_database_setup.py  the setup runs again safely; the app user has EXACTLY read / add / delete —
+│       │                           can't create / drop / empty / change tables, make users, read password hashes
 │       ├── test_activity_log.py    every step recorded; the page may report only exactLinkCopied; JSON log lines
 │       │                           with no email content
 │       └── test_api.py             the server: parse, too big, empty, garbage, health, page
@@ -315,8 +336,7 @@ Planned, not built yet:
   typosquatting against the top 1M domains; cached in ElastiCache. Never sends users' links out.
 - Wording: text inside pictures (OCR, with QR codes later); languages other than English and Hebrew.
 - Sender checks that need the internet (remote service): really proving DKIM signatures (DNS), domain age.
-- `terraform/` (AWS) — next files: database.tf (RDS for the History: DATABASE_URL + Secrets Manager),
-  servers.tf (2 EC2 + their IAM role + the startup script), load-balancer.tf, monitoring.tf (CloudWatch:
+- `terraform/` (AWS) — next files: load-balancer.tf, monitoring.tf (CloudWatch:
   the JSON logs, alarms), outputs.tf.
 
 ## Reminders for Ron (say them at the right time)
@@ -333,4 +353,9 @@ Planned, not built yet:
 - **Server errors:** `backend/server.log` (our lines are JSON — one per action).
 - **The database:** PostgreSQL 16 runs in the background (`./dev/start-database.sh` starts it; stop it with
   `brew services stop postgresql@16`). Look inside: `psql -h localhost mail_detector`.
+  The app connects as `mail_detector_app` (only read / add / delete rows); the setup (`start-database.sh`)
+  makes the tables and that user.
+- **The Docker box** (what AWS runs), from `job/`: `docker build -t mail-detector .` then
+  `docker run --rm -p 8001:8000 -e DATABASE_URL=postgresql://mail_detector_app@host.docker.internal:5432/mail_detector mail-detector`
+  → http://localhost:8001 (port 8001, so it doesn't clash with the normal app on 8000).
   The tests use their own database, `mail_detector_test`.

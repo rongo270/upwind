@@ -15,7 +15,7 @@
 # Uses:     nothing
 
 terraform {
-  required_version = ">= 1.10"
+  required_version = ">= 1.11" # 1.11+: "write-only" values (passwords never saved in the state file)
 
   required_providers {
     aws = {

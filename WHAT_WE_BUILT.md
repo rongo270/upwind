@@ -11,7 +11,7 @@ a score 0–100 and **Low / Medium / High / Very High** — which a command-line
 Every scan is **saved to a History** (a PostgreSQL database — AWS RDS later), and every action goes into an
 **activity log** (JSON log lines for CloudWatch + a table the page shows).
 The checks run locally: no link is ever opened and nothing is sent to the internet.
-668 backend tests and 230 browser checks pass.
+685 backend tests and 230 browser checks pass.
 
 ---
 
@@ -51,7 +51,7 @@ The Upwind "Cloud Monitoring Engineer" home assignment (the PDF in this folder) 
 | Risk scoring | ✅ per link, sender, wording and file + ✅ one grade for the whole email, on the page and in the script (5.9) |
 | A script that reads a file and prints a summary | ✅ done (5.10) |
 | History of actions | ✅ saved emails + an activity log, in PostgreSQL (→ RDS on AWS) (5.11) |
-| AWS: Terraform, 2 EC2, ALB, RDS, CloudWatch | ⏳ step 3 of 8: the network + the guards written (`terraform/`), not built yet |
+| AWS: Terraform, 2 EC2, ALB, RDS, CloudWatch | ⏳ step 3 of 8 done (the network + the guards); step 4 (the database) written |
 | Bonus: ElastiCache, Gmail add-on | ⏳ |
 
 ---
@@ -68,6 +68,7 @@ The Upwind "Cloud Monitoring Engineer" home assignment (the PDF in this folder) 
 | Backend tests | `./dev/run-tests.sh` (add `-v` for every test's name) |
 | Grade one email in the terminal | `./dev/check-email.sh path/to/email.eml` (`--language he`, `--json`) |
 | Server errors | `backend/server.log` |
+| The Docker box (what AWS runs) | from `job/`: `docker build -t mail-detector .` → `docker run --rm -p 8001:8000 -e DATABASE_URL=postgresql://mail_detector_app@host.docker.internal:5432/mail_detector mail-detector` → http://localhost:8001 |
 | AWS (Terraform) | from `terraform/`: `terraform init` (once) → `plan` (shows only) → `apply` (builds) → `destroy` (deletes all). Sign in first with `aws login` |
 | Try it | drag any file from `backend/tests/sample_emails/` into the page (22 fake test emails) |
 
@@ -116,7 +117,7 @@ The Upwind "Cloud Monitoring Engineer" home assignment (the PDF in this folder) 
 | `backend/visitor/` | the browser's random ID cookie — whose History is whose |
 | `backend/email_history/` | save / list / open / delete saved emails |
 | `backend/activity_log/` | record every action: a JSON log line + a table row |
-| `backend/tests/` | 668 tests + 22 sample emails |
+| `backend/tests/` | 685 tests + 22 sample emails |
 | `dev/` | the launcher, the database starter, the test script and `check-email.sh` for Ron's Mac |
 | `terraform/` | the AWS setup as code: network, guards (and later the database, servers, load balancer, monitoring) |
 
@@ -467,8 +468,12 @@ renewed on every visit. Every read, open and delete checks the owner: someone el
 
 **The database — PostgreSQL, the same engine as RDS** (`database/`): one setting, `DATABASE_URL`, says where it
 is (the Mac by default; RDS on AWS, password from Secrets Manager — never in git). A small pool of open
-connections is reused. The tables are made when the server first reaches the database (`tables.sql`, with a lock
-so two AWS servers can't trip over each other). **If the database is down the scan still works** — it just isn't
+connections is reused. **Two database users ("least privilege"):** the setup (`setup_database.py`, run BEFORE
+the app with the main user — on the Mac by `dev/start-database.sh`, on AWS by each server's startup) makes the
+tables (`tables.sql`) and the app's own user `mail_detector_app`, and gives it EXACTLY read / add / delete rows
+(SELECT, INSERT, DELETE — all the app ever does). The app connects only as that user, so even a break-in into the
+app can't drop or change tables or make users. A lock lets two AWS servers set up one at a time; the password is
+hashed (SCRAM) before it's sent, so the database's logs never see it. **If the database is down the scan still works** — it just isn't
 saved, the page says so, and after one 2-second wait it isn't tried again for 15 seconds (scans stay fast).
 The health check never touches the database, so a database problem can't make the load balancer drop both servers.
 
@@ -558,8 +563,9 @@ build or explain), any AI service (it would mean sending the user's email out).
 
 ## 9. Tests
 
-**Backend — 668 tests, all passing** (`./dev/run-tests.sh`, about 12 seconds; it starts PostgreSQL first —
-the tests use their own `mail_detector_test` database):
+**Backend — 685 tests, all passing** (`./dev/run-tests.sh`, about 12 seconds; it starts PostgreSQL first —
+the tests use their own `mail_detector_test` database, set up first, and then run as the LIMITED app user — so
+every History test also proves its 3 rights are enough):
 
 | File | Tests | What it proves |
 |---|---|---|
@@ -573,6 +579,7 @@ the tests use their own `mail_detector_test` database):
 | `test_reader_view.py` | 57 | 41 attack tricks — none survives the safe copy; links and pictures marked |
 | `test_hard_cases.py` | 32 | worst-case emails: nesting, thousands of parts, garbage, damaged copies of every sample |
 | `test_history.py` | 23 | the cookie (random, HttpOnly, a made-up one replaced); every scan saved, newest first, opens exactly as it was; another browser sees / opens / deletes NOTHING (404 like a missing ID); delete one / all; the 60-day cleanup; NUL characters saved safely; the database down → the scan still works, History says "unavailable", health stays ok |
+| `test_database_setup.py` | 17 | the setup runs again safely and keeps the rows; the app user has EXACTLY read / add / delete on the 2 tables (extra rights given by hand are taken away); it can't create / drop / empty / change tables, add an index, make users or databases, or read the password table; a password is stored only as a SCRAM hash; the setup command says done / fails clearly |
 | `test_activity_log.py` | 21 | uploaded → finished / failed; open / delete / delete-all recorded; the page may report only `exactLinkCopied` (no links, no other codes); someone else's email ID dropped; rows say which server; log lines are JSON with NO email content and no full visitor ID |
 | `test_content.py` · `test_headers.py` · `test_files.py` · `test_api.py` | 32 | the basics of each part and the API |
 
@@ -626,6 +633,14 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
 | Getting into a server | no SSH (port 22 closed) — Session Manager in the AWS website |
 | https | not yet — it needs our own domain + a certificate; the site is plain http for now |
 | Terraform state | the local `terraform.tfstate` (gitignored — holds secrets); no shared S3 state |
+| AWS database | RDS PostgreSQL 16, `db.t4g.micro`, 20 GB encrypted, private, SSL required, 7 days of backups |
+| Database zones | ONE (zone a) — two zones (Multi-AZ) isn't in the Free plan |
+| Servers | an Auto Scaling group: always 2 (one per zone); a dead one is replaced by AWS by itself; `t4g.micro` |
+| Updating the app | new code + `terraform apply` → a new box, and the servers are replaced ONE AT A TIME |
+| App logs → CloudWatch | in step 7 (until then `sudo docker logs mail-detector` through Session Manager) |
+| After each AWS test | `terraform destroy` right away (cheapest; the PDF says to terminate resources) |
+| Shipping the app | a **Docker box** on AWS's private shelf (ECR), not a zip or `git clone` (the repo must be private): the same tested box on every server, no package website needed when a server starts, ECR scans it for known security holes |
+| Database users | two ("least privilege"): the main user only sets up (tables + the app user); the app runs as `mail_detector_app` — only read / add / delete rows. Both passwords made by machines, kept in Secrets Manager, never in git or the state file |
 
 ---
 
@@ -652,6 +667,12 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
 - **History is per browser:** another browser, a private window or cleared cookies start a fresh History
   (the old one is still deleted after 60 days). A login would fix that — not needed for now.
 - **No rate limit** on scans or on the page's activity reports yet — on AWS a WAF rule / ALB can do that.
+- **AWS: the database is in ONE zone** (the Free plan has no Multi-AZ): if that zone fails, the History is
+  down until it's back (scans still work). The fix on a Paid plan: `multi_az = true` in `terraform/database.tf`.
+- **AWS: plain http, no https** — https needs our own domain name + a certificate.
+- **Who sees whose History is guarded by the app** (`WHERE visitor_id = …` everywhere, tested), not by the
+  database: the app user can read every row of the 2 tables. The database's row-level security could add a
+  second lock — not needed now.
 - **The visitor ID is stored as-is** in the database: whoever can read the database could act as that browser
   (the log only has a fingerprint). Storing a hash of it instead is a small later step.
 
@@ -669,9 +690,29 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
    (short-lived access — no keys on disk, no extra IAM user); the **Free plan only** — no card, no upgrade (the PDF's rule). The servers will use
    Amazon Linux 2023's own **Python 3.12**: all 668 tests pass on 3.12, and every package has a ready-made
    Linux build for both Intel (`t3`) and ARM (`t4g`) servers.
-   **Step 3 — the network (written 26 Nov, not built yet):** `terraform/setup.tf` (the AWS add-on 6.74 — it
+   **Step 3 — the network (26 Nov: built by Ron with `terraform apply`, checked in the website, then
+   `terraform destroy` + checked that nothing is left):** `terraform/setup.tf` (the AWS add-on 6.74 — it
    understands `aws login` —, Stockholm, the tag `Project = mail-detector` on everything), `network.tf` (VPC
    10.0.0.0/16, 2 zones, 2 public + 2 private subnets, internet gateway, one NAT, routes, the default guard
    emptied) and `security-groups.tf` (the 3 guards). `terraform validate` passes.
+   **Step 4 — the database (written 26 Nov, not built yet):** `terraform/database.tf` — RDS PostgreSQL 16 in
+   zone a (private, SSL required, 7 days of backups, nothing left behind by destroy), the main user's password
+   made and kept by AWS, and the app user's password made by Secrets Manager's password maker as an
+   "ephemeral" value written "write-only" — so it's never in `terraform.tfstate`. Creating the app user and
+   the tables happens in step 5 (the servers can reach the database; your Mac can't).
+   **Step 5, part A — the Docker box (26 Nov, done on the Mac):** `Dockerfile` (Python 3.12.16 slim, ARM, user
+   `mailapp` with no rights, AWS's database certificate inside, 2 copies of the app, a health check; NO secrets)
+   + `.dockerignore` (an allow-list: only `backend/` + `frontend/`). The setup moved out of the app into
+   `database/setup_database.py` (tables + the limited user), and the app connects only as `mail_detector_app` —
+   on the Mac too. Checked: the box scans offline and read-only, saves to the database as the limited user,
+   shows healthy, uses ~140 MB of memory (a t4g.micro has 1 GB). 685 tests pass.
+   **Step 5, part B — the servers (written 26 Nov, not built yet):** `container-registry.tf` (the ECR shelf: scan on
+   push, names never reused, last 5 kept; the box's name = a fingerprint of its files, so `terraform apply` builds +
+   uploads it with `push-image.sh` only when the code changed), `server-permissions.tf` (the badge: our box, our 2
+   secrets, Session Manager), `servers.tf` (launch template + an Auto Scaling group of 2, replaced one at a time on
+   new code), `server-startup.sh` (Docker → the box → the secrets → the setup as the main user → the app as the
+   limited user, read-only, no special powers, the badge out of its reach), a free S3 path in `network.tf`.
+   Checked: `terraform validate`; the checklist's steps 4–5 rehearsed on the Mac with the same docker commands.
+   The app's logs go to CloudWatch in step 7 (Ron's choice); until then: `docker logs` through Session Manager.
 2. **Bonus:** ElastiCache; a Gmail add-on.
 3. **Later:** QR codes in pictures; the remote service for "very high" (bad-link lists, domain age).

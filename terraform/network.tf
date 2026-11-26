@@ -10,7 +10,8 @@
 # Cost: everything here is free EXCEPT the NAT (about $1.20 a day while it exists).
 #       `terraform destroy` removes it.
 #
-# Used by:  security-groups.tf (the VPC); later database.tf, servers.tf, load-balancer.tf (the subnets)
+# Used by:  security-groups.tf (the VPC), database.tf + servers.tf (the private subnets, the zones),
+#           later load-balancer.tf (the public subnets)
 # Uses:     setup.tf (var.project)
 
 # The first 2 zones (separate data centers) of the region. The load balancer and the database
@@ -136,4 +137,16 @@ resource "aws_route_table_association" "private" {
 
   subnet_id      = aws_subnet.private[count.index].id
   route_table_id = aws_route_table.private.id
+}
+
+# A FREE private path from the private subnets to S3 (AWS's file storage). Our Docker box's pieces are
+# stored in S3 behind the ECR shelf, so the servers download them this way — not through the NAT
+# (faster, and no NAT fee per GB). Amazon Linux's own updates come from S3 this way too.
+resource "aws_vpc_endpoint" "s3" {
+  vpc_id            = aws_vpc.main.id
+  service_name      = "com.amazonaws.${var.region}.s3"
+  vpc_endpoint_type = "Gateway"
+  route_table_ids   = [aws_route_table.private.id]
+
+  tags = { Name = "${var.project}-s3-path" }
 }

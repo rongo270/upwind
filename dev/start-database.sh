@@ -4,8 +4,10 @@
 #   2. creates the two databases if they are missing:
 #        mail_detector       — the real History (saved emails + activity log)
 #        mail_detector_test  — only for the tests, so they never touch the real History
-# The tables themselves are made by the server when it starts (backend/database/tables.sql).
-# Called by: dev/open-app.sh, dev/run-tests.sh
+#   3. sets both up, like an AWS server does at start (backend/database/setup_database.py):
+#        the 2 tables + the app's LIMITED user mail_detector_app (only read / add / delete rows)
+#      The app then connects as mail_detector_app — the same as on AWS.
+# Called by: dev/open-app.sh, dev/run-tests.sh (both run dev/setup-backend.sh first — the setup needs backend/.venv)
 # Stop PostgreSQL:  brew services stop postgresql@16
 
 export PATH="/opt/homebrew/opt/postgresql@16/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
@@ -25,4 +27,9 @@ for name in mail_detector mail_detector_test; do
     echo "Creating the database $name …"
     createdb -h localhost "$name" || exit 1
   fi
+done
+
+cd "$(dirname "$0")/../backend" || exit 1
+for name in mail_detector mail_detector_test; do
+  SETUP_DATABASE_URL="postgresql://localhost:5432/$name" .venv/bin/python -m database.setup_database >/dev/null || exit 1
 done

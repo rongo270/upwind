@@ -10,7 +10,6 @@ import pytest
 from fastapi.testclient import TestClient
 
 from conftest import sample_bytes
-from database.connect import database_connection
 from database.delete_old_rows import delete_old_rows
 from database.safe_text import safe_json_value, safe_text
 from email_parsing import limits
@@ -171,16 +170,17 @@ def test_delete_all(browser):
     assert browser.get("/api/history").json() == {"emails": []}
 
 
-def test_emails_older_than_60_days_are_deleted(browser):
+def test_emails_older_than_60_days_are_deleted(browser, setup_connection):
     old = scan(browser)
     new = scan(browser)
-    with database_connection() as connection:
-        connection.execute(
-            "UPDATE saved_emails SET scanned_at = now() - make_interval(days => %s) WHERE id = %s",
-            (limits.KEEP_DAYS + 1, old["savedId"]),
-        )
-        connection.execute("UPDATE activity_log SET happened_at = now() - interval '61 days' WHERE email_id = %s",
-                           (old["savedId"],))
+    # Make one email "old" — as the MAIN user: the app's user may not change rows (no UPDATE right).
+    setup_connection.execute(
+        "UPDATE saved_emails SET scanned_at = now() - make_interval(days => %s) WHERE id = %s",
+        (limits.KEEP_DAYS + 1, old["savedId"]),
+    )
+    setup_connection.execute("UPDATE activity_log SET happened_at = now() - interval '61 days' WHERE email_id = %s",
+                             (old["savedId"],))
+    setup_connection.commit()
     deleted = delete_old_rows()
     assert deleted["emails"] == 1 and deleted["actions"] >= 1
     assert [e["id"] for e in browser.get("/api/history").json()["emails"]] == [new["savedId"]]
