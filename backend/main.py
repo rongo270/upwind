@@ -14,10 +14,12 @@ from fastapi.staticfiles import StaticFiles
 
 from activity_log.json_log_format import setup_json_logs
 from activity_log.record_action import log_server_event
+from activity_log.skip_health_check_lines import skip_health_check_lines
 from api.activity_route import router as activity_router
 from api.health_route import router as health_router
 from api.history_route import router as history_router
 from api.parse_route import router as parse_router
+from api.served_by_header import add_served_by_header
 from database.connect import close_database
 from database.delete_old_rows import start_daily_cleanup
 from visitor.visitor_cookie import give_every_browser_an_id
@@ -25,6 +27,7 @@ from visitor.visitor_cookie import give_every_browser_an_id
 FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
 
 setup_json_logs()  # every log line as JSON, for CloudWatch → activity_log/json_log_format.py
+skip_health_check_lines()  # the load balancer's "200 OK" health checks stay out of the log → activity_log/skip_health_check_lines.py
 
 
 @asynccontextmanager
@@ -48,6 +51,7 @@ app.include_router(history_router)   # saved emails  → api/history_route.py
 app.include_router(activity_router)  # activity log  → api/activity_route.py
 
 app.middleware("http")(give_every_browser_an_id)  # the visitor cookie → visitor/visitor_cookie.py
+app.middleware("http")(add_served_by_header)      # which server answered → api/served_by_header.py
 
 
 @app.middleware("http")

@@ -7,10 +7,13 @@
 #   If one dies, AWS makes a new one by itself. When the job description changes (new code = a new box,
 #   or a new Amazon Linux), `terraform apply` replaces the servers ONE AT A TIME — one keeps working.
 #
+#   The Auto Scaling group puts every server it makes on the load balancer's list (load-balancer.tf),
+#   and a server whose APP stops answering the load balancer is replaced too — not only a dead machine.
+#
 # Cost: about $0.45 a day for the 2 servers.
-# Used by:  later load-balancer.tf (the Auto Scaling group joins the load balancer), monitoring.tf
+# Used by:  monitoring-alarms.tf, monitoring-dashboard.tf
 # Uses:     server-startup.sh, server-permissions.tf, security-groups.tf, network.tf, database.tf,
-#           container-registry.tf, setup.tf
+#           container-registry.tf, load-balancer.tf (the list of servers), monitoring-logs.tf (the log books), setup.tf
 
 # The newest Amazon Linux 2023 for ARM servers — AWS keeps its ID in this public setting.
 data "aws_ssm_parameter" "amazon_linux" {
@@ -56,6 +59,10 @@ resource "aws_launch_template" "servers" {
     main_secret_arn = aws_db_instance.main.master_user_secret[0].secret_arn
     app_secret_arn  = aws_secretsmanager_secret.app_user.arn
     app_port        = local.app_port
+    # step 7: where the logs and numbers go (monitoring-logs.tf)
+    app_log_group     = aws_cloudwatch_log_group.app.name
+    startup_log_group = aws_cloudwatch_log_group.startup.name
+    metrics_namespace = local.metrics_namespace
   }))
 
   # Tags for the servers and their disks (the Auto Scaling group makes them, so they need their own).
@@ -83,11 +90,20 @@ resource "aws_autoscaling_group" "servers" {
     version = aws_launch_template.servers.latest_version
   }
 
-  # Is a server healthy? For now: is the machine running. Step 6: "does the app answer the load balancer".
-  health_check_type         = "EC2"
-  health_check_grace_period = 300 # seconds a new server gets to start before it's judged
+  # Every server joins the load balancer's list (load-balancer.tf) — also the new ones AWS makes later.
+  target_group_arns = [aws_lb_target_group.servers.arn]
+
+  # Is a server healthy? "Does the APP answer the load balancer's check" (/api/health) — not only "is the
+  # machine on". A server that keeps failing it is replaced by AWS by itself.
+  health_check_type         = "ELB"
+  health_check_grace_period = 300 # seconds a new server gets to start (Docker, the box, the setup) before it's judged
+
+  # The FIRST apply waits until both servers are healthy on the load balancer's list — so when it says
+  # "Apply complete", the website already works.
+  min_elb_capacity = 2
 
   # A new job description → replace the servers one at a time (at least half = 1 server always up).
+  # Each new server must pass the load balancer's check before the next old one goes → the site never stops.
   instance_refresh {
     strategy = "Rolling"
     preferences {
@@ -97,6 +113,13 @@ resource "aws_autoscaling_group" "servers" {
   }
 
   force_delete = true # destroy doesn't wait for the servers to stop politely
+
+  # The group's own numbers for the dashboard ("servers wanted / running / starting / stopping") — free.
+  enabled_metrics = [
+    "GroupDesiredCapacity", "GroupInServiceInstances", "GroupPendingInstances",
+    "GroupTerminatingInstances", "GroupTotalInstances",
+  ]
+  metrics_granularity = "1Minute"
 
   # If a launch fails for a moment, AWS tries again by itself — so Terraform keeps waiting (up to 10 minutes)
   # instead of giving up at the first failure. (It happened once: AWS's own Auto Scaling helper role was made
@@ -115,6 +138,10 @@ resource "aws_autoscaling_group" "servers" {
     propagate_at_launch = false
   }
 
-  # The box must be on the shelf, and the badge's list ready, before the first server starts.
-  depends_on = [terraform_data.app_image, aws_iam_role_policy.servers, aws_iam_role_policy_attachment.session_manager]
+  # The box must be on the shelf, the badge's list ready, and the door's rule in place (so the health
+  # checks really run) before the first server starts.
+  depends_on = [
+    terraform_data.app_image, aws_iam_role_policy.servers, aws_iam_role_policy_attachment.session_manager,
+    aws_lb_listener.http,
+  ]
 }

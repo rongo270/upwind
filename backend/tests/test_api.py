@@ -1,7 +1,9 @@
-"""Tests for the server itself: POST /api/parse, size limit, errors, health check, the page."""
+"""Tests for the server itself: POST /api/parse, size limit, errors, health check, the page, X-Served-By."""
 
 import random
 
+from activity_log.server_name import SERVER_NAME
+from api.served_by_header import header_safe_name
 from conftest import sample_bytes
 from email_parsing.limits import MAX_EMAIL_BYTES
 
@@ -50,3 +52,17 @@ def test_page_is_served(client):
     reply = client.get("/")
     assert reply.status_code == 200
     assert "<title>Mail Detector</title>" in reply.text
+
+
+def test_every_answer_says_which_server_answered(client):
+    # The API, the page, and even an error — the load balancer's visitors can always see who answered.
+    for reply in (client.get("/api/health"), client.get("/"), client.post("/api/parse", content=b"")):
+        assert reply.headers["X-Served-By"] == header_safe_name(SERVER_NAME)
+
+
+def test_served_by_name_can_never_break_a_header():
+    assert header_safe_name("i-0d13f2a9b8c7e6d54") == "i-0d13f2a9b8c7e6d54"
+    assert header_safe_name("ip-10-0-11-23.eu-north-1.compute.internal") == "ip-10-0-11-23.eu-north-1.compute.internal"
+    assert header_safe_name("evil\r\nSet-Cookie: visitor=x") == "evilSet-Cookievisitorx"
+    assert header_safe_name("שרת") == "unknown"
+    assert len(header_safe_name("a" * 500)) == 64

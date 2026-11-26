@@ -16,6 +16,7 @@ from activity_log.action_codes import PAGE_ACTIONS, SERVER_EVENTS, VISITOR_ACTIO
 from activity_log.json_log_format import JsonLogFormatter
 from activity_log.record_action import log_server_event, record_action, visitor_fingerprint
 from activity_log.server_name import SERVER_NAME
+from activity_log.skip_health_check_lines import SkipSuccessfulHealthChecks
 from api.activity_route import PageAction
 from conftest import sample_bytes
 from database.connect import database_connection
@@ -185,3 +186,24 @@ def test_recording_never_fails_when_the_database_is_down(database_down, caplog):
     record_action(str(uuid.uuid4()), "emailUploaded", size=1, source="file")
     messages = [record.getMessage() for record in caplog.records]
     assert "emailUploaded" in messages and "databaseUnavailable" in messages
+
+
+def uvicorn_visit_line(path: str, status: int) -> logging.LogRecord:
+    """A log record exactly like uvicorn's own visit line (uvicorn/protocols/http/*_impl.py)."""
+    return logging.LogRecord("uvicorn.access", logging.INFO, __file__, 1, '%s - "%s %s HTTP/%s" %d',
+                             ("10.0.1.5:40000", "GET", path, "1.1", status), None)
+
+
+def test_successful_health_checks_stay_out_of_the_log():
+    keep = SkipSuccessfulHealthChecks().filter
+    assert not keep(uvicorn_visit_line("/api/health", 200))
+    assert not keep(uvicorn_visit_line("/api/health?from=lb", 200))
+    assert keep(uvicorn_visit_line("/api/health", 503))     # a FAILING health check is still written
+    assert keep(uvicorn_visit_line("/api/history", 200))    # real visits are always written
+    assert keep(uvicorn_visit_line("/", 200))
+    assert keep(uvicorn_visit_line("/api/healthy", 200))    # only exactly /api/health
+    assert keep(logging.LogRecord("mail_detector.activity", logging.INFO, __file__, 1, "serverStarted", None, None))
+
+
+def test_the_health_check_filter_is_switched_on():
+    assert any(isinstance(f, SkipSuccessfulHealthChecks) for f in logging.getLogger("uvicorn.access").filters)

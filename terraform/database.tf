@@ -14,16 +14,21 @@
 #                                   2 tables, nothing else. Its password is made below, kept in Secrets Manager.
 #   Nobody ever sees or types either password, and neither is saved in terraform.tfstate.
 #
+# Its own log (failed logins, SSL problems, errors, and queries slower than 1 second) goes to CloudWatch:
+# /aws/rds/instance/mail-detector-database/postgresql (monitoring-logs.tf), kept 7 days. Never any values
+# from the queries — so never any email content.
+#
 # Cost: about $0.50 a day for the database + a few cents for the 2 passwords (Secrets Manager).
 # `terraform apply` takes about 5–10 minutes for the database; `terraform destroy` about the same.
 #
-# Used by:  later servers.tf (the address, the 2 secrets), monitoring.tf (the database's alarms)
+# Used by:  servers.tf (the address, the 2 secrets), monitoring-alarms.tf + monitoring-dashboard.tf
 # Uses:     network.tf (the private subnets, the zones), security-groups.tf (the database's guard),
-#           setup.tf (var.project, local.database_port)
+#           monitoring-logs.tf (its log book), setup.tf (var.project, local.database_port)
 
 locals {
-  database_name     = "mail_detector"     # the same name as on your Mac
-  database_app_user = "mail_detector_app" # the limited user the app runs with (created in step 5)
+  database_identifier = "${var.project}-database" # its name in AWS (its log book's name is built from it)
+  database_name       = "mail_detector"           # the same name as on your Mac
+  database_app_user   = "mail_detector_app"       # the limited user the app runs with (created in step 5)
 }
 
 # Which subnets the database may live in: the 2 private ones. AWS asks for 2 zones here
@@ -37,7 +42,7 @@ resource "aws_db_subnet_group" "main" {
 
 # The database's settings. SSL REQUIRED: a connection without encryption is refused.
 # (AWS already does this by default for PostgreSQL 15 and newer — written here so it's visible
-# and can't change by accident. Later the log settings for CloudWatch come here too.)
+# and can't change by accident.) + what its log writes (it goes to CloudWatch).
 resource "aws_db_parameter_group" "main" {
   name   = "${var.project}-postgres16"
   family = "postgres16"
@@ -48,11 +53,31 @@ resource "aws_db_parameter_group" "main" {
     apply_method = "pending-reboot" # set when the database starts — it's new, so from its very first start
   }
 
+  # A query that takes over 1 second is written to the log — the first place to look when the site is slow.
+  parameter {
+    name         = "log_min_duration_statement"
+    value        = "1000" # milliseconds
+    apply_method = "immediate"
+  }
+
+  # …but only the query's TEXT ("INSERT … VALUES ($1, $2 …)"), never the values filled in — those would be
+  # email content. 0 = no values, for slow queries AND for queries that fail.
+  parameter {
+    name         = "log_parameter_max_length"
+    value        = "0"
+    apply_method = "immediate"
+  }
+  parameter {
+    name         = "log_parameter_max_length_on_error"
+    value        = "0"
+    apply_method = "immediate"
+  }
+
   tags = { Name = "${var.project}-postgres16" }
 }
 
 resource "aws_db_instance" "main" {
-  identifier     = "${var.project}-database"
+  identifier     = local.database_identifier
   engine         = "postgres"
   engine_version = "16"           # the same main version as on your Mac; AWS picks the newest 16.x
   instance_class = "db.t4g.micro" # the smallest (2 CPUs, 1 GB memory) — in the Free plan
@@ -79,12 +104,18 @@ resource "aws_db_instance" "main" {
   auto_minor_version_upgrade = true # small 16.x security updates, done by AWS in its maintenance time
   apply_immediately          = true # OUR changes happen now, not in the next maintenance time
 
+  # Its log → CloudWatch, into the log book made first in monitoring-logs.tf (kept 7 days, deleted by destroy).
+  enabled_cloudwatch_logs_exports = ["postgresql"]
+
   # So `terraform destroy` really deletes everything — no paid leftovers:
   skip_final_snapshot      = true  # no last copy kept after the delete
   delete_automated_backups = true  # the backups go too
   deletion_protection      = false # Terraform is allowed to delete it
 
   tags = { Name = "${var.project}-database" }
+
+  # Our log book must exist first — otherwise AWS makes its own one, kept forever and left behind by destroy.
+  depends_on = [aws_cloudwatch_log_group.database]
 }
 
 # ── The app user's password ────────────────────────────────────────────────────────────

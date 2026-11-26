@@ -11,7 +11,7 @@ a score 0–100 and **Low / Medium / High / Very High** — which a command-line
 Every scan is **saved to a History** (a PostgreSQL database — AWS RDS later), and every action goes into an
 **activity log** (JSON log lines for CloudWatch + a table the page shows).
 The checks run locally: no link is ever opened and nothing is sent to the internet.
-685 backend tests and 230 browser checks pass.
+689 backend tests and 230 browser checks pass.
 
 ---
 
@@ -51,7 +51,7 @@ The Upwind "Cloud Monitoring Engineer" home assignment (the PDF in this folder) 
 | Risk scoring | ✅ per link, sender, wording and file + ✅ one grade for the whole email, on the page and in the script (5.9) |
 | A script that reads a file and prints a summary | ✅ done (5.10) |
 | History of actions | ✅ saved emails + an activity log, in PostgreSQL (→ RDS on AWS) (5.11) |
-| AWS: Terraform, 2 EC2, ALB, RDS, CloudWatch | ⏳ step 3 of 8 done (the network + the guards); step 4 (the database) written |
+| AWS: Terraform, 2 EC2, ALB, RDS, CloudWatch | ⏳ steps 3–5 done and tested on AWS (network, guards, database, 2 servers in Docker); steps 6 (the load balancer) + 7 (CloudWatch monitoring) written, to be tested together; next: the README + the demo plan |
 | Bonus: ElastiCache, Gmail add-on | ⏳ |
 
 ---
@@ -81,7 +81,8 @@ The Upwind "Cloud Monitoring Engineer" home assignment (the PDF in this folder) 
   this browser's saved emails (5.11). Database down → 503 `historyUnavailable`.
 - `GET /api/activity` · `POST /api/activity` — this browser's activity log; the page may report only
   `exactLinkCopied` (5.11).
-- `GET /api/health` — "ok" (for the launcher, and later for the AWS load balancer). It never touches the database.
+- `GET /api/health` — "ok" (for the launcher, and the AWS load balancer's health check). It never touches the database.
+- Every answer carries `X-Served-By: <server name>` — on AWS, which of the 2 servers answered (`api/served_by_header.py`).
 
 ---
 
@@ -117,9 +118,9 @@ The Upwind "Cloud Monitoring Engineer" home assignment (the PDF in this folder) 
 | `backend/visitor/` | the browser's random ID cookie — whose History is whose |
 | `backend/email_history/` | save / list / open / delete saved emails |
 | `backend/activity_log/` | record every action: a JSON log line + a table row |
-| `backend/tests/` | 685 tests + 22 sample emails |
+| `backend/tests/` | 689 tests + 22 sample emails |
 | `dev/` | the launcher, the database starter, the test script and `check-email.sh` for Ron's Mac |
-| `terraform/` | the AWS setup as code: network, guards (and later the database, servers, load balancer, monitoring) |
+| `terraform/` | the AWS setup as code: network, guards, the database, the Docker shelf, the servers, the load balancer, monitoring (logs, alarms, a dashboard) |
 
 ---
 
@@ -563,7 +564,7 @@ build or explain), any AI service (it would mean sending the user's email out).
 
 ## 9. Tests
 
-**Backend — 685 tests, all passing** (`./dev/run-tests.sh`, about 12 seconds; it starts PostgreSQL first —
+**Backend — 689 tests, all passing** (`./dev/run-tests.sh`, about 12 seconds; it starts PostgreSQL first —
 the tests use their own `mail_detector_test` database, set up first, and then run as the LIMITED app user — so
 every History test also proves its 3 rights are enough):
 
@@ -580,8 +581,8 @@ every History test also proves its 3 rights are enough):
 | `test_hard_cases.py` | 32 | worst-case emails: nesting, thousands of parts, garbage, damaged copies of every sample |
 | `test_history.py` | 23 | the cookie (random, HttpOnly, a made-up one replaced); every scan saved, newest first, opens exactly as it was; another browser sees / opens / deletes NOTHING (404 like a missing ID); delete one / all; the 60-day cleanup; NUL characters saved safely; the database down → the scan still works, History says "unavailable", health stays ok |
 | `test_database_setup.py` | 17 | the setup runs again safely and keeps the rows; the app user has EXACTLY read / add / delete on the 2 tables (extra rights given by hand are taken away); it can't create / drop / empty / change tables, add an index, make users or databases, or read the password table; a password is stored only as a SCRAM hash; the setup command says done / fails clearly |
-| `test_activity_log.py` | 21 | uploaded → finished / failed; open / delete / delete-all recorded; the page may report only `exactLinkCopied` (no links, no other codes); someone else's email ID dropped; rows say which server; log lines are JSON with NO email content and no full visitor ID |
-| `test_content.py` · `test_headers.py` · `test_files.py` · `test_api.py` | 32 | the basics of each part and the API |
+| `test_activity_log.py` | 23 | uploaded → finished / failed; open / delete / delete-all recorded; the page may report only `exactLinkCopied` (no links, no other codes); someone else's email ID dropped; rows say which server; log lines are JSON with NO email content and no full visitor ID; the load balancer's successful health checks stay out of the log (a failing one stays in) |
+| `test_content.py` · `test_headers.py` · `test_files.py` · `test_api.py` | 34 | the basics of each part and the API; every answer says which server answered (`X-Served-By`), and a strange server name can never break that header line |
 
 **Browser tests — 230 checks, all passing** (208 in tests 4–14 + 22 for the grade card in test 15). Headless Chrome drives the real page: upload and
 paste, English / Hebrew, every tab, Copy / Download, the reader view (no network request leaves),
@@ -631,15 +632,22 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
 | AWS network | option B: the servers in PRIVATE subnets (no public address), one NAT for their trips out (~$1.20/day) |
 | AWS guards | all in one file (`security-groups.tf`): anyone → 80 → load balancer → 8000 → servers → 5432 → database |
 | Getting into a server | no SSH (port 22 closed) — Session Manager in the AWS website |
-| https | not yet — it needs our own domain + a certificate; the site is plain http for now |
+| https | not yet — it needs our own domain + a certificate; the site is plain http for now. Maybe after monitoring: CloudFront in front (its own `https://…cloudfront.net` address, no domain needed) |
 | Terraform state | the local `terraform.tfstate` (gitignored — holds secrets); no shared S3 state |
 | AWS database | RDS PostgreSQL 16, `db.t4g.micro`, 20 GB encrypted, private, SSL required, 1 day of backups (the Free plan refused 7) |
 | Database zones | ONE (zone a) — two zones (Multi-AZ) isn't in the Free plan |
 | Servers | an Auto Scaling group: always 2 (one per zone); a dead one is replaced by AWS by itself; `t4g.micro` |
 | Updating the app | new code + `terraform apply` → a new box, and the servers are replaced ONE AT A TIME |
-| App logs → CloudWatch | in step 7 (until then `sudo docker logs mail-detector` through Session Manager) |
 | After each AWS test | `terraform destroy` right away (cheapest; the PDF says to terminate resources) |
 | Shipping the app | a **Docker box** on AWS's private shelf (ECR), not a zip or `git clone` (the repo must be private): the same tested box on every server, no package website needed when a server starts, ECR scans it for known security holes |
+| The load balancer | an ALB in both public subnets, port 80 → the 2 servers on 8000; health check `/api/health` every 15 s (2 fails → off the list, 2 OKs → back); not sticky (the History is in the shared database); 30 s goodbye time; broken headers dropped; the Auto Scaling group uses ITS check, so a server whose app stops answering is replaced |
+| Which server answered | `X-Served-By: <the EC2's ID>` on every answer — to watch the 2 servers take turns (not a secret, opens nothing) |
+| Monitoring | CloudWatch only (AWS's free tools, as the PDF asks): ONE dashboard with a row per PDF question, 10 alarms (the free amount), logs kept 7 days, 5 saved searches |
+| Alerts | NO email (Ron's choice): the alarms show red / green on the dashboard and in CloudWatch → Alarms |
+| Memory + disk | the CloudWatch agent on each server (AWS can't see memory or disk without it), every minute, with CPU |
+| App logs → CloudWatch | Docker's own `awslogs` setting on the server (the box still can't use the badge), one stream per server named by its ID; non-blocking, so the app never waits for CloudWatch |
+| The database's log | to CloudWatch too: failed logins, errors, queries slower than 1 second — never the values in a query |
+| Health checks in the log | the successful ones are left out (8 a minute per server would drown the real visits); failing ones stay |
 | Database users | two ("least privilege"): the main user only sets up (tables + the app user); the app runs as `mail_detector_app` — only read / add / delete rows. Both passwords made by machines, kept in Secrets Manager, never in git or the state file |
 
 ---
@@ -671,7 +679,14 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
   down until it's back (scans still work). The fix on a Paid plan: `multi_az = true` in `terraform/database.tf`.
 - **AWS: backups only 1 day back** — the Free plan refuses more (`FreeTierRestrictionError`); a Paid plan allows
   up to 35 days (`backup_retention_period` in `terraform/database.tf`).
-- **AWS: plain http, no https** — https needs our own domain name + a certificate.
+- **AWS: plain http, no https** — https needs our own domain name + a certificate (or CloudFront in front, which
+  has its own https address — a possible later step). So the visitor cookie isn't marked `Secure` on AWS yet.
+- **AWS: no alert emails** — an alarm only turns red on the dashboard; someone has to look. Adding email is one
+  SNS topic + a subscription (the address in the gitignored `terraform.tfvars`).
+- **AWS: app log lines can be lost** if CloudWatch can't take them for a while (non-blocking on purpose: the app
+  never waits for its log). `sudo docker logs mail-detector` on the server still has them.
+- **AWS: the agent's numbers start ~1–2 minutes after a server starts**, so a brand-new server's first minutes
+  are missing from the memory / disk graphs.
 - **Who sees whose History is guarded by the app** (`WHERE visitor_id = …` everywhere, tested), not by the
   database: the app user can read every row of the 2 tables. The database's row-level security could add a
   second lock — not needed now.
@@ -708,7 +723,7 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
    `database/setup_database.py` (tables + the limited user), and the app connects only as `mail_detector_app` —
    on the Mac too. Checked: the box scans offline and read-only, saves to the database as the limited user,
    shows healthy, uses ~140 MB of memory (a t4g.micro has 1 GB). 685 tests pass.
-   **Step 5, part B — the servers (written 26 Nov, not built yet):** `container-registry.tf` (the ECR shelf: scan on
+   **Step 5, part B — the servers (26 Nov: built by Ron — 39 resources — tested, destroyed):** `container-registry.tf` (the ECR shelf: scan on
    push, names never reused, last 5 kept; the box's name = a fingerprint of its files, so `terraform apply` builds +
    uploads it with `push-image.sh` only when the code changed), `server-permissions.tf` (the badge: our box, our 2
    secrets, Session Manager), `servers.tf` (launch template + an Auto Scaling group of 2, replaced one at a time on
@@ -716,5 +731,40 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
    limited user, read-only, no special powers, the badge out of its reach), a free S3 path in `network.tf`.
    Checked: `terraform validate`; the checklist's steps 4–5 rehearsed on the Mac with the same docker commands.
    The app's logs go to CloudWatch in step 7 (Ron's choice); until then: `docker logs` through Session Manager.
+   Tested on AWS by Ron through Session Manager: the box healthy, `/api/health` ok, a scan saved (the database,
+   the setup and the limited user work on RDS over verify-full SSL), the box can NOT reach the badge (timed out).
+   Two Free-plan / first-time lessons: RDS refused 7 days of backups (now 1); the very first Auto Scaling launch
+   failed because AWS's own Auto Scaling helper role was 5 seconds old — Terraform now waits through such a
+   hiccup (`ignore_failed_scaling_activities`).
+   **Step 6 — the load balancer (written 26 Nov, to be tested by Ron):** `load-balancer.tf` — the ALB in both
+   public subnets (its guard: 80 in, only 8000 out to the servers), the target group (port 8000, health check
+   `/api/health` every 15 s, 2 fails → off, 2 OKs → back, 30 s goodbye time) and the listener (80 → the target
+   group); `outputs.tf` prints the website address. `servers.tf`: the Auto Scaling group puts its servers on the
+   list, uses the load balancer's health check (a server whose APP stops answering is replaced), and the first
+   apply waits until both are healthy (`min_elb_capacity = 2`), so "Apply complete" = the site works; a code
+   update replaces a server only after the new one passes the check. The backend adds `X-Served-By` (which
+   server answered). Checked: `terraform validate`, 687 tests. Expected `Plan: 42 to add`. About $0.85 a day more.
+   **Step 7 — monitoring (written 26 Nov, to be tested by Ron together with step 6):** three files —
+   `monitoring-logs.tf` (3 log books kept 7 days: `/mail-detector/app` with one stream per server, `/mail-detector/startup`
+   with each server's first-day checklist, the database's log; 4 counters from the app's JSON lines — scans finished /
+   failed, app errors, database unreachable; 5 saved Logs Insights searches), `monitoring-alarms.tf` (10 alarms, each
+   saying where to look first) and `monitoring-dashboard.tf` (dashboard `mail-detector`). The servers run the
+   CloudWatch agent (CPU / memory / disk every minute + the checklist's log) and send the app's lines with Docker's
+   `awslogs`; the badge may only WRITE into our 2 log books and send numbers named `MailDetector`. `outputs.tf`
+   prints links to the dashboard, the logs and the alarms. `dev/send-traffic.sh` makes traffic for the graphs.
+   Checked: 689 tests; `terraform validate`; the checklist rendered with fake values passes bash's check and the
+   agent's settings are valid JSON; a fake `apply` with a mock AWS (nothing sent to AWS) builds everything — the
+   dashboard has its 23 boxes, all 10 alarms, the per-server graphs. Expected `Plan: 65 to add` (42 + 23).
+   Costs a few cents a day more (the agent's numbers above CloudWatch's free 10).
+
+   **The PDF's 5 monitoring questions — where the answer is:**
+
+   | Question | Answer |
+   |---|---|
+   | Are the EC2 instances healthy? | dashboard row 1: the load balancer's list (healthy / unhealthy), servers running vs wanted, EC2's machine check; alarms `server-unhealthy`, `site-down`; EC2 → Target Groups → Targets |
+   | How much CPU / system resources? | row 2: CPU, memory, disk per server (the agent), CPU credits, the database's CPU / connections / memory / storage; 4 alarms |
+   | How many requests reach the load balancer? | row 3: requests per minute + the total for the time range |
+   | Are requests succeeding or failing? | row 4: 2xx / 4xx / 5xx (ours and the load balancer's), answer time p50 / p95 / p99, scans finished / failed; alarms `app-5xx`, `load-balancer-5xx`, `slow-answers`, `app-errors` |
+   | Where can the app's logs be viewed? | row 5 + CloudWatch → Log groups → `/mail-detector/app` (a stream per server = its `X-Served-By` ID), Logs Insights saved searches, Live Tail; still `docker logs` on the server |
 2. **Bonus:** ElastiCache; a Gmail add-on.
 3. **Later:** QR codes in pictures; the remote service for "very high" (bad-link lists, domain age).

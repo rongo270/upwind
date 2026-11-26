@@ -10,7 +10,7 @@
 # gets back by itself (guards remember connections), so no extra rules for replies.
 # (The guards are free.)
 #
-# Used by:  later load-balancer.tf, servers.tf, database.tf (each puts its guard on)
+# Used by:  load-balancer.tf, servers.tf, database.tf (each puts its guard on)
 # Uses:     network.tf (the VPC), setup.tf (var.project, local.app_port, local.database_port)
 
 # ── The load balancer's guard ──────────────────────────────────────────────────────────

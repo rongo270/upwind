@@ -11,7 +11,7 @@
 #       `terraform destroy` removes it.
 #
 # Used by:  security-groups.tf (the VPC), database.tf + servers.tf (the private subnets, the zones),
-#           later load-balancer.tf (the public subnets)
+#           load-balancer.tf (the public subnets)
 # Uses:     setup.tf (var.project)
 
 # The first 2 zones (separate data centers) of the region. The load balancer and the database

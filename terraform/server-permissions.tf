@@ -3,14 +3,16 @@
 #   ✓ take OUR box from OUR shelf (ECR)
 #   ✓ open OUR 2 password boxes (Secrets Manager): the main user's (for the setup) + the app user's
 #   ✓ let you in through Session Manager (no SSH, no open port)
-#   ✗ everything else — no other secrets, no creating or deleting anything
-#   (Step 7 adds: send logs and numbers to CloudWatch.)
+#   ✓ write lines into OUR 2 log books (the app's + the first-day checklist's) — CloudWatch Logs
+#   ✓ send numbers (memory, disk, CPU) — only under OUR name, MailDetector — CloudWatch
+#   ✗ everything else — no other secrets, no reading logs, no creating or deleting anything
 #
 # The badge's keys are temporary and change by themselves — nothing is saved on the server's disk.
 # Only the server itself can use the badge, never the app's box (servers.tf: hop limit 1).
 #
 # Used by:  servers.tf (the launch template puts the badge on every server)
-# Uses:     database.tf (the 2 secrets), container-registry.tf (the shelf), setup.tf (var.project)
+# Uses:     database.tf (the 2 secrets), container-registry.tf (the shelf), monitoring-logs.tf (the log books,
+#           the namespace), setup.tf (var.project)
 
 # Who may wear this badge: EC2 servers only.
 data "aws_iam_policy_document" "servers_trust" {
@@ -25,7 +27,7 @@ data "aws_iam_policy_document" "servers_trust" {
 
 resource "aws_iam_role" "servers" {
   name               = "${var.project}-servers"
-  description        = "The Mail Detector servers' badge: our box, our 2 secrets, Session Manager"
+  description        = "The Mail Detector servers' badge: our box, our 2 secrets, Session Manager, our logs and numbers"
   assume_role_policy = data.aws_iam_policy_document.servers_trust.json
 
   tags = { Name = "${var.project}-servers" }
@@ -66,6 +68,29 @@ data "aws_iam_policy_document" "servers" {
     sid       = "TakeOurBoxFromTheShelf"
     actions   = ["ecr:BatchGetImage", "ecr:GetDownloadUrlForLayer"] # download only — never upload or delete
     resources = [aws_ecr_repository.app.arn]
+  }
+
+  # Docker (the app's lines) and the CloudWatch agent (the checklist's lines) write — into our 2 books only.
+  statement {
+    sid     = "WriteIntoOurTwoLogBooks"
+    actions = ["logs:CreateLogStream", "logs:PutLogEvents", "logs:DescribeLogStreams"] # write — never read or delete
+    resources = [
+      "${aws_cloudwatch_log_group.app.arn}:*",
+      "${aws_cloudwatch_log_group.startup.arn}:*",
+    ]
+  }
+
+  # The CloudWatch agent sends memory / disk / CPU. AWS allows only "*" here, so the condition does the
+  # limiting: only numbers filed under OUR name.
+  statement {
+    sid       = "SendOurNumbers"
+    actions   = ["cloudwatch:PutMetricData"]
+    resources = ["*"]
+    condition {
+      test     = "StringEquals"
+      variable = "cloudwatch:namespace"
+      values   = [local.metrics_namespace]
+    }
   }
 }
 

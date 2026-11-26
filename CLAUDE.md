@@ -58,22 +58,37 @@ job/
 │   │                               →5432→ database; servers →443 out. No SSH
 │   ├── database.tf                 RDS PostgreSQL 16 (one zone, 1 day of backups, SSL required) + TWO users:
 │   │                               the main one (password kept by AWS) only sets up; the app runs as
-│   │                               mail_detector_app (only read / add / delete rows) — its password in Secrets Manager
+│   │                               mail_detector_app (only read / add / delete rows) — its password in Secrets Manager;
+│   │                               its log → CloudWatch (slow queries > 1 s, never the values in them)
 │   ├── container-registry.tf       THE SHELF (ECR) for the Docker box: scanned, names never reused, last 5 kept;
 │   │                               the box's name = a fingerprint of its files → built + uploaded during apply
 │   ├── push-image.sh               builds the box on the Mac and uploads it (run BY Terraform, only on new code)
-│   ├── server-permissions.tf       THE SERVERS' BADGE (IAM role): our box, our 2 secrets, Session Manager — nothing else
+│   ├── server-permissions.tf       THE SERVERS' BADGE (IAM role): our box, our 2 secrets, Session Manager, WRITE into
+│   │                               our 2 log books, send numbers only as MailDetector — nothing else
 │   ├── servers.tf                  the launch template (Amazon Linux ARM, t4g.micro, the badge, hop limit 1, encrypted
-│   │                               disk) + the Auto Scaling group: ALWAYS 2 (zone a + b), replaced one at a time on new code
-│   └── server-startup.sh           each server's FIRST-DAY CHECKLIST: Docker → the box → the 2 secrets → the setup
-│                                   (main user, once) → the app as the limited user (read-only, restarts by itself)
+│   │                               disk) + the Auto Scaling group: ALWAYS 2 (zone a + b), on the load balancer's list,
+│   │                               judged by its health check, replaced one at a time on new code; its free counters on
+│   ├── server-startup.sh           each server's FIRST-DAY CHECKLIST: Docker + the CloudWatch agent (CPU / memory / disk,
+│   │                               this checklist's log) → the box → the 2 secrets → the setup (main user, once) → the
+│   │                               app as the limited user (read-only, restarts by itself; its lines → CloudWatch)
+│   ├── load-balancer.tf            THE FRONT DOOR (ALB): port 80 in both public subnets → the list of servers (target
+│   │                               group, port 8000), checked every 15 s on /api/health (2 fails → off the list)
+│   ├── monitoring-logs.tf          THE DIARY (CloudWatch Logs, 7 days): /mail-detector/app (a stream per server),
+│   │                               /mail-detector/startup, the database's log; 4 counters from the app's JSON lines;
+│   │                               5 saved searches (Logs Insights → Saved queries → mail-detector)
+│   ├── monitoring-alarms.tf        THE ALARM BELLS: 10 alarms (the free amount), no email — each says where to look first
+│   ├── monitoring-dashboard.tf     THE SCREEN: dashboard "mail-detector" — the alarms + one row per question of the PDF
+│   │                               (healthy? / CPU, memory, disk / requests / success or failure / where the logs are)
+│   └── outputs.tf                  what apply prints at the end: the website + links to the dashboard, logs, alarms
 ├── dev/                            tools for running the project on Ron's Mac
 │   ├── open-app.sh                 installs if needed, starts the database, (re)starts the backend, opens http://localhost:8000
 │   ├── setup-backend.sh            creates backend/.venv and installs packages (only when needed)
 │   ├── start-database.sh           starts PostgreSQL 16 (Homebrew) + creates mail_detector / mail_detector_test
 │   │                               + sets both up (database/setup_database.py) — like an AWS server at start
 │   ├── run-tests.sh                runs all backend tests
-│   └── check-email.sh              grades ONE email in the terminal → backend/check_email.py
+│   ├── check-email.sh              grades ONE email in the terminal → backend/check_email.py
+│   └── send-traffic.sh             sends real visits to OUR site on AWS (the 22 samples + 2 bad requests) so the
+│                                   dashboard moves; prints each answer code and which server gave it
 ├── backend/                        Python server (FastAPI) — serves the page AND the API
 │   ├── main.py                     table of contents: creates the app, adds routes, serves frontend/
 │   ├── check_email.py              THE COMMAND-LINE SCRIPT: an email file → the grade printed (--language he, --json);
@@ -89,7 +104,8 @@ job/
 │   │   ├── read_upload.py          reads the uploaded email, stops at 25 MB; its file name (X-File-Name header)
 │   │   ├── history_route.py        GET/DELETE /api/history[/{id}] — this browser's saved emails (503 when no database)
 │   │   ├── activity_route.py       GET /api/activity — this browser's activity; POST — the page reports exactLinkCopied
-│   │   └── health_route.py         GET /api/health — "ok" (for the launcher and the AWS load balancer; no database)
+│   │   ├── health_route.py         GET /api/health — "ok" (for the launcher and the AWS load balancer; no database)
+│   │   └── served_by_header.py     X-Served-By on every answer: which server answered (on AWS: the EC2's ID)
 │   ├── email_parsing/              splitting an email into parts (uses Python's built-in "email" library)
 │   │   ├── split_email.py          THE ENTRY: split_email(bytes) → headers, sender, content, wording, files, links,
 │   │   │                           readerView, warnings
@@ -224,6 +240,7 @@ job/
 │   │   │                           no email content; the visitor as an 8-letter fingerprint in the log
 │   │   ├── list_actions.py         one visitor's activity, newest first (+ the email's name if still saved)
 │   │   ├── json_log_format.py      every log line of ours as JSON (time, level, server, message + fields)
+│   │   ├── skip_health_check_lines.py  the load balancer's "200 OK" health checks stay OUT of the log (failing ones stay in)
 │   │   └── server_name.py          which server (SERVER_NAME or the machine's name — which EC2 on AWS)
 │   └── tests/
 │       ├── sample_emails/          22 fake test emails, one per hard case (drag them into the page!)
@@ -250,8 +267,8 @@ job/
 │       ├── test_database_setup.py  the setup runs again safely; the app user has EXACTLY read / add / delete —
 │       │                           can't create / drop / empty / change tables, make users, read password hashes
 │       ├── test_activity_log.py    every step recorded; the page may report only exactLinkCopied; JSON log lines
-│       │                           with no email content
-│       └── test_api.py             the server: parse, too big, empty, garbage, health, page
+│       │                           with no email content; successful health checks left out of the log
+│       └── test_api.py             the server: parse, too big, empty, garbage, health, page, X-Served-By
 └── frontend/                       the web page (plain HTML/CSS/JS, no framework)
     ├── index.html                  page layout only
     ├── main.js                     table of contents: turns on each part of the page
@@ -336,8 +353,8 @@ Planned, not built yet:
   typosquatting against the top 1M domains; cached in ElastiCache. Never sends users' links out.
 - Wording: text inside pictures (OCR, with QR codes later); languages other than English and Hebrew.
 - Sender checks that need the internet (remote service): really proving DKIM signatures (DNS), domain age.
-- `terraform/` (AWS) — next files: load-balancer.tf, monitoring.tf (CloudWatch:
-  the JSON logs, alarms), outputs.tf.
+- `terraform/` (AWS) — all parts written (steps 3–7). Next: the README with screenshots + the demo plan.
+  Maybe later: https through CloudFront (its own https address, no domain needed); email alerts (SNS).
 
 ## Reminders for Ron (say them at the right time)
 
@@ -350,7 +367,9 @@ Planned, not built yet:
 - **API test page:** http://localhost:8000/docs
 - **Run the tests:** `./dev/run-tests.sh` (add `-v` to see every test's name).
 - **Grade one email in the terminal:** `./dev/check-email.sh path/to/email.eml` (`--language he`, `--json`).
-- **Server errors:** `backend/server.log` (our lines are JSON — one per action).
+- **Server errors:** `backend/server.log` (our lines are JSON — one per action). On AWS: CloudWatch →
+  Log groups → `/mail-detector/app` (or `cd terraform && terraform output dashboard`).
+- **Traffic for the AWS dashboard:** `./dev/send-traffic.sh "$(cd terraform && terraform output -raw website)"`.
 - **The database:** PostgreSQL 16 runs in the background (`./dev/start-database.sh` starts it; stop it with
   `brew services stop postgresql@16`). Look inside: `psql -h localhost mail_detector`.
   The app connects as `mail_detector_app` (only read / add / delete rows); the setup (`start-database.sh`)

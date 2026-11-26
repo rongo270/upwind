@@ -1,17 +1,21 @@
 #!/bin/bash
 # server-startup.sh — each server's FIRST-DAY CHECKLIST. AWS runs it once, as root, when a server first
 # starts (the launch template's "user data"). servers.tf fills in the $${...} values below.
-#   1. install Docker
+#   1. install Docker + the CloudWatch agent, and start the agent (memory / disk / CPU every minute, and
+#      THIS checklist's output → the log book /mail-detector/startup)
 #   2. take our box from the shelf (ECR)
 #   3. open our 2 password boxes (Secrets Manager)
 #   4. the database setup, ONCE per server (tables + the limited user) — as the MAIN user, only here
-#   5. start the app — as the LIMITED user, read-only, restarted by itself if it crashes
+#   5. start the app — as the LIMITED user, read-only, restarted by itself if it crashes; its lines go
+#      to the log book /mail-detector/app (stream = this server's ID)
 #
 # The passwords are never printed (never add "set -x" here) and touch the disk only in one root-only file.
-# This script's output, on the server (Session Manager): sudo tail -50 /var/log/cloud-init-output.log
+# This script's output: CloudWatch → Log groups → /mail-detector/startup → this server's ID
+# (or on the server, through Session Manager: sudo tail -50 /var/log/cloud-init-output.log)
 #
 # Called by: servers.tf (templatefile → the launch template's user data)
-# Uses:      the box from ../Dockerfile (its setup command: backend/database/setup_database.py)
+# Uses:      the box from ../Dockerfile (its setup command: backend/database/setup_database.py),
+#            the log books from monitoring-logs.tf
 
 set -euo pipefail
 
@@ -23,9 +27,46 @@ DATABASE="host=${database_host} port=${database_port} dbname=${database_name} ss
 # How the box runs: read-only, no special Linux powers, can't gain any.
 LOCKED_DOWN=(--read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges)
 
-echo "== 1. Docker"
-dnf install -y docker
+# Which server am I (its EC2 ID) — the name on its log streams and in the app's lines.
+TOKEN="$(curl -s -X PUT http://169.254.169.254/latest/api/token -H 'X-aws-ec2-metadata-token-ttl-seconds: 60')"
+SERVER_NAME="$(curl -s -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/instance-id)"
+unset TOKEN
+
+echo "== 1. Docker + the CloudWatch agent ($SERVER_NAME)"
+dnf install -y docker amazon-cloudwatch-agent
 systemctl enable --now docker
+
+# The agent (an AWS program on the server, outside the box) sends every minute: CPU, memory and disk —
+# per server (InstanceId) AND for all servers together (the alarms use that one) — and THIS checklist's output.
+# The quotes around 'AGENT' keep $${aws:InstanceId} as it is: the agent fills it in itself.
+AGENT_SETTINGS=/opt/aws/amazon-cloudwatch-agent/etc/mail-detector.json
+cat > "$AGENT_SETTINGS" <<'AGENT'
+{
+  "agent": { "metrics_collection_interval": 60 },
+  "metrics": {
+    "namespace": "${metrics_namespace}",
+    "append_dimensions": { "InstanceId": "$${aws:InstanceId}" },
+    "aggregation_dimensions": [["InstanceId"], []],
+    "metrics_collected": {
+      "cpu":  { "measurement": ["cpu_usage_active"], "totalcpu": true },
+      "mem":  { "measurement": ["mem_used_percent"] },
+      "disk": { "measurement": ["used_percent"], "resources": ["/"] }
+    }
+  },
+  "logs": {
+    "logs_collected": {
+      "files": {
+        "collect_list": [
+          { "file_path": "/var/log/cloud-init-output.log", "log_group_name": "${startup_log_group}", "log_stream_name": "{instance_id}" }
+        ]
+      }
+    }
+  }
+}
+AGENT
+# Watching must never stop the site: if the agent can't start, the app still starts (only the memory graph is missing).
+/opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl -a fetch-config -m ec2 -s -c "file:$AGENT_SETTINGS" \
+  || echo "WARNING: the CloudWatch agent didn't start; the app starts anyway"
 
 echo "== 2. Our box from the shelf"
 aws ecr get-login-password --region "$REGION" \
@@ -64,9 +105,6 @@ done
 unset MAIN_PASSWORD   # the main password is never kept on this server
 
 echo "== 5. Start the app (as $APP_USER)"
-TOKEN="$(curl -s -X PUT http://169.254.169.254/latest/api/token -H 'X-aws-ec2-metadata-token-ttl-seconds: 60')"
-SERVER_NAME="$(curl -s -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/instance-id)"
-
 # The app's settings — in a file only root can read (the box gets them when it starts).
 install -d -m 700 /etc/mail-detector
 umask 077
@@ -77,8 +115,14 @@ SERVER_NAME=$SERVER_NAME
 SETTINGS
 unset APP_PASSWORD
 
+# The app's lines → CloudWatch Logs. DOCKER on the server sends them (with the badge) — the box itself still
+# can't reach the badge. non-blocking: if CloudWatch is slow, lines can be lost, but the app never waits for it.
+# (`sudo docker logs mail-detector` on the server still works too.)
+SEND_LOGS=(--log-driver awslogs --log-opt awslogs-region="$REGION" --log-opt awslogs-group="${app_log_group}"
+           --log-opt awslogs-stream="$SERVER_NAME" --log-opt mode=non-blocking --log-opt max-buffer-size=4m)
+
 docker rm -f mail-detector >/dev/null 2>&1 || true
-docker run -d --name mail-detector --restart always "$${LOCKED_DOWN[@]}" \
+docker run -d --name mail-detector --restart always "$${LOCKED_DOWN[@]}" "$${SEND_LOGS[@]}" \
   -p ${app_port}:8000 --env-file /etc/mail-detector/app.env "$IMAGE"
 
 echo "== Done: the app runs on port ${app_port} (server $SERVER_NAME)"
