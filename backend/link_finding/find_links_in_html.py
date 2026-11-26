@@ -1,14 +1,14 @@
-"""Finds every link in an email's HTML — not only the ones you can click.
+"""Finds every link in an email's HTML - not only the ones you can click.
 
 Looks at:
 - every attribute that can hold an address: href, src, action, srcset, background, poster, ping, …
-- <base href> — it changes where all relative links go
-- <meta http-equiv="refresh"> — an automatic redirect
+- <base href> - it changes where all relative links go
+- <meta http-equiv="refresh"> - an automatic redirect
 - CSS url(…) in style="…" and <style>
 - script code and onclick="…" / onload="…" (e.g. location='https://…')
 - any other attribute that contains "://" or "www." (data-url="…")
-- HTML comments — Outlook-only buttons hide in <!--[if mso]> … <![endif]-->
-- <iframe srcdoc="…"> — a whole page inside an attribute
+- HTML comments - Outlook-only buttons hide in <!--[if mso]> … <![endif]-->
+- <iframe srcdoc="…"> - a whole page inside an attribute
 - the visible text itself (addresses written but not linked)
 The HTML is only read, never run.
 
@@ -16,12 +16,12 @@ find_links_in_html(html, budget) → [(written link, where, link text, notes)]
 "where" is a code the page translates: htmlLink, htmlForm, htmlImage, htmlFrame, htmlScript,
 htmlRedirect, htmlStyle, htmlComment, htmlOther, text.
 
-Called by:  find_links.py  — HTML parts of the email, .html/.svg attachments
-            data_links.py  — HTML inside data: links
-            itself         — HTML inside comments and srcdoc="…" (up to MAX_HTML_DEPTH)
-Uses:       find_links_in_text.py — for the visible text, scripts and onclick="…"
-            tracking_pixel.py     — is a picture an invisible tracking pixel? (note "trackingPixel")
-            Python's built-in HTMLParser — reads the HTML tag by tag
+Called by:  find_links.py  - HTML parts of the email, .html/.svg attachments
+            data_links.py  - HTML inside data: links
+            itself         - HTML inside comments and srcdoc="…" (up to MAX_HTML_DEPTH)
+Uses:       find_links_in_text.py - for the visible text, scripts and onclick="…"
+            tracking_pixel.py     - is a picture an invisible tracking pixel? (note "trackingPixel")
+            Python's built-in HTMLParser - reads the HTML tag by tag
 """
 
 import re
@@ -83,7 +83,7 @@ def resolve(written: str, base: str | None) -> str | None:
     if base:
         return urljoin(base, link)
     if WWW_ADDRESS.fullmatch(link) or BARE_ADDRESS.fullmatch(link):
-        return link  # href="evil.com/login" — not a real link in a browser, but shown anyway
+        return link  # href="evil.com/login" - not a real link in a browser, but shown anyway
     return None
 
 
@@ -135,7 +135,7 @@ class LinkCollector(HTMLParser):
 
         for name, value in values.items():
             if name == "xmlns" or name.startswith("xmlns:"):
-                continue  # "http://www.w3.org/2000/svg" names the file format — it's not a link
+                continue  # "http://www.w3.org/2000/svg" names the file format - it's not a link
             if name in ADDRESS_ATTRIBUTES:
                 record = self.add(value, where_for(tag, name))
                 if tag in ("a", "area") and name in ("href", "xlink:href"):

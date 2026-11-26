@@ -1,4 +1,4 @@
-# load-balancer.tf — THE FRONT DOOR: one web address for the whole site, shared by the 2 servers.
+# load-balancer.tf - THE FRONT DOOR: one web address for the whole site, shared by the 2 servers.
 #
 #   browser ──80──► the load balancer (public subnets, zone a + b)
 #                        │  sends each visit to a HEALTHY server, one after the other
@@ -6,10 +6,10 @@
 #                   server 1 (zone a)  or  server 2 (zone b)   ──8000── the app in its Docker box
 #
 #   The load balancer = the reception desk.  The target group = the desk's list of servers, and how it
-#   checks them (every 15 seconds: "GET /api/health — are you OK?").  The listener = the rule
+#   checks them (every 15 seconds: "GET /api/health - are you OK?").  The listener = the rule
 #   "a visit on port 80 → hand it to someone on the list".
 #   A server that stops answering is taken off the list in about 30 seconds; the other one takes every visit.
-#   The Auto Scaling group (servers.tf) puts its servers on the list by itself — also the new ones.
+#   The Auto Scaling group (servers.tf) puts its servers on the list by itself - also the new ones.
 #
 # Cost: about $0.85 a day while it exists (the load balancer + its 2 public addresses, plus a tiny bit per
 #       visit). `terraform destroy` removes it.
@@ -52,10 +52,10 @@ resource "aws_lb_target_group" "servers" {
   }
 
   # A server leaving the list (an update, a replacement, destroy) finishes the visits it is answering, for
-  # up to 30 seconds — instead of the default 5 minutes, so updates and destroy stay quick.
+  # up to 30 seconds - instead of the default 5 minutes, so updates and destroy stay quick.
   deregistration_delay = 30
 
-  # Not "sticky": each visit may go to either server. That's fine — the History lives in the shared database,
+  # Not "sticky": each visit may go to either server. That's fine - the History lives in the shared database,
   # so both servers know every browser's emails.
 
   tags = { Name = "${var.project}-servers" }

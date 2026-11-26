@@ -20,7 +20,7 @@ function switchTo(language, button) {
   saveLanguage(language);
 }
 
-// Saving can fail (e.g. private window) — then we just start in English.
+// Saving can fail (e.g. private window) - then we just start in English.
 function loadSavedLanguage() {
   try {
     return localStorage.getItem(STORAGE_KEY) === "he" ? "he" : "en";

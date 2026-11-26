@@ -1,4 +1,4 @@
-"""THE COMMAND-LINE SCRIPT — the assignment's "accepts a text file and prints a summary".
+"""THE COMMAND-LINE SCRIPT - the assignment's "accepts a text file and prints a summary".
 
     python check_email.py invoice.eml                  → the summary, in English
     python check_email.py invoice.eml --language he    → in Hebrew
@@ -7,7 +7,7 @@
 
 The exit code IS the level, so other scripts can act on it:
     0 Low · 1 Medium · 2 High · 3 Very High · 4 the file couldn't be read
-It runs the SAME checks as the web page (email_parsing/split_email.py) — locally; nothing is sent anywhere.
+It runs the SAME checks as the web page (email_parsing/split_email.py) - locally; nothing is sent anywhere.
 Every link it prints is defanged (hxxps://evil[.]com).
 
 Called by:  Ron / any other script, from the terminal (dev/check-email.sh)

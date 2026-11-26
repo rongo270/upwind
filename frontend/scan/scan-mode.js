@@ -1,7 +1,7 @@
 // Switches the page between its two modes:
-//   input  — choose or paste an email, then press Scan (how the page starts)
-//   result — only the result shows, with a "Scan another email" button at the bottom
-// "Scan another email" clears the page and starts fresh (the scan stays in the History — history/).
+//   input  - choose or paste an email, then press Scan (how the page starts)
+//   result - only the result shows, with a "Scan another email" button at the bottom
+// "Scan another email" clears the page and starts fresh (the scan stays in the History - history/).
 import { clearChosenFile } from "../email-input/file-picker.js";
 import { clearPastedText } from "../email-input/paste-box.js";
 import { hideResult } from "../result/show-result.js";

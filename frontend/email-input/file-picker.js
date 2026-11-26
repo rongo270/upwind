@@ -32,7 +32,7 @@ export function setupFilePicker() {
     useFile(event.dataTransfer.files[0]);
   });
 
-  // A file dropped outside the box would make the browser open it and leave our page — stop that.
+  // A file dropped outside the box would make the browser open it and leave our page - stop that.
   window.addEventListener("dragover", (event) => event.preventDefault());
   window.addEventListener("drop", (event) => event.preventDefault());
 }
@@ -42,7 +42,7 @@ export function getChosenFile() {
   return chosenFile;
 }
 
-// Forgets the chosen file — back to "No file chosen".
+// Forgets the chosen file - back to "No file chosen".
 export function clearChosenFile() {
   chosenFile = null;
   const status = document.getElementById("file-status");

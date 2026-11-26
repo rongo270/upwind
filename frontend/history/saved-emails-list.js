@@ -1,5 +1,5 @@
 // The "My emails" tab of the History window: this browser's saved emails, newest first.
-// Each one: level badge, score, date — subject — sender · file name — and Open / Delete.
+// Each one: level badge, score, date - subject - sender · file name - and Open / Delete.
 // At the bottom: "Delete all" (asks first). Loaded fresh from the server every time the window opens.
 // Email data is shown as plain text only (textContent), never as HTML.
 //

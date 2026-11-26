@@ -1,4 +1,4 @@
-"""This server's name — written on every log line and activity row.
+"""This server's name - written on every log line and activity row.
 
 On AWS there are two servers (EC2s) behind the load balancer; the name shows which one did the work.
 It is the SERVER_NAME setting if there is one, otherwise the machine's own name

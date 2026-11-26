@@ -3,15 +3,15 @@
 - The same real address found in several places is ONE link that remembers every place.
 - Each link is read like a browser reads it (real_address.py).
 - Links hidden inside it are found and added too (redirects, data: pages, javascript: code),
-  each marked "hiddenInside" — up to MAX_UNWRAP_DEPTH levels deep.
+  each marked "hiddenInside" - up to MAX_UNWRAP_DEPTH levels deep.
 - At most MAX_LINKS different links.
 
-Called by:  find_links.py — creates one LinkList per email, then calls .add() for every link it finds
-Uses:       real_address.py       — reads every link like a browser (read_real_address)
-            unwrap_redirects.py   — links hidden inside http/https links (find_hidden_links)
-            data_links.py         — links inside data: pages (links_inside_data_link)
-            find_links_in_text.py — links inside javascript: code, and the text shown on a link
-            url_extract_finder.py — the URLExtract budget for this email (UrlExtractBudget)
+Called by:  find_links.py - creates one LinkList per email, then calls .add() for every link it finds
+Uses:       real_address.py       - reads every link like a browser (read_real_address)
+            unwrap_redirects.py   - links hidden inside http/https links (find_hidden_links)
+            data_links.py         - links inside data: pages (links_inside_data_link)
+            find_links_in_text.py - links inside javascript: code, and the text shown on a link
+            url_extract_finder.py - the URLExtract budget for this email (UrlExtractBudget)
 
 Each link in the list:
   {"url":       as written in the email (cut to MAX_LINK_CHARS)

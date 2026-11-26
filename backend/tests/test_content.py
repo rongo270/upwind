@@ -32,7 +32,7 @@ def test_hebrew_windows_1255_quoted_printable():
 
 def test_sender_lies_about_charset():
     result = split_sample("05-wrong-charset.eml")
-    assert result["content"]["text"] == "Café prices ✓ — שלום"
+    assert result["content"]["text"] == "Café prices ✓ - שלום"
     assert "badCharset" in warning_codes(result)
 
 

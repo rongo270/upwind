@@ -2,7 +2,7 @@
 # Opens Mail Detector in the browser.
 #   1. makes sure the backend's Python packages are installed (dev/setup-backend.sh)
 #   2. makes sure the database (PostgreSQL) is running (dev/start-database.sh)
-#   3. (re)starts the backend from THIS folder — it serves the page and the API
+#   3. (re)starts the backend from THIS folder - it serves the page and the API
 #   4. opens http://localhost:8000
 # "Mail Detector.app" runs this file when you double-click it.
 # The server's log is written to backend/server.log.
@@ -12,7 +12,7 @@ export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 URL="http://localhost:8000"
 
 ./dev/setup-backend.sh || exit 1
-./dev/start-database.sh || echo "No database — the app still works, but History won't be saved."
+./dev/start-database.sh || echo "No database - the app still works, but History won't be saved."
 
 # Stop an old server (it may be running old code, or from an old folder location).
 pkill -f "uvicorn main:app"

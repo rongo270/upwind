@@ -1,4 +1,4 @@
-"""Makes the two tables (tables.sql) if they don't exist yet — one step of the database setup.
+"""Makes the two tables (tables.sql) if they don't exist yet - one step of the database setup.
 
 It doesn't save (commit) by itself: setup_database.py saves the whole setup together, under its lock
 (both AWS servers may start at the same moment).

@@ -1,15 +1,15 @@
-// The grade card as plain text — what Copy / Download on the card give. The same summary the terminal
+// The grade card as plain text - what Copy / Download on the card give. The same summary the terminal
 // script prints (backend/cli/summary_text.py), in the page's language; every link defanged.
 //
-//   Mail Detector — invoice.eml
+//   Mail Detector - invoice.eml
 //
-//   VERY HIGH RISK · 94/100 — Phishing — dangerous: don't click, don't reply, don't open its files
+//   VERY HIGH RISK · 94/100 - Phishing - dangerous: don't click, don't reply, don't open its files
 //   Why: it pushes you to act and gives you a risky link
 //
 //     Sender     High risk        The name says PayPal, but the address … isn't PayPal's
 //     Wording    Medium risk      Asks you to log in or confirm your details: "verify your account"
 //     Links      High risk        1 of 3 links have warning signs
-//     Files      —                nothing to check
+//     Files      -                nothing to check
 //
 //   The strongest signs:
 //     1. [Sender] The name says PayPal, but …
@@ -35,7 +35,7 @@ export function verdictText({ email, rawText, file, savedFileName }) {
   const lines = [translate("cliTitle", { app: translate("appName"), file: name }), ""];
 
   lines.push(`${translate(levelKey(verdict.level)).toUpperCase()} · ${translate("verdictScore", { score: verdict.score })}`
-             + ` — ${translate(headlineKey(verdict.level))}`);
+             + ` - ${translate(headlineKey(verdict.level))}`);
   if (verdict.stories.length) {
     lines.push(`${translate("verdictWhy")} ${verdict.stories.map((story) => translate(storyKey(story))).join("; ")}`);
   }
@@ -44,7 +44,7 @@ export function verdictText({ email, rawText, file, savedFileName }) {
   lines.push("");
   for (const area of AREAS) {
     const part = verdict.areas[area];
-    const level = part.level === "none" ? "—" : translate(levelKey(part.level));
+    const level = part.level === "none" ? "-" : translate(levelKey(part.level));
     lines.push(`  ${translate(areaTitleKey(area)).padEnd(LABEL_WIDTH)}${level.padEnd(LEVEL_WIDTH)}${areaDetail(area, part, verdict)}`);
   }
 

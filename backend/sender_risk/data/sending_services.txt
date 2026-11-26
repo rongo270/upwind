@@ -1,5 +1,5 @@
 # Services that send email FOR other companies. A bounce address, a Reply-To or a DKIM signature at
-# one of these is normal ("sent through Mailgun"), so it is a NOTE — not a warning.
+# one of these is normal ("sent through Mailgun"), so it is a NOTE - not a warning.
 # One domain per line; an address at the domain or under it counts (bounce.mailgun.org → mailgun.org).
 
 # Email delivery and newsletters

@@ -1,5 +1,5 @@
-"""What the grade could NOT check — so a "Low" never looks more sure than it is.
-("Low — but the sender couldn't be checked: no headers.")
+"""What the grade could NOT check - so a "Low" never looks more sure than it is.
+("Low - but the sender couldn't be checked: no headers.")
 
   not_checked(result, areas) → [{"code": …, "values": {…}}]
      noSender             pasted text without headers: the sender couldn't be checked
@@ -7,9 +7,9 @@
      filesNotFullyChecked locked / broken / too big / too many files inside: {files}
      tooManyLinks         more links than we check (MAX_LINKS)
      textCut              the message text was cut (too long)
-     mostlyPictures       mostly pictures, almost no text — we can't read text in pictures yet (QR codes later)
+     mostlyPictures       mostly pictures, almost no text - we can't read text in pictures yet (QR codes later)
      attachedEmail        an attached email: its links were checked, but it isn't graded as a whole email
-     checkFailed          a check crashed (logged) — the result may miss something
+     checkFailed          a check crashed (logged) - the result may miss something
      nothingToCheck       no text, no links, no files
   notes(result, areas, trusted) → information shown with the grade
      wordingLowered       the sender is confirmed and its links are its own → the wording counts one level lower
@@ -69,7 +69,7 @@ def notes(result: dict, areas: dict, trusted: bool) -> list[dict]:
 def is_mostly_pictures(result: dict) -> bool:
     html = (result.get("readerView") or {}).get("html", "")
     # Pictures a person SEES (../reader_view/safe_html.py): inside the email (<img) or blocked from the internet.
-    # Invisible tracking pixels (md-tracking-pixel) don't count — a text email with a pixel isn't "pictures".
+    # Invisible tracking pixels (md-tracking-pixel) don't count - a text email with a pixel isn't "pictures".
     has_pictures = "<img" in html or "md-blocked-image" in html
     words = len(WORD.findall((result.get("content") or {}).get("text", "")))
     return has_pictures and words < FEW_WORDS

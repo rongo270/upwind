@@ -1,7 +1,7 @@
-// Two small buttons that copy ONE link — nothing is ever opened:
+// Two small buttons that copy ONE link - nothing is ever opened:
 //   "Copy safe"  → hxxps://evil[.]com/login   defanged: can't become a clickable link where you paste it
 //   "Copy exact" → https://evil.com/login     the real address, e.g. to check it on VirusTotal
-// What is copied is where the link REALLY goes (realUrl — read like a browser by the server).
+// What is copied is where the link REALLY goes (realUrl - read like a browser by the server).
 // "Copy exact" on a High-risk link is written to the activity log (activity/report-risky-copy.js).
 //
 // Called by: result/links-tab.js (every link), reader-view/link-hover-box.js (the box, after a click)
@@ -36,7 +36,7 @@ function makeButton(labelKey, textToCopy, afterCopy = () => {}) {
   button.append(icon, " ", label);
 
   button.addEventListener("click", async (event) => {
-    event.stopPropagation();  // the click only copies — it doesn't close or move anything
+    event.stopPropagation();  // the click only copies - it doesn't close or move anything
     const copied = await copyToClipboard(textToCopy());  // → tab-actions/copy-to-clipboard.js
     showButtonDone(button, copied ? "copied" : "copyFailed");
     if (copied) afterCopy();

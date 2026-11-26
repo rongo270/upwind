@@ -1,17 +1,17 @@
-"""What a PDF can DO — found the way the well-known "pdfid" tool does it: by searching its commands.
+"""What a PDF can DO - found the way the well-known "pdfid" tool does it: by searching its commands.
 No PDF reader is used (a broken or booby-trapped PDF can make readers hang), and nothing is run.
 
   inspect_pdf(data) → PdfFacts
-     javascript    /JavaScript or /JS — code that runs inside the PDF reader
-     launch        /Launch — starts a program or opens a file
-     files         /EmbeddedFile — files hidden inside the PDF, with their names (/F (invoice.exe))
-     submits_form  /SubmitForm — sends what you type into the PDF to a server
-     locked        /Encrypt — parts are locked, so they couldn't be checked
-     links         /URI (https://…) — the PDF's links → the Links tab ("Found in: invoice.pdf")
+     javascript    /JavaScript or /JS - code that runs inside the PDF reader
+     launch        /Launch - starts a program or opens a file
+     files         /EmbeddedFile - files hidden inside the PDF, with their names (/F (invoice.exe))
+     submits_form  /SubmitForm - sends what you type into the PDF to a server
+     locked        /Encrypt - parts are locked, so they couldn't be checked
+     links         /URI (https://…) - the PDF's links → the Links tab ("Found in: invoice.pdf")
      cut           a limit was reached, so the rest wasn't checked (an attacker could hide things there)
 Tricks handled:
   - compressed parts: every "stream … endstream" is unpacked (zlib), within MAX_PDF_STREAMS and
-    MAX_PDF_UNPACKED_BYTES — a "PDF bomb" can't fill the memory
+    MAX_PDF_UNPACKED_BYTES - a "PDF bomb" can't fill the memory
   - disguised command names: /J#61vaScript is /JavaScript (#61 = "a")
   - escapes in links: (https:\\/\\/…), octal \\150, <68747470…> (hex), UTF-16 text
 Known limits: text written ON the page (not a real link) isn't read; rarer packings (LZW, ASCII85)
@@ -67,7 +67,7 @@ def inspect_pdf(data: bytes) -> PdfFacts:
 
 
 def pdf_parts(data: bytes, facts: PdfFacts):
-    """The file itself, then each compressed part, unpacked — within the limits (facts.cut when one is reached)."""
+    """The file itself, then each compressed part, unpacked - within the limits (facts.cut when one is reached)."""
     yield data
     unpacked_total, position = 0, 0
     for count in range(MAX_PDF_STREAMS + 1):
@@ -93,7 +93,7 @@ def unpack(raw: bytes, room: int) -> bytes | None:
     try:
         return zlib.decompressobj().decompress(raw.strip(b"\r\n"), room)   # never more than "room" bytes
     except zlib.error:
-        return None             # not compressed with zlib (or broken) — the raw bytes were already searched
+        return None             # not compressed with zlib (or broken) - the raw bytes were already searched
 
 
 def unescape_name(match) -> bytes:

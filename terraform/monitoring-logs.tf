@@ -1,9 +1,9 @@
-# monitoring-logs.tf — THE DIARY (CloudWatch Logs): every line the site writes, in one place, searchable.
+# monitoring-logs.tf - THE DIARY (CloudWatch Logs): every line the site writes, in one place, searchable.
 #
-#   /mail-detector/app       the app's lines (Docker on each server sends them) — ONE STREAM PER SERVER, named
+#   /mail-detector/app       the app's lines (Docker on each server sends them) - ONE STREAM PER SERVER, named
 #                            by its ID (the same ID as the X-Served-By header). Our lines are JSON
 #                            (backend/activity_log/json_log_format.py), so CloudWatch can search them by field.
-#   /mail-detector/startup   each server's first-day checklist (server-startup.sh) — sent by the CloudWatch agent.
+#   /mail-detector/startup   each server's first-day checklist (server-startup.sh) - sent by the CloudWatch agent.
 #                            The first place to look when a server never becomes healthy.
 #   /aws/rds/…/postgresql    the database's own log (failed logins, errors, queries slower than 1 second).
 #
@@ -38,7 +38,7 @@ resource "aws_cloudwatch_log_group" "startup" {
   tags = { Name = "/${var.project}/startup" }
 }
 
-# The database writes into exactly this name — made here first (database.tf waits for it), so it's kept
+# The database writes into exactly this name - made here first (database.tf waits for it), so it's kept
 # 7 days and deleted by destroy (otherwise AWS makes it itself: kept forever, left behind).
 resource "aws_cloudwatch_log_group" "database" {
   name              = "/aws/rds/instance/${local.database_identifier}/postgresql"
@@ -70,12 +70,12 @@ resource "aws_cloudwatch_log_metric_filter" "counters" {
     namespace     = local.metrics_namespace
     name          = each.key
     value         = "1"
-    default_value = "0" # a line that doesn't match counts 0 — so the graphs show 0, not an empty gap
+    default_value = "0" # a line that doesn't match counts 0 - so the graphs show 0, not an empty gap
     unit          = "Count"
   }
 }
 
-# ── 5 saved searches (Logs Insights) — one click each ──────────────────────────────────────────────────
+# ── 5 saved searches (Logs Insights) - one click each ──────────────────────────────────────────────────
 
 locals {
   saved_searches = {

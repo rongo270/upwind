@@ -5,8 +5,8 @@
 // Hovering or clicking either one shows where it would load from (link-hover-box.js).
 // The badges use inline "!important" styles: the email's own CSS can't hide or restyle them.
 //
-// Called by: reader-view/reader-frame.js (addPictureMarkers — once, when the email is shown),
-//            reader-view/reader-view.js (setPictureMarkersVisible — the switch, countTrackingPixels)
+// Called by: reader-view/reader-frame.js (addPictureMarkers - once, when the email is shown),
+//            reader-view/reader-view.js (setPictureMarkersVisible - the switch, countTrackingPixels)
 // Uses:      language/translate.js
 import { translate } from "../language/translate.js";
 

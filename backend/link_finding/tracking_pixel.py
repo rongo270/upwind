@@ -1,4 +1,4 @@
-"""Is this picture a TRACKING PIXEL? — an invisible picture that tells the sender you opened the email.
+"""Is this picture a TRACKING PIXEL? - an invisible picture that tells the sender you opened the email.
 
 When a mail app loads the picture, the sender's server learns the email was opened (and when).
 It is made invisible, so the reader never notices it. We recognise it by its size or by hiding:
@@ -9,8 +9,8 @@ It is made invisible, so the reader never notices it. We recognise it by its siz
 
 is_tracking_pixel({"width": "1", "height": "1"}) → True
 
-Called by:  find_links_in_html.py           — gives the picture's link the note "trackingPixel"
-            ../reader_view/safe_html.py      — shows a visible "tracking pixel" badge in its place
+Called by:  find_links_in_html.py           - gives the picture's link the note "trackingPixel"
+            ../reader_view/safe_html.py      - shows a visible "tracking pixel" badge in its place
 Uses:       nothing of ours
 """
 

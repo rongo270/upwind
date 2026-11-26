@@ -4,18 +4,18 @@
       inspected = ../file_risk/inspect_file.py's InspectedFiles: the links inside PDF / Office files
 
 Called by:  email_parsing/split_email.py  (split_email → find_links, or find_links_in_pasted_text)
-Uses:       link_list.py           — LinkList: one list per email; every link found goes in with .add()
-            find_links_in_text.py  — links in plain text (text parts, .txt/.ics attachments, pasted text)
-            find_links_in_html.py  — links in HTML (HTML parts, .html/.svg attachments)
-            email_parsing/…        — walk_parts, is_file_part, part_text, read_headers, safe_filename, …
-            ../file_risk/inspect_file.py — the links inside PDF / Office files (each file is read once)
+Uses:       link_list.py           - LinkList: one list per email; every link found goes in with .add()
+            find_links_in_text.py  - links in plain text (text parts, .txt/.ics attachments, pasted text)
+            find_links_in_html.py  - links in HTML (HTML parts, .html/.svg attachments)
+            email_parsing/…        - walk_parts, is_file_part, part_text, read_headers, safe_filename, …
+            ../file_risk/inspect_file.py - the links inside PDF / Office files (each file is read once)
 
 Places searched:
 - headers:  List-Unsubscribe & co, and any header that contains "://"
 - the message: EVERY text and HTML version (an attacker can put different links in each)
 - attachments: HTML / SVG pages, text files (.txt, .ics, .url, …), attached emails
   (searched like a full email, up to MAX_ATTACHED_EMAIL_DEPTH levels), and the links INSIDE
-  PDF / Word / Excel / PowerPoint files (read by ../file_risk/ — found in: "fileLink")
+  PDF / Word / Excel / PowerPoint files (read by ../file_risk/ - found in: "fileLink")
 Not yet: QR codes in pictures (a later step).
 """
 
@@ -48,7 +48,7 @@ def find_links(message, all_headers, warnings, inspected=None) -> list[dict]:
 
 
 def find_links_in_pasted_text(text: str, warnings) -> list[dict]:
-    """For text pasted without headers — the whole text is the message."""
+    """For text pasted without headers - the whole text is the message."""
     links = LinkList(warnings)
     add_text_links(links, text, in_file=None)
     return links.as_list()

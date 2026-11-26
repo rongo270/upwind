@@ -1,11 +1,11 @@
-"""Every log line of OUR server as one line of JSON — so AWS CloudWatch can search it by field
+"""Every log line of OUR server as one line of JSON - so AWS CloudWatch can search it by field
 (e.g. "every scanFailed today", "how long scans take on each server").
 
     {"time": "2026-11-26T10:42:07.123+00:00", "level": "INFO", "logger": "mail_detector.activity",
      "server": "ip-10-0-1-23", "message": "scanFinished", "action": "scanFinished", "visitor": "3f9a1c0b",
      "emailId": "…", "riskLevel": "high", "score": 72, "milliseconds": 410}
 
-A line can carry extra fields: log.info("…", extra={"fields": {...}}) — record_action.py does that.
+A line can carry extra fields: log.info("…", extra={"fields": {...}}) - record_action.py does that.
 The extra fields can never replace the five fixed ones (time, level, logger, server, message).
 (Uvicorn's own lines, like "GET /api/health 200", keep their usual plain format.)
 

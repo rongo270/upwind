@@ -1,11 +1,11 @@
-"""The strongest warning signs of the whole email, RANKED — what the grade shows first.
+"""The strongest warning signs of the whole email, RANKED - what the grade shows first.
 
 Order:  1. smoking guns (an EXE disguised as a PDF …)   2. strong signs   3. medium signs
         inside each group: the part that adds the most to the grade first, then the order they were found
-Then the STORY first: the strongest sign of EACH part comes before any second sign of a part — so the
+Then the STORY first: the strongest sign of EACH part comes before any second sign of a part - so the
 top 5 shows the fake sender AND the risky link AND the wording, not five signs about the sender.
 The same sign twice counts once (the same reason on the same link / file / part).
-Weak notes are never in the list — they are in each tab.
+Weak notes are never in the list - they are in each tab.
 
   top_reasons(areas) → (the first MOST_TOP_REASONS signs, how many more there are)
      each sign: {"area", "code", "strength", "values", ("about"), ("link", "url") | ("file")}

@@ -1,12 +1,12 @@
 """Cleans an email's CSS (design code) for the reader view: keeps the look, removes the danger.
 
-Removed: everything that could load something from the internet or run code —
-  url(…) (background pictures, fonts — a tracking pixel can hide here too), @import,
+Removed: everything that could load something from the internet or run code -
+  url(…) (background pictures, fonts - a tracking pixel can hide here too), @import,
   expression(…), behavior:, -moz-binding, javascript:, image-set(…)
-FIRST, CSS codes are decoded the way a browser decodes them, and comments are removed —
+FIRST, CSS codes are decoded the way a browser decodes them, and comments are removed -
 so tricks like  u\\72l(  (\\72 is the code for "r") or  ur/**/l(  can't hide a "url(".
 
-Called by:  safe_html.py — for style="…" attributes and <style> blocks
+Called by:  safe_html.py - for style="…" attributes and <style> blocks
 Uses:       nothing of ours
 """
 
@@ -41,7 +41,7 @@ def decode_css_codes(css: str) -> str:
 
 
 def remove_comments(css: str) -> str:
-    """Removes /* … */ completely — done by hand so a missing */ can't make it slow."""
+    """Removes /* … */ completely - done by hand so a missing */ can't make it slow."""
     pieces, position = [], 0
     while True:
         start = css.find("/*", position)

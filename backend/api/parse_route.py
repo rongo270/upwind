@@ -1,19 +1,19 @@
-"""POST /api/parse — receives one email and sends back its headers, content and files.
+"""POST /api/parse - receives one email and sends back its headers, content and files.
 
 The request body is the email itself: the raw bytes of a .eml/.txt file, or pasted text.
 It never answers with a crash (500): every problem becomes a clear error key
 that the page shows in English or Hebrew (frontend/language/texts.js).
 
-Every scan is also SAVED to the person's History (the reply's "savedId" — null when the database
+Every scan is also SAVED to the person's History (the reply's "savedId" - null when the database
 is down: the scan still works, it just isn't saved), and its steps go into the activity log:
 emailUploaded → scanFinished, or scanFailed.
 
-Called by:  the page — frontend/api/parse-email.js sends the email here
-Uses:       read_upload.py                — reads the email (stops at 25 MB) and its file name
-            email_parsing/split_email.py  — splits it (and finds the links, via link_finding/find_links.py)
-            email_history/save_email.py   — saves it to the History
-            activity_log/record_action.py — the activity log
-            visitor/visitor_cookie.py     — whose History it goes into
+Called by:  the page - frontend/api/parse-email.js sends the email here
+Uses:       read_upload.py                - reads the email (stops at 25 MB) and its file name
+            email_parsing/split_email.py  - splits it (and finds the links, via link_finding/find_links.py)
+            email_history/save_email.py   - saves it to the History
+            activity_log/record_action.py - the activity log
+            visitor/visitor_cookie.py     - whose History it goes into
 """
 
 import asyncio
@@ -99,7 +99,7 @@ def save_if_possible(visitor_id: str, result: dict, file_name: str | None) -> st
 
 
 async def note(visitor_id: str, action: str, email_id: str | None = None, **details) -> None:
-    # The database is slow next to the page — so it runs in a worker thread too.
+    # The database is slow next to the page - so it runs in a worker thread too.
     await run_in_threadpool(record_action, visitor_id, action, email_id, **details)  # → activity_log/record_action.py
 
 

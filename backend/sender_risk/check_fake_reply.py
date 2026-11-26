@@ -1,12 +1,12 @@
 """Check: the SUBJECT line's tricks.
 
-  medium  fakeReply                 "RE: Invoice" — but the email isn't a reply to anything ({prefix}: "RE:", "AW:" …)
+  medium  fakeReply                 "RE: Invoice" - but the email isn't a reply to anything ({prefix}: "RE:", "AW:" …)
   medium  subjectHiddenCharacters   invisible characters hide words from filters ("Pass<zero-width space>word")
 
 How we know it's not a real reply: a real reply carries the earlier email's ID in "In-Reply-To" or
 "References" (Outlook also adds "Thread-Index"). A fake "RE:" makes you believe you started the
 conversation. Reply words in many languages are in data/reply_prefixes.txt ("RE", "AW", "השב" …).
-"FW:" is not judged — forwarding often starts a new conversation innocently.
+"FW:" is not judged - forwarding often starts a new conversation innocently.
 
 Called by:  score_sender.py
 Uses:       ../risk_common/risk_levels.py, ../risk_common/hidden_characters.py, sender_lists.py

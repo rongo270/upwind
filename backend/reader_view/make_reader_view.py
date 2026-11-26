@@ -1,15 +1,15 @@
-"""THE MAIN FILE for the reader view: the email shown like a mail app shows it — but safely.
+"""THE MAIN FILE for the reader view: the email shown like a mail app shows it - but safely.
 
   make_reader_view(message, links, warnings) → {"kind": "html" | "text" | "none", "html": safe HTML}
 
-1. picks the parts a mail app would show — the HTML version first (../email_parsing/message_parts.py)
+1. picks the parts a mail app would show - the HTML version first (../email_parsing/message_parts.py)
 2. makes a SAFE copy of each part:  HTML → safe_html.py,  plain text → text_to_html.py
 3. marks every link with its number in our Links list, so the page can show it on hover
 
 Called by:  ../email_parsing/split_email.py
 Uses:       ../email_parsing/message_parts.py, ../email_parsing/decode_text.py (part_text),
             safe_html.py, text_to_html.py, inline_images.py,
-            ../link_finding/real_address.py + link_list.py (cut) — to match a link to its number
+            ../link_finding/real_address.py + link_list.py (cut) - to match a link to its number
 """
 
 from email_parsing.decode_text import part_text
@@ -55,7 +55,7 @@ def make_link_numberer(links: list[dict]):
         numbers.setdefault(link["realUrl"], number)
 
     def link_number(written: str):
-        real = read_real_address(written)  # read like a browser — the same way the Links list was made
+        real = read_real_address(written)  # read like a browser - the same way the Links list was made
         return numbers.get(cut(real.url)) if real else None
 
     return link_number

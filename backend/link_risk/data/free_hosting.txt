@@ -1,4 +1,4 @@
-# Free hosting, site builders, form builders, file shares and tunnels — anyone can put a page
+# Free hosting, site builders, form builders, file shares and tunnels - anyone can put a page
 # here in minutes, so attackers love them. Matched on the end of the web address.
 github.io
 gitlab.io

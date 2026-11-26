@@ -2,15 +2,15 @@
 
     score_content(message, all_headers, content) → {"level", "reasons", "highlights"}
        highlights = where to mark the found words in the Content tab's text
-                    [{"start", "end", "strength", "code"}] — counted the way the page counts (UTF-16)
+                    [{"start", "end", "strength", "code"}] - counted the way the page counts (UTF-16)
 
   content_text.py      which text: the subject, the Content tab's text, the HTML version
   normalize_text.py    one simple form first, so tricks can't hide words
-  check_phrases.py     the phrases phishing uses — English and Hebrew lists in data/
+  check_phrases.py     the phrases phishing uses - English and Hebrew lists in data/
   check_text_tricks.py words that mix alphabets, invisible characters inside words
 The level uses the SAME rules as links and the sender (../risk_common/risk_levels.py):
 any strong finding → high · 2 different medium → high · 1 medium → medium · otherwise low.
-A check that crashes is logged and skipped — the scan always finishes.
+A check that crashes is logged and skipped - the scan always finishes.
 Pasted text (no headers) is checked too: message=None, all_headers=[].
 
 Called by:  ../email_parsing/split_email.py

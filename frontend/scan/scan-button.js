@@ -1,5 +1,5 @@
 // The Scan button: takes the email from the input area, sends it to the server
-// to be split and graded, and shows the result. The server also saves it to the History —
+// to be split and graded, and shows the result. The server also saves it to the History -
 // a small note under the result says whether it was saved (history/saved-note.js).
 import { getEmailInput } from "../email-input/get-email-input.js";
 import { parseEmailOnServer } from "../api/parse-email.js";

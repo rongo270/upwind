@@ -1,6 +1,6 @@
 // The History window: the "History" button at the top of the page opens it, over the page.
 // Two tabs: "My emails" (saved-emails-list.js) and "Activity" (activity/activity-list.js).
-// Both lists come fresh from the server — when the window opens, and Activity again when its tab is clicked.
+// Both lists come fresh from the server - when the window opens, and Activity again when its tab is clicked.
 // X, Escape or a click outside the window closes it.
 //
 // Called by: main.js (setupHistoryWindow)

@@ -1,5 +1,5 @@
 """Tests for the wording check (backend/content_risk/): every kind of phishing phrase must be found, in
-English AND Hebrew, through the usual tricks — AND normal emails (receipts, newsletters, bank notices that
+English AND Hebrew, through the usual tricks - AND normal emails (receipts, newsletters, bank notices that
 say "we will never ask…", signups) must not be called risky. False alarms are bugs too."""
 
 import re
@@ -35,7 +35,7 @@ def codes(wording: dict) -> set[str]:
     return {reason["code"] for reason in wording["reasons"]}
 
 
-# ---------- every kind is found — English ----------
+# ---------- every kind is found - English ----------
 
 @pytest.mark.parametrize("body, code", [
     ("Please verify your account to continue.", "asksForLogin"),
@@ -71,7 +71,7 @@ def test_english_phrases_are_found(body, code):
     assert wording["level"] == {"strong": "high", "medium": "medium", "weak": "low"}[KIND_STRENGTHS[code]]
 
 
-# ---------- every kind is found — Hebrew ----------
+# ---------- every kind is found - Hebrew ----------
 
 @pytest.mark.parametrize("body, code", [
     ("אנא אמת את החשבון שלך.", "asksForLogin"),
@@ -268,7 +268,7 @@ def test_pasted_text_is_checked_too():
 # ---------- worst cases ----------
 
 @pytest.mark.parametrize("body", [
-    "verify your account " * 60_000,             # 1 MB — cut to the limit
+    "verify your account " * 60_000,             # 1 MB - cut to the limit
     "verify " * 20_000,                          # the start of a phrase, never finished
     "!" * 100_000,
     "1,234,567.89 " * 8_000,

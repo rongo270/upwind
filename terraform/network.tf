@@ -1,9 +1,9 @@
-# network.tf — our own private network in AWS (option B: the servers in PRIVATE subnets).
+# network.tf - our own private network in AWS (option B: the servers in PRIVATE subnets).
 #
 #   internet ─► internet gateway ─► PUBLIC subnets  (zone a, zone b): the load balancer + the NAT
 #                                   PRIVATE subnets (zone a, zone b): the 2 servers + the database
 #
-#   The servers have NO public address — nobody on the internet can reach them; only the load
+#   The servers have NO public address - nobody on the internet can reach them; only the load
 #   balancer can (its guard rules: security-groups.tf). They go OUT (installs, logs) through
 #   the NAT, a one-way exit: nothing can come in through it.
 #
@@ -15,7 +15,7 @@
 # Uses:     setup.tf (var.project)
 
 # The first 2 zones (separate data centers) of the region. The load balancer and the database
-# both require 2 zones, and one server goes in each — so the site survives one zone failing.
+# both require 2 zones, and one server goes in each - so the site survives one zone failing.
 data "aws_availability_zones" "available" {
   state = "available"
 
@@ -29,7 +29,7 @@ locals {
   zones = slice(data.aws_availability_zones.available.names, 0, 2)
 }
 
-# The VPC: the addresses 10.0.0.0 – 10.0.255.255, used only inside our network.
+# The VPC: the addresses 10.0.0.0 - 10.0.255.255, used only inside our network.
 resource "aws_vpc" "main" {
   cidr_block           = "10.0.0.0/16"
   enable_dns_support   = true # names work inside the network (the database's address is a name)
@@ -87,7 +87,7 @@ resource "aws_eip" "nat" {
   tags = { Name = "${var.project}-nat-address" }
 }
 
-# The NAT: the one-way exit for the private subnets. ONE, in zone a, to save money —
+# The NAT: the one-way exit for the private subnets. ONE, in zone a, to save money -
 # if zone a fails, the site still works (the load balancer reaches the server in zone b);
 # only that server's trips out (installs, sending logs) stop until zone a is back.
 resource "aws_nat_gateway" "main" {
@@ -140,7 +140,7 @@ resource "aws_route_table_association" "private" {
 }
 
 # A FREE private path from the private subnets to S3 (AWS's file storage). Our Docker box's pieces are
-# stored in S3 behind the ECR shelf, so the servers download them this way — not through the NAT
+# stored in S3 behind the ECR shelf, so the servers download them this way - not through the NAT
 # (faster, and no NAT fee per GB). Amazon Linux's own updates come from S3 this way too.
 resource "aws_vpc_endpoint" "s3" {
   vpc_id            = aws_vpc.main.id

@@ -1,10 +1,10 @@
-"""Check: a link that points to a dangerous FILE — only for links you can click.
+"""Check: a link that points to a dangerous FILE - only for links you can click.
 
 Takes the REAL address apart with Python's built-in urllib (safe here: it is the address already
 read the browser's way):
   - the last part of the path:            https://evil.com/files/invoice.pdf.exe
   - ?parameter values that are file names: https://evil.com/download?file=invoice.pdf.exe
-Dots hidden as %2E — even twice, %252E — are decoded first (up to 3 times).
+Dots hidden as %2E - even twice, %252E - are decoded first (up to 3 times).
 The rule for the name itself is ../risk_common/file_name_risk.py (shared with attachments).
 
 Called by:  score_links.py

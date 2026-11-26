@@ -1,13 +1,13 @@
-# server-permissions.tf — the servers' ID BADGE (an IAM role): what the 2 servers may do in AWS.
+# server-permissions.tf - the servers' ID BADGE (an IAM role): what the 2 servers may do in AWS.
 #
 #   ✓ take OUR box from OUR shelf (ECR)
 #   ✓ open OUR 2 password boxes (Secrets Manager): the main user's (for the setup) + the app user's
 #   ✓ let you in through Session Manager (no SSH, no open port)
-#   ✓ write lines into OUR 2 log books (the app's + the first-day checklist's) — CloudWatch Logs
-#   ✓ send numbers (memory, disk, CPU) — only under OUR name, MailDetector — CloudWatch
-#   ✗ everything else — no other secrets, no reading logs, no creating or deleting anything
+#   ✓ write lines into OUR 2 log books (the app's + the first-day checklist's) - CloudWatch Logs
+#   ✓ send numbers (memory, disk, CPU) - only under OUR name, MailDetector - CloudWatch
+#   ✗ everything else - no other secrets, no reading logs, no creating or deleting anything
 #
-# The badge's keys are temporary and change by themselves — nothing is saved on the server's disk.
+# The badge's keys are temporary and change by themselves - nothing is saved on the server's disk.
 # Only the server itself can use the badge, never the app's box (servers.tf: hop limit 1).
 #
 # Used by:  servers.tf (the launch template puts the badge on every server)
@@ -41,13 +41,13 @@ resource "aws_iam_instance_profile" "servers" {
   tags = { Name = "${var.project}-servers" }
 }
 
-# Session Manager — AWS's own ready-made list of what it needs.
+# Session Manager - AWS's own ready-made list of what it needs.
 resource "aws_iam_role_policy_attachment" "session_manager" {
   role       = aws_iam_role.servers.name
   policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
 }
 
-# Our own list — each line names exactly WHICH thing.
+# Our own list - each line names exactly WHICH thing.
 data "aws_iam_policy_document" "servers" {
   statement {
     sid     = "OpenOurTwoPasswordBoxes"
@@ -61,19 +61,19 @@ data "aws_iam_policy_document" "servers" {
   statement {
     sid       = "LogInToTheShelf"
     actions   = ["ecr:GetAuthorizationToken"]
-    resources = ["*"] # AWS allows only "*" for this one — it opens nothing by itself
+    resources = ["*"] # AWS allows only "*" for this one - it opens nothing by itself
   }
 
   statement {
     sid       = "TakeOurBoxFromTheShelf"
-    actions   = ["ecr:BatchGetImage", "ecr:GetDownloadUrlForLayer"] # download only — never upload or delete
+    actions   = ["ecr:BatchGetImage", "ecr:GetDownloadUrlForLayer"] # download only - never upload or delete
     resources = [aws_ecr_repository.app.arn]
   }
 
-  # Docker (the app's lines) and the CloudWatch agent (the checklist's lines) write — into our 2 books only.
+  # Docker (the app's lines) and the CloudWatch agent (the checklist's lines) write - into our 2 books only.
   statement {
     sid     = "WriteIntoOurTwoLogBooks"
-    actions = ["logs:CreateLogStream", "logs:PutLogEvents", "logs:DescribeLogStreams"] # write — never read or delete
+    actions = ["logs:CreateLogStream", "logs:PutLogEvents", "logs:DescribeLogStreams"] # write - never read or delete
     resources = [
       "${aws_cloudwatch_log_group.app.arn}:*",
       "${aws_cloudwatch_log_group.startup.arn}:*",

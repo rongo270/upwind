@@ -1,4 +1,4 @@
-// Starts the page. Each line turns on one part of the page —
+// Starts the page. Each line turns on one part of the page -
 // the folder in the import path tells you where that part's code lives.
 //
 // Called by: index.html (<script type="module" src="main.js">)

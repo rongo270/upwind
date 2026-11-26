@@ -1,5 +1,5 @@
-"""Tests for the activity log: every step of a scan and of the History is recorded — in the
-server log (JSON, for CloudWatch) AND in the activity_log table — with no email content,
+"""Tests for the activity log: every step of a scan and of the History is recorded - in the
+server log (JSON, for CloudWatch) AND in the activity_log table - with no email content,
 and the page can report only its fixed list of actions.
 
 Uses the test database (conftest.py). "browser" = a new browser with its own visitor cookie.

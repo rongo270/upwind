@@ -1,6 +1,6 @@
 // The Raw tab: the email exactly as it is in the file (or as it was pasted).
 // Very big emails are cut to the first 200 KB so the page stays fast, with a note saying so.
-// An email opened from History has no raw text (rawText = null): the original isn't kept —
+// An email opened from History has no raw text (rawText = null): the original isn't kept -
 // a note says so, and the tab's Copy / Download buttons are hidden.
 import { setTranslatedText } from "../language/translate.js";
 import { formatSize } from "./format-size.js";

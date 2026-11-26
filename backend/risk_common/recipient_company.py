@@ -1,9 +1,9 @@
-"""The recipient's OWN company, treated like a brand — so a look-alike of it is caught.
+"""The recipient's OWN company, treated like a brand - so a look-alike of it is caught.
 
 An email to ron@upwind.io with a link to upw1nd.io → "looks like your own company" (a classic
 trick against companies). The company comes from the To / Cc / Delivered-To headers.
-Free mail providers (gmail.com, outlook.com … — data/free_mail.txt) are skipped: they are
-nobody's company. Very short names (under 4 letters) are skipped too — too many false alarms.
+Free mail providers (gmail.com, outlook.com … - data/free_mail.txt) are skipped: they are
+nobody's company. Very short names (under 4 letters) are skipped too - too many false alarms.
 
 recipient_brands(all_headers) → [{"name": "upwind.io", "words": ["upwind"], "domains": ["upwind.io"], "isRecipient": True}]
 

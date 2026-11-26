@@ -1,5 +1,5 @@
 // Everything under the Scan button: the info line (or an error), the grade card for the whole email,
-// the reading warnings, and the five result tabs — Headers, Content, Links, Files, Raw. Each tab has its own file here.
+// the reading warnings, and the five result tabs - Headers, Content, Links, Files, Raw. Each tab has its own file here.
 //
 // Called by: scan/scan-button.js (showFileResult / showPastedResult / showError),
 //            scan/scan-mode.js (hideResult), history/open-saved-email.js (showSavedResult)

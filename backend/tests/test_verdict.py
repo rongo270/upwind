@@ -1,10 +1,10 @@
-"""Tests for the whole-email grade (backend/verdict/): one score 0–100 + one level for the whole email.
+"""Tests for the whole-email grade (backend/verdict/): one score 0-100 + one level for the whole email.
 
-Part 1 — the RULES, on made-up results (fast, and every combination can be tried):
+Part 1 - the RULES, on made-up results (fast, and every combination can be tried):
    the example table from the design · the promises (a new sign never lowers the grade, a missing part
-   never lowers it, the same sign twice counts once, always 0–100) · stories · smoking guns · the ranking ·
+   never lowers it, the same sign twice counts once, always 0-100) · stories · smoking guns · the ranking ·
    "not checked".
-Part 2 — REAL emails, built here (all addresses .example):
+Part 2 - REAL emails, built here (all addresses .example):
    CEO fraud with no link and no file → Very High · the trusted-sender discount and every way to abuse it.
 """
 
@@ -83,7 +83,7 @@ def not_checked(verdict: dict) -> set[str]:
     ({"sender": [REPLY_TO_FREE_MAIL], "wording": [BOSS_FRAUD, MONEY_TRICK]}, 94, "veryHigh"),
     # CEO fraud with a weaker sender (Reply-To another domain)
     ({"sender": [REPLY_TO_OTHER_DOMAIN], "wording": [BOSS_FRAUD, MONEY_TRICK]}, 82, "veryHigh"),
-    # a program disguised as a document, nothing else — a smoking gun
+    # a program disguised as a document, nothing else - a smoking gun
     ({"files": [[DISGUISED_PROGRAM]]}, 90, "veryHigh"),
     # a document with macros + "overdue invoice"
     ({"files": [[MACROS]], "wording": [MONEY_TRICK]}, 82, "veryHigh"),
@@ -134,7 +134,7 @@ def test_two_different_strong_signs_take_more_than_one():
     assert grade(links=[[LOOK_ALIKE_LINK, LOOK_ALIKE_LINK]])["score"] == 60   # the same sign twice: once
 
 
-# ---------- Part 1: the promises — tried on EVERY combination of the four parts ----------
+# ---------- Part 1: the promises - tried on EVERY combination of the four parts ----------
 
 # Each part, from nothing to the worst. Step 0 = missing, step 1 = present but clean (or only weak notes).
 STEPS = {

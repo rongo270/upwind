@@ -1,11 +1,11 @@
 """Check: a link that IMITATES a well-known brand or the recipient's own company.
 
-1. its web address — the shared rules in ../risk_common/brand_match.py
+1. its web address - the shared rules in ../risk_common/brand_match.py
    (paypa1.com, paypal.co, paypall.com, paypal-verify.com, upw1nd.io …)
 2. only if the address itself is fine: the brand named in the PATH of a site that isn't the brand's
      medium  brandInPath     evil.com/paypal/login
    A KNOWN tracker / safe-link service (data/click_tracking.txt, data/safe_link_services.txt) only sends you on
-   to the link it hides — so that hidden link is cut out of its path first (it is judged by itself, and passes
+   to the link it hides - so that hidden link is cut out of its path first (it is judged by itself, and passes
    its risk up):  awstrack.me/L0/https://chromewebstore.google.com/… is not "Google named on another site".
    Any OTHER site keeps the whole path: evil-shop.example/https://www.paypal.com/signin shows evil-shop's own
    page, so it stays Medium.
@@ -60,7 +60,7 @@ def is_known_wrapper(host: str) -> bool:
 
 
 def without_hidden_links(path: str, hidden: list[dict]) -> str:
-    """The path with every hidden link's text cut out. Decoded once more first — the same way
+    """The path with every hidden link's text cut out. Decoded once more first - the same way
     ../link_finding/unwrap_redirects.py read it when it found the hidden link. A hidden link that isn't
     found word for word stays in, so its brand is still seen: at worst a false alarm, never a miss."""
     path = unquote(path)

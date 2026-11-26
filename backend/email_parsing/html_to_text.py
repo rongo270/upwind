@@ -1,4 +1,4 @@
-"""Turns an email's HTML into plain text — used when an email has no plain-text version.
+"""Turns an email's HTML into plain text - used when an email has no plain-text version.
 
 - drops everything that isn't text: scripts, styles, the page title
 - keeps line breaks for paragraphs, lines, list items and table rows
@@ -23,7 +23,7 @@ def html_to_text(html: str) -> str:
         collector.feed(html)
         collector.close()
         text = "".join(collector.pieces)
-    except Exception:  # very broken HTML — fall back to simply removing the tags
+    except Exception:  # very broken HTML - fall back to simply removing the tags
         text = re.sub(r"<[^>]*>", " ", html)
     return tidy_spaces(text)
 

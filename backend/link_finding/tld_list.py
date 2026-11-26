@@ -1,11 +1,11 @@
 """The official list of web-address endings (com, il, zip, рф, ישראל …) from IANA.
 
-Used to recognise addresses written without http:// — "paypal-secure.com/login" is a link,
+Used to recognise addresses written without http:// - "paypal-secure.com/login" is a link,
 "report.pdf" is not (there is no ".pdf" ending).
 We use the copy that comes with URLExtract (updated with every URLExtract release), and add
 the readable form of the non-English endings (xn--p1ai → рф), so "пример.рф" is found too.
 
-Called by:  find_links_in_text.py — is_real_ending (finder 5: addresses without http://)
+Called by:  find_links_in_text.py - is_real_ending (finder 5: addresses without http://)
 Uses:       the list file inside the urlextract package, and idna (xn--… → readable)
 """
 

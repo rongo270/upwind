@@ -4,7 +4,7 @@ link marked (data-link="N") so hovering it shows where it really goes.
 text_to_safe_html(text, link_number) → safe HTML text
 
 Called by:  make_reader_view.py
-Uses:       ../link_finding/find_links_in_text.py (find_link_positions — where each link is)
+Uses:       ../link_finding/find_links_in_text.py (find_link_positions - where each link is)
 """
 
 import html as html_escaping

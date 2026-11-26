@@ -1,6 +1,6 @@
 // Sends the email to our backend (POST /api/parse) and gets it back split into parts.
 // Answers either { email: {headers, content, files, warnings, verdict, …, savedId} }
-//             or { errorKey, values } — the key is a text in language/texts.js.
+//             or { errorKey, values } - the key is a text in language/texts.js.
 // A chosen file's name goes along in the X-File-Name header, for the History list
 // (%-encoded: a header can only carry plain English letters). savedId = null → not saved to History.
 import { formatSize } from "../result/format-size.js";

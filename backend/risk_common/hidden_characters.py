@@ -1,7 +1,7 @@
-"""Invisible characters — the ones that can HIDE a word from filters ("Pay<zero-width space>Pal").
+"""Invisible characters - the ones that can HIDE a word from filters ("Pay<zero-width space>Pal").
 
   INVISIBLE   every invisible character: removed before the wording check searches for phrases
-  TRICKS      the ones used as tricks — NOT the innocent ones: zero-width joiners (emoji, Persian),
+  TRICKS      the ones used as tricks - NOT the innocent ones: zero-width joiners (emoji, Persian),
               the left/right marks and isolates that Hebrew and Arabic text use, the soft hyphen
               that newsletters use to break long words
   has_hidden_characters(text) → for a sender's name or a subject: a trick character, a soft hyphen,

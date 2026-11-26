@@ -1,13 +1,13 @@
--- The two tables of Mail Detector's History — the same on Ron's Mac and on AWS RDS.
+-- The two tables of Mail Detector's History - the same on Ron's Mac and on AWS RDS.
 -- Run by database/create_tables.py the first time the server reaches the database.
 -- "IF NOT EXISTS" makes it safe to run again and again (and by both AWS servers at once).
 
--- saved_emails: ONE ROW PER SCANNED EMAIL — what the History window lists and opens again.
+-- saved_emails: ONE ROW PER SCANNED EMAIL - what the History window lists and opens again.
 CREATE TABLE IF NOT EXISTS saved_emails (
     id          uuid        PRIMARY KEY,                 -- random, so nobody can guess another person's email
-    visitor_id  uuid        NOT NULL,                    -- whose email it is (the browser's cookie — visitor/)
+    visitor_id  uuid        NOT NULL,                    -- whose email it is (the browser's cookie - visitor/)
     scanned_at  timestamptz NOT NULL DEFAULT now(),      -- when it was scanned; deleted after KEEP_DAYS (60)
-    file_name   text,                                    -- invoice.eml — empty when the email was pasted
+    file_name   text,                                    -- invoice.eml - empty when the email was pasted
     sender      text        NOT NULL DEFAULT '',         -- the From line, for the list
     subject     text        NOT NULL DEFAULT '',         -- the subject, for the list
     level       text        NOT NULL CHECK (level IN ('low', 'medium', 'high', 'veryHigh')),
@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS saved_emails (
     result      jsonb                                    -- the full result (every tab); empty when too big to keep
 );
 
--- activity_log: ONE ROW PER ACTION — uploaded, scanned, failed, opened, deleted, copied a risky link.
+-- activity_log: ONE ROW PER ACTION - uploaded, scanned, failed, opened, deleted, copied a risky link.
 -- Never any email text, links or addresses here: only codes, numbers and IDs.
 CREATE TABLE IF NOT EXISTS activity_log (
     id          bigint      GENERATED ALWAYS AS IDENTITY PRIMARY KEY,   -- the row's number, in order

@@ -1,4 +1,4 @@
-// The Files tab: the email's attachments — name, type, size, and each file's RISK with its reasons
+// The Files tab: the email's attachments - name, type, size, and each file's RISK with its reasons
 // (from backend/file_risk/: the name, the real type, what is inside). Files are only listed,
 // never opened or downloaded. The number of files also shows on the tab itself.
 //
@@ -40,7 +40,7 @@ function makeFileItem(file) {
   info.append(name, details);
 
   if (file.inline) info.append(makeNote("fileInline"));
-  if (file.isEmail) info.append(makeNote("fileEmail", { subject: file.emailSubject || "—" }));
+  if (file.isEmail) info.append(makeNote("fileEmail", { subject: file.emailSubject || "-" }));
   if (file.risk?.reasons.length) info.append(makeReasonList(file));   // → risk-display.js
 
   item.append(icon, info);

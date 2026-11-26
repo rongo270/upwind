@@ -3,7 +3,7 @@
 - decodes names like  filename*=utf-8''%D7%93%D7%95%D7%97.pdf  and  "=?UTF-8?B?...?="
 - keeps only the last part of a path:  "../../etc/passwd" → "passwd",  "C:\\x\\evil.exe" → "evil.exe"
 - gives a name to files without one:  "attachment-3.pdf"
-(The file is never saved anywhere — the name is only shown.)
+(The file is never saved anywhere - the name is only shown.)
 """
 
 import mimetypes
@@ -30,6 +30,6 @@ def safe_filename(part, file_number: int) -> str:
         return f"attachment-{file_number}{extension}"
 
     if len(name) > MAX_NAME_CHARS:
-        # Cut the middle, keep the end — the extension (".exe") matters most.
+        # Cut the middle, keep the end - the extension (".exe") matters most.
         name = name[:150] + "…" + name[-40:]
     return name

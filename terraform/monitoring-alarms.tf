@@ -1,8 +1,8 @@
-# monitoring-alarms.tf — THE ALARM BELLS: 10 alarms (CloudWatch's free amount), each watching one number.
+# monitoring-alarms.tf - THE ALARM BELLS: 10 alarms (CloudWatch's free amount), each watching one number.
 #
-#   OK (green) · ALARM (red, ringing) · INSUFFICIENT_DATA (grey: no numbers yet — normal right after apply).
+#   OK (green) · ALARM (red, ringing) · INSUFFICIENT_DATA (grey: no numbers yet - normal right after apply).
 #   No email (Ron's choice): you see them on the dashboard's top row and in CloudWatch → Alarms.
-#   Each alarm's description says what it means and WHERE TO LOOK FIRST — the troubleshooting starts there.
+#   Each alarm's description says what it means and WHERE TO LOOK FIRST - the troubleshooting starts there.
 #
 #   1. Are the servers healthy?   server-unhealthy, site-down
 #   2. CPU / memory?              servers-cpu-high, servers-memory-high, database-cpu-high, database-storage-low
@@ -149,7 +149,7 @@ resource "aws_cloudwatch_metric_alarm" "slow_answers" {
   namespace           = "AWS/ApplicationELB"
   metric_name         = "TargetResponseTime" # seconds, from the load balancer to the server and back
   dimensions          = local.load_balancer_dimensions
-  extended_statistic  = "p95" # the slowest 5% — an average would hide them
+  extended_statistic  = "p95" # the slowest 5% - an average would hide them
   period              = 60
   evaluation_periods  = 5
   comparison_operator = "GreaterThanThreshold"

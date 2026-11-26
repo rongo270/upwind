@@ -1,11 +1,11 @@
-// Shows a RISK — the level badge + colour and the reasons — for a link or for the sender.
+// Shows a RISK - the level badge + colour and the reasons - for a link or for the sender.
 // Both come from the server in the same shape:
 //   link.risk (backend/link_risk/)  and  email.sender (backend/sender_risk/)
 //   = { level: "low" | "medium" | "high" | "veryHigh", reasons: [{ code, strength, values }] }
 // A reason can say what it is about: "about": "senderDomain" → "Sender's domain: looks like PayPal …"
 // (the sender's domain is judged with the link checks' rules and texts).
 // For links also: the link's number and the "found in" texts. A link's number is its place in the
-// Links list + 1 — the same in the Links tab, the reader view's tags, the hover box and the copied text.
+// Links list + 1 - the same in the Links tab, the reader view's tags, the hover box and the copied text.
 //
 // Called by: result/links-tab.js, result/links-filter.js, result/check-box.js, result/files-tab.js,
 //            reader-view/link-hover-box.js, reader-view/link-markers.js, tab-actions/tab-text.js
@@ -52,7 +52,7 @@ export function makeLinkNumber(index, link) {
   return number;
 }
 
-// "High risk" — a small coloured badge.
+// "High risk" - a small coloured badge.
 export function makeRiskBadge(link) {
   return makeLevelBadge(levelOf(link));
 }
@@ -97,7 +97,7 @@ export function makeReasonItems(reasons) {
   return list;
 }
 
-// "Sender's domain:" — or null when the reason is about the link / the sender itself.
+// "Sender's domain:" - or null when the reason is about the link / the sender itself.
 export function aboutKey(reason) {
   return reason.about === "senderDomain" ? "aboutSenderDomain" : null;
 }

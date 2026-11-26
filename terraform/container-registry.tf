@@ -1,4 +1,4 @@
-# container-registry.tf — the SHELF (ECR) for our Docker box, and putting the box on it.
+# container-registry.tf - the SHELF (ECR) for our Docker box, and putting the box on it.
 #
 #   Every box gets a name (a "tag") that is a fingerprint of everything that goes INTO it (Dockerfile,
 #   backend/, frontend/). Same code → same name → nothing to do. Changed code → a new name → during
@@ -17,7 +17,7 @@ resource "aws_ecr_repository" "app" {
   force_delete         = true        # destroy deletes the shelf even with boxes on it
 
   image_scanning_configuration {
-    scan_on_push = true # every new box is checked for known security holes (free) — see it in the ECR page
+    scan_on_push = true # every new box is checked for known security holes (free) - see it in the ECR page
   }
 
   encryption_configuration {
@@ -27,7 +27,7 @@ resource "aws_ecr_repository" "app" {
   tags = { Name = var.project }
 }
 
-# Keep only the last 5 boxes — older ones are deleted by AWS (saves storage).
+# Keep only the last 5 boxes - older ones are deleted by AWS (saves storage).
 resource "aws_ecr_lifecycle_policy" "app" {
   repository = aws_ecr_repository.app.name
 
@@ -42,7 +42,7 @@ resource "aws_ecr_lifecycle_policy" "app" {
 }
 
 locals {
-  # Every file that goes into the box (the same list as ../.dockerignore lets in — never fewer).
+  # Every file that goes into the box (the same list as ../.dockerignore lets in - never fewer).
   app_files = concat(
     ["Dockerfile", ".dockerignore"],
     [for f in fileset("${path.module}/..", "backend/**") : f
@@ -55,7 +55,7 @@ locals {
   image_uri = "${aws_ecr_repository.app.repository_url}:${local.image_tag}"
 }
 
-# Builds the box and uploads it — on YOUR Mac, during `terraform apply`, only when its name changed.
+# Builds the box and uploads it - on YOUR Mac, during `terraform apply`, only when its name changed.
 # (Docker Desktop must be open.)
 resource "terraform_data" "app_image" {
   triggers_replace = [local.image_uri]

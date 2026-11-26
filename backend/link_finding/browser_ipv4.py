@@ -1,4 +1,4 @@
-"""Reads an IPv4 address the way a browser does — including the disguised forms.
+"""Reads an IPv4 address the way a browser does - including the disguised forms.
 
 Browsers open ALL of these as 192.168.1.1, and attackers use them to hide an IP address:
   3232235777          one big number
@@ -9,7 +9,7 @@ Browsers open ALL of these as 192.168.1.1, and attackers use them to hide an IP 
 
 read_browser_ipv4("0xC0A80101") → "192.168.1.1";  not an IP → None
 
-Called by:  real_address.py — read_host
+Called by:  real_address.py - read_host
 Uses:       nothing of ours (Python's built-in ipaddress)
 """
 

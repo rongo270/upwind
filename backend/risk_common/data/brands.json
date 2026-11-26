@@ -1,5 +1,5 @@
 {
-  "_about": "Well-known brands that phishing imitates. words = how the brand is written in a web address; domains = the web addresses the brand REALLY owns (a link to these is never flagged). countryEndings = the brand also uses country endings like .de, .co.uk, .co.il. commonWords = words that are ALSO ordinary words or surnames (ledger, outlook, mizrahi): they count only as a whole word (ledger-wallet.com, not dailyledger.com). A starter list — add and fix freely.",
+  "_about": "Well-known brands that phishing imitates. words = how the brand is written in a web address; domains = the web addresses the brand REALLY owns (a link to these is never flagged). countryEndings = the brand also uses country endings like .de, .co.uk, .co.il. commonWords = words that are ALSO ordinary words or surnames (ledger, outlook, mizrahi): they count only as a whole word (ledger-wallet.com, not dailyledger.com). A starter list - add and fix freely.",
   "brands": [
     {"name": "PayPal", "words": ["paypal"], "domains": ["paypal.com", "paypal.me", "paypalobjects.com", "paypal-community.com", "paypal.co.uk", "paypal.de", "paypal.fr"]},
     {"name": "Apple", "words": ["apple", "icloud", "itunes"], "domains": ["apple.com", "icloud.com", "me.com", "mac.com", "apple.co", "itunes.com", "apple.news"]},

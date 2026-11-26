@@ -1,9 +1,9 @@
 """How many letters apart are two words?  Adding, removing, changing or SWAPPING one letter = 1.
-(The "Damerau–Levenshtein" distance.)
+(The "Damerau-Levenshtein" distance.)
   letters_apart("paypall", "paypal") → 1      (one letter added)
   letters_apart("paypla",  "paypal") → 1      (two letters swapped)
   letters_apart("paypaal1", "paypal") → 2
-It stops early once the words are more than `most` apart — so it stays fast even for long names.
+It stops early once the words are more than `most` apart - so it stays fast even for long names.
 
 Called by:  brand_match.py, ../sender_risk/check_reply_paths.py
 Uses:       nothing

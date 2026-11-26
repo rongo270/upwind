@@ -1,20 +1,20 @@
-"""Check: did the sender PROVE who they are?  (SPF / DKIM / DMARC — read by ../email_parsing/auth_results.py)
+"""Check: did the sender PROVE who they are?  (SPF / DKIM / DMARC - read by ../email_parsing/auth_results.py)
 
   SPF    is the sending server allowed to send for this domain?
   DKIM   is the email signed, and unchanged since?
-  DMARC  does the domain in "From" — the one the reader sees — match what SPF/DKIM proved?
+  DMARC  does the domain in "From" - the one the reader sees - match what SPF/DKIM proved?
 
-  strong  allAuthFailed          SPF failed, no DKIM pass, DMARC failed — nothing proves the sender
+  strong  allAuthFailed          SPF failed, no DKIM pass, DMARC failed - nothing proves the sender
   medium  dmarcFail · spfFail · dkimFail
   medium  dmarcOtherDomain       DMARC checked another domain than the From the reader sees
                                  (the two-From-addresses trick)
   weak    spfSoftfail · authNotSetUp · noAuthResults · authUnconfirmed (a "pass" we couldn't confirm)
   weak    sentViaMailingList     mailing lists change emails, so DMARC can fail innocently
   weak    signedBySendingService DMARC failed, but a known sending service (Mailgun …) signed it
-  weak    senderConfirmed        DMARC passed for the From domain — it really sent the email
-          (a LOOK-ALIKE domain can pass too — that's why the domain checks still run)
+  weak    senderConfirmed        DMARC passed for the From domain - it really sent the email
+          (a LOOK-ALIKE domain can pass too - that's why the domain checks still run)
 Worst case: an attacker adds "List-Id" to look like a mailing list. So a mailing list only turns
-"all failed" from strong into medium — it never makes a failure disappear.
+"all failed" from strong into medium - it never makes a failure disappear.
 
 Called by:  score_sender.py
 Uses:       ../risk_common/owner_domain.py, ../risk_common/risk_levels.py, sender_lists.py

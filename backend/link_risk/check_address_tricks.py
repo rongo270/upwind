@@ -1,5 +1,5 @@
 """Check: tricks in how the address is written. Most were already found while reading the link
-(the "notes" from ../link_finding/real_address.py) — here they become findings.
+(the "notes" from ../link_finding/real_address.py) - here they become findings.
 
   strong:  IP written in disguise (3232235777) · a fake site before @ (paypal.com@evil.xyz)
            hidden characters inside the link · a name written in disguise (%65, full-width, \\)
@@ -73,7 +73,7 @@ def is_own_network(host: str) -> bool:
 
 
 def looks_like_a_site(text: str) -> bool:
-    """"paypal.com" or "www.paypal.com" before the @ — not "user" or "user:password"."""
+    """"paypal.com" or "www.paypal.com" before the @ - not "user" or "user:password"."""
     text = text.split(":", 1)[0].lower().strip(".")
     labels = text.split(".")
     return len(labels) >= 2 and all(labels) and is_real_ending(labels[-1])

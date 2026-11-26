@@ -5,9 +5,9 @@ All of these must be true:
   1. DMARC confirmed the From domain, in results written by YOUR mail server ("senderConfirmed")
   2. the sender part has no warning signs at all
   3. no link and no file has warning signs
-  4. every clickable web link goes to the sender's own site, a well-known brand's site (brands.json —
+  4. every clickable web link goes to the sender's own site, a well-known brand's site (brands.json -
      e.g. the footer's Facebook / LinkedIn links), or a known mail / click-tracking service
-  5. the wording doesn't ask for card / ID / bank data (never lowered — grade_rules.NEVER_LOWERED)
+  5. the wording doesn't ask for card / ID / bank data (never lowered - grade_rules.NEVER_LOWERED)
 Why it can't be abused:
   a fake "dmarc=pass" isn't confirmed (1) · an attacker's own look-alike domain with a real DMARC already has a
   strong sender sign (2) · a hacked real account that links to the attacker's site fails (4).
@@ -53,7 +53,7 @@ def is_consistent(link: dict, sender_parts) -> bool:
     host = link.get("hostAscii") or ""
     parts = owner_parts(host)
     if not parts:
-        return False                      # an IP address — never "the sender's own site"
+        return False                      # an IP address - never "the sender's own site"
     if parts.owner == sender_parts.owner:
         return True
     if any(is_owned_by(parts, brand) for brand in read_json(COMMON_DATA / "brands.json")["brands"]):

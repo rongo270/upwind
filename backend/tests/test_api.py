@@ -55,7 +55,7 @@ def test_page_is_served(client):
 
 
 def test_every_answer_says_which_server_answered(client):
-    # The API, the page, and even an error — the load balancer's visitors can always see who answered.
+    # The API, the page, and even an error - the load balancer's visitors can always see who answered.
     for reply in (client.get("/api/health"), client.get("/"), client.post("/api/parse", content=b"")):
         assert reply.headers["X-Served-By"] == header_safe_name(SERVER_NAME)
 

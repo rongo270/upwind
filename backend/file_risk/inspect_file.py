@@ -1,4 +1,4 @@
-"""Reads ONE attachment once — what it really is and what is inside — in memory, never saved, opened or run.
+"""Reads ONE attachment once - what it really is and what is inside - in memory, never saved, opened or run.
 
   inspect_file(part, name) → FileFacts
      real_type   what its first bytes say it is (file_type.py)
@@ -8,9 +8,9 @@
      pdf         PDF: scripts, launch, hidden files, forms, links (pdf_file.py)
      page        HTML / SVG: fake login page, code in a picture, a file built in the page (page_file.py)
      links       the links INSIDE a PDF or Office file → the Links tab
-     unreadable  a reader crashed on a broken file — logged, the scan goes on
+     unreadable  a reader crashed on a broken file - logged, the scan goes on
 
-  InspectedFiles — remembers each file's facts during one scan, so a file is read only ONCE:
+  InspectedFiles - remembers each file's facts during one scan, so a file is read only ONCE:
      ../link_finding/find_links.py needs its links, score_files.py needs its risks.
 
 Called by:  ../link_finding/find_links.py, score_files.py
@@ -58,7 +58,7 @@ class InspectedFiles:
 def inspect_file(part, name: str) -> FileFacts:
     facts = FileFacts(name=name, content_type=part.get_content_type())
     if part.get_content_maintype() == "message" or part.is_multipart():
-        return facts                                   # an attached email — listed, checked as a whole later
+        return facts                                   # an attached email - listed, checked as a whole later
     try:
         data = part.get_payload(decode=True) or b""
         facts.real_type = real_type(data)                                   # → file_type.py

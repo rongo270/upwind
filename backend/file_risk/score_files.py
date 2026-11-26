@@ -5,16 +5,16 @@
   check_file_name.py   the NAME: double extension, programs, direction flips, disk images, archives
   check_real_type.py   the REAL type (first bytes) vs. the name: a program disguised as a PDF
   check_inside.py      what is INSIDE: macros, downloads, scripts, hidden programs, fake login pages,
-                       locked ZIPs … (read once by inspect_file.py — never saved, opened or run)
-One rule here: a LOCKED archive is reported as "locked" only — not also as "an archive" — so a
+                       locked ZIPs … (read once by inspect_file.py - never saved, opened or run)
+One rule here: a LOCKED archive is reported as "locked" only - not also as "an archive" - so a
 password-protected ZIP stays Medium (Ron's choice: HR and banks send payslips this way).
 The level uses the SAME rules as everything else (../risk_common/risk_levels.py):
 any strong finding → high · 2 different medium → high · 1 medium → medium · otherwise low.
-A check that crashes is logged and skipped — the scan always finishes.
+A check that crashes is logged and skipped - the scan always finishes.
 
 Called by:  ../email_parsing/split_email.py
 Uses:       the check_*.py files, inspect_file.py (InspectedFiles), ../email_parsing/read_attachments.py
-            (file_parts — the same files, in the same order), ../risk_common/risk_levels.py
+            (file_parts - the same files, in the same order), ../risk_common/risk_levels.py
 """
 
 import logging

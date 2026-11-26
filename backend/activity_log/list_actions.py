@@ -1,7 +1,7 @@
-"""One person's activity, newest first — for the Activity list in the History window.
+"""One person's activity, newest first - for the Activity list in the History window.
 
 Each row also gets the email's name (its file name, or else its subject) when that email
-is still saved — so the list can say "Scanned invoice.eml" instead of just "Scanned an email".
+is still saved - so the list can say "Scanned invoice.eml" instead of just "Scanned an email".
 Only the person's OWN rows are ever read.
 
 Called by:  api/activity_route.py (GET /api/activity)

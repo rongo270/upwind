@@ -1,9 +1,9 @@
 """Shared helpers for the tests: load a sample email, split it, and a test client for the API.
 
-The tests use their OWN database (mail_detector_test, made by dev/start-database.sh) —
+The tests use their OWN database (mail_detector_test, made by dev/start-database.sh) -
 never the real History. It is set here, before the server code is loaded.
 Like on AWS, the setup (tables + the app user) runs first with the main user, and then the app runs
-as the LIMITED user (mail_detector_app) — so every History test also proves its 3 rights are enough.
+as the LIMITED user (mail_detector_app) - so every History test also proves its 3 rights are enough.
 """
 
 import os
@@ -14,7 +14,7 @@ SETUP_DATABASE_URL = os.environ.get("TEST_DATABASE_URL", "postgresql://localhost
 APP_USER = "mail_detector_app"
 os.environ["DATABASE_URL"] = make_conninfo(SETUP_DATABASE_URL, user=APP_USER)  # the app = the limited user
 
-from pathlib import Path  # noqa: E402 — after DATABASE_URL on purpose
+from pathlib import Path  # noqa: E402 - after DATABASE_URL on purpose
 
 import psycopg  # noqa: E402
 
@@ -48,7 +48,7 @@ def warning_codes(result: dict) -> set[str]:
 
 @pytest.fixture(scope="session", autouse=True)
 def database_set_up():
-    """Before any test: the tables + the app user, as the main user — like an AWS server at start."""
+    """Before any test: the tables + the app user, as the main user - like an AWS server at start."""
     with psycopg.connect(SETUP_DATABASE_URL) as connection:
         setup_database(connection, APP_USER)
 
@@ -73,7 +73,7 @@ def browser():
 
 @pytest.fixture
 def empty_history():
-    """Both History tables emptied before the test (DELETE — the app user may not TRUNCATE)."""
+    """Both History tables emptied before the test (DELETE - the app user may not TRUNCATE)."""
     with database_connection() as connection:
         connection.execute("DELETE FROM activity_log")
         connection.execute("DELETE FROM saved_emails")

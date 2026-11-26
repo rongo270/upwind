@@ -1,6 +1,6 @@
 // Talks to the Activity addresses on our server (backend/api/activity_route.py).
-//   fetchActivity  — this browser's activity, newest first (the Activity list in the History window)
-//   reportAction   — tells the server about something only the page sees (e.g. "exactLinkCopied").
+//   fetchActivity  - this browser's activity, newest first (the Activity list in the History window)
+//   reportAction   - tells the server about something only the page sees (e.g. "exactLinkCopied").
 //                    The server accepts only a fixed list of actions and fields.
 //
 // Called by: activity/activity-list.js, activity/report-risky-copy.js

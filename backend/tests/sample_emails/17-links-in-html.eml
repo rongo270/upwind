@@ -27,5 +27,5 @@ Content-Type: text/html; charset="utf-8"
 <p><a href="  https://spaces-around.ex&#x61;mple/
 ">tabs and entities</a></p>
 <p><a href="mailto:boss@evil-mail.example">mail</a> <a href="tel:+1-555-0100">call</a></p>
-<p><a href="#top">anchor — not a link</a> <img src="cid:logo123"></p>
+<p><a href="#top">anchor - not a link</a> <img src="cid:logo123"></p>
 </body></html>

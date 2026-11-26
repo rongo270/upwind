@@ -1,5 +1,5 @@
 #!/bin/bash
-# Prepares the backend's Python packages in backend/.venv — only does work when needed:
+# Prepares the backend's Python packages in backend/.venv - only does work when needed:
 # the first time, and again whenever requirements*.txt change.
 
 cd "$(dirname "$0")/../backend" || exit 1

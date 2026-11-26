@@ -1,9 +1,9 @@
-// The "Activity" tab of the History window: what this browser did, newest first —
-//   26/11/2026, 10:42   Scanned invoice.eml — 72/100, in 412 ms   [High risk]
+// The "Activity" tab of the History window: what this browser did, newest first -
+//   26/11/2026, 10:42   Scanned invoice.eml - 72/100, in 412 ms   [High risk]
 //   26/11/2026, 10:42   Uploaded a file · 12 KB
 // One text per action code (the codes: backend/activity_log/action_codes.py). Plain text only.
 //
-// Called by: history/history-window.js (showActivity — when the window opens and when the tab is clicked)
+// Called by: history/history-window.js (showActivity - when the window opens and when the tab is clicked)
 // Uses:      api/activity-api.js, history/format-date-time.js, result/risk-display.js (the level badge),
 //            result/format-size.js
 import { setTranslatedText, translate } from "../language/translate.js";
@@ -73,8 +73,8 @@ function makeActivityItem(action) {
   return item;
 }
 
-// The email's file name or subject — or "a pasted email" / "an email" (deleted, or never saved).
-// (The language can't change while the window is open — the window covers the switch — so a
+// The email's file name or subject - or "a pasted email" / "an email" (deleted, or never saved).
+// (The language can't change while the window is open - the window covers the switch - so a
 // translated fallback here is always in the right language.)
 function emailName(action) {
   if (action.emailName) return action.emailName;

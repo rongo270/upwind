@@ -1,15 +1,15 @@
 """Finds the parts of an email that make up the MESSAGE (not the files), in reading order.
 
-An email often carries its message twice — a text version and an HTML version
+An email often carries its message twice - a text version and an HTML version
 ("multipart/alternative"). Which one we take depends on who asks:
-  prefer="text" → the text version  (the Content tab — read_body.py)
+  prefer="text" → the text version  (the Content tab - read_body.py)
   prefer="html" → the HTML version, like a mail app shows it  (the reader view)
 Text pieces around files ("Part one" [photo] "Part two") are all kept, in order.
 
 find_message_parts(message, prefer, warnings) → [part, part, …]
 
 Called by:  read_body.py (prefer="text"), ../reader_view/make_reader_view.py (prefer="html")
-Uses:       is_file_part.py, decode_text.py (part_text — is a version empty?)
+Uses:       is_file_part.py, decode_text.py (part_text - is a version empty?)
 """
 
 from email_parsing.decode_text import part_text
@@ -36,7 +36,7 @@ def collect(part, depth, prefer, found, visited, warnings):
         return
 
     if not part.is_multipart():
-        # text/plain or text/html — or a broken multipart whose parts couldn't be found (read as text)
+        # text/plain or text/html - or a broken multipart whose parts couldn't be found (read as text)
         found.append(part)
         return
 

@@ -1,5 +1,5 @@
 {
-  "_about": "What a file REALLY is, read from its first bytes ('magic bytes'). signatures: the bytes (hex) a type starts with — 'offset' if they are further in, 'searchFirst' if they may come a little later (PDF readers allow junk before %PDF). 'MZ' (Windows programs) is checked in file_type.py, together with the 'PE' mark it points to. extensions: what a file name's ending promises. families: types that are harmless to mix up (a .png that is really a JPEG). programs: types that run.",
+  "_about": "What a file REALLY is, read from its first bytes ('magic bytes'). signatures: the bytes (hex) a type starts with - 'offset' if they are further in, 'searchFirst' if they may come a little later (PDF readers allow junk before %PDF). 'MZ' (Windows programs) is checked in file_type.py, together with the 'PE' mark it points to. extensions: what a file name's ending promises. families: types that are harmless to mix up (a .png that is really a JPEG). programs: types that run.",
   "signatures": [
     {"type": "pdf", "hex": "255044462D", "searchFirst": 1024},
     {"type": "zip", "hex": "504B0304"},

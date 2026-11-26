@@ -1,7 +1,7 @@
 /* Look of the History button, the "Saved to your History" note, and the History window
-   (its "My emails" list — and the "Activity" list, made by activity/activity-list.js). */
+   (its "My emails" list - and the "Activity" list, made by activity/activity-list.js). */
 
-/* The button in the top corner — opposite the EN | עב switch */
+/* The button in the top corner - opposite the EN | עב switch */
 .history-button {
   position: fixed;
   top: 16px;

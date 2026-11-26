@@ -1,10 +1,10 @@
-"""Finds the email's message text (the "content" — the Content tab).
+"""Finds the email's message text (the "content" - the Content tab).
 
 Rules:
 - When there are two versions of the same message (text + HTML), the plain text wins.
-  The HTML is used only when there is no (non-empty) text version — then it is turned into text.
+  The HTML is used only when there is no (non-empty) text version - then it is turned into text.
 - Text pieces around files (e.g. "Part one" [photo] "Part two") are all kept, in order.
-- Files and attached emails are skipped — read_attachments.py lists those.
+- Files and attached emails are skipped - read_attachments.py lists those.
 
 Returns {"text": ..., "source": "text" | "html" | "none", "isCut": bool, "shownChars": int}
 

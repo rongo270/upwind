@@ -1,5 +1,5 @@
 // Opens a saved email from History in the normal result screen: the grade card, every tab and the
-// reader view work exactly as after a fresh scan. Only the Raw tab is empty — the original isn't kept.
+// reader view work exactly as after a fresh scan. Only the Raw tab is empty - the original isn't kept.
 //
 // Called by: history/saved-emails-list.js (the Open button)
 // Uses:      api/history-api.js, result/show-result.js (showSavedResult), scan/scan-mode.js,

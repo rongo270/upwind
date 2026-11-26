@@ -1,21 +1,21 @@
-# servers.tf — the 2 SERVERS (EC2) that run our Docker box, kept alive by an Auto Scaling group.
+# servers.tf - the 2 SERVERS (EC2) that run our Docker box, kept alive by an Auto Scaling group.
 #
 #   The launch template = the "job description" every server is made from: Amazon Linux 2023 (ARM),
 #   t4g.micro, the badge (server-permissions.tf), the servers' guard (security-groups.tf), no public
 #   address, an encrypted disk, and the first-day checklist (server-startup.sh).
 #   The Auto Scaling group = the "agency": ALWAYS 2 servers, one in each private subnet (zone a, zone b).
 #   If one dies, AWS makes a new one by itself. When the job description changes (new code = a new box,
-#   or a new Amazon Linux), `terraform apply` replaces the servers ONE AT A TIME — one keeps working.
+#   or a new Amazon Linux), `terraform apply` replaces the servers ONE AT A TIME - one keeps working.
 #
 #   The Auto Scaling group puts every server it makes on the load balancer's list (load-balancer.tf),
-#   and a server whose APP stops answering the load balancer is replaced too — not only a dead machine.
+#   and a server whose APP stops answering the load balancer is replaced too - not only a dead machine.
 #
 # Cost: about $0.45 a day for the 2 servers.
 # Used by:  monitoring-alarms.tf, monitoring-dashboard.tf
 # Uses:     server-startup.sh, server-permissions.tf, security-groups.tf, network.tf, database.tf,
 #           container-registry.tf, load-balancer.tf (the list of servers), monitoring-logs.tf (the log books), setup.tf
 
-# The newest Amazon Linux 2023 for ARM servers — AWS keeps its ID in this public setting.
+# The newest Amazon Linux 2023 for ARM servers - AWS keeps its ID in this public setting.
 data "aws_ssm_parameter" "amazon_linux" {
   name = "/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-arm64"
 }
@@ -36,17 +36,17 @@ resource "aws_launch_template" "servers" {
   # The badge's pickup point inside the server (the "metadata service"):
   metadata_options {
     http_endpoint               = "enabled"
-    http_tokens                 = "required" # only the safe kind of request (IMDSv2) — blocks a known trick
+    http_tokens                 = "required" # only the safe kind of request (IMDSv2) - blocks a known trick
     http_put_response_hop_limit = 1          # answers go ONE step only: the server itself, NOT the box
   }                                          # → the app's box can never use the badge
 
   block_device_mappings {
     device_name = "/dev/xvda"
     ebs {
-      volume_size           = 8 # GB — the system + Docker + our box
+      volume_size           = 8 # GB - the system + Docker + our box
       volume_type           = "gp3"
       encrypted             = true
-      delete_on_termination = true # the disk goes with the server — no paid leftovers
+      delete_on_termination = true # the disk goes with the server - no paid leftovers
     }
   }
 
@@ -90,15 +90,15 @@ resource "aws_autoscaling_group" "servers" {
     version = aws_launch_template.servers.latest_version
   }
 
-  # Every server joins the load balancer's list (load-balancer.tf) — also the new ones AWS makes later.
+  # Every server joins the load balancer's list (load-balancer.tf) - also the new ones AWS makes later.
   target_group_arns = [aws_lb_target_group.servers.arn]
 
-  # Is a server healthy? "Does the APP answer the load balancer's check" (/api/health) — not only "is the
+  # Is a server healthy? "Does the APP answer the load balancer's check" (/api/health) - not only "is the
   # machine on". A server that keeps failing it is replaced by AWS by itself.
   health_check_type         = "ELB"
   health_check_grace_period = 300 # seconds a new server gets to start (Docker, the box, the setup) before it's judged
 
-  # The FIRST apply waits until both servers are healthy on the load balancer's list — so when it says
+  # The FIRST apply waits until both servers are healthy on the load balancer's list - so when it says
   # "Apply complete", the website already works.
   min_elb_capacity = 2
 
@@ -114,19 +114,19 @@ resource "aws_autoscaling_group" "servers" {
 
   force_delete = true # destroy doesn't wait for the servers to stop politely
 
-  # The group's own numbers for the dashboard ("servers wanted / running / starting / stopping") — free.
+  # The group's own numbers for the dashboard ("servers wanted / running / starting / stopping") - free.
   enabled_metrics = [
     "GroupDesiredCapacity", "GroupInServiceInstances", "GroupPendingInstances",
     "GroupTerminatingInstances", "GroupTotalInstances",
   ]
   metrics_granularity = "1Minute"
 
-  # If a launch fails for a moment, AWS tries again by itself — so Terraform keeps waiting (up to 10 minutes)
+  # If a launch fails for a moment, AWS tries again by itself - so Terraform keeps waiting (up to 10 minutes)
   # instead of giving up at the first failure. (It happened once: AWS's own Auto Scaling helper role was made
   # 5 seconds before the first launch and wasn't ready yet; the second try a minute later worked.)
   ignore_failed_scaling_activities = true
 
-  # The Auto Scaling group itself doesn't get the provider's default tags — so here.
+  # The Auto Scaling group itself doesn't get the provider's default tags - so here.
   tag {
     key                 = "Project"
     value               = var.project

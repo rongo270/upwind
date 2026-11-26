@@ -1,8 +1,8 @@
-# Phrases that phishing emails use — HEBREW. Edit freely. The format (../phrase_patterns.py):
+# Phrases that phishing emails use - HEBREW. Edit freely. The format (../phrase_patterns.py):
 #   |  "or"       ~  up to 3 other words in between       *  any ending       # starts a comment
-#   every word may start with up to 3 of the letters ו ה ב כ ל מ ש — so write "חשבון" and it also
+#   every word may start with up to 3 of the letters ו ה ב כ ל מ ש - so write "חשבון" and it also
 #   finds "החשבון", "בחשבון", "לחשבון", "והחשבון". Write each form a word has (לחץ / לחצי / לחצו).
-#   =word  means exactly this word, with no prefix letters ("=אמת את" — "האמת" is "the truth")
+#   =word  means exactly this word, with no prefix letters ("=אמת את" - "האמת" is "the truth")
 # Each [section] is one KIND. How strong each kind is: ../check_phrases.py (KIND_STRENGTHS).
 # Lines are written to avoid false alarms:
 #   "אמת" alone is also "truth" → only "=אמת את" · "אשר" alone is also "which" → only "אשרו", "לאשר"

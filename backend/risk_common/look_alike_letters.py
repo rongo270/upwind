@@ -1,4 +1,4 @@
-"""Turns look-alike characters into the letters they imitate — the "skeleton" of a name.
+"""Turns look-alike characters into the letters they imitate - the "skeleton" of a name.
 
 Two names that LOOK the same get the same skeleton (Unicode's official method, UTS #39):
   skeleton("pаypal")      == skeleton("paypal")       Cyrillic "а" → a
@@ -9,7 +9,7 @@ For DISPLAY NAMES capitals matter: "PayPaI" with a capital i looks like "PayPal"
 skeleton(text, keep_case=True) undoes look-alikes BEFORE lower-casing (the table maps I → l).
 (Web addresses are always lower-case, so for them the default is right.)
 
-Data: data/confusables.txt — Unicode's official look-alike table (version 18.0.0, Aug 2026).
+Data: data/confusables.txt - Unicode's official look-alike table (version 18.0.0, Aug 2026).
 Plus a few "hacker spelling" digits the table doesn't have: 3→e 4→a 5→s 7→t.
 
 Called by:  brand_match.py, alphabets.py, ../sender_risk/check_display_name.py (keep_case),

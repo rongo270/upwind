@@ -1,4 +1,4 @@
-# Phrases that phishing emails use — ENGLISH. Edit freely. The format (../phrase_patterns.py):
+# Phrases that phishing emails use - ENGLISH. Edit freely. The format (../phrase_patterns.py):
 #   |  "or"       ~  up to 3 other words in between       *  any ending       # starts a comment
 #   words without ~ between them must stand right next to each other ("log in")
 #   every letter also matches its look-alikes (acc0unt, pаssword), so write normal spelling

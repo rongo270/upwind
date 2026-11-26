@@ -1,15 +1,15 @@
-"""What is inside a ZIP file — only the LIST of names is read; nothing is unpacked or run.
+"""What is inside a ZIP file - only the LIST of names is read; nothing is unpacked or run.
 (ZIPs inside the ZIP are opened too, up to MAX_ZIP_DEPTH levels.)
 
   inspect_archive(data) → ArchiveFacts
      programs     names inside that are programs / double extensions   "docs.zip › invoice.pdf.exe"
      risky        disk images or documents with macros inside          "files.zip › setup.iso"
-     locked       a password-protected file inside ("the password is 1234" — so scanners can't look)
+     locked       a password-protected file inside ("the password is 1234" - so scanners can't look)
      too_many     more than MAX_ZIP_ENTRIES files: not opened
      too_deep     ZIPs inside ZIPs deeper than MAX_ZIP_DEPTH
      broken       it says ZIP but can't be read
      names        every name inside (office_file.py uses them)
-RAR and 7z can't be opened without extra packages — the name check already calls them archives.
+RAR and 7z can't be opened without extra packages - the name check already calls them archives.
 
 Called by:  inspect_file.py
 Uses:       zip_reading.py, file_type.py, ../risk_common/file_name_risk.py, ../email_parsing/limits.py

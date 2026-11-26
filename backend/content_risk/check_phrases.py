@@ -1,10 +1,10 @@
 """Check: the PHRASES phishing uses, in English and Hebrew (data/phrases_en.txt, data/phrases_he.txt).
 
 Each KIND found is ONE finding, with up to 3 of the phrases found as examples.
-KIND_STRENGTHS — how strong each kind is (the grading itself: ../risk_common/risk_levels.py):
+KIND_STRENGTHS - how strong each kind is (the grading itself: ../risk_common/risk_levels.py):
   strong  asksForPrivateData  card number / CVV / ID number / bank password / "send me the code you received"
   strong  lotteryScam         "you won $1,500,000 USD in the international lottery", inheritance, "next of kin"
-  strong  prizeClaim          "you have won an iPhone", "claim your prize" — a real raffle's mail from a confirmed
+  strong  prizeClaim          "you have won an iPhone", "claim your prize" - a real raffle's mail from a confirmed
                               sender is lowered later, by the whole-email verdict
   medium  rewardOffer         "get your reward", "your free gift is waiting", "collect your bonus"
   medium  asksForLogin        "verify your account", "your password expires", "your mailbox is full"
@@ -15,10 +15,10 @@ KIND_STRENGTHS — how strong each kind is (the grading itself: ../risk_common/r
   weak    hurries             "within 24 hours", "urgent", "final notice"   (newsletters use these too)
   weak    genericGreeting     "Dear customer"
   weak    clickHere           "click here", "open the attachment"
-A phrase cancelled by "never" / "not" doesn't count ("we will NEVER ask for your password") — negation.py.
+A phrase cancelled by "never" / "not" doesn't count ("we will NEVER ask for your password") - negation.py.
 
-COMBINATIONS — two kinds ANYWHERE in the email (not only in one sentence) that together are one strong sign:
-  strong  rewardWithClick     a reward + "click here" — "Your free gift is waiting. … Click here."
+COMBINATIONS - two kinds ANYWHERE in the email (not only in one sentence) that together are one strong sign:
+  strong  rewardWithClick     a reward + "click here" - "Your free gift is waiting. … Click here."
   (the two kinds are then shown as this one reason, and their marks become strong)
 
   check_phrases(pieces, context) → (findings, highlights)

@@ -1,16 +1,16 @@
-"""THE MAIN FILE of the whole-email grade: one score 0–100 and one level for the whole email.
+"""THE MAIN FILE of the whole-email grade: one score 0-100 and one level for the whole email.
 
     score_email(result) → {"score", "level", "areas", "stories", "topReasons", "moreReasons", "notChecked", "notes"}
        result = everything ../email_parsing/split_email.py found (sender, wording, links, files …)
 
-  1. areas.py        the four parts — sender, wording, links, files — each with its level and warning signs
+  1. areas.py        the four parts - sender, wording, links, files - each with its level and warning signs
   2. trust.py        a confirmed, consistent sender lowers the WORDING one level (the only way down)
   3. grade_rules.py  each part takes its share of what is left up to 100 (missing parts take nothing)
   4. stories.py      parts that tell one phishing story together add a bonus
   5. grade_rules.py  the score → the level (Low / Medium / High / Very High)
   6. top_reasons.py  the strongest signs, ranked · coverage.py  what couldn't be checked, and notes
 Promises (tested): a new warning sign never lowers the grade · a missing part never lowers it ·
-the same sign twice counts once · always 0–100 · the same email always gets the same grade.
+the same sign twice counts once · always 0-100 · the same email always gets the same grade.
 
 Called by:  ../email_parsing/split_email.py
 Uses:       areas.py, trust.py, grade_rules.py, stories.py, top_reasons.py, coverage.py

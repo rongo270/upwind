@@ -1,4 +1,4 @@
-// Turns what a result tab shows into plain text — what Copy puts on the clipboard and
+// Turns what a result tab shows into plain text - what Copy puts on the clipboard and
 // Download saves. Links are always "defanged" (hxxps://evil[.]com) so they can't be clicked
 // wherever the text is pasted. The Raw tab is the only exception: it is the original email.
 //
@@ -14,7 +14,7 @@ import { formatSize } from "../result/format-size.js";
 import { defangLinksInText, defangUrl } from "./defang.js";
 import { verdictText } from "./verdict-text.js";
 
-const DIRECTION_MARKS = /[⁦-⁩]/g; // invisible marks used on screen — not wanted in the copy
+const DIRECTION_MARKS = /[⁦-⁩]/g; // invisible marks used on screen - not wanted in the copy
 
 // tab = "verdict" (the grade card) | "headers" | "content" | "links" | "files" | "raw"
 export function textForTab(tab, result) {
@@ -49,13 +49,13 @@ function checkText(titleKey, check) {
   return lines.join("\n") + "\n\n";
 }
 
-// Only the links the filter shows (result/links-filter.js) — each keeps its own number.
+// Only the links the filter shows (result/links-filter.js) - each keeps its own number.
 function linksText(links) {
   if (!links.length) return translate("noLinks");
   const shown = links.map((link, index) => [link, index]).filter(([link]) => isShownByFilter(link));
   return shown.map(([link, index]) => {
-    // "3. hxxps://paypa1[.]com — High risk", then its reasons, then the details
-    const lines = [`${index + 1}. ${defangUrl(link.realUrl)} — ${translate(levelKey(levelOf(link)))}`];
+    // "3. hxxps://paypa1[.]com - High risk", then its reasons, then the details
+    const lines = [`${index + 1}. ${defangUrl(link.realUrl)} - ${translate(levelKey(levelOf(link)))}`];
     for (const reason of link.risk?.reasons ?? []) {
       lines.push(`   • ${defangLinksInText(translate(...reasonText(reason)))}`);
     }
@@ -79,10 +79,10 @@ function placesText(places) {
 function filesText(files) {
   if (!files.length) return translate("noFiles");
   return files.map((file, index) => {
-    let line = `${index + 1}. ${file.name} — ${file.contentType} — ${formatSize(file.size)}`;
-    if (file.inline) line += ` — ${translate("fileInline")}`;
-    if (file.isEmail) line += ` — ${translate("fileEmail", { subject: file.emailSubject || "—" })}`;
-    if (file.risk) line += ` — ${translate(levelKey(file.risk.level))}`;
+    let line = `${index + 1}. ${file.name} - ${file.contentType} - ${formatSize(file.size)}`;
+    if (file.inline) line += ` - ${translate("fileInline")}`;
+    if (file.isEmail) line += ` - ${translate("fileEmail", { subject: file.emailSubject || "-" })}`;
+    if (file.risk) line += ` - ${translate(levelKey(file.risk.level))}`;
     for (const reason of file.risk?.reasons ?? []) line += `\n   • ${defangLinksInText(translate(...reasonText(reason)))}`;
     return line;
   }).join("\n");

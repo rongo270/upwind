@@ -20,8 +20,8 @@ def test_tricky_file_names():
     assert names(split_sample("06-tricky-filenames.eml")) == [
         "חשבונית.pdf",              # filename*=utf-8''%D7%97...
         "דוח.xlsx",                  # filename="=?UTF-8?B?...?="
-        "passwd",                    # "../../etc/passwd" — path removed
-        "evil.exe",                  # "C:\Windows\Temp\evil.exe" — path removed
+        "passwd",                    # "../../etc/passwd" - path removed
+        "evil.exe",                  # "C:\Windows\Temp\evil.exe" - path removed
         "attachment-5.bin",          # no name at all
         "invoice[U+202E]fdp.exe",    # hidden "flip text" character made visible
     ]

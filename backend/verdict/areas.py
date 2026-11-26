@@ -1,12 +1,12 @@
-"""The email's four PARTS, as the grade sees them — read from the checks' results.
+"""The email's four PARTS, as the grade sees them - read from the checks' results.
 
   read_areas(result) → {"sender": Area, "wording": Area, "links": Area, "files": Area}
      level      "none" (nothing to check: no headers / no links / no files) · low · medium · high · veryHigh
-     signs      the warning signs (medium and strong — weak notes never count), each with where it was:
+     signs      the warning signs (medium and strong - weak notes never count), each with where it was:
                 {"area": "links", "link": 2, "url": "https://…"} / {"area": "files", "file": "invoice.pdf"}
      smoking_gun  a sign real emails practically never have (grade_rules.SMOKING_GUNS)
      count / risky  how many links / files, and how many have warning signs
-  Links and files: the part is as risky as its WORST link / file — never an average (one bad link
+  Links and files: the part is as risky as its WORST link / file - never an average (one bad link
   among 200 newsletter links still counts fully).
 
 Called by:  score_email.py

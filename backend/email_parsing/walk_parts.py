@@ -1,7 +1,7 @@
 """Goes over every part of an email, top to bottom, safely.
 
 An email is a tree: parts can hold other parts. This walk:
-- does not go inside an attached email (message/rfc822) — that whole email is one file
+- does not go inside an attached email (message/rfc822) - that whole email is one file
 - stops after MAX_PARTS parts and skips parts nested deeper than MAX_DEPTH
 - uses a list instead of recursion, so a deeply nested email can't crash it
 """

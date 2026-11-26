@@ -12,10 +12,10 @@ the comma splits it into TWO addresses. So we split the RAW header into name + a
       .return_path    Address | None   (where bounces go)
   Address:  name "PayPal Support" · address "service@paypa1.com" · domain "paypa1.com"
             (as the internet asks for it: xn--… for other alphabets) · readable_domain (in its own
-            alphabet) · parts (its owner — ../risk_common/owner_domain.py; None if unreadable)
+            alphabet) · parts (its owner - ../risk_common/owner_domain.py; None if unreadable)
 
 Worst cases: broken headers, no "@", group syntax ("Team: a@x.com, b@y.com;"), giant names,
-two From lines — never a crash. An address that can't be read has an empty domain.
+two From lines - never a crash. An address that can't be read has an empty domain.
 
 Called by:  score_sender.py
 Uses:       Python's built-in email.utils, ../email_parsing/decode_header_value.py,

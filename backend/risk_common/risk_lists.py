@@ -1,4 +1,4 @@
-"""Reads the editable lists of the risk checks — once, then keeps them in memory.
+"""Reads the editable lists of the risk checks - once, then keeps them in memory.
 
 Each folder keeps its own lists in its data/ folder:
   risk_common/data/   shared by every check: brands.json, free_mail.txt, security_words.txt, confusables.txt

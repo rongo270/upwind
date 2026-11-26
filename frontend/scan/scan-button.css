@@ -23,7 +23,7 @@
   cursor: wait;
 }
 
-/* "Scan another email" — under the result, white so it looks different from Scan */
+/* "Scan another email" - under the result, white so it looks different from Scan */
 .new-email-button {
   display: block;
   width: 100%;

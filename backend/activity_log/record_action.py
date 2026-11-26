@@ -1,11 +1,11 @@
-"""Records ONE action — the heart of the activity log.
+"""Records ONE action - the heart of the activity log.
 
 record_action(visitor, "scanFinished", email_id, level="high", score=72, milliseconds=410) does two things:
     1. a JSON line in the server log  → on AWS: CloudWatch (for whoever runs the servers)
     2. a row in the activity_log table → the person's Activity list in the History window
-log_server_event("serverStarted") does only 1 — the server's own events belong to no person.
+log_server_event("serverStarted") does only 1 - the server's own events belong to no person.
 
-Never any email text, links or addresses — only codes, numbers and IDs.
+Never any email text, links or addresses - only codes, numbers and IDs.
 The log shows the visitor only as a short fingerprint ("visitor": "3f9a1c0b"): enough to follow one
 person's actions, but it can't be used as their cookie to open their History.
 Recording never fails a request: if the database is down, the log line is still written.
@@ -28,7 +28,7 @@ log = logging.getLogger("mail_detector.activity")
 
 def record_action(visitor_id: str, action: str, email_id: str | None = None, **details) -> None:
     if action not in VISITOR_ACTIONS:
-        raise ValueError(f"unknown action: {action}")  # a mistake in OUR code — every code is in action_codes.py
+        raise ValueError(f"unknown action: {action}")  # a mistake in OUR code - every code is in action_codes.py
 
     log.info(action, extra={"fields": {
         "action": action, "visitor": visitor_fingerprint(visitor_id), "emailId": email_id, **details,

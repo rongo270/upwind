@@ -1,4 +1,4 @@
-# security-groups.tf — the guards: WHO may talk to WHOM, all on one page.
+# security-groups.tf - the guards: WHO may talk to WHOM, all on one page.
 #
 #   anyone ──80──► load balancer ──8000──► servers ──5432──► database
 #                                          servers ──443───► the internet (out through the NAT)
@@ -63,7 +63,7 @@ resource "aws_vpc_security_group_ingress_rule" "servers_from_load_balancer" {
   referenced_security_group_id = aws_security_group.load_balancer.id
 }
 
-# Out: https to the internet — installing the app, sending logs to CloudWatch, Session Manager.
+# Out: https to the internet - installing the app, sending logs to CloudWatch, Session Manager.
 resource "aws_vpc_security_group_egress_rule" "servers_to_https" {
   security_group_id = aws_security_group.servers.id
   description       = "https out: installs, CloudWatch logs, Session Manager"

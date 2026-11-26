@@ -1,7 +1,7 @@
 // Collects what the user gave us, depending on the open tab:
-//   { kind: "file", file, text }  — a file from the Upload tab, and the text inside it
-//   { kind: "text", text }        — text from the Paste tab
-//   { errorKey }                  — nothing usable (the key is a text in language/texts.js)
+//   { kind: "file", file, text }  - a file from the Upload tab, and the text inside it
+//   { kind: "text", text }        - text from the Paste tab
+//   { errorKey }                  - nothing usable (the key is a text in language/texts.js)
 import { getActiveTab } from "../tabs/tabs.js";
 import { getChosenFile } from "./file-picker.js";
 import { getPastedText } from "./paste-box.js";

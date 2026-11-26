@@ -1,10 +1,10 @@
 """Check: is the attachment's NAME a trick?  (The same rule as for links: ../risk_common/file_name_risk.py)
 
-  strong  doubleExtension   invoice.pdf.exe — a harmless-looking ending hides a program
+  strong  doubleExtension   invoice.pdf.exe - a harmless-looking ending hides a program
   strong  fileIsProgram     setup.exe, run.js, report.lnk, page.hta
   strong  nameHidesEnding   an invisible direction flip: "invoice[U+202E]fdp.exe" SHOWS as "invoiceexe.pdf"
   medium  fileIsRisky       a disk image (.iso .img) or a document with macros (.docm .xlsm)
-  medium  fileIsArchive     .zip .rar .7z — an archive can hide anything
+  medium  fileIsArchive     .zip .rar .7z - an archive can hide anything
 
 Called by:  score_files.py
 Uses:       ../risk_common/file_name_risk.py, ../risk_common/hidden_characters.py, ../risk_common/risk_levels.py

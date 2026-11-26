@@ -1,4 +1,4 @@
-"""Deletes saved emails — one, or all of a person's ("Delete all" in the History window).
+"""Deletes saved emails - one, or all of a person's ("Delete all" in the History window).
 
 Only the person's OWN emails can be deleted. Their activity rows stay (the log of what happened),
 but the link to the deleted email is emptied by the database (ON DELETE SET NULL in tables.sql).

@@ -3,7 +3,7 @@
 Order: the charset the email declares → UTF-8 → Windows-1252 (never fails).
 Also cleans the text so it is always safe to send to the page.
 
-Called by:  almost every reader of the email — read_body.py, read_headers (via decode_header_value.py),
+Called by:  almost every reader of the email - read_body.py, read_headers (via decode_header_value.py),
             read_attachments.py, ../link_finding/…, ../reader_view/…
             part_text() is the one to use for "the text inside this part of the email".
 """
@@ -14,7 +14,7 @@ import re
 CHARSET_ALIASES = {
     "iso-8859-8-i": "iso-8859-8",   # Hebrew (logical order)
     "iso-8859-8-e": "iso-8859-8",   # Hebrew (explicit order)
-    "gb2312": "gb18030",            # Chinese — gb18030 covers what senders really use
+    "gb2312": "gb18030",            # Chinese - gb18030 covers what senders really use
     "gbk": "gb18030",
     "x-gbk": "gb18030",
     "ks_c_5601-1987": "cp949",      # Korean

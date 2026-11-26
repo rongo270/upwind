@@ -1,8 +1,8 @@
-// The "As the reader sees it" window: the email shown like a mail app shows it — safely.
+// The "As the reader sees it" window: the email shown like a mail app shows it - safely.
 //   - the server makes a safe copy of the email (backend/reader_view/make_reader_view.py)
 //   - it is shown in a locked frame (reader-frame.js), with pictures from the internet blocked
 //   - every link gets a small number tag (link-markers.js), every tracking pixel a visible badge
-//     (picture-markers.js) — the "Show link markers" switch turns them on and off;
+//     (picture-markers.js) - the "Show link markers" switch turns them on and off;
 //     a short line counts the links, the ones with warnings, and the tracking pixels
 //   - hovering or clicking a link shows where it really goes (link-hover-box.js)
 // The window opens over the page; X, Escape or a click outside it closes it.

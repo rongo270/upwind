@@ -1,8 +1,8 @@
 """Reads the email's headers: the main ones, all of them, and the SPF/DKIM/DMARC results.
 
 Returns:
-  {"main": [{"name": "From", "value": ...}, ...],   — only the important ones that exist
-   "all":  [{"name": ..., "value": ...}, ...],      — every header, top to bottom
+  {"main": [{"name": "From", "value": ...}, ...],   - only the important ones that exist
+   "all":  [{"name": ..., "value": ...}, ...],      - every header, top to bottom
    "auth": {"spf": "pass", "dkim": None, "dmarc": "fail"}}
 """
 

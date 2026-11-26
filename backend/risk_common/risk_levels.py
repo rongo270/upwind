@@ -1,19 +1,19 @@
-"""The rules that turn findings into a risk level — all decisions in ONE place.
+"""The rules that turn findings into a risk level - all decisions in ONE place.
 
 Every check returns "findings": what it found, how strong a sign it is, and its details:
   {"code": "brandLookAlike", "strength": "strong", "values": {"brand": "PayPal", "name": "paypa1"}}
 
 Strength:
-  strong — a clear phishing trick
-  medium — a warning sign that can also be innocent
-  weak   — shown as a note only; never raises the level
+  strong - a clear phishing trick
+  medium - a warning sign that can also be innocent
+  weak   - shown as a note only; never raises the level
 
 Level (decide_level):
-  veryHigh — on a list of known bad links  (later: the remote service — not produced yet)
-  high     — any strong finding, or 2+ different medium findings
-  medium   — 1 medium finding
-  low      — nothing else (weak notes may still be shown). "Low", never "safe": local checks can't
-             prove a link is safe — only that they found no warning signs.
+  veryHigh - on a list of known bad links  (later: the remote service - not produced yet)
+  high     - any strong finding, or 2+ different medium findings
+  medium   - 1 medium finding
+  low      - nothing else (weak notes may still be shown). "Low", never "safe": local checks can't
+             prove a link is safe - only that they found no warning signs.
 
 Called by:  ../link_risk/score_links.py and ../sender_risk/score_sender.py (decide_level, sort_findings, …),
             every check_*.py (finding)

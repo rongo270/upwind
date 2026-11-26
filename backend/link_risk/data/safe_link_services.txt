@@ -1,6 +1,6 @@
 # "Safe link" services that wrap EVERY link of a company's email and only send you on to the link they hide.
 # Used with click_tracking.txt by ../check_brand_lookalike.py: on these services the hidden link is cut out of
-# the path before looking for a brand — it is judged by itself (and passes its risk up), so
+# the path before looking for a brand - it is judged by itself (and passes its risk up), so
 #   urldefense.com/v3/__https://www.paypal.com/signin__;…  is NOT "PayPal named on a site that isn't PayPal's".
 # Kept apart from click_tracking.txt on purpose: that list also softens "the text shows another site".
 urldefense.com                      # Proofpoint (v3 puts the link in the path)

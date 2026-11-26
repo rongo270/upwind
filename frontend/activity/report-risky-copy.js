@@ -1,6 +1,6 @@
 // Tells the activity log when someone copies a HIGH-RISK link WITHOUT the safe [.] form ("Copy exact").
-// That's a real warning sign — the link may be opened next. Lower-risk links aren't reported.
-// Only the link's number and level are sent — never the link itself.
+// That's a real warning sign - the link may be opened next. Lower-risk links aren't reported.
+// Only the link's number and level are sent - never the link itself.
 //
 // Called by: result/link-copy-buttons.js (after "Copy exact" worked)
 // Uses:      api/activity-api.js, result/current-result.js, result/risk-display.js

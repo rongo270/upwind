@@ -1,4 +1,4 @@
-# Link shorteners — they hide where a link really goes. Matched on the owner domain.
+# Link shorteners - they hide where a link really goes. Matched on the owner domain.
 bit.ly
 bitly.com
 tinyurl.com

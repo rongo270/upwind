@@ -1,12 +1,12 @@
 """THE MAIN FILE for link risk: gives every link a level (low / medium / high) and its reasons.
 
-  score_links(links, all_headers) — adds "risk" to every link of the Links list:
+  score_links(links, all_headers) - adds "risk" to every link of the Links list:
       link["risk"] = {"level": "high", "reasons": [finding, …]}     (strongest reasons first)
 
-1. runs every check on every link — each check is one file (check_*.py)
+1. runs every check on every link - each check is one file (check_*.py)
 2. decides the level from what they found (risk_levels.py)
 3. a link that HIDES other links (Safe Links, redirects, data: pages, javascript:) gets the level
-   of the worst link it hides — clicking it leads there
+   of the worst link it hides - clicking it leads there
 A check that crashes on a strange link is logged and skipped: the scan never breaks because of it.
 Nothing here uses the internet.
 
@@ -55,7 +55,7 @@ class RiskContext:
         return any(place["where"] in CLICKABLE_PLACES for place in link["foundIn"])
 
     def hidden_inside(self, link: dict, depth: int = 0) -> list[dict]:
-        """Every link hidden inside this one — and inside those (redirect chains)."""
+        """Every link hidden inside this one - and inside those (redirect chains)."""
         found = []
         for inner in self.inside.get(link["realUrl"], []):
             found.append(inner)
@@ -74,7 +74,7 @@ def score_links(links: list[dict], all_headers: list[dict]) -> None:
             try:
                 found += check(link, context)
             except Exception:
-                logger.exception("Link check %s failed on a link — skipped", check.__name__)
+                logger.exception("Link check %s failed on a link - skipped", check.__name__)
                 found.append(finding("checkCouldNotRun", "weak", check=check.__name__))   # → the grade lists it
         link["risk"] = {"level": decide_level(found), "reasons": sort_findings(found)}  # → risk_levels.py
 
@@ -84,7 +84,7 @@ def score_links(links: list[dict], all_headers: list[dict]) -> None:
 def pass_risk_to_wrappers(links: list[dict]) -> None:
     """Safe Links hiding a dangerous link is dangerous too. Repeated for wrappers inside wrappers.
     The wrapper always NAMES a risky hidden link ("hides link #5, which is high risk"), even when it
-    is already that risky by itself — so the reader knows which link to look at."""
+    is already that risky by itself - so the reader knows which link to look at."""
     number_of = {link["realUrl"]: number for number, link in enumerate(links)}
     for _ in range(MAX_UNWRAP_DEPTH):
         changed = False

@@ -1,12 +1,12 @@
-"""Reads a data: link — a link that carries a whole file inside itself.
+"""Reads a data: link - a link that carries a whole file inside itself.
 
   data:text/html;base64,PGZvcm0gYWN0aW9uPSJodHRwczovL2V2aWwuY29tIj4…
 is a complete fake login page that needs no website at all. If a data: link holds HTML or
 text, the links inside it are returned (they are hidden inside this link).
 
-Called by:  link_list.py — LinkList.hidden_links, for every data: link
-Uses:       find_links_in_html.py, find_links_in_text.py — to search what's inside
-            email_parsing/decode_text.py                 — bytes → text
+Called by:  link_list.py - LinkList.hidden_links, for every data: link
+Uses:       find_links_in_html.py, find_links_in_text.py - to search what's inside
+            email_parsing/decode_text.py                 - bytes → text
 """
 
 import base64

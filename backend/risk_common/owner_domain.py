@@ -1,10 +1,10 @@
-"""Who OWNS a web address — using the Public Suffix List (package: publicsuffixlist).
+"""Who OWNS a web address - using the Public Suffix List (package: publicsuffixlist).
 
 The list knows the endings that many owners SHARE, so the owner is the part just before them:
   login.paypal.com   → owner paypal.com        (name "paypal", ending "com", subdomains ["login"])
-  shop.co.uk         → owner shop.co.uk        (not "co.uk" — thousands of companies share it)
+  shop.co.uk         → owner shop.co.uk        (not "co.uk" - thousands of companies share it)
   evil.github.io     → owner evil.github.io    (github.io is shared by all GitHub users)
-The list comes inside the package (updated 24 Nov 2026) — no internet is used.
+The list comes inside the package (updated 24 Nov 2026) - no internet is used.
 
 owner_parts(host) → OwnerParts, or None for an IP address / empty host
 

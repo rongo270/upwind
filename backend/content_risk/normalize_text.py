@@ -1,4 +1,4 @@
-"""Turns a text into ONE simple form before phrases are searched — so tricks can't hide words.
+"""Turns a text into ONE simple form before phrases are searched - so tricks can't hide words.
 
   normalize(original) → CleanText
      .text     the simple form:
@@ -10,11 +10,11 @@
                - web addresses blanked out (their words are the link checks' job: "verify-account.example")
                - lines quoted from an earlier email ("> …") skipped
                - letters written with spaces between them joined back ("v e r i f y" → "verify")
-     .origin   origin[i] = where text[i] came from in the original — to show and mark the REAL words
+     .origin   origin[i] = where text[i] came from in the original - to show and mark the REAL words
      .hidden   places in the original where a trick invisible character sits INSIDE a word
-     .links    where the web addresses are in the original — their words are the link checks' job
+     .links    where the web addresses are in the original - their words are the link checks' job
      .in_link(i)  is place i of the original inside a web address?
-     .utf16(i) the same place counted the way the page (JavaScript) counts — emoji count twice there
+     .utf16(i) the same place counted the way the page (JavaScript) counts - emoji count twice there
 
 Called by:  content_text.py
 Uses:       ../risk_common/hidden_characters.py, ../link_finding/find_links_in_text.py (find_link_positions)

@@ -1,4 +1,4 @@
-"""One saved email with its full result — to open it again from the History window.
+"""One saved email with its full result - to open it again from the History window.
 
 The row must belong to THIS visitor: someone else's email ID gives "not found",
 exactly like an ID that doesn't exist (so nobody can even learn that it exists).

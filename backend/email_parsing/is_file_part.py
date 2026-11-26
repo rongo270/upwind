@@ -16,7 +16,7 @@ def is_file_part(part) -> bool:
     if part.get_content_maintype() == "message":
         return True
     if part.get_content_maintype() == "multipart":
-        # A container of other parts — or a broken one whose parts couldn't be found,
+        # A container of other parts - or a broken one whose parts couldn't be found,
         # which is then read as text.
         return False
     if (part.get_content_disposition() or "") == "attachment":

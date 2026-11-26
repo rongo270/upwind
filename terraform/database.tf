@@ -1,12 +1,12 @@
-# database.tf — the database (RDS PostgreSQL 16): where the History lives on AWS
-#   (saved_emails + activity_log — the same two tables as on your Mac: backend/database/tables.sql).
+# database.tf - the database (RDS PostgreSQL 16): where the History lives on AWS
+#   (saved_emails + activity_log - the same two tables as on your Mac: backend/database/tables.sql).
 #
 #   ONE zone (zone a): two zones (Multi-AZ) isn't included in the Free plan. If zone a fails, the
-#   History is down until it's back — the site still scans emails, it just doesn't save them.
-#   Backups: 1 day, automatic — they protect the data against mistakes (a wrong delete). 1 day is the most
+#   History is down until it's back - the site still scans emails, it just doesn't save them.
+#   Backups: 1 day, automatic - they protect the data against mistakes (a wrong delete). 1 day is the most
 #   the Free plan allows (AWS refused 7: "FreeTierRestrictionError"); a Paid plan allows up to 35.
 #
-# Two database users — "least privilege" (each part gets only what it needs):
+# Two database users - "least privilege" (each part gets only what it needs):
 #   main user  mail_detector_admin  made by AWS with the database. Its password is made AND kept by AWS
 #                                   (Secrets Manager). Used only ONCE when a server starts (step 5):
 #                                   to create the 2 tables and the app user.
@@ -16,10 +16,10 @@
 #
 # Its own log (failed logins, SSL problems, errors, and queries slower than 1 second) goes to CloudWatch:
 # /aws/rds/instance/mail-detector-database/postgresql (monitoring-logs.tf), kept 7 days. Never any values
-# from the queries — so never any email content.
+# from the queries - so never any email content.
 #
 # Cost: about $0.50 a day for the database + a few cents for the 2 passwords (Secrets Manager).
-# `terraform apply` takes about 5–10 minutes for the database; `terraform destroy` about the same.
+# `terraform apply` takes about 5-10 minutes for the database; `terraform destroy` about the same.
 #
 # Used by:  servers.tf (the address, the 2 secrets), monitoring-alarms.tf + monitoring-dashboard.tf
 # Uses:     network.tf (the private subnets, the zones), security-groups.tf (the database's guard),
@@ -41,7 +41,7 @@ resource "aws_db_subnet_group" "main" {
 }
 
 # The database's settings. SSL REQUIRED: a connection without encryption is refused.
-# (AWS already does this by default for PostgreSQL 15 and newer — written here so it's visible
+# (AWS already does this by default for PostgreSQL 15 and newer - written here so it's visible
 # and can't change by accident.) + what its log writes (it goes to CloudWatch).
 resource "aws_db_parameter_group" "main" {
   name   = "${var.project}-postgres16"
@@ -50,17 +50,17 @@ resource "aws_db_parameter_group" "main" {
   parameter {
     name         = "rds.force_ssl"
     value        = "1"
-    apply_method = "pending-reboot" # set when the database starts — it's new, so from its very first start
+    apply_method = "pending-reboot" # set when the database starts - it's new, so from its very first start
   }
 
-  # A query that takes over 1 second is written to the log — the first place to look when the site is slow.
+  # A query that takes over 1 second is written to the log - the first place to look when the site is slow.
   parameter {
     name         = "log_min_duration_statement"
     value        = "1000" # milliseconds
     apply_method = "immediate"
   }
 
-  # …but only the query's TEXT ("INSERT … VALUES ($1, $2 …)"), never the values filled in — those would be
+  # …but only the query's TEXT ("INSERT … VALUES ($1, $2 …)"), never the values filled in - those would be
   # email content. 0 = no values, for slow queries AND for queries that fail.
   parameter {
     name         = "log_parameter_max_length"
@@ -80,11 +80,11 @@ resource "aws_db_instance" "main" {
   identifier     = local.database_identifier
   engine         = "postgres"
   engine_version = "16"           # the same main version as on your Mac; AWS picks the newest 16.x
-  instance_class = "db.t4g.micro" # the smallest (2 CPUs, 1 GB memory) — in the Free plan
+  instance_class = "db.t4g.micro" # the smallest (2 CPUs, 1 GB memory) - in the Free plan
 
-  allocated_storage = 20    # GB — the smallest allowed (and the Free plan's size)
+  allocated_storage = 20    # GB - the smallest allowed (and the Free plan's size)
   storage_type      = "gp3" # a normal SSD
-  storage_encrypted = true  # the disk and its backups are encrypted (free — AWS's own key)
+  storage_encrypted = true  # the disk and its backups are encrypted (free - AWS's own key)
 
   db_name                     = local.database_name
   username                    = "mail_detector_admin" # the main user
@@ -92,7 +92,7 @@ resource "aws_db_instance" "main" {
 
   # Where it lives + who may come in
   db_subnet_group_name   = aws_db_subnet_group.main.name
-  availability_zone      = local.zones[0]                   # zone a — with server 1 and the NAT
+  availability_zone      = local.zones[0]                   # zone a - with server 1 and the NAT
   multi_az               = false                            # one zone: two zones isn't in the Free plan
   publicly_accessible    = false                            # no public address, ever
   vpc_security_group_ids = [aws_security_group.database.id] # only the servers (security-groups.tf)
@@ -107,14 +107,14 @@ resource "aws_db_instance" "main" {
   # Its log → CloudWatch, into the log book made first in monitoring-logs.tf (kept 7 days, deleted by destroy).
   enabled_cloudwatch_logs_exports = ["postgresql"]
 
-  # So `terraform destroy` really deletes everything — no paid leftovers:
+  # So `terraform destroy` really deletes everything - no paid leftovers:
   skip_final_snapshot      = true  # no last copy kept after the delete
   delete_automated_backups = true  # the backups go too
   deletion_protection      = false # Terraform is allowed to delete it
 
   tags = { Name = "${var.project}-database" }
 
-  # Our log book must exist first — otherwise AWS makes its own one, kept forever and left behind by destroy.
+  # Our log book must exist first - otherwise AWS makes its own one, kept forever and left behind by destroy.
   depends_on = [aws_cloudwatch_log_group.database]
 }
 

@@ -12,10 +12,10 @@ For any other owner, in this order:
 For the recipient's company (recipient_company.py) the look-alike codes become "yourCompanyLookAlike".
 Worst cases handled:
   - short brands (5 letters or less) only count as a whole word or with a known add-on
-    (apple, appleid, apple-support — but not pineapple; ups but not groups / upstairs)
+    (apple, appleid, apple-support - but not pineapple; ups but not groups / upstairs)
   - the same for brand words that are also ordinary words or surnames ("commonWords" in brands.json):
     ledger-wallet.com counts, dailyledger.com doesn't
-  - "1–2 letters off" only for long brands, so apply.com is not "apple"
+  - "1-2 letters off" only for long brands, so apply.com is not "apple"
   - hyphens and dots inside the name are ignored too: pay-pal.com, p.aypal.com
 
   all_brands(all_headers)          → brands.json + the recipient's company
@@ -36,9 +36,9 @@ from risk_common.recipient_company import recipient_brands
 from risk_common.risk_levels import finding
 from risk_common.risk_lists import COMMON_DATA, read_json, read_list
 
-SHORT_BRAND = 5        # letters — shorter brands need a whole-word match
-TYPO_BRAND = 6         # letters — from here, 1 letter off counts
-LONG_TYPO_BRAND = 9    # letters — from here, 2 letters off counts (as medium)
+SHORT_BRAND = 5        # letters - shorter brands need a whole-word match
+TYPO_BRAND = 6         # letters - from here, 1 letter off counts
+LONG_TYPO_BRAND = 9    # letters - from here, 2 letters off counts (as medium)
 SHORT_ADD_ONS = {"id", "support", "secure", "login", "signin", "account", "accounts", "bank", "online",
                  "pay", "mail", "help", "service", "verify", "update", "app", "store", "web", "portal"}
 COUNTRY_ENDING = re.compile(r"^(?:[a-z]{2}|(?:co|com|net|org|gov|ac|edu|ne|or)\.[a-z]{2})$")
@@ -74,7 +74,7 @@ def findings_for_brand(brand: dict, parts) -> list[dict]:
 
         if name == word:
             return [finding(look_alike_code or "brandWrongEnding", "strong", brand=brand["name"], owner=parts.owner)]
-        if whole == word:   # pay-pal, p.aypal — the brand with hyphens or dots put in
+        if whole == word:   # pay-pal, p.aypal - the brand with hyphens or dots put in
             return [finding(look_alike_code or "brandLookAlike", "strong", brand=brand["name"], name=name)]
 
         for candidate in dict.fromkeys([whole, *tokens]):

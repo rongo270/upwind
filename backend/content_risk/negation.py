@@ -3,7 +3,7 @@
 A phrase is cancelled when a negation word stands
   - up to 5 words BEFORE it, in the same part of the sentence (until . ! ? : ; , or a line break), or
   - INSIDE it, between its own words ("your account has not been suspended")
-    — words that are part of the phrase itself don't count ("could not be delivered").
+    - words that are part of the phrase itself don't count ("could not be delivered").
 BUT a condition turns it back into a threat: "IF you do not verify your account, it will be closed".
 
   English negations:  never, not, no, don't, won't, cannot, can't, didn't, doesn't, nobody

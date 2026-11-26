@@ -1,6 +1,6 @@
 """Tests for the reader view (backend/reader_view/): the safe copy of the email.
 
-The most important part: a battery of known attack tricks. After the safe copy, NONE may remain —
+The most important part: a battery of known attack tricks. After the safe copy, NONE may remain -
 no code that can run, nothing that loads from the internet, no clickable address.
 """
 
@@ -89,7 +89,7 @@ def assert_safe(safe: str):
     assert checker.tags <= allowed_tags, checker.tags - allowed_tags
     for name, value in checker.attributes:
         assert name in KEEP_ATTRIBUTES | our_marks | {"src"}, name
-        assert not name.startswith("on"), name   # onerror=, onload=, … — code that would run
+        assert not name.startswith("on"), name   # onerror=, onload=, … - code that would run
         assert name not in ("href", "action", "formaction", "srcset", "background"), name
         value = (value or "").lower()
         if name == "src":
@@ -97,8 +97,8 @@ def assert_safe(safe: str):
         assert "javascript:" not in value and "http" not in value, (name, value)
     for css in checker.style_text + [v or "" for n, v in checker.attributes if n == "style"]:
         assert "url(" not in css.lower() and "@import" not in css.lower() and "expression" not in css.lower()
-    # No dangerous tag can start anywhere. (Words like "onerror" may still appear as harmless TEXT —
-    # inside an escaped title="…" or a CSS block — so attributes are checked above, by reading them.)
+    # No dangerous tag can start anywhere. (Words like "onerror" may still appear as harmless TEXT -
+    # inside an escaped title="…" or a CSS block - so attributes are checked above, by reading them.)
     lowered = safe.lower()
     for forbidden in ("<script", "<iframe", "<object", "<embed", "<svg", "<math", "<base", "<meta",
                       "<link", "<noscript", "<template"):

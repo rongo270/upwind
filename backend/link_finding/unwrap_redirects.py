@@ -10,7 +10,7 @@ Works for any service: every ?parameter, the path and the #part are checked for 
 
 find_hidden_links(real_address) → [written inner links]
 
-Called by:  link_list.py — LinkList.hidden_links, for every http/https link
+Called by:  link_list.py - LinkList.hidden_links, for every http/https link
 Uses:       nothing of ours (Python's built-in urllib and base64)
 """
 

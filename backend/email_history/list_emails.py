@@ -1,4 +1,4 @@
-"""One person's saved emails, newest first — the list in the History window.
+"""One person's saved emails, newest first - the list in the History window.
 
 Only the list line comes back (not the full results), so the list stays small and fast.
 Only the person's OWN emails are ever read.

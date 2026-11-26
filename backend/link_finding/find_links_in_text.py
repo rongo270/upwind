@@ -1,26 +1,26 @@
 """Finds links written in plain text (message text, text attachments, script code, …).
 
-Several finders run together and their results are merged — a link missed by one is caught
+Several finders run together and their results are merged - a link missed by one is caught
 by another (we prefer finding too much over missing a link):
   1. links with a scheme:  https://…  http://[2001:db8::1]/  http://3232235777/  ftp://  any://
   2. mailto: links
   3. www.… addresses (any ending)
   4. IP addresses without a scheme: 192.168.4.20/login
   5. addresses without a scheme: paypal-secure.com/login, пример.рф/вход
-     (only when the ending is real — tld_list.py — so "report.pdf" is not a link)
-  6. URLExtract — a second opinion on 5 (url_extract_finder.py)
+     (only when the ending is real - tld_list.py - so "report.pdf" is not a link)
+  6. URLExtract - a second opinion on 5 (url_extract_finder.py)
   7. links split over two lines inside <…>
 Before searching, invisible characters are removed ("pay​pal.com" → "paypal.com").
 Then the text is searched once more with "defanged" writing fixed (hxxp → http, [.] → .).
 
 find_links_in_text(text, budget) → [(written link, notes)]
 
-Called by:  find_links.py         — text parts of the email, text attachments, pasted text
-            find_links_in_html.py — the visible text of HTML, scripts, onclick="…"
-            link_list.py          — javascript: links, and the text shown on a link
-            data_links.py         — text inside data: links
-Uses:       tld_list.py           — is this a real web-address ending? (finder 5)
-            url_extract_finder.py — URLExtract (finder 6)
+Called by:  find_links.py         - text parts of the email, text attachments, pasted text
+            find_links_in_html.py - the visible text of HTML, scripts, onclick="…"
+            link_list.py          - javascript: links, and the text shown on a link
+            data_links.py         - text inside data: links
+Uses:       tld_list.py           - is this a real web-address ending? (finder 5)
+            url_extract_finder.py - URLExtract (finder 6)
 """
 
 import bisect
@@ -56,7 +56,7 @@ def find_links_in_text(text: str, budget=None) -> list[tuple[str, frozenset]]:
     found = {}  # link → (first position, notes)
     for link, start, end in run_all_finders(cleaned, budget):
         if has_defanged and DEFANG_MARKS.search(link):
-            continue  # "hxxps://evil[.]com" itself is not a link — its fixed form is added below
+            continue  # "hxxps://evil[.]com" itself is not a link - its fixed form is added below
         position, notes = found.setdefault(link, (start, set()))
         if removed_at and had_removed_inside(removed_at, start, end):
             notes.add("hiddenCharacters")
@@ -99,7 +99,7 @@ def run_all_finders(text: str, budget):
         if re.search(r"\s", match.group(1)):
             joined_at[match.start(1)] = (re.sub(r"\s+", "", match.group(1)), match.end(1))
 
-    # 1–2. Links with a scheme — found first; the other finders skip what's inside them.
+    # 1-2. Links with a scheme - found first; the other finders skip what's inside them.
     full_links = []
     for pattern in (SCHEME_LINK, MAILTO_LINK):
         for match in pattern.finditer(text):
@@ -115,7 +115,7 @@ def run_all_finders(text: str, budget):
         covered_ends.append(end)
         yield link, start, end
 
-    # 3–5. Addresses without a scheme.
+    # 3-5. Addresses without a scheme.
     for pattern in (WWW_ADDRESS, IPV4_ADDRESS, BARE_ADDRESS):
         for match in pattern.finditer(text):
             if inside_a_full_link(match.start()):
@@ -127,7 +127,7 @@ def run_all_finders(text: str, budget):
             link = trim_end(match.group())
             yield link, match.start(), match.start() + len(link)
 
-    # 6. URLExtract — second opinion.
+    # 6. URLExtract - second opinion.
     for link, start, end in find_with_urlextract(text, budget):
         if not inside_a_full_link(start):
             yield trim_end(link), start, end

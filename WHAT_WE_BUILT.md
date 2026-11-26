@@ -1,14 +1,14 @@
-# Mail Detector — what we built
+# Mail Detector - what we built
 
 *A detailed write-up of the work so far (up to 26 Nov 2026). The file map with every file is in `CLAUDE.md`.*
 
 **In short:** Mail Detector is a web app that takes an email (a `.eml` / `.txt` file or pasted text) and
-tells you how likely it is to be phishing — and **why**. It splits the email into its parts, finds every
-link (even hidden ones), shows the email safely "as the reader sees it", and runs four checks — **links,
-the sender, the wording, the attachments** — each giving **Low / Medium / High** with plain-language
-reasons, in **English and Hebrew**. The four are then combined into **one grade for the whole email** —
-a score 0–100 and **Low / Medium / High / Very High** — which a command-line script also prints.
-Every scan is **saved to a History** (a PostgreSQL database — AWS RDS later), and every action goes into an
+tells you how likely it is to be phishing - and **why**. It splits the email into its parts, finds every
+link (even hidden ones), shows the email safely "as the reader sees it", and runs four checks - **links,
+the sender, the wording, the attachments** - each giving **Low / Medium / High** with plain-language
+reasons, in **English and Hebrew**. The four are then combined into **one grade for the whole email** -
+a score 0-100 and **Low / Medium / High / Very High** - which a command-line script also prints.
+Every scan is **saved to a History** (a PostgreSQL database - AWS RDS later), and every action goes into an
 **activity log** (JSON log lines for CloudWatch + a table the page shows).
 The checks run locally: no link is ever opened and nothing is sent to the internet.
 689 backend tests and 230 browser checks pass.
@@ -27,7 +27,7 @@ The checks run locally: no link is ever opened and nothing is sent to the intern
    - 5.9 The whole-email grade · 5.10 The command-line script · 5.11 History + the activity log
 6. [The grading rules (the same everywhere)](#6-the-grading-rules-the-same-everywhere)
 7. [Safety rules we keep](#7-safety-rules-we-keep)
-8. [Outside packages — and why](#8-outside-packages--and-why)
+8. [Outside packages - and why](#8-outside-packages--and-why)
 9. [Tests](#9-tests)
 10. [Decisions Ron made](#10-decisions-ron-made)
 11. [Known limits (honest list)](#11-known-limits-honest-list)
@@ -38,20 +38,20 @@ The checks run locally: no link is ever opened and nothing is sent to the intern
 ## 1. The assignment and where we are
 
 The Upwind "Cloud Monitoring Engineer" home assignment (the PDF in this folder) has two parts:
-**Part 1** — an email phishing detector with a simple UI; **Part 2** — deploy it on AWS with Terraform
+**Part 1** - an email phishing detector with a simple UI; **Part 2** - deploy it on AWS with Terraform
 (2 EC2 behind a load balancer, RDS, CloudWatch monitoring).
 
 | Requirement | Status |
 |---|---|
 | Upload an email (.eml / .txt / paste) + a simple UI | ✅ done |
-| Suspicious links | ✅ done — very thorough (5.3, 5.5) |
+| Suspicious links | ✅ done - very thorough (5.3, 5.5) |
 | Spoofed sender | ✅ done (5.6) |
 | Suspicious wording | ✅ done, English + Hebrew (5.7) |
 | Attachment analysis | ✅ done, incl. links inside PDF / Office files (5.8) |
 | Risk scoring | ✅ per link, sender, wording and file + ✅ one grade for the whole email, on the page and in the script (5.9) |
 | A script that reads a file and prints a summary | ✅ done (5.10) |
 | History of actions | ✅ saved emails + an activity log, in PostgreSQL (→ RDS on AWS) (5.11) |
-| AWS: Terraform, 2 EC2, ALB, RDS, CloudWatch | ⏳ steps 3–5 done and tested on AWS (network, guards, database, 2 servers in Docker); steps 6 (the load balancer) + 7 (CloudWatch monitoring) written, to be tested together; next: the README + the demo plan |
+| AWS: Terraform, 2 EC2, ALB, RDS, CloudWatch | ✅ built and tested on AWS (steps 3-7: network, guards, database, 2 servers in Docker, the load balancer, CloudWatch monitoring), destroyed + checked after each test; next: the README + the demo plan |
 | Bonus: ElastiCache, Gmail add-on | ⏳ |
 
 ---
@@ -73,26 +73,26 @@ The Upwind "Cloud Monitoring Engineer" home assignment (the PDF in this folder) 
 | Try it | drag any file from `backend/tests/sample_emails/` into the page (22 fake test emails) |
 
 **The API:**
-- `POST /api/parse` — the raw email in → everything out (JSON). Refuses more than **25 MB**, gives up after
+- `POST /api/parse` - the raw email in → everything out (JSON). Refuses more than **25 MB**, gives up after
   **10 seconds**. Errors are codes the page translates: `errorTooBig` (413), `errorEmptyFile`,
   `errorTooComplex`, `errorCannotParse` (422).
   It also saves the scan to the History and answers `savedId` (null = the database is down: not saved).
-- `GET /api/history` · `GET /api/history/{id}` · `DELETE /api/history/{id}` · `DELETE /api/history` —
+- `GET /api/history` · `GET /api/history/{id}` · `DELETE /api/history/{id}` · `DELETE /api/history` -
   this browser's saved emails (5.11). Database down → 503 `historyUnavailable`.
-- `GET /api/activity` · `POST /api/activity` — this browser's activity log; the page may report only
+- `GET /api/activity` · `POST /api/activity` - this browser's activity log; the page may report only
   `exactLinkCopied` (5.11).
-- `GET /api/health` — "ok" (for the launcher, and the AWS load balancer's health check). It never touches the database.
-- Every answer carries `X-Served-By: <server name>` — on AWS, which of the 2 servers answered (`api/served_by_header.py`).
+- `GET /api/health` - "ok" (for the launcher, and the AWS load balancer's health check). It never touches the database.
+- Every answer carries `X-Served-By: <server name>` - on AWS, which of the 2 servers answered (`api/served_by_header.py`).
 
 ---
 
 ## 3. How the project is organized
 
-**Ron's #1 rule — structure:** you must always know *where to look*.
+**Ron's #1 rule - structure:** you must always know *where to look*.
 - **One feature = one folder**, **one job per file**, clear names (`file-picker.js`, never `utils.js`).
-- **Import straight from the file that has the function** — every import line says where a function lives.
+- **Import straight from the file that has the function** - every import line says where a function lives.
 - **Every file starts with a comment:** what it does, **"Called by"** and **"Uses"**; main call sites have a `# → file.py` arrow.
-- `frontend/main.js` and `backend/main.py` are **tables of contents** — they only switch the parts on.
+- `frontend/main.js` and `backend/main.py` are **tables of contents** - they only switch the parts on.
 - **All page text** is in `frontend/language/texts.js`, always in English **and** Hebrew (309 texts each).
   The backend sends **codes** (`brandLookAlike`), never sentences. The command-line script reads the same file.
 - **Every safety limit** is in `backend/email_parsing/limits.py` (46 limits).
@@ -102,7 +102,7 @@ The Upwind "Cloud Monitoring Engineer" home assignment (the PDF in this folder) 
 
 | Folder | What it does |
 |---|---|
-| `frontend/` | the page — plain HTML / CSS / JavaScript, no framework, no build step |
+| `frontend/` | the page - plain HTML / CSS / JavaScript, no framework, no build step |
 | `backend/api/` | the web addresses (`/api/parse`, `/api/history`, `/api/activity`, `/api/health`) |
 | `backend/email_parsing/` | splits an email into headers, message text and files |
 | `backend/link_finding/` | finds every link, wherever it hides |
@@ -112,10 +112,10 @@ The Upwind "Cloud Monitoring Engineer" home assignment (the PDF in this folder) 
 | `backend/sender_risk/` | is the sender who they say they are? |
 | `backend/content_risk/` | does the text sound like phishing? |
 | `backend/file_risk/` | is each attachment dangerous? |
-| `backend/verdict/` | ONE grade for the whole email (score 0–100 + level) |
+| `backend/verdict/` | ONE grade for the whole email (score 0-100 + level) |
 | `backend/cli/` + `backend/check_email.py` | the command-line script that prints the grade |
 | `backend/database/` | the PostgreSQL connection, the two tables, the 60-day cleanup |
-| `backend/visitor/` | the browser's random ID cookie — whose History is whose |
+| `backend/visitor/` | the browser's random ID cookie - whose History is whose |
 | `backend/email_history/` | save / list / open / delete saved emails |
 | `backend/activity_log/` | record every action: a JSON log line + a table row |
 | `backend/tests/` | 689 tests + 22 sample emails |
@@ -130,9 +130,9 @@ The Upwind "Cloud Monitoring Engineer" home assignment (the PDF in this folder) 
 the page (frontend/scan/scan-button.js)
    │  POST /api/parse  (the raw email)
    ▼
-backend/api/parse_route.py      — 25 MB limit, 10 s timeout, error codes
+backend/api/parse_route.py      - 25 MB limit, 10 s timeout, error codes
    ▼
-backend/email_parsing/split_email.py   THE ENTRY — in this order:
+backend/email_parsing/split_email.py   THE ENTRY - in this order:
    1. read the email (Python's built-in "email" library)      pasted text with no headers → a shorter path
    2. read_headers.py            → headers (main + all) + SPF / DKIM / DMARC
    3. sender_risk/score_sender.py      → sender: level + reasons
@@ -142,7 +142,7 @@ backend/email_parsing/split_email.py   THE ENTRY — in this order:
    7. content_risk/score_content.py     → wording: level + reasons + where to mark the words
    8. read_attachments.py + file_risk/score_files.py → files, each with level + reasons
    9. reader_view/make_reader_view.py   → the safe copy of the email
-  10. verdict/score_email.py            → ONE grade for the whole email (last — it reads all the above)
+  10. verdict/score_email.py            → ONE grade for the whole email (last - it reads all the above)
    ▼
    ▼
 back in parse_route.py: email_history/save_email.py saves it (→ savedId); activity_log/record_action.py
@@ -153,7 +153,7 @@ JSON: {headers, sender, content, wording, files, links, readerView, warnings, ve
 the page fills the tabs: Headers (+ Sender box) · Content (+ Wording box, marks) · Links (+ filter) · Files · Raw
    + "✓ Saved to your History" under the result line
 ```
-Each attachment is read **once** (`file_risk/inspect_file.py` remembers it) — link finding needs its links,
+Each attachment is read **once** (`file_risk/inspect_file.py` remembers it) - link finding needs its links,
 the attachment check needs its risks.
 
 ---
@@ -167,15 +167,15 @@ the attachment check needs its risks.
 - **English / עברית** switch (top corner); Hebrew turns the whole page right-to-left. English names inside
   Hebrew text stay readable (`<bdi>` and invisible "isolate" marks).
 - **Result tabs:** Headers · Content · Links (with count) · Files (with count) · Raw.
-- **Copy / Download** on every tab. Links that leave the page are **"defanged"** — `hxxps://evil[.]com` —
+- **Copy / Download** on every tab. Links that leave the page are **"defanged"** - `hxxps://evil[.]com` -
   so they can't be clicked where they are pasted. The Raw tab copies the original email exactly.
-- **Email data always goes into the page as plain text** (`textContent`), never as HTML — an email can't
+- **Email data always goes into the page as plain text** (`textContent`), never as HTML - an email can't
   run code in our page. The only exception is the reader view's locked frame (5.4).
 
 ### 5.2 Splitting the email (`backend/email_parsing/`)
 
 - Uses Python's built-in `email` library in its forgiving mode (**compat32**), changed so header bytes that
-  aren't English are kept (`KeepRawHeaders`) and decoded properly — Hebrew names and subjects work.
+  aren't English are kept (`KeepRawHeaders`) and decoded properly - Hebrew names and subjects work.
 - **Headers:** decodes `=?UTF-8?B?…?=`, raw 8-bit bytes and folded lines; unknown character sets still read;
   invisible direction-flip characters are shown as visible markers (`[U+202E]`).
 - **Message text:** when an email has a text AND an HTML version, the Content tab shows the text version;
@@ -184,46 +184,46 @@ the attachment check needs its risks.
 - **Problems that don't stop the reading become warnings** (codes): too many parts, too deep, broken base64,
   bad character set, missing dividers …
 - **Worst cases:** thousands of parts, parts nested 3,000 deep, giant header values, random garbage bytes,
-  damaged copies of every sample — never a crash, never slow (see the limits in `limits.py`).
+  damaged copies of every sample - never a crash, never slow (see the limits in `limits.py`).
 
 ### 5.3 Finding links (`backend/link_finding/`)
 
-A link can hide in many places; we look in all of them — and **never visit or open any link**.
+A link can hide in many places; we look in all of them - and **never visit or open any link**.
 
 | Where | How |
 |---|---|
 | Headers | `List-Unsubscribe` & co, and any header with `://` |
 | Plain text | our own finders: `https://…`, `www.…`, IP addresses, bare domains (`paypal-secure.com/login`), "defanged" links (`hxxp`, `[.]`), links broken over lines |
-| HTML | every address attribute (`href`, `src`, `action`, `background` …), `<base>`, meta refresh, CSS `url()`, scripts, comments, `srcdoc` frames — up to 3 levels of HTML inside HTML |
+| HTML | every address attribute (`href`, `src`, `action`, `background` …), `<base>`, meta refresh, CSS `url()`, scripts, comments, `srcdoc` frames - up to 3 levels of HTML inside HTML |
 | Attachments | HTML / SVG pages, text files (`.txt .ics .url` …), attached emails (as full emails, 3 levels deep), and **inside PDF / Word / Excel / PowerPoint** (5.8) |
 | `data:` links | a whole page hidden inside a link is opened (in memory) and searched too |
 
 - **A second opinion:** the URLExtract package also searches the text (with a time/size budget, because it
   is slow on junk). It uses the official list of web-address endings (`com`, `il`, `рф` …).
-- **Where a link REALLY goes** — read the way a **browser** reads it (the WHATWG URL rules), not the way it
+- **Where a link REALLY goes** - read the way a **browser** reads it (the WHATWG URL rules), not the way it
   looks: `http://google.com@evil.com` → evil.com · `http://3232235777/` → 192.168.1.1 · `%65vil.com` →
   evil.com · full-width letters · other alphabets → the `xn--` form the browser really asks for.
 - **Wrapped links are unwrapped:** Microsoft Safe Links, Proofpoint (v2/v3), Google redirects, `?url=`,
-  base64 in the address, addresses in the path — up to 5 levels. The hidden link becomes its own link.
-- **Tracking pixels** (1–3 px, size 0, or hidden with CSS) are recognized — they tell the sender you opened
+  base64 in the address, addresses in the path - up to 5 levels. The hidden link becomes its own link.
+- **Tracking pixels** (1-3 px, size 0, or hidden with CSS) are recognized - they tell the sender you opened
   the email.
 - **One list:** the same link found in many places is ONE link, keeping every place it was found
   ("Found in: HTML link · invoice.pdf") and the text shown on it.
 
 ### 5.4 The reader view (`backend/reader_view/` + `frontend/reader-view/`)
 
-"👁 Show as the reader sees it" shows the email like a mail app — **safely**:
+"👁 Show as the reader sees it" shows the email like a mail app - **safely**:
 - **The server makes a safe copy:** the HTML is rebuilt from an **allow-list** of harmless tags and
   attributes; scripts, frames, forms' targets, event handlers (`onerror=`) are removed; CSS is cleaned
   (escapes and comments decoded first, then `url()`, `@import`, `expression()` removed).
-  **41 known attack tricks** are tested — none survives.
-- **Pictures from the internet are blocked** (they could track you) — shown as 🖼 with where they would load
+  **41 known attack tricks** are tested - none survives.
+- **Pictures from the internet are blocked** (they could track you) - shown as 🖼 with where they would load
   from. Pictures inside the email itself are shown (as `data:`). Tracking pixels get a visible **👁 badge**.
 - **The page shows it in a LOCKED frame:** `sandbox` without scripts + a rule that nothing may load from the
   internet. (Tested with the browser's network log: no request leaves.)
 - **Every link gets a small number tag** (the same number as in the Links tab), coloured by its risk.
   Hover / tap shows a box: where it really goes, its risk and reasons. Clicking **pins** the box with
-  **"Copy safe"** (defanged) / **"Copy exact"** buttons — a link is never opened.
+  **"Copy safe"** (defanged) / **"Copy exact"** buttons - a link is never opened.
 
 ### 5.5 Link risk (`backend/link_risk/` + `backend/risk_common/`)
 
@@ -257,12 +257,12 @@ How it works, in short:
   `evil.github.io` → evil.github.io). Owners are compared, never full names.
 - **Look-alike letters:** Unicode's official look-alike table (`confusables.txt`, v18) + hacker digits
   (3→e 4→a 5→s 7→t) give each name a "skeleton"; `paypa1` and `paypal` have the same skeleton.
-- **Letters apart:** adding / removing / changing / swapping one letter = 1 (Damerau–Levenshtein).
+- **Letters apart:** adding / removing / changing / swapping one letter = 1 (Damerau-Levenshtein).
 - **48 brands** in `brands.json`, each with the domains it really owns (+ country endings). Short brands
   (`ups`, `apple`) count only as a whole word, so `groups.google.com` and `pineapple.com` are fine; brand
   words that are also normal words or surnames (`ledger`, `outlook`, `mizrahi`) too (`commonWords`).
 - **The Links tab:** each link with its number, risk badge, reasons, real site, how it was written, where it
-  was found — **never clickable**. A **filter** All · High · Medium · Low (with counts); Copy follows it.
+  was found - **never clickable**. A **filter** All · High · Medium · Low (with counts); Copy follows it.
 
 ### 5.6 The sender check (`backend/sender_risk/`)
 
@@ -280,17 +280,17 @@ The important details:
 - **Can the SPF / DKIM / DMARC results be believed?** An attacker can write their own `dmarc=pass` line.
   We use only the **top** line and check **who wrote it** against the server that received the email
   (the top `Received: … by mx.google.com`). Unconfirmed → only **fails** are believed (a fake pass helps an
-  attacker, a fake fail never does). Microsoft writes no name — its servers are known.
-- **Addresses are read safely:** the raw header is split into name + address FIRST, then decoded — so an
+  attacker, a fake fail never does). Microsoft writes no name - its servers are known.
+- **Addresses are read safely:** the raw header is split into name + address FIRST, then decoded - so an
   encoded `"Smith, John"` doesn't become two addresses. The CVE-2023-27043 address shape is pinned by a test.
-- **Brands in names:** look-alike letters are undone twice — normally and **keeping capitals**, so `PayPaI`
+- **Brands in names:** look-alike letters are undone twice - normally and **keeping capitals**, so `PayPaI`
   (capital i) is PayPal. A brand counts only when the rest of the name is **company words**:
   "Mizrahi Bank Support" → the bank; "Dana Mizrahi" → a person.
 - **Free mail is never a brand's official address** (gmail.com belongs to Google, but Google never sends
   official mail from @gmail.com).
-- **Sending services** (Mailgun, Amazon SES, Comeet, Greenhouse … — 34 in a list) are recognized, so a real
+- **Sending services** (Mailgun, Amazon SES, Comeet, Greenhouse … - 34 in a list) are recognized, so a real
   company's newsletter or recruiting email isn't called a fake.
-- **Mailing lists** can break DMARC innocently — but an attacker can add `List-Id` too, so a list only turns
+- **Mailing lists** can break DMARC innocently - but an attacker can add `List-Id` too, so a list only turns
   "all failed" from strong into medium; it never hides a failure.
 - **The reply words** "RE / AW / SV / השב / 回复 …" in 17 languages.
 
@@ -319,12 +319,12 @@ How it works:
   are skipped. Only the email itself (attached emails are files).
 - **Cleaning first**, so tricks can't hide words: lower-case and one form (`ｖｅｒｉｆｙ`), invisible
   characters removed (`pass<zero-width space>word`), Hebrew vowel marks removed, `v e r i f y` joined back. Each cleaned
-  letter remembers where it came from — so the marks land on the **real** words, even after emoji.
+  letter remembers where it came from - so the marks land on the **real** words, even after emoji.
 - **The phrase lists** (`phrases_en.txt`, 65 lines; `phrases_he.txt`, 56 lines) use a tiny format:
-  `verify|confirm ~ your ~ account|password` — `|` = or, `~` = up to 3 words between, `*` = any ending,
+  `verify|confirm ~ your ~ account|password` - `|` = or, `~` = up to 3 words between, `*` = any ending,
   `=` = no Hebrew prefix. Every English letter also matches its look-alikes (`acc0unt`, `pаssword`);
   every Hebrew word may carry up to 3 prefix letters (ו ה ב כ ל מ ש → `בחשבון`, `והחשבון`).
-- **"Never" cancels a phrase** — "We will **never** ask for your password" isn't counted (Hebrew: לא / אין /
+- **"Never" cancels a phrase** - "We will **never** ask for your password" isn't counted (Hebrew: לא / אין /
   מעולם). But a **condition** keeps it a threat: "**If** you do not verify your account, it will be closed".
 - **Words that mix alphabets** (`PаyPal` → strong when it imitates a brand) and **invisible characters
   inside words** are found too; the innocent ones (emoji joiners, Hebrew direction marks, newsletter
@@ -336,7 +336,7 @@ How it works:
 
 ### 5.8 The attachment check (`backend/file_risk/`)
 
-Each file in the Files tab gets a badge and reasons. Files are read **in memory only — never saved, opened
+Each file in the Files tab gets a badge and reasons. Files are read **in memory only - never saved, opened
 or run.** For each file: **is the name a trick? is it really what its name says? what is inside?**
 
 | | Strong (High) | Medium | Weak |
@@ -351,13 +351,13 @@ or run.** For each file: **is the name a trick? is it really what its name says?
 | **Any file** | | | links inside (→ Links tab) · broken · **not fully checked** (a safety limit was reached) |
 
 How it works:
-- **"Magic bytes":** every file type starts with fixed bytes — `%PDF`, `PK` (ZIP, also .docx/.xlsx),
+- **"Magic bytes":** every file type starts with fixed bytes - `%PDF`, `PK` (ZIP, also .docx/.xlsx),
   `MZ`…`PE` (Windows program), `D0 CF 11 E0` (old Office) … (`file_signatures.json`). Pictures are one family:
   a `.png` that is really a JPEG is harmless. A text file that happens to start with "MZ" is not a program.
-- **Word / Excel / PowerPoint** are ZIP files of XML — read with Python's built-in `zipfile`; macros =
+- **Word / Excel / PowerPoint** are ZIP files of XML - read with Python's built-in `zipfile`; macros =
   `vbaProject.bin` / Excel 4.0 macro sheets; remote templates and links from the "relationship" files.
-  No XML parser is used (attacker XML can attack parsers — "billion laughs") — small limited searches.
-- **PDF:** our own scanner, the way the well-known **pdfid** tool works — it searches the PDF's commands
+  No XML parser is used (attacker XML can attack parsers - "billion laughs") - small limited searches.
+- **PDF:** our own scanner, the way the well-known **pdfid** tool works - it searches the PDF's commands
   (`/JavaScript`, `/Launch`, `/EmbeddedFile`, `/SubmitForm`, `/URI`), unpacks compressed parts with strict
   limits, and undoes disguised names (`/J#61vaScript`) and escaped links. No PDF reader package (broken or
   booby-trapped PDFs can make readers hang).
@@ -367,19 +367,19 @@ How it works:
 - **Links inside PDF / Office files go to the Links tab** ("a link inside the file · report.pdf") and get the
   full link check.
 - **Worst cases:** zip bombs and PDF bombs are cut by limits (and the file says "not fully checked"); a ZIP
-  with 12,000 files isn't opened; 5,000 PDF parts; broken / empty / random files — never a crash, never slow.
+  with 12,000 files isn't opened; 5,000 PDF parts; broken / empty / random files - never a crash, never slow.
 
 ### 5.9 The whole-email grade (`backend/verdict/`)
 
-The four checks — **sender, wording, links, files** — become **one score 0–100 and one level**. Three ideas:
+The four checks - **sender, wording, links, files** - become **one score 0-100 and one level**. Three ideas:
 **a missing part never lowers the grade** (no files → judged by what is there), **every bad part adds risk**,
-and **parts that tell one phishing story together add a bonus** — so a scam can be Very High with no link
+and **parts that tell one phishing story together add a bonus** - so a scam can be Very High with no link
 and no file.
 
 **Why not an average:** a CEO-fraud email (fake sender High + "buy gift cards" High, no links, no files)
 would average to "Medium". The grade only adds; it never averages.
 
-**1. Each part takes a share of what is left up to 100** (`grade_rules.py` — every number is there):
+**1. Each part takes a share of what is left up to 100** (`grade_rules.py` - every number is there):
 
 | The part's level | It takes |
 |---|---|
@@ -390,33 +390,33 @@ would average to "Medium". The grade only adds; it never averages.
 | Low, or missing | nothing |
 
 One High part → 60. A Medium part on top takes 30% of the remaining 40 → 72. It can never pass 100.
-Links and files: the part is as risky as its **worst** link / file — one bad link among 200 counts fully.
+Links and files: the part is as risky as its **worst** link / file - one bad link among 200 counts fully.
 
-**2. The story bonus** (`stories.py`): phishing has three roles — the **disguise** (a fake sender), the
+**2. The story bonus** (`stories.py`): phishing has three roles - the **disguise** (a fake sender), the
 **lure** (wording that pushes you, Medium or more) and the **hook** (a risky link or file). Each complete
 story adds **+10**, at most **+20**:
 - **link phishing** = lure + a risky link
 - **malware** = a risky file + (lure or disguise)
-- **scam / CEO fraud** = disguise + lure — no link or file needed
+- **scam / CEO fraud** = disguise + lure - no link or file needed
 
-**3. The level:** 80–100 **Very High** ("Phishing — dangerous") · 50–79 **High** ("Likely phishing") ·
-25–49 **Medium** ("Suspicious — be careful") · 0–24 **Low** ("No warning signs found" — never "safe").
+**3. The level:** 80-100 **Very High** ("Phishing - dangerous") · 50-79 **High** ("Likely phishing") ·
+25-49 **Medium** ("Suspicious - be careful") · 0-24 **Low** ("No warning signs found" - never "safe").
 These match the part rules: one strong sign = 60 = High, one medium sign = 30 = Medium, two medium = 51 = High.
 
-**Smoking guns — Very High by themselves:** a program disguised as a document, a double extension or a
+**Smoking guns - Very High by themselves:** a program disguised as a document, a double extension or a
 direction flip in an attachment's name, a program hidden inside a document / PDF, a fake login page sent as a
 file, "HTML smuggling". (Later: a link on a known-bad list.)
 
-**The only way DOWN — a trusted sender** (`trust.py`): the **wording** counts one level lower when ALL are true:
+**The only way DOWN - a trusted sender** (`trust.py`): the **wording** counts one level lower when ALL are true:
 DMARC passed in results written by **your** mail server · the sender has no warning signs · no link or file
 has warning signs · every clickable link goes to the sender's own site, a well-known brand (footer Facebook /
 LinkedIn links) or a known mail service · the wording doesn't ask for card / ID / bank data.
 A real raffle's "you won" → Medium; a password reset you asked for → Low. **It can't be abused:** a fake
 "pass" isn't confirmed · a look-alike domain with a real DMARC already has a strong sender sign · a hacked
-real account that links to the attacker's site fails "its own links" — each of these is a test.
+real account that links to the attacker's site fails "its own links" - each of these is a test.
 
 **What it shows** (`score_email.py`): score, level, each part's level, the stories, **the 5 strongest signs**
-(`top_reasons.py` — smoking guns first, then the strongest sign of EACH part before any second one, the same
+(`top_reasons.py` - smoking guns first, then the strongest sign of EACH part before any second one, the same
 sign only once), and **"Not checked"** (`coverage.py`) so a Low never looks more sure than it is: no headers
 (pasted text) · SPF / DKIM / DMARC missing or unconfirmed · locked / not fully checked files · too many links ·
 text cut · mostly pictures (we can't read pictures yet; invisible tracking pixels don't count) · an attached
@@ -426,16 +426,16 @@ email · a check that crashed (each check now leaves a "checkCouldNotRun" note) 
 links in text / HTML only 89 / 70 · normal attachments, newsletter, calendar invite 0 · pasted text 30 +
 "the sender couldn't be checked".
 
-**On the page — the grade card** (`frontend/result/verdict-card.js`), above the tabs, the first thing you see:
+**On the page - the grade card** (`frontend/result/verdict-card.js`), above the tabs, the first thing you see:
 - **"⛔ VERY HIGH RISK · 94/100"**, a bar that fills in the level's colour, and what it means
-  ("Phishing — dangerous: don't click, don't reply, don't open its files").
+  ("Phishing - dangerous: don't click, don't reply, don't open its files").
 - **Why:** the stories ("a fake sender with wording that pushes you; …") and any notes.
-- **A chip per part** — `[Sender High risk] [Wording Medium risk] [Links High risk] [Files —]`. Clicking one
-  opens its tab (`verdict-chips.js`); the Links chip also sets the filter to the risky links. "—" = nothing
+- **A chip per part** - `[Sender High risk] [Wording Medium risk] [Links High risk] [Files -]`. Clicking one
+  opens its tab (`verdict-chips.js`); the Links chip also sets the filter to the risky links. "-" = nothing
   to check, can't be clicked.
-- **The strongest signs** — each with WHERE it is ("Links · link #2", "Files · invoice.pdf").
-- **Not checked** — so a Low never looks more sure than it is.
-- **Copy / Download** — the same summary the terminal script prints, links defanged (`tab-actions/verdict-text.js`).
+- **The strongest signs** - each with WHERE it is ("Links · link #2", "Files · invoice.pdf").
+- **Not checked** - so a Low never looks more sure than it is.
+- **Copy / Download** - the same summary the terminal script prints, links defanged (`tab-actions/verdict-text.js`).
 - The card's colour (grey / yellow / orange / dark red) follows the level; it follows the language switch, turns
   right-to-left in Hebrew, and on a phone the buttons move to their own row. Everything goes in as plain text.
 
@@ -444,12 +444,12 @@ links in text / HTML only 89 / 70 · normal attachments, newsletter, calendar in
 The assignment's "a script that reads a text file and prints a summary":
 ```
 $ ./dev/check-email.sh invoice.eml            (--language he · --json)
-VERY HIGH RISK · 100/100 — Phishing — dangerous: don't click, don't reply, don't open its files
+VERY HIGH RISK · 100/100 - Phishing - dangerous: don't click, don't reply, don't open its files
 Why: it pushes you to act and gives you a risky link; a fake sender with wording that pushes you
   Sender     High risk      SPF, DKIM and DMARC all failed: …
   Wording    High risk      Asks you to log in or confirm your details: "verify your account"
   Links      High risk      1 of 1 links have warning signs
-  Files      —              nothing to check
+  Files      -              nothing to check
 The strongest signs: …        Not checked: …
 ```
 - It runs the **same** checks as the page (`split_email`), locally.
@@ -460,55 +460,55 @@ The strongest signs: …        Not checked: …
 
 ### 5.11 History + the activity log (`backend/database/`, `visitor/`, `email_history/`, `activity_log/` + `frontend/history/`, `frontend/activity/`)
 
-The assignment's "History of actions", in two parts — and the data that "RDS stores and retrieves" in Part 2.
+The assignment's "History of actions", in two parts - and the data that "RDS stores and retrieves" in Part 2.
 
-**Who is who — a cookie, no login** (`visitor/visitor_cookie.py`): the first visit gets a random ID (UUID) in a
-cookie — `HttpOnly` (scripts can't read it), `SameSite=Lax` (other sites can't use it), `Secure` on https,
+**Who is who - a cookie, no login** (`visitor/visitor_cookie.py`): the first visit gets a random ID (UUID) in a
+cookie - `HttpOnly` (scripts can't read it), `SameSite=Lax` (other sites can't use it), `Secure` on https,
 renewed on every visit. Every read, open and delete checks the owner: someone else's email ID answers
 **404, exactly like an ID that doesn't exist**. A different browser (or cleared cookies) = a fresh History.
 
-**The database — PostgreSQL, the same engine as RDS** (`database/`): one setting, `DATABASE_URL`, says where it
-is (the Mac by default; RDS on AWS, password from Secrets Manager — never in git). A small pool of open
+**The database - PostgreSQL, the same engine as RDS** (`database/`): one setting, `DATABASE_URL`, says where it
+is (the Mac by default; RDS on AWS, password from Secrets Manager - never in git). A small pool of open
 connections is reused. **Two database users ("least privilege"):** the setup (`setup_database.py`, run BEFORE
-the app with the main user — on the Mac by `dev/start-database.sh`, on AWS by each server's startup) makes the
+the app with the main user - on the Mac by `dev/start-database.sh`, on AWS by each server's startup) makes the
 tables (`tables.sql`) and the app's own user `mail_detector_app`, and gives it EXACTLY read / add / delete rows
-(SELECT, INSERT, DELETE — all the app ever does). The app connects only as that user, so even a break-in into the
+(SELECT, INSERT, DELETE - all the app ever does). The app connects only as that user, so even a break-in into the
 app can't drop or change tables or make users. A lock lets two AWS servers set up one at a time; the password is
-hashed (SCRAM) before it's sent, so the database's logs never see it. **If the database is down the scan still works** — it just isn't
+hashed (SCRAM) before it's sent, so the database's logs never see it. **If the database is down the scan still works** - it just isn't
 saved, the page says so, and after one 2-second wait it isn't tried again for 15 seconds (scans stay fast).
 The health check never touches the database, so a database problem can't make the load balancer drop both servers.
 
-**Table `saved_emails` — one row per scanned email:**
+**Table `saved_emails` - one row per scanned email:**
 
 | Column | What it holds |
 |---|---|
-| `id` | random UUID — can't be guessed |
+| `id` | random UUID - can't be guessed |
 | `visitor_id` | whose email (the cookie) |
-| `scanned_at` | when — deleted after **60 days** |
+| `scanned_at` | when - deleted after **60 days** |
 | `file_name` | `invoice.eml`, empty when pasted (the page sends it in the `X-File-Name` header) |
 | `sender`, `subject` | for the list, cut to 300 characters |
 | `level`, `score` | the grade, for the badge |
-| `result` | the **full result** (every tab opens again as it was; 1–5 KB each). Bigger than 10 MB → only the list line is kept. **The original email is not saved.** |
+| `result` | the **full result** (every tab opens again as it was; 1-5 KB each). Bigger than 10 MB → only the list line is kept. **The original email is not saved.** |
 
-**Table `activity_log` — one row per action:** `id` (in order), `happened_at`, `visitor_id`, `action`, `email_id`
-(emptied if that email is deleted — the row stays), `details` (small JSON: size, level, score, milliseconds,
-error code), `server_name` (which EC2 — shows both servers working).
+**Table `activity_log` - one row per action:** `id` (in order), `happened_at`, `visitor_id`, `action`, `email_id`
+(emptied if that email is deleted - the row stays), `details` (small JSON: size, level, score, milliseconds,
+error code), `server_name` (which EC2 - shows both servers working).
 
 **The actions** (`activity_log/action_codes.py`): `emailUploaded` · `scanFinished` · `scanFailed` ·
 `savedEmailOpened` · `savedEmailDeleted` · `historyCleared` · `exactLinkCopied` (a High-risk link copied
-WITHOUT the safe `[.]` form — reported by the page, the only action it may report). Server events, log only:
+WITHOUT the safe `[.]` form - reported by the page, the only action it may report). Server events, log only:
 `serverStarted` · `oldEmailsCleaned` · `databaseUnavailable`.
 
 **Every action is written twice** (`activity_log/record_action.py`): a **JSON log line** (for CloudWatch Logs
-Insights — `activity_log/json_log_format.py`) and a **table row** (for the page). **No email text, links or
-addresses** in either. The log shows the visitor only as an 8-letter fingerprint — enough to follow one person,
+Insights - `activity_log/json_log_format.py`) and a **table row** (for the page). **No email text, links or
+addresses** in either. The log shows the visitor only as an 8-letter fingerprint - enough to follow one person,
 useless as their cookie.
 
 **The 60-day cleanup** (`database/delete_old_rows.py`) runs when the server starts and every 24 hours.
 
-**The page:** a **History** button (top corner) opens a window with two tabs — **My emails** (badge, score, date,
+**The page:** a **History** button (top corner) opens a window with two tabs - **My emails** (badge, score, date,
 subject, sender, file name; Open / Delete; Delete all) and **Activity** (each action as a sentence, newest first).
-**Open** shows the saved email in the normal result screen — the grade card, every tab and the reader view work;
+**Open** shows the saved email in the normal result screen - the grade card, every tab and the reader view work;
 the Raw tab says the original isn't kept. The command-line script saves nothing (it has no browser / cookie).
 
 ---
@@ -521,11 +521,11 @@ All four checks use **one** set of rules (`backend/risk_common/risk_levels.py`):
 |---|---|
 | **High** | any **strong** finding, or **2 different medium** findings |
 | **Medium** | 1 medium finding |
-| **Low** | nothing else — weak findings are shown as notes but never raise the level |
+| **Low** | nothing else - weak findings are shown as notes but never raise the level |
 | *Very high* | for one link: kept for later (known bad-link lists, a remote service). For the **whole email**: 80+ (5.9) |
 
-We say **"Low", never "Safe"** — local checks can't prove something is safe, only that no warning signs were
-found. A check that crashes is logged and skipped — the scan always finishes. Reasons are shown strongest
+We say **"Low", never "Safe"** - local checks can't prove something is safe, only that no warning signs were
+found. A check that crashes is logged and skipped - the scan always finishes. Reasons are shown strongest
 first, each with a coloured dot (strong / medium / weak).
 
 ---
@@ -533,30 +533,30 @@ first, each with a coloured dot (strong / medium / weak).
 ## 7. Safety rules we keep
 
 - **Never open, visit or download any link.** Links are only read as text.
-- **No internet at all during a scan** — tested by blocking the network in the tests.
+- **No internet at all during a scan** - tested by blocking the network in the tests.
 - **Never send a user's email or links to an outside service.**
 - **Email data into the page only as plain text**; the reader view only in the locked frame (no scripts,
   no internet), never loosened.
 - **Copied / downloaded links are defanged.**
-- **Attachments are read in memory only** — never saved, opened or run.
+- **Attachments are read in memory only** - never saved, opened or run.
 - **Every limit in one file** (`limits.py`): size, time, parts, depth, links, ZIP entries, unpacking, PDF parts …
-- **Test emails and files are fake** (`.example` domains, no real malware) — the repo may become public.
+- **Test emails and files are fake** (`.example` domains, no real malware) - the repo may become public.
 
 ---
 
-## 8. Outside packages — and why
+## 8. Outside packages - and why
 
 | Package | Why |
 |---|---|
 | **FastAPI** 0.165.0 + **uvicorn** 0.54.0 | the web server: small, fast, gives the `/docs` test page for free |
-| **URLExtract** 1.10.0 | a second opinion for links written without `http://` (with a budget — it is slow on junk) |
+| **URLExtract** 1.10.0 | a second opinion for links written without `http://` (with a budget - it is slow on junk) |
 | **idna** 3.20 | other-alphabet web addresses, exactly as a browser reads them |
-| **publicsuffixlist** 1.1.2.20261125 | who OWNS an address (the Public Suffix List inside the package — no internet) |
+| **publicsuffixlist** 1.1.2.20261125 | who OWNS an address (the Public Suffix List inside the package - no internet) |
 | **psycopg[binary]** 3.3.9 + **psycopg-pool** 3.3.3 | talks to PostgreSQL (the Mac and RDS) with plain SQL; the pool reuses connections and replaces broken ones |
 | **pytest** 9.2.0 + **httpx** 0.28.1 | tests only (not needed on the server) |
 
 Everything else is Python's own library: `email`, `zipfile`, `zlib`, `unicodedata`, `html.parser`, `re` …
-**Not used on purpose:** a PDF reader (pypdf — can hang on booby-trapped PDFs; our scanner can't),
+**Not used on purpose:** a PDF reader (pypdf - can hang on booby-trapped PDFs; our scanner can't),
 oletools (big; the light check was enough), an XML parser (attackable), a frontend framework (nothing to
 build or explain), any AI service (it would mean sending the user's email out).
 
@@ -564,8 +564,8 @@ build or explain), any AI service (it would mean sending the user's email out).
 
 ## 9. Tests
 
-**Backend — 689 tests, all passing** (`./dev/run-tests.sh`, about 12 seconds; it starts PostgreSQL first —
-the tests use their own `mail_detector_test` database, set up first, and then run as the LIMITED app user — so
+**Backend - 689 tests, all passing** (`./dev/run-tests.sh`, about 12 seconds; it starts PostgreSQL first -
+the tests use their own `mail_detector_test` database, set up first, and then run as the LIMITED app user - so
 every History test also proves its 3 rights are enough):
 
 | File | Tests | What it proves |
@@ -574,25 +574,25 @@ every History test also proves its 3 rights are enough):
 | `test_link_risk.py` | 97 | every link trick → High / Medium; real look-alikes (`groups.google.com`, `pineapple.com`, Hebrew sites) stay Low; trackers hiding a real brand site stay Low, hiding a fake are still caught |
 | `test_links.py` | 77 | links are found in every place, read like a browser, unwrapped |
 | `test_sender_risk.py` | 68 | sender tricks caught; sending services, people on Gmail, real replies stay Low; a fake "pass" is never believed |
-| `test_verdict.py` | 66 | the whole-email grade: the design's example table; the promises tried on EVERY combination of the four parts (a worse part never lowers it, a missing part counts like a clean one, always 0–100); stories, smoking guns, ranking, "not checked"; the trust discount and every way to abuse it |
+| `test_verdict.py` | 66 | the whole-email grade: the design's example table; the promises tried on EVERY combination of the four parts (a worse part never lowers it, a missing part counts like a clean one, always 0-100); stories, smoking guns, ranking, "not checked"; the trust discount and every way to abuse it |
 | `test_check_email.py` | 8 | the command-line script: exit code = level, no live link printed, Hebrew, JSON, missing / empty file |
 | `test_attachments.py` | 67 | fake programs / macros / PDF scripts / booby-trapped ZIPs (built in the test), normal files stay Low, bombs |
-| `test_reader_view.py` | 57 | 41 attack tricks — none survives the safe copy; links and pictures marked |
+| `test_reader_view.py` | 57 | 41 attack tricks - none survives the safe copy; links and pictures marked |
 | `test_hard_cases.py` | 32 | worst-case emails: nesting, thousands of parts, garbage, damaged copies of every sample |
 | `test_history.py` | 23 | the cookie (random, HttpOnly, a made-up one replaced); every scan saved, newest first, opens exactly as it was; another browser sees / opens / deletes NOTHING (404 like a missing ID); delete one / all; the 60-day cleanup; NUL characters saved safely; the database down → the scan still works, History says "unavailable", health stays ok |
 | `test_database_setup.py` | 17 | the setup runs again safely and keeps the rows; the app user has EXACTLY read / add / delete on the 2 tables (extra rights given by hand are taken away); it can't create / drop / empty / change tables, add an index, make users or databases, or read the password table; a password is stored only as a SCRAM hash; the setup command says done / fails clearly |
 | `test_activity_log.py` | 23 | uploaded → finished / failed; open / delete / delete-all recorded; the page may report only `exactLinkCopied` (no links, no other codes); someone else's email ID dropped; rows say which server; log lines are JSON with NO email content and no full visitor ID; the load balancer's successful health checks stay out of the log (a failing one stays in) |
 | `test_content.py` · `test_headers.py` · `test_files.py` · `test_api.py` | 34 | the basics of each part and the API; every answer says which server answered (`X-Served-By`), and a strange server name can never break that header line |
 
-**Browser tests — 230 checks, all passing** (208 in tests 4–14 + 22 for the grade card in test 15). Headless Chrome drives the real page: upload and
+**Browser tests - 230 checks, all passing** (208 in tests 4-14 + 22 for the grade card in test 15). Headless Chrome drives the real page: upload and
 paste, English / Hebrew, every tab, Copy / Download, the reader view (no network request leaves),
 link markers and the hover box, the Links filter, the Sender box, the Wording box and marks, the Files tab.
 They also check that email content never becomes HTML in the page. The grade card's 28: level / score / bar /
 stories / chips / signs on the phishing sample; each chip opens its tab (Links → the High filter); Copy text
-(no live link); Hebrew; pasted text (sender "—", "not checked"); a Low email; an attachment named
+(no live link); Hebrew; pasted text (sender "-", "not checked"); a Low email; an attachment named
 `<img src=x onerror=…>` stays text; an error hides the card; no errors in the page.
 
-**22 sample emails** in `backend/tests/sample_emails/` — one per hard case, all fake:
+**22 sample emails** in `backend/tests/sample_emails/` - one per hard case, all fake:
 simple phishing · text + HTML + PDF · HTML only · Hebrew encoded · wrong charset · tricky file names ·
 forwarded email · inline image · broken base64 · missing boundary · text around a photo · mailbox "From " line ·
 calendar invite · raw 8-bit header · pasted body only · links in text · links in HTML · wrapped links ·
@@ -604,7 +604,7 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
 
 | Topic | Decision |
 |---|---|
-| Frontend | plain HTML / CSS / JS, no framework — simple to deploy and to explain |
+| Frontend | plain HTML / CSS / JS, no framework - simple to deploy and to explain |
 | Name | "Mail Detector", English + Hebrew |
 | Risk | levels (Low / Medium / High, "very high" later), not a number; "Low", never "Safe" |
 | Links | a filter by risk level; copy a link on click, never open it |
@@ -616,14 +616,14 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
 | Macros | High |
 | Password-protected ZIP | Medium (HR and banks send payslips this way) |
 | Old .doc / .xls | the light check (no extra package) |
-| The whole-email grade | a score 0–100 + 4 levels (Low / Medium / High / Very High); it only adds, never averages |
+| The whole-email grade | a score 0-100 + 4 levels (Low / Medium / High / Very High); it only adds, never averages |
 | Trusted sender | lowers only the wording, one level, under strict conditions; card / ID / bank requests never |
 | Smoking guns | Very High by themselves (disguised program, double extension, direction flip, program inside, fake login page, HTML smuggling) |
 | Mostly pictures | a "couldn't read" note only, not a warning sign (QR codes later) |
-| History — who | a random ID in a cookie, no login |
-| History — what | the list line + the full result; not the original email |
-| History — how long | 60 days, then deleted (emails AND activity) |
-| History — where | PostgreSQL on the Mac now, RDS on AWS later |
+| History - who | a random ID in a cookie, no login |
+| History - what | the list line + the full result; not the original email |
+| History - how long | 60 days, then deleted (emails AND activity) |
+| History - where | PostgreSQL on the Mac now, RDS on AWS later |
 | Activity log | uploaded / finished / failed / opened / deleted / delete all + `exactLinkCopied`; server events in the log only |
 | Table names | `saved_emails` and `activity_log` |
 | History window | a button → a window with "My emails" + "Activity" |
@@ -631,65 +631,65 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
 | Git | Ron commits and pushes himself |
 | AWS network | option B: the servers in PRIVATE subnets (no public address), one NAT for their trips out (~$1.20/day) |
 | AWS guards | all in one file (`security-groups.tf`): anyone → 80 → load balancer → 8000 → servers → 5432 → database |
-| Getting into a server | no SSH (port 22 closed) — Session Manager in the AWS website |
-| https | not yet — it needs our own domain + a certificate; the site is plain http for now. Maybe after monitoring: CloudFront in front (its own `https://…cloudfront.net` address, no domain needed) |
-| Terraform state | the local `terraform.tfstate` (gitignored — holds secrets); no shared S3 state |
+| Getting into a server | no SSH (port 22 closed) - Session Manager in the AWS website |
+| https | not yet - it needs our own domain + a certificate; the site is plain http for now. Maybe after monitoring: CloudFront in front (its own `https://…cloudfront.net` address, no domain needed) |
+| Terraform state | the local `terraform.tfstate` (gitignored - holds secrets); no shared S3 state |
 | AWS database | RDS PostgreSQL 16, `db.t4g.micro`, 20 GB encrypted, private, SSL required, 1 day of backups (the Free plan refused 7) |
-| Database zones | ONE (zone a) — two zones (Multi-AZ) isn't in the Free plan |
+| Database zones | ONE (zone a) - two zones (Multi-AZ) isn't in the Free plan |
 | Servers | an Auto Scaling group: always 2 (one per zone); a dead one is replaced by AWS by itself; `t4g.micro` |
 | Updating the app | new code + `terraform apply` → a new box, and the servers are replaced ONE AT A TIME |
 | After each AWS test | `terraform destroy` right away (cheapest; the PDF says to terminate resources) |
 | Shipping the app | a **Docker box** on AWS's private shelf (ECR), not a zip or `git clone` (the repo must be private): the same tested box on every server, no package website needed when a server starts, ECR scans it for known security holes |
 | The load balancer | an ALB in both public subnets, port 80 → the 2 servers on 8000; health check `/api/health` every 15 s (2 fails → off the list, 2 OKs → back); not sticky (the History is in the shared database); 30 s goodbye time; broken headers dropped; the Auto Scaling group uses ITS check, so a server whose app stops answering is replaced |
-| Which server answered | `X-Served-By: <the EC2's ID>` on every answer — to watch the 2 servers take turns (not a secret, opens nothing) |
+| Which server answered | `X-Served-By: <the EC2's ID>` on every answer - to watch the 2 servers take turns (not a secret, opens nothing) |
 | Monitoring | CloudWatch only (AWS's free tools, as the PDF asks): ONE dashboard with a row per PDF question, 10 alarms (the free amount), logs kept 7 days, 5 saved searches |
 | Alerts | NO email (Ron's choice): the alarms show red / green on the dashboard and in CloudWatch → Alarms |
 | Memory + disk | the CloudWatch agent on each server (AWS can't see memory or disk without it), every minute, with CPU |
 | App logs → CloudWatch | Docker's own `awslogs` setting on the server (the box still can't use the badge), one stream per server named by its ID; non-blocking, so the app never waits for CloudWatch |
-| The database's log | to CloudWatch too: failed logins, errors, queries slower than 1 second — never the values in a query |
+| The database's log | to CloudWatch too: failed logins, errors, queries slower than 1 second - never the values in a query |
 | Health checks in the log | the successful ones are left out (8 a minute per server would drown the real visits); failing ones stay |
-| Database users | two ("least privilege"): the main user only sets up (tables + the app user); the app runs as `mail_detector_app` — only read / add / delete rows. Both passwords made by machines, kept in Secrets Manager, never in git or the state file |
+| Database users | two ("least privilege"): the main user only sets up (tables + the app user); the app runs as `mail_detector_app` - only read / add / delete rows. Both passwords made by machines, kept in Secrets Manager, never in git or the state file |
 
 ---
 
 ## 11. Known limits (honest list)
 
 - **No internet checks yet:** domain age, known-bad-link lists (URLhaus, OpenPhish …), top-1M typosquatting,
-  really proving DKIM signatures (needs DNS) — planned for a remote service ("very high").
+  really proving DKIM signatures (needs DNS) - planned for a remote service ("very high").
 - **Hidden destinations:** a link shortener or redirect that only shows its target when visited can't be
   followed (we never visit links).
 - **Locked files** (password-protected ZIPs / documents) can't be looked into; RAR / 7z aren't opened.
-- **Text inside pictures** (and QR codes — "quishing") isn't read yet.
-- **Wording** covers English and Hebrew, and the common wordings — not every possible sentence.
+- **Text inside pictures** (and QR codes - "quishing") isn't read yet.
+- **Wording** covers English and Hebrew, and the common wordings - not every possible sentence.
 - **PDF:** text written on the page (not a real link) isn't read; rarer packings (LZW, ASCII85) aren't unpacked.
 - **Attached emails** are listed and their links found, but not judged as a whole email yet.
 - **A receiving server that adds no SPF/DKIM/DMARC results of its own** (and doesn't remove fake ones) can
   still be fooled.
-- **Your-company look-alike:** an email to `name@company.com` calls `company.org` High — a false alarm for
+- **Your-company look-alike:** an email to `name@company.com` calls `company.org` High - a false alarm for
   companies that own both (to review in the whole-email step).
-- **Public rules:** if the repo is public, attackers can read our lists — local rules are one layer, not all.
+- **Public rules:** if the repo is public, attackers can read our lists - local rules are one layer, not all.
 - **A lure + a clean-looking link stays Medium:** "your parcel is waiting, pay the 2 EUR fee" + a brand-new
-  domain with no tricks = 30. The link has no sign we can see locally, so there's no story bonus — only the
+  domain with no tricks = 30. The link has no sign we can see locally, so there's no story bonus - only the
   future domain-age check can catch it.
 - **A reply quoting an old phishing email:** the quoted links still count.
 - **History is per browser:** another browser, a private window or cleared cookies start a fresh History
-  (the old one is still deleted after 60 days). A login would fix that — not needed for now.
-- **No rate limit** on scans or on the page's activity reports yet — on AWS a WAF rule / ALB can do that.
+  (the old one is still deleted after 60 days). A login would fix that - not needed for now.
+- **No rate limit** on scans or on the page's activity reports yet - on AWS a WAF rule / ALB can do that.
 - **AWS: the database is in ONE zone** (the Free plan has no Multi-AZ): if that zone fails, the History is
   down until it's back (scans still work). The fix on a Paid plan: `multi_az = true` in `terraform/database.tf`.
-- **AWS: backups only 1 day back** — the Free plan refuses more (`FreeTierRestrictionError`); a Paid plan allows
+- **AWS: backups only 1 day back** - the Free plan refuses more (`FreeTierRestrictionError`); a Paid plan allows
   up to 35 days (`backup_retention_period` in `terraform/database.tf`).
-- **AWS: plain http, no https** — https needs our own domain name + a certificate (or CloudFront in front, which
-  has its own https address — a possible later step). So the visitor cookie isn't marked `Secure` on AWS yet.
-- **AWS: no alert emails** — an alarm only turns red on the dashboard; someone has to look. Adding email is one
+- **AWS: plain http, no https** - https needs our own domain name + a certificate (or CloudFront in front, which
+  has its own https address - a possible later step). So the visitor cookie isn't marked `Secure` on AWS yet.
+- **AWS: no alert emails** - an alarm only turns red on the dashboard; someone has to look. Adding email is one
   SNS topic + a subscription (the address in the gitignored `terraform.tfvars`).
 - **AWS: app log lines can be lost** if CloudWatch can't take them for a while (non-blocking on purpose: the app
   never waits for its log). `sudo docker logs mail-detector` on the server still has them.
-- **AWS: the agent's numbers start ~1–2 minutes after a server starts**, so a brand-new server's first minutes
+- **AWS: the agent's numbers start ~1-2 minutes after a server starts**, so a brand-new server's first minutes
   are missing from the memory / disk graphs.
 - **Who sees whose History is guarded by the app** (`WHERE visitor_id = …` everywhere, tested), not by the
   database: the app user can read every row of the 2 tables. The database's row-level security could add a
-  second lock — not needed now.
+  second lock - not needed now.
 - **The visitor ID is stored as-is** in the database: whoever can read the database could act as that browser
   (the log only has a fingerprint). Storing a hash of it instead is a small later step.
 
@@ -697,46 +697,46 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
 
 ## 12. What is left
 
-1. **AWS (Part 2):** Terraform — 2 EC2 behind an ALB, RDS (PostgreSQL; `DATABASE_URL` + the password from
+1. **AWS (Part 2):** Terraform - 2 EC2 behind an ALB, RDS (PostgreSQL; `DATABASE_URL` + the password from
    Secrets Manager, a limited app user, `sslmode=require`), and CloudWatch (EC2 health, CPU, ALB requests,
    success / failure, the JSON logs via the CloudWatch agent), a dashboard and alarms; then `terraform destroy`
    (the $100 budget).
    **Ready so far (26 Nov):** the AWS CLI 2.42 and Terraform 1.17 are installed on the Mac; the region is
-   **Stockholm (`eu-north-1`)** — the account is a new-style "project" (AWS Builder ID sign-in), and a project
+   **Stockholm (`eu-north-1`)** - the account is a new-style "project" (AWS Builder ID sign-in), and a project
    works in ONE region, chosen when it was created; sign-in is `aws login` with the Builder ID login + MFA
-   (short-lived access — no keys on disk, no extra IAM user); the **Free plan only** — no card, no upgrade (the PDF's rule). The servers will use
+   (short-lived access - no keys on disk, no extra IAM user); the **Free plan only** - no card, no upgrade (the PDF's rule). The servers will use
    Amazon Linux 2023's own **Python 3.12**: all 668 tests pass on 3.12, and every package has a ready-made
    Linux build for both Intel (`t3`) and ARM (`t4g`) servers.
-   **Step 3 — the network (26 Nov: built by Ron with `terraform apply`, checked in the website, then
-   `terraform destroy` + checked that nothing is left):** `terraform/setup.tf` (the AWS add-on 6.74 — it
-   understands `aws login` —, Stockholm, the tag `Project = mail-detector` on everything), `network.tf` (VPC
+   **Step 3 - the network (26 Nov: built by Ron with `terraform apply`, checked in the website, then
+   `terraform destroy` + checked that nothing is left):** `terraform/setup.tf` (the AWS add-on 6.74 - it
+   understands `aws login` -, Stockholm, the tag `Project = mail-detector` on everything), `network.tf` (VPC
    10.0.0.0/16, 2 zones, 2 public + 2 private subnets, internet gateway, one NAT, routes, the default guard
    emptied) and `security-groups.tf` (the 3 guards). `terraform validate` passes.
-   **Step 4 — the database (written 26 Nov, not built yet):** `terraform/database.tf` — RDS PostgreSQL 16 in
+   **Step 4 - the database (written 26 Nov, not built yet):** `terraform/database.tf` - RDS PostgreSQL 16 in
    zone a (private, SSL required, 1 day of backups, nothing left behind by destroy), the main user's password
    made and kept by AWS, and the app user's password made by Secrets Manager's password maker as an
-   "ephemeral" value written "write-only" — so it's never in `terraform.tfstate`. Creating the app user and
+   "ephemeral" value written "write-only" - so it's never in `terraform.tfstate`. Creating the app user and
    the tables happens in step 5 (the servers can reach the database; your Mac can't).
-   **Step 5, part A — the Docker box (26 Nov, done on the Mac):** `Dockerfile` (Python 3.12.16 slim, ARM, user
+   **Step 5, part A - the Docker box (26 Nov, done on the Mac):** `Dockerfile` (Python 3.12.16 slim, ARM, user
    `mailapp` with no rights, AWS's database certificate inside, 2 copies of the app, a health check; NO secrets)
    + `.dockerignore` (an allow-list: only `backend/` + `frontend/`). The setup moved out of the app into
-   `database/setup_database.py` (tables + the limited user), and the app connects only as `mail_detector_app` —
+   `database/setup_database.py` (tables + the limited user), and the app connects only as `mail_detector_app` -
    on the Mac too. Checked: the box scans offline and read-only, saves to the database as the limited user,
    shows healthy, uses ~140 MB of memory (a t4g.micro has 1 GB). 685 tests pass.
-   **Step 5, part B — the servers (26 Nov: built by Ron — 39 resources — tested, destroyed):** `container-registry.tf` (the ECR shelf: scan on
+   **Step 5, part B - the servers (26 Nov: built by Ron - 39 resources - tested, destroyed):** `container-registry.tf` (the ECR shelf: scan on
    push, names never reused, last 5 kept; the box's name = a fingerprint of its files, so `terraform apply` builds +
    uploads it with `push-image.sh` only when the code changed), `server-permissions.tf` (the badge: our box, our 2
    secrets, Session Manager), `servers.tf` (launch template + an Auto Scaling group of 2, replaced one at a time on
    new code), `server-startup.sh` (Docker → the box → the secrets → the setup as the main user → the app as the
    limited user, read-only, no special powers, the badge out of its reach), a free S3 path in `network.tf`.
-   Checked: `terraform validate`; the checklist's steps 4–5 rehearsed on the Mac with the same docker commands.
+   Checked: `terraform validate`; the checklist's steps 4-5 rehearsed on the Mac with the same docker commands.
    The app's logs go to CloudWatch in step 7 (Ron's choice); until then: `docker logs` through Session Manager.
    Tested on AWS by Ron through Session Manager: the box healthy, `/api/health` ok, a scan saved (the database,
    the setup and the limited user work on RDS over verify-full SSL), the box can NOT reach the badge (timed out).
    Two Free-plan / first-time lessons: RDS refused 7 days of backups (now 1); the very first Auto Scaling launch
-   failed because AWS's own Auto Scaling helper role was 5 seconds old — Terraform now waits through such a
+   failed because AWS's own Auto Scaling helper role was 5 seconds old - Terraform now waits through such a
    hiccup (`ignore_failed_scaling_activities`).
-   **Step 6 — the load balancer (written 26 Nov, to be tested by Ron):** `load-balancer.tf` — the ALB in both
+   **Step 6 - the load balancer (26 Nov: built by Ron, tested, destroyed):** `load-balancer.tf` - the ALB in both
    public subnets (its guard: 80 in, only 8000 out to the servers), the target group (port 8000, health check
    `/api/health` every 15 s, 2 fails → off, 2 OKs → back, 30 s goodbye time) and the listener (80 → the target
    group); `outputs.tf` prints the website address. `servers.tf`: the Auto Scaling group puts its servers on the
@@ -744,20 +744,31 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
    apply waits until both are healthy (`min_elb_capacity = 2`), so "Apply complete" = the site works; a code
    update replaces a server only after the new one passes the check. The backend adds `X-Served-By` (which
    server answered). Checked: `terraform validate`, 687 tests. Expected `Plan: 42 to add`. About $0.85 a day more.
-   **Step 7 — monitoring (written 26 Nov, to be tested by Ron together with step 6):** three files —
+   **Step 7 - monitoring (26-27 Nov: built by Ron together with step 6 - 65 resources - tested, destroyed + checked):** three files -
    `monitoring-logs.tf` (3 log books kept 7 days: `/mail-detector/app` with one stream per server, `/mail-detector/startup`
-   with each server's first-day checklist, the database's log; 4 counters from the app's JSON lines — scans finished /
+   with each server's first-day checklist, the database's log; 4 counters from the app's JSON lines - scans finished /
    failed, app errors, database unreachable; 5 saved Logs Insights searches), `monitoring-alarms.tf` (10 alarms, each
    saying where to look first) and `monitoring-dashboard.tf` (dashboard `mail-detector`). The servers run the
    CloudWatch agent (CPU / memory / disk every minute + the checklist's log) and send the app's lines with Docker's
    `awslogs`; the badge may only WRITE into our 2 log books and send numbers named `MailDetector`. `outputs.tf`
    prints links to the dashboard, the logs and the alarms. `dev/send-traffic.sh` makes traffic for the graphs.
    Checked: 689 tests; `terraform validate`; the checklist rendered with fake values passes bash's check and the
-   agent's settings are valid JSON; a fake `apply` with a mock AWS (nothing sent to AWS) builds everything — the
+   agent's settings are valid JSON; a fake `apply` with a mock AWS (nothing sent to AWS) builds everything - the
    dashboard has its 23 boxes, all 10 alarms, the per-server graphs. Expected `Plan: 65 to add` (42 + 23).
    Costs a few cents a day more (the agent's numbers above CloudWatch's free 10).
+   Tested on AWS by Ron: the site and History through the load balancer, the 2 servers taking turns
+   (`X-Served-By`), both healthy in the target group, the traffic script, every dashboard row, the log streams
+   per server, the saved searches, Live Tail, and the break test (`docker stop` on one server → the site kept
+   working on the other, `server-unhealthy` turned red, AWS replaced the server by itself, back to green).
+   One fix on the way: AWS refused the dashboard at the first apply (3 graphs needed a "list of lists") - fixed,
+   and the fake build now checks that rule. Seen in the logs: internet robots knocking on the public site
+   (e.g. `/boaform/admin/formLogin?username=admin&psd=admin`, a home-router login with its factory password) -
+   answered 404, logged with their real IP, counted as 4xx. Not every 4xx on the dashboard is our own.
+   The whole setup costs about $3.10 a day while it runs (AWS's Stockholm price list): the NAT $1.10, the load
+   balancer $0.58, the 3 public addresses $0.36, the 2 servers $0.41 + disks $0.04, the database $0.38 + storage
+   $0.08, CloudWatch $0.07, the 2 secrets $0.03. Almost all of it is per hour, so destroy after every test.
 
-   **The PDF's 5 monitoring questions — where the answer is:**
+   **The PDF's 5 monitoring questions - where the answer is:**
 
    | Question | Answer |
    |---|---|

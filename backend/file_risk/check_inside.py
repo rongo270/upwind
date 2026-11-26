@@ -5,9 +5,9 @@ Word / Excel / PowerPoint (office_file.py)
   strong  remoteContent          downloads a template / object when opened ("template injection"): {address}
   strong  autoRunField           a DDE field that starts a program by itself
   strong  programInside          a program packed inside the document or the PDF: {name}
-Old .doc / .xls / .ppt — the light check (old_office_file.py)
+Old .doc / .xls / .ppt - the light check (old_office_file.py)
   medium  oldOfficeMacros        may contain macros
-  medium  lockedDocument         password-protected — scanners can't look inside
+  medium  lockedDocument         password-protected - scanners can't look inside
 PDF (pdf_file.py)
   strong  pdfJavaScript          code that runs inside the PDF reader
   strong  pdfLaunch              starts a program or opens a file
@@ -17,18 +17,18 @@ PDF (pdf_file.py)
 ZIP (archive_file.py)
   strong  programInArchive       a program inside: {name}
   medium  riskyFileInArchive     a disk image / a document with macros inside: {name}
-  medium  lockedArchive          password-protected ("the password is 1234") — so scanners can't look inside
+  medium  lockedArchive          password-protected ("the password is 1234") - so scanners can't look inside
   medium  tooManyFilesInArchive  more files inside than we open
   medium  archiveTooDeep         ZIPs inside ZIPs inside ZIPs…
 HTML / SVG (page_file.py)
-  strong  fakeLoginPage          a password field — a login page sent as a file
+  strong  fakeLoginPage          a password field - a login page sent as a file
   strong  scriptInPicture        an SVG picture with code in it
   strong  buildsFileInPage       builds a file and downloads it ("HTML smuggling")
   medium  pageRunsCode           code that hides or moves the page: {words}
 Any file
-  weak    linksInFile            {count} links inside — they are in the Links tab
+  weak    linksInFile            {count} links inside - they are in the Links tab
   weak    fileCantBeRead         broken: we couldn't look inside
-  weak    fileNotFullyChecked    a safety limit was reached (a huge or "bomb" file) — the rest wasn't checked
+  weak    fileNotFullyChecked    a safety limit was reached (a huge or "bomb" file) - the rest wasn't checked
 
 Called by:  score_files.py
 Uses:       ../risk_common/file_name_risk.py, ../risk_common/risk_levels.py

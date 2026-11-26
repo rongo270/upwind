@@ -1,10 +1,10 @@
-// The grade card at the top of the result — ONE grade for the whole email:
+// The grade card at the top of the result - ONE grade for the whole email:
 //   ⛔ VERY HIGH RISK · 94/100        ███████████████████░   (a bar in the level's colour)
-//   Phishing — dangerous: don't click, don't reply, don't open its files
+//   Phishing - dangerous: don't click, don't reply, don't open its files
 //   Why: a fake sender with wording that pushes you; it gives you a risky link
-//   [Sender High risk] [Wording Medium risk] [Links High risk] [Files —]    → verdict-chips.js
+//   [Sender High risk] [Wording Medium risk] [Links High risk] [Files -]    → verdict-chips.js
 //   The strongest signs:  • Sender  The name says PayPal, but …   • Links · link #2  looks like PayPal …
-//   Not checked:  the sender — pasted text has no headers …
+//   Not checked:  the sender - pasted text has no headers …
 // The grade itself is made by the server (backend/verdict/). Everything goes in as plain text.
 // Copy / Download on the card: tab-actions/verdict-text.js (the same summary the terminal script prints).
 //
@@ -46,7 +46,7 @@ function showHeadline(verdict) {
   setTranslatedText(document.getElementById("verdict-words"), headlineKey(verdict.level));
 }
 
-// "Why: <story>; <story>" — each story is its own text, so it follows the language switch.
+// "Why: <story>; <story>" - each story is its own text, so it follows the language switch.
 function showWhy(stories) {
   const line = document.getElementById("verdict-why");
   line.hidden = stories.length === 0;

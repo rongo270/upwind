@@ -18,13 +18,13 @@
   <script type="module" src="main.js"></script>
 </head>
 <body>
-  <!-- Language switch — code in language/ -->
+  <!-- Language switch - code in language/ -->
   <button id="language-switch" class="language-switch" type="button" data-current="en" data-i18n-label="switchLabel">
     <span data-lang="en">EN</span>
     <span data-lang="he">עב</span>
   </button>
 
-  <!-- Opens the History window (saved emails + activity) — code in history/ -->
+  <!-- Opens the History window (saved emails + activity) - code in history/ -->
   <button id="history-button" class="history-button" type="button">
     <span aria-hidden="true">🕘</span> <span data-i18n="historyButton">History</span>
   </button>
@@ -35,7 +35,7 @@
     <!-- Everything for giving an email + the Scan button. Hidden while a result shows (scan/scan-mode.js) -->
     <div id="email-input-area">
 
-    <!-- Email input: two tabs, file upload, paste box — code in email-input/ -->
+    <!-- Email input: two tabs, file upload, paste box - code in email-input/ -->
     <section class="email-input">
       <div id="input-tabs" class="tabs" role="tablist">
         <button id="tab-upload" class="tab" type="button" role="tab" data-tab="upload"
@@ -60,18 +60,18 @@
       </div>
     </section>
 
-    <!-- Scan button — code in scan/ -->
+    <!-- Scan button - code in scan/ -->
     <button id="scan-button" class="scan-button" type="button" data-i18n="scan">Scan</button>
 
     </div>
 
-    <!-- Scan result: info line, warnings, and four tabs — code in result/ -->
+    <!-- Scan result: info line, warnings, and four tabs - code in result/ -->
     <section id="result" class="result" hidden>
       <p id="result-line" class="result-line" role="status"></p>
-      <!-- "✓ Saved to your History" — history/saved-note.js -->
+      <!-- "✓ Saved to your History" - history/saved-note.js -->
       <p id="history-saved-note" class="history-saved-note" hidden></p>
 
-      <!-- ONE grade for the whole email — result/verdict-card.js (made by backend/verdict/) -->
+      <!-- ONE grade for the whole email - result/verdict-card.js (made by backend/verdict/) -->
       <section id="verdict-card" class="verdict-card" data-i18n-label="verdictTitle" aria-label="Overall" hidden>
         <div class="tab-actions">
           <button class="tab-action" type="button" data-action="copy" data-tab="verdict"><span aria-hidden="true">⧉</span> <span data-i18n="copy">Copy</span></button>
@@ -102,7 +102,7 @@
       <ul id="result-warnings" class="result-warnings" hidden></ul>
 
       <div id="result-details" class="result-details" hidden>
-        <!-- Opens the "As the reader sees it" window — code in reader-view/ -->
+        <!-- Opens the "As the reader sees it" window - code in reader-view/ -->
         <button id="open-reader-view" class="open-reader-view" type="button">
           <span aria-hidden="true">👁</span> <span data-i18n="openReaderView">Show as the reader sees it</span>
         </button>
@@ -120,9 +120,9 @@
                   aria-selected="false" aria-controls="panel-raw" data-i18n="tabRaw">Raw</button>
         </div>
 
-        <!-- Each tab starts with Copy / Download buttons — code in tab-actions/ -->
+        <!-- Each tab starts with Copy / Download buttons - code in tab-actions/ -->
 
-        <!-- Headers tab — result/headers-tab.js -->
+        <!-- Headers tab - result/headers-tab.js -->
         <div id="panel-headers" role="tabpanel" aria-labelledby="tab-headers">
           <div class="tab-actions">
             <button class="tab-action" type="button" data-action="copy" data-tab="headers"><span aria-hidden="true">⧉</span> <span data-i18n="copy">Copy</span></button>
@@ -142,7 +142,7 @@
           <dl id="all-headers" class="header-list all-headers" hidden></dl>
         </div>
 
-        <!-- Content tab — result/content-tab.js -->
+        <!-- Content tab - result/content-tab.js -->
         <div id="panel-content" role="tabpanel" aria-labelledby="tab-content" hidden>
           <div class="tab-actions">
             <button class="tab-action" type="button" data-action="copy" data-tab="content"><span aria-hidden="true">⧉</span> <span data-i18n="copy">Copy</span></button>
@@ -159,7 +159,7 @@
           <pre id="content-text" class="text-box"></pre>
         </div>
 
-        <!-- Links tab — result/links-tab.js -->
+        <!-- Links tab - result/links-tab.js -->
         <div id="panel-links" role="tabpanel" aria-labelledby="tab-links" hidden>
           <div class="tab-actions">
             <button class="tab-action" type="button" data-action="copy" data-tab="links"><span aria-hidden="true">⧉</span> <span data-i18n="copy">Copy</span></button>
@@ -172,7 +172,7 @@
           <ul id="links-list" class="links-list"></ul>
         </div>
 
-        <!-- Files tab — result/files-tab.js -->
+        <!-- Files tab - result/files-tab.js -->
         <div id="panel-files" role="tabpanel" aria-labelledby="tab-files" hidden>
           <div class="tab-actions">
             <button class="tab-action" type="button" data-action="copy" data-tab="files"><span aria-hidden="true">⧉</span> <span data-i18n="copy">Copy</span></button>
@@ -182,7 +182,7 @@
           <ul id="files-list" class="files-list"></ul>
         </div>
 
-        <!-- Raw tab — result/raw-tab.js -->
+        <!-- Raw tab - result/raw-tab.js -->
         <div id="panel-raw" role="tabpanel" aria-labelledby="tab-raw" hidden>
           <div class="tab-actions">
             <button class="tab-action" type="button" data-action="copy" data-tab="raw"><span aria-hidden="true">⧉</span> <span data-i18n="copy">Copy</span></button>
@@ -194,18 +194,18 @@
       </div>
     </section>
 
-    <!-- Back to the start — code in scan/scan-mode.js -->
+    <!-- Back to the start - code in scan/scan-mode.js -->
     <button id="new-email-button" class="new-email-button" type="button" data-i18n="scanAnother" hidden>Scan another email</button>
   </main>
 
-  <!-- "As the reader sees it" window — code in reader-view/ -->
+  <!-- "As the reader sees it" window - code in reader-view/ -->
   <div id="reader-view" class="reader-view" hidden>
     <div class="reader-view-window" role="dialog" aria-modal="true" aria-labelledby="reader-view-title">
       <div class="reader-view-top">
         <h2 id="reader-view-title" data-i18n="readerTitle">As the reader sees it</h2>
         <button id="reader-view-close" class="reader-view-close" type="button" data-i18n-label="close" aria-label="Close">✕</button>
       </div>
-      <p class="reader-view-note" data-i18n="readerNote">Pictures from the internet are blocked and links can't be opened. Hover over a link to see where it really goes — click it to copy it.</p>
+      <p class="reader-view-note" data-i18n="readerNote">Pictures from the internet are blocked and links can't be opened. Hover over a link to see where it really goes - click it to copy it.</p>
       <div id="reader-view-controls" class="reader-view-controls">
         <label class="reader-view-switch">
           <input id="reader-view-markers" type="checkbox" checked>
@@ -226,7 +226,7 @@
     </div>
   </div>
 
-  <!-- The History window — code in history/ ("My emails") and activity/ ("Activity").
+  <!-- The History window - code in history/ ("My emails") and activity/ ("Activity").
        "60 days" = KEEP_DAYS in backend/email_parsing/limits.py -->
   <div id="history-window" class="history-window" hidden>
     <div class="history-window-box" role="dialog" aria-modal="true" aria-labelledby="history-title">
@@ -243,14 +243,14 @@
                 aria-selected="false" aria-controls="history-panel-activity" data-i18n="historyTabActivity">Activity</button>
       </div>
 
-      <!-- My emails — history/saved-emails-list.js -->
+      <!-- My emails - history/saved-emails-list.js -->
       <div id="history-panel-emails" class="history-panel" role="tabpanel" aria-labelledby="history-tab-emails">
         <p id="history-emails-status" class="history-status" hidden></p>
         <ul id="history-emails-list" class="history-list"></ul>
         <button id="history-delete-all" class="history-delete-all" type="button" data-i18n="historyDeleteAll" hidden>Delete all</button>
       </div>
 
-      <!-- Activity — activity/activity-list.js -->
+      <!-- Activity - activity/activity-list.js -->
       <div id="history-panel-activity" class="history-panel" role="tabpanel" aria-labelledby="history-tab-activity" hidden>
         <p id="history-activity-status" class="history-status" hidden></p>
         <ul id="history-activity-list" class="history-list"></ul>
@@ -258,7 +258,7 @@
     </div>
   </div>
 
-  <!-- Where a link really goes — shown over the reader view (reader-view/link-hover-box.js) -->
+  <!-- Where a link really goes - shown over the reader view (reader-view/link-hover-box.js) -->
   <div id="link-hover-box" class="link-hover-box" role="tooltip" hidden></div>
 </body>
 </html>

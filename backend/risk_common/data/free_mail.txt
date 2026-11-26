@@ -1,4 +1,4 @@
-# Free email providers — an address there is nobody's company, so it is not used as
+# Free email providers - an address there is nobody's company, so it is not used as
 # "the recipient's own company" (see recipient_company.py).
 gmail.com
 googlemail.com

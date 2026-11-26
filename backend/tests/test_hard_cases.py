@@ -56,7 +56,7 @@ def test_thousands_of_parts():
 
 @pytest.mark.parametrize("levels", [50, 3000])
 def test_parts_nested_very_deep(levels):
-    """Parts inside parts inside parts… must give a warning or a clear error — never a crash."""
+    """Parts inside parts inside parts… must give a warning or a clear error - never a crash."""
     opening = b"".join(
         b'--L%d\nContent-Type: multipart/mixed; boundary="L%d"\n\n' % (n, n + 1) for n in range(levels)
     )
@@ -86,7 +86,7 @@ def test_random_garbage_bytes():
 
 @pytest.mark.parametrize("sample", sorted(p.name for p in SAMPLES_DIR.iterdir()))
 def test_damaged_copies_of_every_sample(sample):
-    """Cut, scramble and repeat pieces of each sample — the reader must always cope."""
+    """Cut, scramble and repeat pieces of each sample - the reader must always cope."""
     original = sample_bytes(sample)
     rng = random.Random(sample)
     for _ in range(40):

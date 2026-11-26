@@ -1,5 +1,5 @@
 """Tests for the sender check (backend/sender_risk/ + email_parsing/auth_results.py): every trick must
-be caught — AND legitimate senders (sending services, newsletters, people on Gmail, mailing lists,
+be caught - AND legitimate senders (sending services, newsletters, people on Gmail, mailing lists,
 real replies) must not be called High. False alarms are bugs too.
 All addresses are made up (.example), except well-known public services (gmail.com, mailgun.org …)."""
 
@@ -39,7 +39,7 @@ def received_by(server: str) -> str:
 
 
 def auth(results: str, server: str = "mx.receiver.example") -> str:
-    """Results written by the server that received the email — so they are believed."""
+    """Results written by the server that received the email - so they are believed."""
     return received_by(server) + f"Authentication-Results: {server};\n        {results}\n"
 
 
@@ -135,7 +135,7 @@ Reply-To: Northwind Hiring <hiring@northwind.comeet-notifications.com>
     ('From: "Amazon.com" <store-news@amazon.de>', "Deals"),                         # a brand's country ending
     ("From: Dana Mizrahi <dana.mizrahi@gmail.com>", "Lunch?"),                     # a surname that is a bank's name
     ("From: Chase Miller <chase.miller@gmail.com>", "Lunch?"),
-    ('From: "The Daily Ledger" <news@dailyledger.example>', "Today's news"),       # "ledger" — a common word
+    ('From: "The Daily Ledger" <news@dailyledger.example>', "Today's news"),       # "ledger" - a common word
     ('From: "Info" <shop.info@gmail.com>', "Opening hours"),                       # a small shop on Gmail
     ("From: Shop Support <support@shop.example>\nReply-To: support@shop.zendesk.com", "Your ticket"),
     ("From: dana@shop.example\nThread-Index: AQHZ1234abcd", "RE: budget"),         # a real Outlook reply

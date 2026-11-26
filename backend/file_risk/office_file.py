@@ -1,15 +1,15 @@
 """What is inside a Word / Excel / PowerPoint file (.docx .xlsx .pptx and the macro versions; also .odt .ods).
-They are ZIP files full of XML — read with Python's built-in zipfile, never opened in Office.
+They are ZIP files full of XML - read with Python's built-in zipfile, never opened in Office.
 
   inspect_office(data, names) → OfficeFacts
      macros       code that runs inside the document: vbaProject.bin, Excel 4.0 macro sheets, OpenOffice Basic
-     remote       parts the document DOWNLOADS when opened — a remote template ("template injection"),
+     remote       parts the document DOWNLOADS when opened - a remote template ("template injection"),
                   a remote object or frame: [the addresses]
      auto_run     DDE fields that start a program by themselves ("DDEAUTO", =cmd|'/c …'!A0)
      programs     programs hidden inside as embedded objects ("invoice.exe" packed into the document)
      links        the document's links → the Links tab ("Found in: invoice.docx")
-     cut          a part was too big (or too many parts) to read safely — the rest wasn't checked
-No XML parser is used (an attacker's XML can attack parsers — "billion laughs"): small, limited searches.
+     cut          a part was too big (or too many parts) to read safely - the rest wasn't checked
+No XML parser is used (an attacker's XML can attack parsers - "billion laughs"): small, limited searches.
 Only up to MAX_OFFICE_PARTS_TO_READ parts are read, each one safely (zip_reading.py).
 
 Called by:  inspect_file.py

@@ -1,6 +1,6 @@
-"""Check: places on the web that attackers like — each one alone can also be innocent.
+"""Check: places on the web that attackers like - each one alone can also be innocent.
 
-  medium:  a link shortener (bit.ly) — the destination is hidden           (clickable links only)
+  medium:  a link shortener (bit.ly) - the destination is hidden           (clickable links only)
            free hosting / site or form builders (github.io, forms.gle …)   (clickable links only)
            login words on plain http                                       (clickable links only)
            an unusual port (https://site.com:8443)

@@ -1,4 +1,4 @@
-// "Defangs" links: makes them safe to paste anywhere — they can't turn into a clickable link.
+// "Defangs" links: makes them safe to paste anywhere - they can't turn into a clickable link.
 //   https://evil.com/login     → hxxps://evil[.]com/login
 //   mailto:bob@evil.com        → mailto:bob@evil[.]com
 //   http://192.168.1.1/x       → hxxp://192[.]168[.]1[.]1/x

@@ -1,7 +1,7 @@
-// Puts a text into an element with some of its words MARKED (yellow / orange) — the wording check's finds.
+// Puts a text into an element with some of its words MARKED (yellow / orange) - the wording check's finds.
 // marks = [{ start, end, strength, code }] from the server (backend/content_risk/), in text order,
 // never overlapping, counted the way JavaScript counts (so emoji don't shift them).
-// Safe: the email's text only ever goes in as plain text nodes — never as HTML.
+// Safe: the email's text only ever goes in as plain text nodes - never as HTML.
 //
 // Called by: result/content-tab.js
 // Uses:      nothing of ours

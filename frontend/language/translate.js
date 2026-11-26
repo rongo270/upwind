@@ -18,7 +18,7 @@ export function setLanguage(language) {
   fillPageTexts();
 }
 
-// Returns the text for a key, with blanks like {name} filled in — EVERY time a blank appears
+// Returns the text for a key, with blanks like {name} filled in - EVERY time a blank appears
 // ("… isn't {brand}'s" can use {brand} twice).
 export function translate(key, values = {}) {
   let text = TEXTS[currentLanguage][key] ?? key;

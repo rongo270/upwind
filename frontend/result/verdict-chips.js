@@ -1,7 +1,7 @@
-// The four part chips on the grade card:  [Sender  High risk] [Wording  Medium risk] [Links  High risk] [Files —]
+// The four part chips on the grade card:  [Sender  High risk] [Wording  Medium risk] [Links  High risk] [Files -]
 // Clicking a chip opens that part's tab: Sender → Headers, Wording → Content, Links → Links, Files → Files.
 // The Links chip also sets the Links filter to the risky links (High, or Medium), so you see them first.
-// A part with nothing to check ("—": no headers, no links, no files) can't be clicked.
+// A part with nothing to check ("-": no headers, no links, no files) can't be clicked.
 //
 // Called by: result/verdict-card.js (showVerdictChips)
 // Uses:      result/verdict-display.js (the parts, their titles and tabs), result/risk-display.js (the badge),
@@ -30,7 +30,7 @@ function makeChip(area, part) {
   if (part.level === "none") {
     const dash = document.createElement("span");
     dash.className = "verdict-chip-none";
-    dash.textContent = "—";
+    dash.textContent = "-";
     chip.append(title, dash);
     chip.disabled = true;
     return chip;

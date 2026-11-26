@@ -25,7 +25,7 @@ MAX_HTML_DEPTH = 3                   # HTML inside HTML (comments, srcdoc frames
 MAX_ATTACHED_EMAIL_DEPTH = 3         # emails attached inside attached emails…
 MAX_DATA_LINK_BYTES = 1024 * 1024    # read at most this much of a data: link
 
-# Reader view — the email shown like a mail app shows it (backend/reader_view/)
+# Reader view - the email shown like a mail app shows it (backend/reader_view/)
 MAX_READER_VIEW_CHARS = 5 * 1024 * 1024    # the safe copy of the email is cut after this much
 MAX_INLINE_IMAGE_BYTES = 1024 * 1024       # pictures inside the email bigger than this are not shown
 MAX_INLINE_IMAGES_BYTES = 5 * 1024 * 1024  # all pictures inside the email together
@@ -42,7 +42,7 @@ MAX_EXAMPLES = 3                     # show at most this many found phrases in o
 MAX_EXAMPLE_CHARS = 80               # a found phrase longer than this is cut when shown
 MAX_HIGHLIGHTS = 300                 # mark at most this many phrases in the Content tab
 
-# Checking attachments (backend/file_risk/) — files are read in memory only, never saved, opened or run
+# Checking attachments (backend/file_risk/) - files are read in memory only, never saved, opened or run
 MAX_ZIP_ENTRIES = 10_000             # a ZIP (or Word / Excel file) with more files inside is not opened
 MAX_ZIP_DEPTH = 3                    # ZIPs inside ZIPs inside ZIPs…
 MAX_INNER_FILE_BYTES = 5 * 1024 * 1024   # unpack at most this much of one file inside a ZIP / Office file
@@ -56,13 +56,13 @@ MAX_PAGE_FILE_CHARS = 2 * 1024 * 1024    # read at most this much of an HTML / S
 # The whole-email grade (backend/verdict/)
 FEW_WORDS = 15                       # an email with pictures and fewer words than this is "mostly pictures"
 
-# History — saved emails + the activity log (backend/database/, backend/email_history/, backend/activity_log/)
+# History - saved emails + the activity log (backend/database/, backend/email_history/, backend/activity_log/)
 KEEP_DAYS = 60                       # saved emails AND activity rows are deleted after this many days
 CLEANUP_EVERY_HOURS = 24             # how often the server looks for rows older than KEEP_DAYS
-DATABASE_WAIT_SECONDS = 2            # wait at most this long for the database — then the scan goes on without saving
+DATABASE_WAIT_SECONDS = 2            # wait at most this long for the database - then the scan goes on without saving
 MAX_LISTED_EMAILS = 200              # the History window lists at most this many emails (newest first)
 MAX_LISTED_ACTIONS = 200             # … and at most this many activity lines
 MAX_SAVED_TEXT_CHARS = 300           # sender / subject / file name are cut to this for the list
-MAX_SAVED_RESULT_BYTES = 10 * 1024 * 1024  # a bigger result keeps only its summary line — it can't be opened again
+MAX_SAVED_RESULT_BYTES = 10 * 1024 * 1024  # a bigger result keeps only its summary line - it can't be opened again
 MAX_DATABASE_CONNECTIONS = 5         # each server keeps at most this many connections open (2 servers on AWS = 10)
 DATABASE_RETRY_SECONDS = 15          # after the database failed, don't try again for this long (scans stay fast)

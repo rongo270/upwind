@@ -1,4 +1,4 @@
-"""Tests for link risk (backend/link_risk/): every trick must be caught — AND every legitimate
+"""Tests for link risk (backend/link_risk/): every trick must be caught - AND every legitimate
 look-alike must stay Low (false alarms are bugs too)."""
 
 import random
@@ -111,7 +111,7 @@ def test_warning_signs_are_medium(url, code):
     ("https://paypal.com/x", "www.paypal.com", None),           # www shown, same owner
     ("https://accounts.google.com/signin", "click", None),      # a brand's own subdomain
     ("https://www.google.co.il/search", "click", None),         # a brand's country ending
-    ("https://apply.com", "click", None),                       # 1 letter from "apple" — short brand
+    ("https://apply.com", "click", None),                       # 1 letter from "apple" - short brand
     ("https://pineapple.com", "click", None),                   # "apple" inside another word
     ("https://groups.google.com/forum", "click", None),         # "ups" inside another word
     ("https://upstairs-furniture.com", "click", None),
@@ -119,7 +119,7 @@ def test_warning_signs_are_medium(url, code):
     ("https://דוגמה.ישראל/כניסה", "click", None),               # a real Hebrew site
     ("https://пример.рф", "click", None),                       # a real Russian site
     ("https://example.com/report.pdf", "click", None),
-    ("https://example.com/go/example.org", "click", None),      # ends in ".org" — a site, not a program
+    ("https://example.com/go/example.org", "click", None),      # ends in ".org" - a site, not a program
     ("https://us1.list-manage.com/track/click?u=1", "www.shop-example.com", None),  # Mailchimp
     ("https://www.upwind.io/careers", "click", "ron@upwind.io"),  # your company's REAL site
     ("https://www.linkedin.com/in/someone", "click", None),
@@ -167,7 +167,7 @@ def test_tracker_hiding_a_real_brand_site_stays_low(url):
     # a tracker hiding a FAKE site: the hidden link is judged by itself and passes its risk up
     ("https://abc123.r.us-east-1.awstrack.me/L0/https:%2F%2Fpaypa1-login.example%2Fsignin/1/0102abcd/A=1", "high"),
     ("https://abc123.r.us-east-1.awstrack.me/L0/https:%2F%2Fevil-shop.example%2Fpaypal%2Flogin/1/0102abcd/A=1", "medium"),
-    # NOT a known tracker: the site shows its OWN page — PayPal's address pasted in its path is still a sign
+    # NOT a known tracker: the site shows its OWN page - PayPal's address pasted in its path is still a sign
     ("https://evil-shop.example/https://www.paypal.com/signin", "medium"),
     ("https://evil-shop.example/paypal/login/https://www.google.com/", "medium"),
 ])

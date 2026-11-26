@@ -1,6 +1,6 @@
 """Lists the email's files (attachments): name, type, size.
 
-Files are only described — never saved, opened or run.
+Files are only described - never saved, opened or run.
 An attached email (e.g. a suspicious email forwarded "as attachment") is listed as one file,
 with its subject. What's inside it is not split yet.
 
@@ -8,7 +8,7 @@ Returns a list of
   {"name", "contentType", "size", "inline", "isEmail", "emailSubject"}
 (../file_risk/score_files.py then adds each file's "risk".)
 
-file_parts(message, warnings) → the parts that are files, in order — the SAME files, also for score_files.py
+file_parts(message, warnings) → the parts that are files, in order - the SAME files, also for score_files.py
 """
 
 from email_parsing.decode_header_value import decode_header_value

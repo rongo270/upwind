@@ -1,5 +1,5 @@
 #!/bin/bash
-# send-traffic.sh — sends real visits to OUR website on AWS, so the dashboard's graphs move (test + demo).
+# send-traffic.sh - sends real visits to OUR website on AWS, so the dashboard's graphs move (test + demo).
 # Only point it at our own site.
 #
 #   ./dev/send-traffic.sh "$(cd terraform && terraform output -raw website)"        3 rounds
@@ -8,7 +8,7 @@
 # Each round, like one browser: the page → the 22 sample emails scanned (each one saved to this "browser's"
 # History) → the History list → 2 bad requests ON PURPOSE (an empty email → 422, a missing page → 404),
 # so the dashboard shows 2xx AND 4xx. At the end: how many answers of each code, from which server.
-# The graphs show it after 1–2 minutes.
+# The graphs show it after 1-2 minutes.
 #
 # Uses: backend/tests/sample_emails/ (all fake)
 

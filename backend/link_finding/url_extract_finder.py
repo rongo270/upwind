@@ -8,8 +8,8 @@ and it throws an error after 10,000 links. So:
 - one search at a time (it is not made for several threads at once)
 It never uses the internet: it has its own copy of the list of web-address endings.
 
-Called by:  find_links_in_text.py — find_with_urlextract (finder 6)
-            link_list.py          — creates one UrlExtractBudget per email
+Called by:  find_links_in_text.py - find_with_urlextract (finder 6)
+            link_list.py          - creates one UrlExtractBudget per email
 Uses:       the urlextract package (outside library, in requirements.txt)
 """
 
@@ -43,7 +43,7 @@ class UrlExtractBudget:
 
 
 def find_with_urlextract(text: str, budget: UrlExtractBudget | None) -> list[tuple[str, int, int]]:
-    """Returns [(link, start, end)] — start/end are positions in `text`."""
+    """Returns [(link, start, end)] - start/end are positions in `text`."""
     if budget is None:
         return []
     text = budget.take(text)

@@ -1,9 +1,9 @@
-# setup.tf — what every other file here builds on:
+# setup.tf - what every other file here builds on:
 #   which add-on Terraform uses to talk to AWS, which region, the tag put on EVERYTHING,
 #   and the few shared settings (variables + ports).
 #
 # Sign-in: nothing here, on purpose. Terraform uses your `aws login` (short-lived, no keys on disk).
-# No secrets and no account ID in any .tf file — this folder goes into git.
+# No secrets and no account ID in any .tf file - this folder goes into git.
 #
 # How to run (from this folder):
 #   terraform init      once: downloads the AWS add-on into .terraform/ (changes nothing in AWS)
@@ -51,6 +51,6 @@ variable "project" {
 }
 
 locals {
-  app_port      = 8000 # our app (uvicorn) listens here on each server — the same as on your Mac
+  app_port      = 8000 # our app (uvicorn) listens here on each server - the same as on your Mac
   database_port = 5432 # PostgreSQL's normal port
 }

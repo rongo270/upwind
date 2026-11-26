@@ -1,4 +1,4 @@
-"""What a file REALLY is — read from its first bytes ("magic bytes"), never from its name.
+"""What a file REALLY is - read from its first bytes ("magic bytes"), never from its name.
 
 Every file type starts with fixed bytes (data/file_signatures.json):
     %PDF → PDF · PK → ZIP (also .docx .xlsx .pptx .jar) · D0 CF 11 E0 → old Office (.doc .xls, also .msi)
@@ -77,5 +77,5 @@ def is_program(kind: str | None) -> bool:
 
 
 def label(kind: str | None) -> str:
-    """"windowsProgram" → "Windows program (EXE)" — kept the same in English and Hebrew."""
+    """"windowsProgram" → "Windows program (EXE)" - kept the same in English and Hebrew."""
     return signature_table()["labels"].get(kind, kind or "?")

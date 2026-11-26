@@ -1,9 +1,9 @@
-"""What an HTML or SVG attachment does — a common trick now: a fake LOGIN PAGE sent as a file
+"""What an HTML or SVG attachment does - a common trick now: a fake LOGIN PAGE sent as a file
 (it opens from your own computer, so web filters never see it). Read as text only; never shown or run.
 
   inspect_page(data, is_picture) → PageFacts
-     password_field   an <input type="password"> — a login form inside a file is a fake login page
-     picture_script   an SVG picture with code in it (<script>, onload=, javascript:) — pictures never need code
+     password_field   an <input type="password"> - a login form inside a file is a fake login page
+     picture_script   an SVG picture with code in it (<script>, onload=, javascript:) - pictures never need code
      builds_file      "HTML smuggling": code that builds a file and downloads it (atob + Blob / createObjectURL)
      code_words       code that hides or moves the page: atob, eval, document.write, window.location …
 (Its links were already found by ../link_finding/find_links.py.)

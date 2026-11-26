@@ -1,6 +1,6 @@
-"""Tests for the attachment check (backend/file_risk/): every trick in a file must be caught — AND normal
+"""Tests for the attachment check (backend/file_risk/): every trick in a file must be caught - AND normal
 files (a PDF, a Word file, a spreadsheet, photos, an invite) must stay Low. Worst cases: zip bombs, PDF bombs,
-10,000+ files, broken and fake files. All test files are BUILT here — no real malware is ever used."""
+10,000+ files, broken and fake files. All test files are BUILT here - no real malware is ever used."""
 
 import io
 import socket
@@ -171,7 +171,7 @@ def test_links_inside_word_files_go_to_the_links_tab():
     link = next(link for link in result["links"] if "paypa1" in link["realUrl"])
     assert link["foundIn"][0] == {"where": "fileLink", "inFile": "invoice.docx", "detail": None} or \
         (link["foundIn"][0]["where"], link["foundIn"][0]["inFile"]) == ("fileLink", "invoice.docx")
-    assert link["risk"]["level"] == "high"                         # a look-alike of PayPal — the link checks ran
+    assert link["risk"]["level"] == "high"                         # a look-alike of PayPal - the link checks ran
     assert "linksInFile" in codes(result["files"][0]["risk"])
 
 
@@ -260,7 +260,7 @@ def test_a_page_that_moves_you_is_medium():
     ("notes.docx", NORMAL_WORD, "application/octet-stream"),
     ("table.xlsx", NORMAL_EXCEL, "application/octet-stream"),
     ("photo.png", PNG, "image/png"),
-    ("photo.png", JPEG, "image/png"),                         # a JPEG named .png — harmless
+    ("photo.png", JPEG, "image/png"),                         # a JPEG named .png - harmless
     ("invite.ics", b"BEGIN:VCALENDAR\nEND:VCALENDAR", "text/calendar"),
     ("data.csv", b"a,b\n1,2", "text/csv"),
     ("receipt.html", b"<html><body><h1>Thanks!</h1><p>Total: $5</p></body></html>", "text/html"),
@@ -294,7 +294,7 @@ def test_a_zip_bomb_inside_a_word_file_is_not_unpacked():
 
 
 def test_a_pdf_bomb_is_cut():
-    bomb = compressed_pdf(b"\0" * 60_000_000 + b"<< /JS (x) >>")   # 60 MB unpacked — more than the limit
+    bomb = compressed_pdf(b"\0" * 60_000_000 + b"<< /JS (x) >>")   # 60 MB unpacked - more than the limit
     started = time.monotonic()
     assert "fileNotFullyChecked" in codes(risk_of("bomb.pdf", bomb, "application/pdf"))
     assert time.monotonic() - started < 5

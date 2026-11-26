@@ -200,7 +200,7 @@
   color: #9aa5b1;
 }
 
-/* A pinned box (after a click) can be clicked — for its Copy buttons */
+/* A pinned box (after a click) can be clicked - for its Copy buttons */
 .link-hover-box.is-pinned {
   pointer-events: auto;
 }

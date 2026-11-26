@@ -1,5 +1,5 @@
 # Click-tracking services of newsletter / email tools. A link whose TEXT shows one site but goes
-# through one of these is normal for newsletters — only a weak note, not "text shows another site".
+# through one of these is normal for newsletters - only a weak note, not "text shows another site".
 list-manage.com
 mailchimp.com
 sendgrid.net

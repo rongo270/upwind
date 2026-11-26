@@ -1,4 +1,4 @@
-"""Saves one scanned email into the saved_emails table — so it shows in the person's History.
+"""Saves one scanned email into the saved_emails table - so it shows in the person's History.
 
 What is saved: the line the History list shows (file name, sender, subject, level, score)
 and the FULL result, so every tab opens again exactly as it was. The original email file is NOT saved.
@@ -20,7 +20,7 @@ from email_parsing.limits import MAX_SAVED_RESULT_BYTES, MAX_SAVED_TEXT_CHARS
 
 def save_scanned_email(visitor_id: str, result: dict, file_name: str | None) -> str:
     """Returns the new saved email's ID. Raises DatabaseUnavailableError if the database is down."""
-    email_id = str(uuid.uuid4())  # random — nobody can guess another person's email
+    email_id = str(uuid.uuid4())  # random - nobody can guess another person's email
     full_result = safe_json_value(result)  # → database/safe_text.py
     if len(json.dumps(full_result, ensure_ascii=False).encode()) > MAX_SAVED_RESULT_BYTES:
         full_result = None

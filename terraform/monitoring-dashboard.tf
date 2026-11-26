@@ -1,4 +1,4 @@
-# monitoring-dashboard.tf — THE GUARD ROOM'S SCREEN: one CloudWatch dashboard, "mail-detector".
+# monitoring-dashboard.tf - THE GUARD ROOM'S SCREEN: one CloudWatch dashboard, "mail-detector".
 #
 #   top      a title with links + every alarm (green / red / grey)
 #   row 1    Are the servers healthy?          the load balancer's list, servers running, EC2's machine check
@@ -8,7 +8,7 @@
 #   row 4    Succeeding or failing?            2xx / 4xx / 5xx, answer time, scans finished / failed
 #   row 5    Where are the app's logs?         links + the latest problems and the latest actions, live from the logs
 #
-#   "Per server" graphs use a SEARCH, so they show whichever servers exist now — also the new ones AWS makes.
+#   "Per server" graphs use a SEARCH, so they show whichever servers exist now - also the new ones AWS makes.
 #   Open it: `terraform output dashboard`. Change the time range at its top right (e.g. 1h, 3h).
 #
 # Cost: free (3 dashboards are free). The 2 log boxes read a few KB of logs each time you open it.
@@ -20,8 +20,9 @@ locals {
   cloudwatch_console = "https://${var.region}.console.aws.amazon.com/cloudwatch/home?region=${var.region}"
 
   # A line per server: SEARCH finds every server that sent this number; the label is the server's ID.
+  # (AWS wants "metrics" as a LIST OF LISTS - hence the double [[ ]].)
   per_server = { for metric in ["cpu_usage_active", "mem_used_percent", "disk_used_percent"] :
-    metric => [{ expression = "SEARCH('{${local.metrics_namespace},InstanceId} MetricName=\"${metric}\"', 'Average', 60)", id = "servers", label = "$${PROP('Dim.InstanceId')}" }]
+    metric => [[{ expression = "SEARCH('{${local.metrics_namespace},InstanceId} MetricName=\"${metric}\"', 'Average', 60)", id = "servers", label = "$${PROP('Dim.InstanceId')}" }]]
   }
 
   lb_suffix = aws_lb.main.arn_suffix                 # how CloudWatch names the load balancer

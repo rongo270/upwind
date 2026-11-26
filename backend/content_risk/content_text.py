@@ -1,14 +1,14 @@
-"""Which TEXT the wording check reads — and how a found phrase is shown and marked.
+"""Which TEXT the wording check reads - and how a found phrase is shown and marked.
 
   content_pieces(message, subject, content) → [Piece, …]
      subject   the email's subject
-     body      the Content tab's text (content["text"]) — what is found here is MARKED in the tab
+     body      the Content tab's text (content["text"]) - what is found here is MARKED in the tab
      html      the HTML version as text, when the Content tab shows the plain-text version: an attacker can
-               keep the plain text innocent and put the phishing in the HTML — which mail apps show
+               keep the plain text innocent and put the phishing in the HTML - which mail apps show
   Only the email itself: attached emails are listed in the Files tab (the attachments step checks them).
   Each piece is cut to MAX_WORDING_CHARS and cleaned by normalize_text.py.
 
-  piece.highlight(start, end, strength, code) → {"start", "end", "strength", "code"} — a place to mark,
+  piece.highlight(start, end, strength, code) → {"start", "end", "strength", "code"} - a place to mark,
                                                  counted the way the page counts (UTF-16)
   example_text(text) → a found phrase, ready to show: invisible characters out, spaces joined, cut
 

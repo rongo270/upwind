@@ -1,7 +1,7 @@
 .DS_Store
 *.pdf
 
-# secrets — never commit these
+# secrets - never commit these
 .env
 .env.*
 *.pem
@@ -11,12 +11,12 @@
 .aws/
 
 # Terraform
-# the downloaded AWS plugin — big, re-downloaded by "terraform init"
+# the downloaded AWS plugin - big, re-downloaded by "terraform init"
 .terraform/
-# Terraform's record of what it built — holds secrets (e.g. the database password)
+# Terraform's record of what it built - holds secrets (e.g. the database password)
 *.tfstate
 *.tfstate.*
-# a saved plan — can hold secrets too
+# a saved plan - can hold secrets too
 *.tfplan
 # personal local changes, not for everyone
 override.tf

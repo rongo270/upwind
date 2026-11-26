@@ -1,4 +1,4 @@
-""""Defangs" links in text that leaves the app — they can't turn into a clickable link where pasted.
+""""Defangs" links in text that leaves the app - they can't turn into a clickable link where pasted.
 The same rules as the page's ../../frontend/tab-actions/defang.js:
     https://evil.com/login  → hxxps://evil[.]com/login        www.evil.com → www[.]evil.com
 

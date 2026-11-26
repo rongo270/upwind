@@ -3,7 +3,7 @@
   is_free_mail(address)       → True for gmail.com, outlook.com … (../risk_common/data/free_mail.txt)
   sending_service(domain)     → "mailgun.org" for bounce.mailgun.org, or None (data/sending_services.txt)
   team_words() / company_words() / reply_prefixes()   the word lists in data/
-(Invisible characters are in ../risk_common/hidden_characters.py — the wording check needs them too.)
+(Invisible characters are in ../risk_common/hidden_characters.py - the wording check needs them too.)
 
 Called by:  check_authentication.py, check_display_name.py, check_sender_domain.py,
             check_reply_paths.py, check_fake_reply.py

@@ -1,14 +1,14 @@
-"""The History web addresses — a person's saved emails.
+"""The History web addresses - a person's saved emails.
 
     GET    /api/history        the list, newest first (only the list lines)
-    GET    /api/history/{id}   one email with its full result — to open it again
+    GET    /api/history/{id}   one email with its full result - to open it again
     DELETE /api/history/{id}   delete one
     DELETE /api/history        delete all of this person's emails
 
 Everything is for THIS browser only (its visitor cookie). Someone else's email ID → 404,
 the same as an ID that doesn't exist. If the database is down → 503 "historyUnavailable".
 
-Called by:  the page — frontend/api/history-api.js
+Called by:  the page - frontend/api/history-api.js
 Uses:       visitor/visitor_cookie.py, email_history/list_emails.py, email_history/get_email.py,
             email_history/delete_emails.py, activity_log/record_action.py
 """

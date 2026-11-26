@@ -1,4 +1,4 @@
-# Upwind home assignment — Mail Detector (phishing detector)
+# Upwind home assignment - Mail Detector (phishing detector)
 
 Ron's home assignment for the Upwind "Cloud Monitoring Engineer" job: an email phishing
 detector with a simple web UI, later deployed on AWS with Terraform (2 EC2 behind an ALB,
@@ -7,10 +7,10 @@ RDS, CloudWatch). The full task is the PDF in this folder.
 ## Ron's #1 rule: structure
 
 The program must be divided and structured as well as possible. Ron must always know
-**where to look** for any feature and **where each function lives** — e.g. "email upload"
+**where to look** for any feature and **where each function lives** - e.g. "email upload"
 has one obvious place, and everything about it is there.
 
-- **One feature = one folder.** Everything about that feature lives inside it — its JS and its CSS.
+- **One feature = one folder.** Everything about that feature lives inside it - its JS and its CSS.
 - **One job per file.** The file name says what it does (`file-picker.js`, not `utils.js`).
 - **Clear function names** that say what they do (`getChosenFile`, not `handle`).
 - **Import straight from the file that has the function** (ES modules / Python imports, no re-exports),
@@ -20,14 +20,14 @@ has one obvious place, and everything about it is there.
   and **which of our files it uses** ("Uses"). Main call sites get a short `# → file.py` arrow.
 - **No "misc", "utils", "helpers" dumping grounds.**
 - **All page text lives in `frontend/language/texts.js`**, always in both English and Hebrew.
-  Never write page text straight into JS — use `setTranslatedText` so it follows the language switch.
+  Never write page text straight into JS - use `setTranslatedText` so it follows the language switch.
   The backend sends codes (`errorTooBig`, `noHeaders`), never sentences.
 - **Email data goes into the page as plain text only** (`textContent`), never as HTML.
   The ONE exception is the reader view: the server's safe copy (`backend/reader_view/`), shown only
   inside the locked frame (sandbox without scripts + a no-internet rule). Never loosen that frame.
-- **Links that leave the page are defanged** (`hxxps://evil[.]com`) — Copy / Download (`tab-actions/defang.js`).
+- **Links that leave the page are defanged** (`hxxps://evil[.]com`) - Copy / Download (`tab-actions/defang.js`).
 - **Every safety limit lives in `backend/email_parsing/limits.py`.**
-- **Logs and the activity table never hold email content** — only codes, numbers and IDs
+- **Logs and the activity table never hold email content** - only codes, numbers and IDs
   (`activity_log/record_action.py`). The History reads and deletes only the visitor's OWN rows.
 - **Keep the map below up to date** whenever a file is added, moved or removed.
 
@@ -35,21 +35,24 @@ has one obvious place, and everything about it is there.
 
 - Go slowly, one small step at a time. **Ask Ron questions before starting each step.**
 - Explain in simple English. Ron wants to understand every piece.
-- Never commit or push — Ron does that himself.
-- Test emails must be fake (example domains) — the repo may become public.
+- Never commit or push - Ron does that himself.
+- Test emails must be fake (example domains) - the repo may become public.
 
 ## Where things are
 
 ```
 job/
-├── CLAUDE.md                       this file — rules + map
+├── CLAUDE.md                       this file - rules + map
+├── README.md                       the repo's FRONT PAGE: what it is, the AWS picture (Mermaid), run / deploy / destroy,
+│                                   the 5 monitoring answers, cost - short, links to WHAT_WE_BUILT.md for details
+├── docs/screenshots/               Ron's screenshots of the tests on AWS (the assignment asks for them)
 ├── WHAT_WE_BUILT.md                a detailed write-up of everything built so far (update it after each step)
 ├── Mail Detector.app               double-click → runs dev/open-app.sh
 ├── .gitignore                      keeps secrets, .venv, logs, Terraform state and the PDF out of git
 ├── Dockerfile                      THE BOX the AWS servers run: Python 3.12 + packages + backend/ + frontend/,
 │                                   as user mailapp (no rights), AWS's database certificate inside; NO secrets
 ├── .dockerignore                   an ALLOW-LIST: only backend/ + frontend/ go into the box (no tests, .venv, logs)
-├── terraform/                      THE AWS SETUP AS CODE (Part 2) — run from here: init → plan → apply → destroy
+├── terraform/                      THE AWS SETUP AS CODE (Part 2) - run from here: init → plan → apply → destroy
 │   ├── setup.tf                    the AWS add-on, region eu-north-1, the Project tag on everything, shared ports
 │   ├── network.tf                  VPC, 2 zones, public subnets (load balancer + NAT), private subnets (servers +
 │   │                               database), internet gateway, ONE NAT, routes, the default guard emptied,
@@ -58,13 +61,13 @@ job/
 │   │                               →5432→ database; servers →443 out. No SSH
 │   ├── database.tf                 RDS PostgreSQL 16 (one zone, 1 day of backups, SSL required) + TWO users:
 │   │                               the main one (password kept by AWS) only sets up; the app runs as
-│   │                               mail_detector_app (only read / add / delete rows) — its password in Secrets Manager;
+│   │                               mail_detector_app (only read / add / delete rows) - its password in Secrets Manager;
 │   │                               its log → CloudWatch (slow queries > 1 s, never the values in them)
 │   ├── container-registry.tf       THE SHELF (ECR) for the Docker box: scanned, names never reused, last 5 kept;
 │   │                               the box's name = a fingerprint of its files → built + uploaded during apply
 │   ├── push-image.sh               builds the box on the Mac and uploads it (run BY Terraform, only on new code)
 │   ├── server-permissions.tf       THE SERVERS' BADGE (IAM role): our box, our 2 secrets, Session Manager, WRITE into
-│   │                               our 2 log books, send numbers only as MailDetector — nothing else
+│   │                               our 2 log books, send numbers only as MailDetector - nothing else
 │   ├── servers.tf                  the launch template (Amazon Linux ARM, t4g.micro, the badge, hop limit 1, encrypted
 │   │                               disk) + the Auto Scaling group: ALWAYS 2 (zone a + b), on the load balancer's list,
 │   │                               judged by its health check, replaced one at a time on new code; its free counters on
@@ -76,20 +79,20 @@ job/
 │   ├── monitoring-logs.tf          THE DIARY (CloudWatch Logs, 7 days): /mail-detector/app (a stream per server),
 │   │                               /mail-detector/startup, the database's log; 4 counters from the app's JSON lines;
 │   │                               5 saved searches (Logs Insights → Saved queries → mail-detector)
-│   ├── monitoring-alarms.tf        THE ALARM BELLS: 10 alarms (the free amount), no email — each says where to look first
-│   ├── monitoring-dashboard.tf     THE SCREEN: dashboard "mail-detector" — the alarms + one row per question of the PDF
+│   ├── monitoring-alarms.tf        THE ALARM BELLS: 10 alarms (the free amount), no email - each says where to look first
+│   ├── monitoring-dashboard.tf     THE SCREEN: dashboard "mail-detector" - the alarms + one row per question of the PDF
 │   │                               (healthy? / CPU, memory, disk / requests / success or failure / where the logs are)
 │   └── outputs.tf                  what apply prints at the end: the website + links to the dashboard, logs, alarms
 ├── dev/                            tools for running the project on Ron's Mac
 │   ├── open-app.sh                 installs if needed, starts the database, (re)starts the backend, opens http://localhost:8000
 │   ├── setup-backend.sh            creates backend/.venv and installs packages (only when needed)
 │   ├── start-database.sh           starts PostgreSQL 16 (Homebrew) + creates mail_detector / mail_detector_test
-│   │                               + sets both up (database/setup_database.py) — like an AWS server at start
+│   │                               + sets both up (database/setup_database.py) - like an AWS server at start
 │   ├── run-tests.sh                runs all backend tests
 │   ├── check-email.sh              grades ONE email in the terminal → backend/check_email.py
 │   └── send-traffic.sh             sends real visits to OUR site on AWS (the 22 samples + 2 bad requests) so the
 │                                   dashboard moves; prints each answer code and which server gave it
-├── backend/                        Python server (FastAPI) — serves the page AND the API
+├── backend/                        Python server (FastAPI) - serves the page AND the API
 │   ├── main.py                     table of contents: creates the app, adds routes, serves frontend/
 │   ├── check_email.py              THE COMMAND-LINE SCRIPT: an email file → the grade printed (--language he, --json);
 │   │                               exit code = the level (0 Low · 1 Medium · 2 High · 3 Very High · 4 can't read)
@@ -99,12 +102,12 @@ job/
 │   ├── pytest.ini                  test settings
 │   ├── server.log                  the running server's log (not in git)
 │   ├── api/                        the web addresses (routes)
-│   │   ├── parse_route.py          POST /api/parse — email in → the result out; saves it to History (savedId)
+│   │   ├── parse_route.py          POST /api/parse - email in → the result out; saves it to History (savedId)
 │   │   │                           + logs emailUploaded → scanFinished / scanFailed
 │   │   ├── read_upload.py          reads the uploaded email, stops at 25 MB; its file name (X-File-Name header)
-│   │   ├── history_route.py        GET/DELETE /api/history[/{id}] — this browser's saved emails (503 when no database)
-│   │   ├── activity_route.py       GET /api/activity — this browser's activity; POST — the page reports exactLinkCopied
-│   │   ├── health_route.py         GET /api/health — "ok" (for the launcher and the AWS load balancer; no database)
+│   │   ├── history_route.py        GET/DELETE /api/history[/{id}] - this browser's saved emails (503 when no database)
+│   │   ├── activity_route.py       GET /api/activity - this browser's activity; POST - the page reports exactLinkCopied
+│   │   ├── health_route.py         GET /api/health - "ok" (for the launcher and the AWS load balancer; no database)
 │   │   └── served_by_header.py     X-Served-By on every answer: which server answered (on AWS: the EC2's ID)
 │   ├── email_parsing/              splitting an email into parts (uses Python's built-in "email" library)
 │   │   ├── split_email.py          THE ENTRY: split_email(bytes) → headers, sender, content, wording, files, links,
@@ -127,40 +130,40 @@ job/
 │   │   ├── find_links.py           THE ENTRY: headers + every text/HTML part + attachments + attached emails
 │   │   ├── find_links_in_text.py   links in plain text: scheme / www / IP / bare domains / defanged / split
 │   │   ├── find_links_in_html.py   links in HTML: every address attribute, base, refresh, CSS, scripts, comments
-│   │   ├── url_extract_finder.py   URLExtract (outside library) as a second opinion — with safety limits
+│   │   ├── url_extract_finder.py   URLExtract (outside library) as a second opinion - with safety limits
 │   │   ├── tld_list.py             the official list of web-address endings (com, il, рф …)
-│   │   ├── real_address.py         where a link REALLY goes — read like a browser (WHATWG rules)
+│   │   ├── real_address.py         where a link REALLY goes - read like a browser (WHATWG rules)
 │   │   ├── browser_ipv4.py         IP tricks: 3232235777 / 0xC0A80101 / 0300.0250… → 192.168.1.1
 │   │   ├── unwrap_redirects.py     Safe Links / Proofpoint / Google / ?url= / base64 → the hidden link
 │   │   ├── data_links.py           data: links that hold a whole page
-│   │   ├── tracking_pixel.py       the rule: is a picture an invisible tracking pixel? (1–3 px or hidden)
+│   │   ├── tracking_pixel.py       the rule: is a picture an invisible tracking pixel? (1-3 px or hidden)
 │   │   └── link_list.py            one list: merges duplicates, keeps every place found, adds hidden links
-│   ├── risk_common/                SHARED by the link checks and the sender checks — the same rules for both
+│   ├── risk_common/                SHARED by the link checks and the sender checks - the same rules for both
 │   │   ├── risk_levels.py          THE RULES: strong → High · 2 medium → High · 1 medium → Medium · else Low
 │   │   ├── brand_match.py          does a web address imitate a brand / your company? (look-alike, typo, wrong ending…)
 │   │   ├── alphabets.py            mixed alphabets (pаypal), all-Cyrillic look-alikes (аррӏе.com), look_alike_mix for words
 │   │   ├── owner_domain.py         who owns a web address (publicsuffixlist: shop.co.uk, user.github.io)
 │   │   ├── look_alike_letters.py   "skeleton": а→a, 1→l, rn↔m (Unicode's confusables.txt); keep_case for names (PayPaI)
 │   │   ├── letters_apart.py        how many letters apart (add / remove / change / swap = 1)
-│   │   ├── recipient_company.py    the recipient's company from To/Cc (free mail skipped) — used as a brand
+│   │   ├── recipient_company.py    the recipient's company from To/Cc (free mail skipped) - used as a brand
 │   │   ├── hidden_characters.py    invisible characters: which are tricks, which are innocent (emoji, Hebrew marks)
-│   │   ├── file_name_risk.py       the file-name rule (double extension, programs, disk images, archives) — links + files
+│   │   ├── file_name_risk.py       the file-name rule (double extension, programs, disk images, archives) - links + files
 │   │   ├── risk_lists.py           reads the lists in each folder's data/
 │   │   └── data/                   EDITABLE LISTS: brands.json (commonWords = whole word only), free_mail.txt,
 │   │                               security_words.txt, file_endings.json, confusables.txt (Unicode 18)
-│   ├── link_risk/                  how risky is each link? local checks only — no internet
+│   ├── link_risk/                  how risky is each link? local checks only - no internet
 │   │   ├── score_links.py          THE ENTRY: runs every check → level + reasons; wrappers take hidden links' risk
 │   │   ├── check_address_tricks.py IP / disguised IP / @ tricks / hidden characters / javascript: / data:
 │   │   ├── check_file_link.py      a link to a dangerous file (path + ?parameters), clickable links only
 │   │   ├── check_alphabets.py      mixed alphabets → ../risk_common/alphabets.py
 │   │   ├── check_brand_lookalike.py  brand look-alikes → ../risk_common/brand_match.py, + the brand in the PATH
-│   │   │                           (a KNOWN tracker's hidden link is cut out of its path first — judged by itself)
+│   │   │                           (a KNOWN tracker's hidden link is cut out of its path first - judged by itself)
 │   │   ├── check_risky_places.py   shorteners, free hosting, risky endings, login on http, ports, odd names
 │   │   ├── check_text_mismatch.py  the link shows one site, goes to another OWNER
 │   │   └── data/                   EDITABLE LISTS: shorteners.txt, free_hosting.txt,
 │   │                               risky_endings.txt, click_tracking.txt, safe_link_services.txt (Proofpoint,
-│   │                               Safe Links — kept apart: click_tracking.txt also softens "text shows another site")
-│   ├── sender_risk/                is the sender who they say they are? local checks only — no internet
+│   │                               Safe Links - kept apart: click_tracking.txt also softens "text shows another site")
+│   ├── sender_risk/                is the sender who they say they are? local checks only - no internet
 │   │   ├── score_sender.py         THE ENTRY: reads the facts once, runs every check → level + reasons
 │   │   ├── sender_addresses.py     From / Reply-To / Sender / Return-Path read SAFELY (split raw, THEN decode)
 │   │   ├── check_authentication.py SPF / DKIM / DMARC failed, missing, unconfirmed; mailing lists; DMARC for another domain
@@ -171,20 +174,20 @@ job/
 │   │   ├── sender_lists.py         the lists below + free mail / sending service / hidden-character questions
 │   │   └── data/                   EDITABLE LISTS: sending_services.txt (Mailgun, SES, Comeet…), team_words.txt,
 │   │                               company_words.txt ("PayPal Support" vs "Dana Mizrahi"), reply_prefixes.txt
-│   ├── content_risk/               does the TEXT sound like phishing? (the "Wording" box) — English + Hebrew, no internet
+│   ├── content_risk/               does the TEXT sound like phishing? (the "Wording" box) - English + Hebrew, no internet
 │   │   ├── score_content.py        THE ENTRY: runs the checks → level + reasons + highlights (where to mark the words)
 │   │   ├── content_text.py         which text: subject + the Content tab's text + the HTML version (main email only)
 │   │   ├── normalize_text.py       one simple form first: lower-case, no invisible chars / niqqud, links blanked,
-│   │   │                           "> quoted" lines skipped, "v e r i f y" joined — and where each letter came from
+│   │   │                           "> quoted" lines skipped, "v e r i f y" joined - and where each letter came from
 │   │   ├── phrase_patterns.py      the phrase format ( | or · ~ up to 3 words · * any ending · =no Hebrew prefix )
 │   │   │                           → patterns; look-alike letters (acc0unt) and Hebrew prefixes (בחשבון) built in
-│   │   ├── negation.py             "we will NEVER ask…" cancels a phrase — but "IF you do not verify…" doesn't
+│   │   ├── negation.py             "we will NEVER ask…" cancels a phrase - but "IF you do not verify…" doesn't
 │   │   ├── check_phrases.py        the phrase kinds + KIND_STRENGTHS (login, private data, threat, money, boss,
 │   │   │                           prize = High, reward, lottery, delivery, hurry, greeting, click) +
 │   │   │                           COMBINATIONS: a reward + "click here" anywhere in the email → High
 │   │   ├── check_text_tricks.py    words mixing alphabets (PаyPal), invisible characters inside words
 │   │   └── data/                   EDITABLE LISTS: phrases_en.txt, phrases_he.txt (same sections in both)
-│   ├── file_risk/                  is each ATTACHMENT dangerous? read in memory only — never saved, opened or run
+│   ├── file_risk/                  is each ATTACHMENT dangerous? read in memory only - never saved, opened or run
 │   │   ├── score_files.py          THE ENTRY: each file → level + reasons (a locked ZIP says only "locked" → Medium)
 │   │   ├── inspect_file.py         reads a file ONCE (InspectedFiles) and sends it to the right reader below
 │   │   ├── file_type.py            what it REALLY is from its first bytes ("magic bytes": %PDF, PK, MZ…PE, …)
@@ -198,17 +201,17 @@ job/
 │   │   ├── check_real_type.py      the REAL type vs. the name (a program disguised as a PDF)
 │   │   ├── check_inside.py         facts → reasons (macros, scripts, hidden programs, locked, not fully checked …)
 │   │   └── data/                   file_signatures.json (magic bytes, endings → types, labels)
-│   ├── reader_view/                the email shown like a mail app — a SAFE copy (nothing can run or load)
+│   ├── reader_view/                the email shown like a mail app - a SAFE copy (nothing can run or load)
 │   │   ├── make_reader_view.py     THE ENTRY: picks the parts a mail app shows, makes the safe copy
 │   │   ├── safe_html.py            HTML rebuilt from an allow-list; links → data-link="N"; internet pictures blocked
 │   │   ├── clean_css.py            CSS without url() / @import / expression (decodes \72-style tricks first)
 │   │   ├── inline_images.py        pictures inside the email (cid:) → data: so they show with no internet
 │   │   └── text_to_html.py         plain-text emails → escaped HTML with links marked
-│   ├── verdict/                    ONE GRADE for the whole email: score 0–100 + Low / Medium / High / Very High
+│   ├── verdict/                    ONE GRADE for the whole email: score 0-100 + Low / Medium / High / Very High
 │   │   ├── score_email.py          THE ENTRY: the parts → trust → shares → stories → level, top signs, not checked
 │   │   ├── grade_rules.py          EVERY NUMBER: shares (Medium 30% · High 60% · 2 strong 70% · smoking gun 90%),
 │   │   │                           story bonus (+10, at most +20), bands (80 / 50 / 25), the smoking-gun list
-│   │   ├── areas.py                the four parts (sender, wording, links, files) — links / files: the WORST one
+│   │   ├── areas.py                the four parts (sender, wording, links, files) - links / files: the WORST one
 │   │   ├── trust.py                the only way down: a confirmed, consistent sender lowers the WORDING one level
 │   │   ├── stories.py              parts that work together: link phishing · malware · scam (no link / file needed)
 │   │   ├── top_reasons.py          the strongest signs, ranked (smoking guns first, one of each part first)
@@ -217,10 +220,10 @@ job/
 │   │   ├── summary_text.py         the grade as plain text (the same words as the page)
 │   │   ├── page_texts.py           reads frontend/language/texts.js, so the script and the page say the same
 │   │   └── defang.py               links → hxxps://evil[.]com (the same rules as tab-actions/defang.js)
-│   ├── database/                   PostgreSQL — on the Mac now, AWS RDS later (only DATABASE_URL changes)
+│   ├── database/                   PostgreSQL - on the Mac now, AWS RDS later (only DATABASE_URL changes)
 │   │   ├── connect.py              THE ENTRY: database_connection() from a pool; DatabaseUnavailableError when down
 │   │   │                           (then no retry for 15 s, so scans stay fast); DATABASE_URL picks the database;
-│   │   │                           the app connects as its LIMITED user mail_detector_app — it never makes tables
+│   │   │                           the app connects as its LIMITED user mail_detector_app - it never makes tables
 │   │   ├── setup_database.py       THE SETUP, run BEFORE the app with the MAIN user: the tables + mail_detector_app
 │   │   │                           + exactly SELECT / INSERT / DELETE on the 2 tables (a lock; safe to run again)
 │   │   ├── tables.sql              THE TWO TABLES: saved_emails + activity_log (every column explained)
@@ -228,8 +231,8 @@ job/
 │   │   ├── delete_old_rows.py      the 60-day cleanup: at start, then every 24 hours
 │   │   └── safe_text.py            NUL / broken letters → "�" (PostgreSQL refuses them)
 │   ├── visitor/
-│   │   └── visitor_cookie.py       each browser's random ID cookie (HttpOnly, SameSite) — whose History is whose
-│   ├── email_history/              the saved emails (table saved_emails) — always only the visitor's OWN
+│   │   └── visitor_cookie.py       each browser's random ID cookie (HttpOnly, SameSite) - whose History is whose
+│   ├── email_history/              the saved emails (table saved_emails) - always only the visitor's OWN
 │   │   ├── save_email.py           a scan → one row: file name, sender, subject, level, score + the FULL result
 │   │   ├── list_emails.py          the list lines, newest first
 │   │   ├── get_email.py            one email with its result (someone else's → None, like a missing one)
@@ -241,7 +244,7 @@ job/
 │   │   ├── list_actions.py         one visitor's activity, newest first (+ the email's name if still saved)
 │   │   ├── json_log_format.py      every log line of ours as JSON (time, level, server, message + fields)
 │   │   ├── skip_health_check_lines.py  the load balancer's "200 OK" health checks stay OUT of the log (failing ones stay in)
-│   │   └── server_name.py          which server (SERVER_NAME or the machine's name — which EC2 on AWS)
+│   │   └── server_name.py          which server (SERVER_NAME or the machine's name - which EC2 on AWS)
 │   └── tests/
 │       ├── sample_emails/          22 fake test emails, one per hard case (drag them into the page!)
 │       │                           21-risky-attachments / 22-normal-attachments: the attachment check
@@ -255,16 +258,16 @@ job/
 │       ├── test_wording.py         every phrase kind in English AND Hebrew, disguised words, "never" / "if",
 │       │                           normal emails → LOW, marks on the right words, worst cases
 │       ├── test_attachments.py     fake programs / macros / PDF scripts / booby-trapped ZIPs (all BUILT in the
-│       │                           test — no real malware), normal files → LOW, zip + PDF bombs, broken files
+│       │                           test - no real malware), normal files → LOW, zip + PDF bombs, broken files
 │       ├── test_verdict.py         the whole-email grade: the design's example table, the promises on EVERY
 │       │                           combination (a worse part never lowers it, missing = clean), stories, smoking
 │       │                           guns, ranking, "not checked", the trust discount + every way to abuse it
 │       ├── test_check_email.py     the command-line script: exit code = level, links defanged, Hebrew, JSON
-│       ├── test_reader_view.py     41 known attack tricks — none may survive the safe copy
+│       ├── test_reader_view.py     41 known attack tricks - none may survive the safe copy
 │       ├── test_hard_cases.py      worst cases: nesting, thousands of parts, garbage, damaged copies
 │       ├── test_history.py         the cookie; saved, listed, opened as it was; another browser sees NOTHING;
 │       │                           delete; 60-day cleanup; the database down → the scan still works
-│       ├── test_database_setup.py  the setup runs again safely; the app user has EXACTLY read / add / delete —
+│       ├── test_database_setup.py  the setup runs again safely; the app user has EXACTLY read / add / delete -
 │       │                           can't create / drop / empty / change tables, make users, read password hashes
 │       ├── test_activity_log.py    every step recorded; the page may report only exactLinkCopied; JSON log lines
 │       │                           with no email content; successful health checks left out of the log
@@ -294,7 +297,7 @@ job/
     │   └── activity-api.js         fetchActivity / reportAction (fire and forget)
     ├── history/                    the History button + window ("My emails" tab), saved-email note
     │   ├── history-window.js       the button, the window (open / close / Escape), its two tabs
-    │   ├── saved-emails-list.js    "My emails": badge, score, date, subject, sender, file — Open / Delete / Delete all
+    │   ├── saved-emails-list.js    "My emails": badge, score, date, subject, sender, file - Open / Delete / Delete all
     │   ├── open-saved-email.js     a saved email → the normal result screen (Raw tab: "original not kept")
     │   ├── saved-note.js           "✓ Saved to your History" / "not saved" under the result line
     │   ├── format-date-time.js     26/11/2026, 10:42 (the same in both languages)
@@ -302,14 +305,14 @@ job/
     ├── activity/                   the activity log on the page
     │   ├── activity-list.js        the "Activity" tab: one sentence per action code, newest first
     │   └── report-risky-copy.js    "Copy exact" on a High-risk link → reportAction("exactLinkCopied")
-    ├── scan/                       the Scan button — the real phishing check will start here
+    ├── scan/                       the Scan button - the real phishing check will start here
     │   ├── scan-button.js          on Scan: get the email → send to server → show result
     │   ├── scan-mode.js            input mode ↔ result mode, "Scan another email" (starts fresh)
     │   └── scan-button.css         Scan + "Scan another email" buttons
     ├── tab-actions/                the Copy / Download buttons on every result tab (and on the grade card)
     │   ├── tab-actions.js          the buttons: copy to clipboard / save as a file
     │   ├── tab-text.js             each tab as plain text (links defanged; Raw = the original email)
-    │   ├── verdict-text.js         the grade card as text — the same summary the terminal script prints
+    │   ├── verdict-text.js         the grade card as text - the same summary the terminal script prints
     │   ├── defang.js               https://evil.com → hxxps://evil[.]com
     │   ├── copy-to-clipboard.js    clipboard (with a fallback for plain http://)
     │   ├── download-file.js        saves text or the original file to Downloads
@@ -327,7 +330,7 @@ job/
         ├── current-result.js       remembers the last scan (for Copy / Download, the reader view, the copy report)
         ├── verdict-card.js         THE GRADE CARD above the tabs: level + score + bar, why (the stories), notes,
         │                           the strongest signs, "not checked"
-        ├── verdict-chips.js        the card's part chips [Sender High] … — click → that part's tab
+        ├── verdict-chips.js        the card's part chips [Sender High] … - click → that part's tab
         │                           (Links → the High / Medium filter)
         ├── verdict-display.js      shared by the card and its Copy text: which text key for each part of the grade
         ├── verdict-card.css        the card's look (colour follows the level; phone layout)
@@ -335,8 +338,8 @@ job/
         │                           link number, "found in" texts
         ├── link-copy-buttons.js    shared: "Copy safe" (defanged) / "Copy exact" for one link (→ activity/report-risky-copy.js)
         ├── warnings-list.js        yellow reading warnings
-        ├── check-box.js            a check's box: level + reasons — Sender (Headers tab) and Wording (Content tab)
-        ├── text-marks.js           marks the found words in a text (as plain text nodes — never HTML)
+        ├── check-box.js            a check's box: level + reasons - Sender (Headers tab) and Wording (Content tab)
+        ├── text-marks.js           marks the found words in a text (as plain text nodes - never HTML)
         ├── headers-tab.js          SPF / DKIM / DMARC badges, main headers, "show all headers"
         ├── content-tab.js          the message text with the phishing wording marked (+ notes: from HTML / none / cut)
         ├── links-tab.js            every link: risk + reasons, real site, as written, where found (never clickable)
@@ -349,16 +352,16 @@ job/
 ```
 
 Planned, not built yet:
-- **"Very high risk"** — a remote service with bad-link lists (URLhaus, OpenPhish, PhishTank), domain age,
+- **"Very high risk"** - a remote service with bad-link lists (URLhaus, OpenPhish, PhishTank), domain age,
   typosquatting against the top 1M domains; cached in ElastiCache. Never sends users' links out.
 - Wording: text inside pictures (OCR, with QR codes later); languages other than English and Hebrew.
 - Sender checks that need the internet (remote service): really proving DKIM signatures (DNS), domain age.
-- `terraform/` (AWS) — all parts written (steps 3–7). Next: the README with screenshots + the demo plan.
+- `terraform/` (AWS) - all parts written (steps 3-7). Next: the README with screenshots + the demo plan.
   Maybe later: https through CloudFront (its own https address, no domain needed); email alerts (SNS).
 
 ## Reminders for Ron (say them at the right time)
 
-- **Later step:** links hidden in QR-code images ("quishing") — needs an image-reading package.
+- **Later step:** links hidden in QR-code images ("quishing") - needs an image-reading package.
 
 ## How to run
 
@@ -367,7 +370,7 @@ Planned, not built yet:
 - **API test page:** http://localhost:8000/docs
 - **Run the tests:** `./dev/run-tests.sh` (add `-v` to see every test's name).
 - **Grade one email in the terminal:** `./dev/check-email.sh path/to/email.eml` (`--language he`, `--json`).
-- **Server errors:** `backend/server.log` (our lines are JSON — one per action). On AWS: CloudWatch →
+- **Server errors:** `backend/server.log` (our lines are JSON - one per action). On AWS: CloudWatch →
   Log groups → `/mail-detector/app` (or `cd terraform && terraform output dashboard`).
 - **Traffic for the AWS dashboard:** `./dev/send-traffic.sh "$(cd terraform && terraform output -raw website)"`.
 - **The database:** PostgreSQL 16 runs in the background (`./dev/start-database.sh` starts it; stop it with

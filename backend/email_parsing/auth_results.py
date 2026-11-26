@@ -1,4 +1,4 @@
-"""Finds the SPF, DKIM and DMARC results — did the sender prove who they are? — and whether
+"""Finds the SPF, DKIM and DMARC results - did the sender prove who they are? - and whether
 those results can be BELIEVED.
 
 The receiving mail server (e.g. Gmail) writes them in the top "Authentication-Results" header:
@@ -9,19 +9,19 @@ The receiving mail server (e.g. Gmail) writes them in the top "Authentication-Re
 If there is no SPF result there, the "Received-SPF" header is used instead.
 
 Can they be believed?  An attacker can write their own "dmarc=pass" line into the email.
-Every server ADDS its lines on top, so we use only the TOP line — and its first word names
+Every server ADDS its lines on top, so we use only the TOP line - and its first word names
 who wrote it (mx.google.com). That writer must be the server that RECEIVED the email: the
 top "Received: … by mx.google.com …" line. The same owner (google.com) → confirmed.
   confirmed    the receiving server wrote it: every result is believed
   unconfirmed  we can't tell who wrote it: only FAILS are believed
-               (a fake "pass" helps an attacker — a fake "fail" never does)
+               (a fake "pass" helps an attacker - a fake "fail" never does)
   none         the email has no results at all
 Microsoft writes no name in its line; its servers are known (NAMELESS_WRITERS).
 Known limit: a receiving server that adds NO results of its own, and doesn't remove fake ones
 (the standard says it must), can still be fooled. Proving a DKIM signature ourselves needs the
-internet (DNS) — that's for the remote service later.
+internet (DNS) - that's for the remote service later.
 
-  read_auth_results(all_headers) → {"spf": "pass", "dkim": None, "dmarc": "fail"}  (believed — for the badges)
+  read_auth_results(all_headers) → {"spf": "pass", "dkim": None, "dmarc": "fail"}  (believed - for the badges)
   read_auth_details(all_headers) → AuthDetails: the same + the domains each check was about + the trust
 
 Called by:  read_headers.py (read_auth_results), ../sender_risk/score_sender.py (read_auth_details)
@@ -50,7 +50,7 @@ class AuthDetails:
     dkim: str | None = None
     dmarc: str | None = None
     spf_domain: str = ""          # the bounce address's domain that SPF checked   (smtp.mailfrom)
-    dkim_domains: tuple = ()      # who signed — only the signatures that passed  (header.d / header.i)
+    dkim_domains: tuple = ()      # who signed - only the signatures that passed  (header.d / header.i)
     dmarc_domain: str = ""        # the From domain that DMARC checked             (header.from)
     writer: str = ""              # who wrote the results: "mx.google.com" ("" = not named)
     trust: str = "none"           # "confirmed" | "unconfirmed" | "none"
@@ -85,7 +85,7 @@ def read_auth_details(all_headers: list[dict]) -> AuthDetails:
 def read_top_result(value: str, details: AuthDetails):
     pieces = remove_comments(value).split(";")
     first = pieces[0].strip()
-    if first and "=" not in first:          # "mx.google.com" — Microsoft starts straight with "spf=…"
+    if first and "=" not in first:          # "mx.google.com" - Microsoft starts straight with "spf=…"
         details.writer = first.split()[0].lower().rstrip(".")
         pieces = pieces[1:]
 
@@ -103,7 +103,7 @@ def read_top_result(value: str, details: AuthDetails):
             details.dmarc = outcome
             details.dmarc_domain = domain_of(values.get("header.from", ""))
         elif name == "dkim":
-            dkim_results.append(outcome)    # an email can carry several signatures — one valid one is enough
+            dkim_results.append(outcome)    # an email can carry several signatures - one valid one is enough
             signer = domain_of(values.get("header.d") or values.get("header.i", ""))
             if outcome == "pass" and signer:
                 signers.append(signer)

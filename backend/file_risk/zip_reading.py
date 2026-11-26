@@ -1,10 +1,10 @@
-"""Reading a ZIP file SAFELY, in memory — shared by archive_file.py and office_file.py
+"""Reading a ZIP file SAFELY, in memory - shared by archive_file.py and office_file.py
 (Word / Excel / PowerPoint files are ZIP files too).
 
 Worst cases handled:
   - 10,000+ files inside: the count is read from the ZIP's last bytes FIRST; too many → not opened at all
   - zip bombs: an inner file is unpacked only if it is small (MAX_INNER_FILE_BYTES) and doesn't grow
-    more than MAX_UNPACK_RATIO times — never trusting the size it claims: reading stops at the limit
+    more than MAX_UNPACK_RATIO times - never trusting the size it claims: reading stops at the limit
   - password-protected or broken inner files: skipped, never a crash
 
   open_zip(data)                  → (zipfile.ZipFile | None, problem)   problem = "tooManyFiles" | "broken" | None
@@ -23,7 +23,7 @@ from email_parsing.limits import MAX_INNER_FILE_BYTES, MAX_UNPACK_RATIO, MAX_ZIP
 
 END_RECORD = b"PK\x05\x06"
 END_RECORD_SEARCH = 65_557            # the end record + the longest comment a ZIP can have
-ZIP64_COUNT = 0xFFFF                  # "the real count is in a ZIP64 record" — far more than we read anyway
+ZIP64_COUNT = 0xFFFF                  # "the real count is in a ZIP64 record" - far more than we read anyway
 
 
 def open_zip(data: bytes):
@@ -39,7 +39,7 @@ def open_zip(data: bytes):
 
 
 def entry_count(data: bytes) -> int | None:
-    """How many files the ZIP says it holds — read without opening it."""
+    """How many files the ZIP says it holds - read without opening it."""
     at = data.rfind(END_RECORD, max(0, len(data) - END_RECORD_SEARCH))
     if at < 0 or len(data) < at + 12:
         return None

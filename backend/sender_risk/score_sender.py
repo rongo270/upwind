@@ -3,16 +3,16 @@
     score_sender(message, all_headers) → {"level": "high", "reasons": [finding, …]}
 
 The facts are read ONCE (SenderFacts) and every check gets them:
-  check_authentication.py  SPF / DKIM / DMARC — failed, missing, or a fake "pass"
+  check_authentication.py  SPF / DKIM / DMARC - failed, missing, or a fake "pass"
   check_display_name.py    the name vs. the address ("PayPal" <service@paypa1.com>)
   check_sender_domain.py   the From domain itself (look-alikes, other alphabets, free mail)
   check_reply_paths.py     where replies and bounces go (Reply-To, Return-Path, Sender)
   check_fake_reply.py      "RE:" with no earlier email · invisible characters in the subject
-Plus here: an unreadable From (medium) · two "From:" lines (medium — a trick to fool DMARC) ·
+Plus here: an unreadable From (medium) · two "From:" lines (medium - a trick to fool DMARC) ·
 two addresses in one From (weak).
 The level uses the SAME rules as links (../risk_common/risk_levels.py):
 any strong finding → high · 2 different medium → high · 1 medium → medium · otherwise low.
-A check that crashes is logged and skipped — the scan always finishes.
+A check that crashes is logged and skipped - the scan always finishes.
 
 Called by:  ../email_parsing/split_email.py
 Uses:       the check_*.py files, sender_addresses.py, ../email_parsing/auth_results.py,
@@ -46,7 +46,7 @@ class SenderFacts:
 
     @property
     def sender(self) -> Address | None:
-        """The From address that is checked — the first one."""
+        """The From address that is checked - the first one."""
         return self.addresses.from_list[0] if self.addresses.from_list else None
 
     def has_header(self, name: str) -> bool:

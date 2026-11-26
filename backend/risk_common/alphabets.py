@@ -1,4 +1,4 @@
-"""Which ALPHABET is each letter in — and is mixing alphabets a trick?
+"""Which ALPHABET is each letter in - and is mixing alphabets a trick?
 
 A letter's alphabet comes from Python's built-in unicodedata:
   unicodedata.name("а") → "CYRILLIC SMALL LETTER A" → the first word is the alphabet.
@@ -6,12 +6,12 @@ Allowed mixes (the same as Chrome): Latin with Chinese / Japanese / Korean, and 
 
   alphabets_in("pаypal")        → {"LATIN", "CYRILLIC"}
   is_allowed_mix({...})          → False for Latin + Cyrillic
-  look_alike_mix("Pаssword")     → {"LATIN", "CYRILLIC"} — for words in a TEXT: only alphabets whose letters
+  look_alike_mix("Pаssword")     → {"LATIN", "CYRILLIC"} - for words in a TEXT: only alphabets whose letters
                                    look alike count, so "בGmail" (Hebrew prefix) or "iPhone手机" is normal writing
   host_alphabet_findings(host, parts) → for a web address:
       pаypal.com   Latin + Cyrillic in one name                         → mixedAlphabets (strong)
       аррӏе.com    all Cyrillic, looks exactly like "apple", English ending → wholeNameLookAlike (strong)
-      пример.рф    one other alphabet — a real site                      → otherAlphabet (weak)
+      пример.рф    one other alphabet - a real site                      → otherAlphabet (weak)
 
 Called by:  ../link_risk/check_alphabets.py, ../sender_risk/check_sender_domain.py (host_alphabet_findings),
             ../sender_risk/check_display_name.py (alphabets_in, is_allowed_mix),
@@ -37,7 +37,7 @@ def alphabets_in(text: str) -> set[str]:
 
 
 def look_alike_mix(word: str) -> set[str]:
-    """The look-alike alphabets in one word — 2 or more means a disguised word."""
+    """The look-alike alphabets in one word - 2 or more means a disguised word."""
     found = alphabets_in(word) & LOOK_ALIKE_ALPHABETS
     return found if len(found) > 1 else set()
 

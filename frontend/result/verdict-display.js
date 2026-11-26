@@ -1,9 +1,9 @@
-// The words of the whole-email grade — SHARED by the card on the page and its Copy / Download text,
+// The words of the whole-email grade - SHARED by the card on the page and its Copy / Download text,
 // so both always say the same. The grade comes from the server (backend/verdict/score_email.py):
 //   email.verdict = { score, level, areas: { sender, wording, links, files }, stories, topReasons,
 //                     moreReasons, notChecked, notes }
 //   each area = { level: "none" | "low" | "medium" | "high" | "veryHigh", count, risky, lowered }
-// Every text is a key in language/texts.js — this file only says WHICH key.
+// Every text is a key in language/texts.js - this file only says WHICH key.
 //
 // Called by: result/verdict-card.js, result/verdict-chips.js, tab-actions/verdict-text.js
 // Uses:      nothing of ours
@@ -23,7 +23,7 @@ export function areaTab(area) {
   return AREA_TABS[area];
 }
 
-// "Phishing — dangerous: …" / "Likely phishing" / "Suspicious — be careful" / "No warning signs found …"
+// "Phishing - dangerous: …" / "Likely phishing" / "Suspicious - be careful" / "No warning signs found …"
 export function headlineKey(level) {
   return `verdict${capital(level)}`;
 }
@@ -44,7 +44,7 @@ export function notCheckedKey(item) {
 }
 
 // Where a strong sign was: "Sender" · "Links · link #2" · "Files · invoice.pdf".
-// Pieces: { key, values } is a text to translate; { text } is the email's own data (a file name) — never translated.
+// Pieces: { key, values } is a text to translate; { text } is the email's own data (a file name) - never translated.
 export function signPlace(sign) {
   const pieces = [{ key: areaTitleKey(sign.area), values: {} }];
   if (sign.link) pieces.push({ key: "verdictLinkNumber", values: { number: sign.link } });

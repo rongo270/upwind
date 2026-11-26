@@ -1,12 +1,12 @@
 // Shows the server's SAFE copy of the email (backend/reader_view/) inside a LOCKED frame:
 //   1. sandbox="allow-same-origin" on the <iframe> (index.html): no scripts, no forms,
 //      no pop-ups, no leaving the frame. "allow-same-origin" WITHOUT "allow-scripts" only lets
-//      OUR page look inside the frame (to add the tags and show the box) — the email's code never runs.
-//   2. a Content-Security-Policy inside the frame: nothing may load from the internet —
+//      OUR page look inside the frame (to add the tags and show the box) - the email's code never runs.
+//   2. a Content-Security-Policy inside the frame: nothing may load from the internet -
 //      only pictures that are inside the email itself (data:).
 // Then it adds the number tag after every link (link-markers.js), the 🖼 icons and tracking-pixel
 // badges (picture-markers.js), and listens for the mouse, a click / tap, and the keyboard, to show
-// the box (link-hover-box.js) — for links AND for pictures (where they would load from).
+// the box (link-hover-box.js) - for links AND for pictures (where they would load from).
 //
 // Called by: reader-view/reader-view.js
 // Uses:      reader-view/link-markers.js, reader-view/picture-markers.js, reader-view/link-hover-box.js

@@ -4,7 +4,7 @@ Handles:
 - encoded words like  =?UTF-8?B?16nXnNeV150=?=  (common for Hebrew subjects and names)
 - raw 8-bit bytes in headers (some mail programs send UTF-8 without encoding it)
 - long headers folded over several lines
-- broken encodings — then the value is shown as it is, never an error
+- broken encodings - then the value is shown as it is, never an error
 """
 
 import re
@@ -33,7 +33,7 @@ def decode_header_value(raw_value, warnings=None) -> str:
         if isinstance(chunk, str):
             pieces.append(chunk)
         elif charset is None:
-            # Plain (not encoded) text — decode_header stored it this way.
+            # Plain (not encoded) text - decode_header stored it this way.
             pieces.append(chunk.decode("raw-unicode-escape", errors="replace"))
         else:
             pieces.append(decode_bytes(chunk, charset, warnings))
@@ -41,7 +41,7 @@ def decode_header_value(raw_value, warnings=None) -> str:
 
 
 def restore_raw_8bit(text: str) -> str:
-    """Python keeps raw 8-bit header bytes as special placeholder characters — turn them back into text."""
+    """Python keeps raw 8-bit header bytes as special placeholder characters - turn them back into text."""
     if not RAW_8BIT.search(text):
         return text
     return decode_bytes(text.encode("utf-8", "surrogateescape"), None)

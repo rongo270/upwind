@@ -1,5 +1,5 @@
 # Web endings that are cheap and much more often used for abuse (Spamhaus / Interisle reports).
-# Only a weak sign — many good sites use them too.
+# Only a weak sign - many good sites use them too.
 zip
 mov
 top

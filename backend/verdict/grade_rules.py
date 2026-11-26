@@ -1,18 +1,18 @@
-"""THE RULES of the whole-email grade — every number in ONE place.
+"""THE RULES of the whole-email grade - every number in ONE place.
 
 The email has four parts ("areas"): the sender, the wording, the links, the files. Each already has its
-own level (../risk_common/risk_levels.py). The grade COMBINES them into a score 0–100 and a level:
+own level (../risk_common/risk_levels.py). The grade COMBINES them into a score 0-100 and a level:
 
-1. Each part takes a SHARE of what is left up to 100 (a missing part takes nothing — it never lowers the grade):
+1. Each part takes a SHARE of what is left up to 100 (a missing part takes nothing - it never lowers the grade):
        Medium → 30%   High → 60%   High with 2+ different strong signs → 70%   a smoking gun → 90%
    One High part → 60. A Medium part on top takes 30% of the remaining 40 → 72.
-2. Each complete phishing STORY adds 10 points (at most 20) — stories.py:
+2. Each complete phishing STORY adds 10 points (at most 20) - stories.py:
        link phishing = wording that pushes you + a risky link
        malware       = a risky file + (wording that pushes you, or a fake sender)
        scam          = a fake sender + wording that pushes you   (no link or file needed)
-3. The level:  80–100 Very High · 50–79 High · 25–49 Medium · 0–24 Low ("no warning signs" — never "safe")
-Smoking guns (Very High by themselves — Ron's choice): things real emails practically never carry.
-The trusted-sender discount (Ron's choice) lowers only the wording, one level — trust.py.
+3. The level:  80-100 Very High · 50-79 High · 25-49 Medium · 0-24 Low ("no warning signs" - never "safe")
+Smoking guns (Very High by themselves - Ron's choice): things real emails practically never carry.
+The trusted-sender discount (Ron's choice) lowers only the wording, one level - trust.py.
 
 Called by:  score_email.py, stories.py, areas.py, trust.py
 Uses:       nothing of ours

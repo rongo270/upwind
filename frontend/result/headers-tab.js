@@ -1,6 +1,6 @@
 // The Headers tab: the sender checks (SPF / DKIM / DMARC), the main headers,
 // and a button that opens the list of all headers.
-// Values from the email are put in as plain text (textContent) — never as HTML.
+// Values from the email are put in as plain text (textContent) - never as HTML.
 import { setTranslatedText } from "../language/translate.js";
 
 // Header name (from the server) → its label in language/texts.js

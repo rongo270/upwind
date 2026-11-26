@@ -7,7 +7,7 @@
 Only alphabets whose letters look alike count (Latin, Cyrillic, Greek, Armenian, Cherokee):
 a Hebrew prefix on an English word ("בGmail") or Chinese next to English is normal writing.
 The invisible characters newsletters put BETWEEN words, and emoji joiners, are normal too.
-Words inside web addresses are skipped — "аpple.com" is the link checks' job (it shows in the Links tab).
+Words inside web addresses are skipped - "аpple.com" is the link checks' job (it shows in the Links tab).
 
   check_text_tricks(pieces, context) → (findings, highlights)
 

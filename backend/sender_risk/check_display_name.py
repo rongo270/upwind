@@ -2,15 +2,15 @@
 
 The reader sees the name; the address is often hidden. Phishing puts a brand in the name.
   strong  brandNameWrongAddress       a brand's name, an address that isn't the brand's
-  strong  companyNameFromFreeMail     a brand's name from free mail — "PayPal Support" <x@gmail.com>
+  strong  companyNameFromFreeMail     a brand's name from free mail - "PayPal Support" <x@gmail.com>
                                       (even Google never sends official mail from @gmail.com)
-  strong  yourCompanyNameFromOutside  your own company's name from outside — "Dana (Upwind)" <x@gmail.com>
-  strong  nameHasOtherAddress         another address in the name — "support@paypal.com" <x@evil.example>
-  strong  nameMixedAlphabets          one word mixes alphabets — "PаyPal" (Cyrillic а)
+  strong  yourCompanyNameFromOutside  your own company's name from outside - "Dana (Upwind)" <x@gmail.com>
+  strong  nameHasOtherAddress         another address in the name - "support@paypal.com" <x@evil.example>
+  strong  nameMixedAlphabets          one word mixes alphabets - "PаyPal" (Cyrillic а)
   medium  brandNameViaService         a brand's name from a sending service (Mailgun …) that doesn't mention it
-  medium  teamNameFromFreeMail        a TEAM name from free mail — "IT Support" <x@gmail.com>
+  medium  teamNameFromFreeMail        a TEAM name from free mail - "IT Support" <x@gmail.com>
   medium  senderHiddenCharacters      invisible characters in the name
-  weak    sentByServiceFor            sent through a service for the company — "Upwind" <x@upwind.comeet-notifications.com>
+  weak    sentByServiceFor            sent through a service for the company - "Upwind" <x@upwind.comeet-notifications.com>
 
 Which brand does a name name?  Look-alike letters are undone first, twice: once as usual and once
 keeping capitals, so "PayPaI" (capital i) is PayPal. "Pay Pal", "PayPal-Support", "MyPayPal" count too.
@@ -39,7 +39,7 @@ from sender_risk.sender_lists import company_words, is_free_mail, sending_servic
 
 WORD = re.compile(r"\w+")
 ADDRESS_IN_NAME = re.compile(r"[\w.+-]+@([\w-]+(?:\.[\w-]+)+)")
-LONGEST_JOIN = 40     # letters — "P a y P a l" written with spaces is joined back, up to this long
+LONGEST_JOIN = 40     # letters - "P a y P a l" written with spaces is joined back, up to this long
 
 
 def check_display_name(facts) -> list[dict]:
@@ -122,7 +122,7 @@ def is_team_name(name: str) -> bool:
 
 
 def address_in_name(name: str, sender) -> str | None:
-    """"support@paypal.com" <x@evil.example> — another address written as the name."""
+    """"support@paypal.com" <x@evil.example> - another address written as the name."""
     match = ADDRESS_IN_NAME.search(unicodedata.normalize("NFKC", name))   # NFKC: full-width ＠ → @
     if not match:
         return None

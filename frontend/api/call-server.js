@@ -1,4 +1,4 @@
-// Calls one of our server's addresses and turns the reply into data — or an error key.
+// Calls one of our server's addresses and turns the reply into data - or an error key.
 //   { data }       the server answered OK (data = its JSON, or null when it sent nothing back)
 //   { errorKey }   a text key in language/texts.js: the server's own key (historyUnavailable,
 //                  savedEmailNotFound …), or "errorServer" when the server can't be reached

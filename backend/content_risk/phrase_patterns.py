@@ -3,7 +3,7 @@
 How a line is written:
     verify|confirm ~ your ~ account|password
       |   "or"
-      ~   up to 3 other words in between — never across the end of a sentence (. ! ?)
+      ~   up to 3 other words in between - never across the end of a sentence (. ! ?)
       *   any ending: suspend* = suspend, suspended, suspension
       =   (before a Hebrew word) exactly this word, no prefix letters: "=אמת את" ("האמת" is "the truth")
     Words without ~ between them must stand right next to each other: "log in".
@@ -15,7 +15,7 @@ Numbers like 1,500,000.00 count as ONE word.
 
   kind_patterns() → {"asksForLogin": KindPattern(regex, line_words), …}   (built once)
      Each line is a named group (l0, l1 …), so a match knows which line found it:
-     line_words["l3"] = the words of that line — a "not" that is PART of the phrase
+     line_words["l3"] = the words of that line - a "not" that is PART of the phrase
      ("could not be delivered") isn't taken as "never" by negation.py
 
 Called by:  check_phrases.py

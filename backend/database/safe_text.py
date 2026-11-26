@@ -2,7 +2,7 @@
 
 Emails can hold characters PostgreSQL refuses to store: the "nothing" character (\\x00, NUL) and
 half-broken letters (lone surrogates, from badly encoded emails). One of them would make the
-whole save fail — so they become "�" first, the same mark a browser shows for a broken letter.
+whole save fail - so they become "�" first, the same mark a browser shows for a broken letter.
 
 Called by:  email_history/save_email.py (sender, subject, file name and the whole result)
 """

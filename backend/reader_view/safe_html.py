@@ -2,27 +2,27 @@
 can run, load from the internet, or be clicked.
 
 How: the HTML is read tag by tag and written out again, keeping ONLY what is on the allow-lists
-below. Anything not on a list is dropped — so tricks we have never heard of are dropped too.
+below. Anything not on a list is dropped - so tricks we have never heard of are dropped too.
 - scripts, frames, templates: removed with everything inside them
 - any other tag that is not on the list (svg, object, meta, base, …): the tag is removed, its text stays
 - comments: removed
 - every on…="code" attribute, and every attribute not on the list: removed
 - links (<a href>, <form action>): the address is removed, so they can't be opened. Instead
-  data-link="N" points to link number N in our Links list — the page shows it on hover.
-- pictures from the internet: replaced by an empty grey box (never loaded — no tracking pixel fires);
+  data-link="N" points to link number N in our Links list - the page shows it on hover.
+- pictures from the internet: replaced by an empty grey box (never loaded - no tracking pixel fires);
   a tracking pixel gets its own mark, so the page can show a visible badge where it hides
 - pictures inside the email (cid:, small data:image): kept
 - CSS: cleaned by clean_css.py
 - form fields: shown, but disabled
 - all text and attribute values are escaped again, so nothing can break out of its place
-The page then shows this copy inside a locked frame (no scripts, no internet) — a second wall.
+The page then shows this copy inside a locked frame (no scripts, no internet) - a second wall.
 
 make_safe_html(html, link_number, inline_images) → safe HTML text
   link_number(written link) → its number in the Links list, or None
 
 Called by:  make_reader_view.py
 Uses:       clean_css.py, inline_images.py (content_id_key),
-            ../link_finding/find_links_in_html.py (resolve — the same <base> rules as when finding links),
+            ../link_finding/find_links_in_html.py (resolve - the same <base> rules as when finding links),
             ../link_finding/tracking_pixel.py (is_tracking_pixel)
 """
 
@@ -47,11 +47,11 @@ KEEP_TAGS = {
     "th", "thead", "time", "tr", "tt", "u", "ul", "var", "wbr",
 }
 VOID_TAGS = {"br", "hr", "img", "input", "col", "wbr"}
-# Every HTML tag that never has a closing tag (kept or not) — so we never wait for one.
+# Every HTML tag that never has a closing tag (kept or not) - so we never wait for one.
 ALL_VOID_TAGS = VOID_TAGS | {"area", "base", "embed", "frame", "keygen", "link", "meta", "param", "source", "track"}
-# Removed together with everything inside them — only tags whose inside a browser never shows
+# Removed together with everything inside them - only tags whose inside a browser never shows
 # either. (For <svg>, <math>, <noscript>, <object>… a browser DOES show the text inside, so only
-# the tag itself is removed — otherwise one unclosed <math> could blank out the rest of the email.)
+# the tag itself is removed - otherwise one unclosed <math> could blank out the rest of the email.)
 DROP_WITH_CONTENT = {
     "script", "template", "title", "iframe", "frame", "frameset", "noembed", "noframes",
     "xmp", "plaintext", "audio", "video", "canvas",
@@ -90,7 +90,7 @@ class SafeHtmlWriter(HTMLParser):
         self.size = 0
         self.dropping = []        # tags being removed with their content (a stack)
         self.inside_style = False
-        self.base = None          # <base href> — relative links are read against it
+        self.base = None          # <base href> - relative links are read against it
 
     # ---------- writing out ----------
 
@@ -217,7 +217,7 @@ class SafeHtmlWriter(HTMLParser):
         marks = f' data-picture="1" data-link="{number}"' if number is not None else ""
 
         if is_tracking_pixel(values):  # → ../link_finding/tracking_pixel.py
-            # Invisible on purpose — the page puts a visible "tracking pixel" badge here.
+            # Invisible on purpose - the page puts a visible "tracking pixel" badge here.
             self.write(f'<span class="md-tracking-pixel"{marks}></span>')
             return
 

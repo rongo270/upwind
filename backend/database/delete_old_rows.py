@@ -1,6 +1,6 @@
-"""Deletes saved emails and activity rows older than KEEP_DAYS (60) — the promise the History window makes.
+"""Deletes saved emails and activity rows older than KEEP_DAYS (60) - the promise the History window makes.
 
-Runs when the server starts, then every CLEANUP_EVERY_HOURS. On AWS both servers run it — that's
+Runs when the server starts, then every CLEANUP_EVERY_HOURS. On AWS both servers run it - that's
 harmless: deleting what is already deleted does nothing.
 
 Called by:  main.py (start_daily_cleanup, when the server starts)
@@ -43,5 +43,5 @@ async def _clean_forever() -> None:
         except DatabaseUnavailableError:
             log_server_event("databaseUnavailable", during="cleanup")
         except Exception:
-            log.exception("The 60-day cleanup failed")  # try again next time — never stop the server
+            log.exception("The 60-day cleanup failed")  # try again next time - never stop the server
         await asyncio.sleep(CLEANUP_EVERY_HOURS * 60 * 60)

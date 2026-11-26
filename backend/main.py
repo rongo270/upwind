@@ -1,9 +1,9 @@
-"""Mail Detector backend — the starting point of the server.
+"""Mail Detector backend - the starting point of the server.
 
 Creates the FastAPI app, adds the API routes (api/), and serves the web page (../frontend).
 Run from backend/:  .venv/bin/uvicorn main:app --port 8000
 API test page:      http://localhost:8000/docs
-The database (PostgreSQL — AWS RDS later) is found through DATABASE_URL → database/connect.py
+The database (PostgreSQL - AWS RDS later) is found through DATABASE_URL → database/connect.py
 """
 
 from contextlib import asynccontextmanager

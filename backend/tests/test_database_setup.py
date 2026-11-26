@@ -1,5 +1,5 @@
 """Tests for the database setup (database/setup_database.py) and the app's LIMITED user:
-the setup can run again and again; the app user has EXACTLY read / add / delete on our 2 tables —
+the setup can run again and again; the app user has EXACTLY read / add / delete on our 2 tables -
 and can't create, change, empty or drop tables, make users or databases, or read the password table.
 
 Uses the test database (conftest.py): the setup ran as the main user, the app runs as mail_detector_app.
@@ -19,7 +19,7 @@ pytestmark = pytest.mark.usefixtures("empty_history")
 
 
 def app_user_connection():
-    """A connection as the app's limited user — each command on its own (autocommit)."""
+    """A connection as the app's limited user - each command on its own (autocommit)."""
     return psycopg.connect(os.environ["DATABASE_URL"], autocommit=True)
 
 
@@ -76,7 +76,7 @@ def test_the_app_user_can_read_add_and_delete():
             "INSERT INTO activity_log (visitor_id, action, email_id) VALUES (%s, 'scanFinished', %s)", (visitor_id, email_id))
         assert connection.execute("SELECT score FROM saved_emails WHERE id = %s", (email_id,)).fetchone()[0] == 70
 
-        # Deleting the email empties the activity row's email_id (ON DELETE SET NULL) —
+        # Deleting the email empties the activity row's email_id (ON DELETE SET NULL) -
         # the database does that itself, so the app user needs no UPDATE right for it.
         connection.execute("DELETE FROM saved_emails WHERE id = %s", (email_id,))
         assert connection.execute(

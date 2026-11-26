@@ -1,4 +1,4 @@
-"""Works out where a link REALLY goes — the way a browser reads it, not the way it looks.
+"""Works out where a link REALLY goes - the way a browser reads it, not the way it looks.
 
 Browsers forgive and "fix" many things in a link, and attackers use exactly those to hide
 the real website. Python's own URL reader does NOT always agree with browsers, so this file
@@ -13,9 +13,9 @@ follows the browser rules (the WHATWG URL standard):
 
 read_real_address(written) → RealAddress, or None when it isn't a usable link.
 
-Called by:  link_list.py   — for every link found, and to compare the text shown on a link
-Uses:       browser_ipv4.py — IP addresses in disguised forms
-            idna            — other-alphabet names → the xn--… form browsers use
+Called by:  link_list.py   - for every link found, and to compare the text shown on a link
+Uses:       browser_ipv4.py - IP addresses in disguised forms
+            idna            - other-alphabet names → the xn--… form browsers use
 """
 
 import ipaddress
@@ -64,7 +64,7 @@ def read_real_address(written: str) -> RealAddress | None:
         return None
 
     if text.startswith(("//", "\\\\")):
-        text = "https:" + text  # "//evil.com/x" uses the page's scheme — https in practice
+        text = "https:" + text  # "//evil.com/x" uses the page's scheme - https in practice
 
     scheme = written_scheme(text)
     if scheme is None:
@@ -102,7 +102,7 @@ def read_web_address(scheme: str, rest: str, notes: set) -> RealAddress | None:
             end = min(end, found)
     authority, after = rest[:end], rest[end:]
     if after.startswith("\\") and "@" in after.split("?")[0]:
-        notes.add("disguisedHost")  # http://evil.com\@google.com — Python and browsers disagree
+        notes.add("disguisedHost")  # http://evil.com\@google.com - Python and browsers disagree
 
     # In the path, a browser turns \ into / (not in the ?query or #fragment).
     query_start = min([i for i in (after.find("?"), after.find("#")) if i != -1], default=len(after))

@@ -1,10 +1,10 @@
-# outputs.tf — what `terraform apply` prints at the end (see it again any time: `terraform output`).
+# outputs.tf - what `terraform apply` prints at the end (see it again any time: `terraform output`).
 #
 # Used by:  you (open the links in the browser), dev/send-traffic.sh (terraform output -raw website)
 # Uses:     load-balancer.tf, monitoring-dashboard.tf, monitoring-logs.tf
 
 output "website" {
-  description = "The site's address: open it in the browser (http only — no https yet)"
+  description = "The site's address: open it in the browser (http only - no https yet)"
   value       = "http://${aws_lb.main.dns_name}"
 }
 

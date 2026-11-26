@@ -13,10 +13,10 @@ Uses Python's built-in "email" library to read the email, then:
   ../link_finding/find_links.py        → links (from every place a link can hide)
   ../link_risk/score_links.py          → each link's risk (low / medium / high + reasons)
   ../reader_view/make_reader_view.py   → readerView (a safe copy, shown like a mail app)
-  ../verdict/score_email.py            → verdict: ONE grade for the whole email (score 0–100 + level) — last
+  ../verdict/score_email.py            → verdict: ONE grade for the whole email (score 0-100 + level) - last
 Problems that don't stop the reading become "warnings" (parse_warnings.py).
 
-Called by:  api/parse_route.py — for every email sent to POST /api/parse
+Called by:  api/parse_route.py - for every email sent to POST /api/parse
 """
 
 from email.parser import BytesParser

@@ -69,7 +69,7 @@
 }
 
 /* Headers tab */
-/* A check's box (Sender on the Headers tab, Wording on the Content tab) — result/check-box.js */
+/* A check's box (Sender on the Headers tab, Wording on the Content tab) - result/check-box.js */
 .check-box {
   margin-bottom: 14px;
   padding: 10px 12px;
@@ -251,7 +251,7 @@
   color: #1b6b35;
 }
 
-/* A link's number — the same number as the tag in the reader view (also used in the hover box) */
+/* A link's number - the same number as the tag in the reader view (also used in the hover box) */
 .link-number {
   display: inline-block;
   min-width: 20px;
@@ -266,7 +266,7 @@
   vertical-align: 1px;
 }
 
-/* Risk colours — the same everywhere: number, badge, tag in the reader view */
+/* Risk colours - the same everywhere: number, badge, tag in the reader view */
 .link-number.level-medium {
   background: #eab308;
   color: #422006;
@@ -362,7 +362,7 @@
   background: #7b8794;
 }
 
-/* The reasons for a link's risk — a coloured dot per strength */
+/* The reasons for a link's risk - a coloured dot per strength */
 .risk-reasons {
   margin: 6px 0 2px;
   padding: 0;
@@ -404,7 +404,7 @@
   font-weight: 600;
 }
 
-/* Phishing wording marked in the Content tab's text — result/text-marks.js */
+/* Phishing wording marked in the Content tab's text - result/text-marks.js */
 .text-mark {
   padding: 0 1px;
   border-radius: 3px;

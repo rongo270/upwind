@@ -1,5 +1,5 @@
 // A date and time, written the same way in both languages: 26/11/2026, 10:42
-// (in the person's own time zone — the server sends the exact moment).
+// (in the person's own time zone - the server sends the exact moment).
 //
 // Called by: history/saved-emails-list.js, history/open-saved-email.js, activity/activity-list.js
 

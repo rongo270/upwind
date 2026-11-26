@@ -1,4 +1,4 @@
-"""The page's texts (../../frontend/language/texts.js), read by Python — so the command-line script says
+"""The page's texts (../../frontend/language/texts.js), read by Python - so the command-line script says
 EXACTLY what the page says, in English or Hebrew, from the ONE place all texts live.
 
   page_texts("en") → {"riskHigh": "High risk", …}       (read once)

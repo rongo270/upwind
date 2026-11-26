@@ -1,6 +1,6 @@
-# .dockerignore — what may go into the Docker box (the Dockerfile's COPY lines). An ALLOW-LIST:
+# .dockerignore - what may go into the Docker box (the Dockerfile's COPY lines). An ALLOW-LIST:
 # everything is left out, then ONLY backend/ and frontend/ are let back in. So Terraform's state,
-# .env files, passwords, the PDF or .git can never end up in the box — even by mistake.
+# .env files, passwords, the PDF or .git can never end up in the box - even by mistake.
 *
 !backend/
 !frontend/

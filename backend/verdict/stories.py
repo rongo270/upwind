@@ -1,11 +1,11 @@
 """The phishing STORY: which parts work TOGETHER. Phishing has three roles:
   disguise  a fake sender            (the sender part is Medium or more)
   lure      wording that pushes you  (the wording part is Medium or more)
-  hook      something to click or open — a risky link, or a risky file
+  hook      something to click or open - a risky link, or a risky file
 Each complete story adds a bonus to the grade (grade_rules.STORY_BONUS):
   linkPhishing   lure + a risky link
   malware        a risky file + (a lure or a disguise)
-  scam           a disguise + a lure — no link or file needed (CEO fraud, gift cards, "pay this invoice")
+  scam           a disguise + a lure - no link or file needed (CEO fraud, gift cards, "pay this invoice")
 
   complete_stories(areas) → ["linkPhishing", "scam", …]
 

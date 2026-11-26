@@ -1,12 +1,12 @@
-"""Gives every browser its own random ID in a cookie — that's how the History knows whose emails are whose.
+"""Gives every browser its own random ID in a cookie - that's how the History knows whose emails are whose.
 
-No login and no passwords: the first visit gets a new random ID (a UUID — impossible to guess),
+No login and no passwords: the first visit gets a new random ID (a UUID - impossible to guess),
 and the browser sends it back on every request. Each server reads it the same way, so on AWS it
 doesn't matter which of the two servers answers.
 
-The cookie:   HttpOnly  — the page's JavaScript can't read it (a script can't steal it)
-              SameSite  — other websites can't use it to act for the person
-              Secure    — only sent over https (when the site is on https)
+The cookie:   HttpOnly  - the page's JavaScript can't read it (a script can't steal it)
+              SameSite  - other websites can't use it to act for the person
+              Secure    - only sent over https (when the site is on https)
               renewed on every visit, so an active person's History never disappears; the emails
               themselves are still deleted after 60 days.
 A cookie that isn't a proper random ID is ignored and replaced.

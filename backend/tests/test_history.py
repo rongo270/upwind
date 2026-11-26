@@ -1,5 +1,5 @@
-"""Tests for the email History: every scan is saved, listed, opened again and deleted —
-only by the browser that scanned it — and the database being down never breaks a scan.
+"""Tests for the email History: every scan is saved, listed, opened again and deleted -
+only by the browser that scanned it - and the database being down never breaks a scan.
 
 Uses the test database (conftest.py). "browser" = a new browser with its own visitor cookie.
 """
@@ -173,7 +173,7 @@ def test_delete_all(browser):
 def test_emails_older_than_60_days_are_deleted(browser, setup_connection):
     old = scan(browser)
     new = scan(browser)
-    # Make one email "old" — as the MAIN user: the app's user may not change rows (no UPDATE right).
+    # Make one email "old" - as the MAIN user: the app's user may not change rows (no UPDATE right).
     setup_connection.execute(
         "UPDATE saved_emails SET scanned_at = now() - make_interval(days => %s) WHERE id = %s",
         (limits.KEEP_DAYS + 1, old["savedId"]),
