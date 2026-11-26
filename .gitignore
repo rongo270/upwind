@@ -23,6 +23,8 @@ override.tf
 override.tf.json
 *_override.tf
 *_override.tf.json
+# files Terraform makes on the Mac during plan/apply (the outside robot's .zip) - made again every time
+terraform/.build/
 # Terraform's own settings (can hold tokens)
 .terraformrc
 terraform.rc

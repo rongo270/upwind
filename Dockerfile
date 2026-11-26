@@ -52,7 +52,11 @@ HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
   CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=2)"]
 
 # Start the app on port 8000, with 2 copies inside (one per CPU of a t4g.micro).
-#   --proxy-headers …  trust the load balancer's "X-Forwarded-…" lines (only the load balancer can reach port 8000)
+#   --proxy-headers    read the load balancer's "X-Forwarded-…" lines (the visitor's real address) - but ONLY
+#                      from the addresses in FORWARDED_ALLOW_IPS: on AWS our own network, where the load
+#                      balancer is (server-startup.sh sets it). A visitor's own fake "X-Forwarded-For" is
+#                      never believed. Not set = only this box itself (127.0.0.1) - safe by default.
+#   --no-access-log    uvicorn's plain-text visit lines off - ours are JSON (backend/activity_log/log_every_request.py)
 #   --no-server-header don't tell the world which web server we use
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2", \
-     "--proxy-headers", "--forwarded-allow-ips", "*", "--no-server-header"]
+     "--proxy-headers", "--no-access-log", "--no-server-header"]

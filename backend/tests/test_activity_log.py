@@ -1,22 +1,27 @@
 """Tests for the activity log: every step of a scan and of the History is recorded - in the
 server log (JSON, for CloudWatch) AND in the activity_log table - with no email content,
 and the page can report only its fixed list of actions.
+Also: one JSON line per web request (with the browser's fingerprint), and a visitor can't fake their address.
 
 Uses the test database (conftest.py). "browser" = a new browser with its own visitor cookie.
 """
 
+import asyncio
 import json
 import logging
 import uuid
+from pathlib import Path
 
 import pytest
+from fastapi import Request, Response
 from fastapi.testclient import TestClient
+from uvicorn.middleware.proxy_headers import ProxyHeadersMiddleware
 
 from activity_log.action_codes import PAGE_ACTIONS, SERVER_EVENTS, VISITOR_ACTIONS
 from activity_log.json_log_format import JsonLogFormatter
+from activity_log.log_every_request import MAX_PATH_LETTERS, log_every_request
 from activity_log.record_action import log_server_event, record_action, visitor_fingerprint
 from activity_log.server_name import SERVER_NAME
-from activity_log.skip_health_check_lines import SkipSuccessfulHealthChecks
 from api.activity_route import PageAction
 from conftest import sample_bytes
 from database.connect import database_connection
@@ -188,22 +193,100 @@ def test_recording_never_fails_when_the_database_is_down(database_down, caplog):
     assert "emailUploaded" in messages and "databaseUnavailable" in messages
 
 
-def uvicorn_visit_line(path: str, status: int) -> logging.LogRecord:
-    """A log record exactly like uvicorn's own visit line (uvicorn/protocols/http/*_impl.py)."""
-    return logging.LogRecord("uvicorn.access", logging.INFO, __file__, 1, '%s - "%s %s HTTP/%s" %d',
-                             ("10.0.1.5:40000", "GET", path, "1.1", status), None)
+# --- One line per request (activity_log/log_every_request.py) ----------------------------------
+
+def request_lines(caplog) -> list[dict]:
+    return [json.loads(JsonLogFormatter().format(record)) for record in caplog.records
+            if record.name == "mail_detector.requests"]
 
 
-def test_successful_health_checks_stay_out_of_the_log():
-    keep = SkipSuccessfulHealthChecks().filter
-    assert not keep(uvicorn_visit_line("/api/health", 200))
-    assert not keep(uvicorn_visit_line("/api/health?from=lb", 200))
-    assert keep(uvicorn_visit_line("/api/health", 503))     # a FAILING health check is still written
-    assert keep(uvicorn_visit_line("/api/history", 200))    # real visits are always written
-    assert keep(uvicorn_visit_line("/", 200))
-    assert keep(uvicorn_visit_line("/api/healthy", 200))    # only exactly /api/health
-    assert keep(logging.LogRecord("mail_detector.activity", logging.INFO, __file__, 1, "serverStarted", None, None))
+def test_every_request_is_one_json_line_with_the_browser(browser, caplog):
+    caplog.set_level(logging.INFO, logger="mail_detector.requests")
+    browser.get("/")      # the first answer gives this browser its cookie…
+    caplog.clear()
+    browser.get("/")      # …which it sends from now on
+    [line] = request_lines(caplog)
+    assert line["message"] == "request" and line["method"] == "GET" and line["path"] == "/"
+    assert line["status"] == 200 and isinstance(line["milliseconds"], int) and line["ip"] == "testclient"
+    assert line["server"] == SERVER_NAME
+    visitor = browser.cookies["visitor"]
+    assert line["visitor"] == visitor_fingerprint(visitor)  # the same short fingerprint as the activity lines
+    assert visitor not in json.dumps(line)                   # never the full ID
 
 
-def test_the_health_check_filter_is_switched_on():
-    assert any(isinstance(f, SkipSuccessfulHealthChecks) for f in logging.getLogger("uvicorn.access").filters)
+def test_a_browser_without_a_cookie_has_no_visitor(caplog):
+    caplog.set_level(logging.INFO, logger="mail_detector.requests")
+    TestClient(app).get("/")
+    [line] = request_lines(caplog)
+    assert "visitor" not in line and line["status"] == 200
+
+
+def test_the_query_is_left_out_and_long_paths_are_cut(caplog):
+    caplog.set_level(logging.INFO, logger="mail_detector.requests")
+    robot = TestClient(app)
+    robot.get("/boaform/admin/formLogin?username=admin&psd=admin")  # a real robot's knock (seen on AWS)
+    robot.get("/" + "a" * 500)
+    knock, long_one = request_lines(caplog)
+    assert knock["path"] == "/boaform/admin/formLogin" and knock["status"] == 404
+    assert "psd" not in json.dumps(knock)
+    assert len(long_one["path"]) == MAX_PATH_LETTERS
+
+
+def test_successful_health_checks_stay_out_of_the_log(caplog):
+    caplog.set_level(logging.INFO, logger="mail_detector.requests")
+    TestClient(app).get("/api/health")
+    assert request_lines(caplog) == []
+
+
+def fake_request(path: str) -> Request:
+    return Request({"type": "http", "method": "GET", "path": path, "query_string": b"", "headers": [],
+                    "client": ("10.0.1.5", 40000)})
+
+
+def test_a_failing_health_check_and_a_crash_are_still_written(caplog):
+    caplog.set_level(logging.INFO, logger="mail_detector.requests")
+
+    async def answers_503(request):
+        return Response(status_code=503)
+
+    async def crashes(request):
+        raise RuntimeError("the app broke")
+
+    asyncio.run(log_every_request(fake_request("/api/health"), answers_503))
+    with pytest.raises(RuntimeError):
+        asyncio.run(log_every_request(fake_request("/api/parse"), crashes))
+    failing, crashed = request_lines(caplog)
+    assert failing["path"] == "/api/health" and failing["status"] == 503     # a FAILING health check is written
+    assert crashed["path"] == "/api/parse" and crashed["status"] == 500 and crashed["ip"] == "10.0.1.5"
+
+
+def test_the_request_log_is_switched_on():
+    assert any(middleware.kwargs.get("dispatch") is log_every_request for middleware in app.user_middleware)
+
+
+# --- The visitor's address can't be faked ------------------------------------------------------
+
+def address_seen_by_the_app(trusted: str, x_forwarded_for: bytes) -> str:
+    """What uvicorn gives the app as the visitor's address, for a request that came from the load balancer."""
+    seen = {}
+
+    async def app_that_reads_the_address(scope, receive, send):
+        seen["address"] = scope["client"][0]
+
+    middleware = ProxyHeadersMiddleware(app_that_reads_the_address, trusted_hosts=trusted)
+    scope = {"type": "http", "client": ("10.0.1.5", 40000), "headers": [(b"x-forwarded-for", x_forwarded_for)]}
+    asyncio.run(middleware(scope, None, None))
+    return seen["address"]
+
+
+def test_a_faked_forwarded_address_is_ignored():
+    # A robot sends "X-Forwarded-For: 1.2.3.4"; the load balancer ADDS the address it really saw.
+    header = b"1.2.3.4, 203.0.113.7"
+    assert address_seen_by_the_app("10.0.0.0/16", header) == "203.0.113.7"  # ours on AWS: the real one
+    assert address_seen_by_the_app("*", header) == "1.2.3.4"                # the old "*" believed the fake
+
+
+def test_the_box_trusts_forwarded_addresses_only_from_our_network():
+    recipe = (Path(__file__).resolve().parents[2] / "Dockerfile").read_text()
+    assert '"--forwarded-allow-ips", "*"' not in recipe  # the network comes from FORWARDED_ALLOW_IPS instead
+    assert '"--no-access-log"' in recipe                 # uvicorn's plain lines off - ours are JSON

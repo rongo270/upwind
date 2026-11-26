@@ -20,7 +20,8 @@ pkill -f serve-frontend.py   # the server we used before the backend existed
 sleep 0.5
 
 cd backend || exit 1
-nohup .venv/bin/uvicorn main:app --host 127.0.0.1 --port 8000 > server.log 2>&1 &
+# --no-access-log: uvicorn's plain visit lines off - the app writes its own JSON line per request.
+nohup .venv/bin/uvicorn main:app --host 127.0.0.1 --port 8000 --no-access-log > server.log 2>&1 &
 
 # Wait up to ~10 seconds for the server to answer.
 for _ in $(seq 1 30); do

@@ -33,6 +33,13 @@ resource "aws_launch_template" "servers" {
 
   vpc_security_group_ids = [aws_security_group.servers.id] # the guard: only the load balancer gets in
 
+  # A t4g.micro may use 10% of its CPUs for free. "unlimited" (AWS's normal for t4g - written here so it's
+  # a choice, not a hidden default): above that the server is NEVER slowed down; if it stays above for
+  # long, the extra costs $0.04 per CPU-hour. The alarm cpu-extra-cost (monitoring-alarms.tf) warns early.
+  credit_specification {
+    cpu_credits = "unlimited"
+  }
+
   # The badge's pickup point inside the server (the "metadata service"):
   metadata_options {
     http_endpoint               = "enabled"
@@ -59,6 +66,8 @@ resource "aws_launch_template" "servers" {
     main_secret_arn = aws_db_instance.main.master_user_secret[0].secret_arn
     app_secret_arn  = aws_secretsmanager_secret.app_user.arn
     app_port        = local.app_port
+    # the app believes "X-Forwarded-For" (the visitor's address) only from here - where the load balancer is
+    our_network = aws_vpc.main.cidr_block
     # step 7: where the logs and numbers go (monitoring-logs.tf)
     app_log_group     = aws_cloudwatch_log_group.app.name
     startup_log_group = aws_cloudwatch_log_group.startup.name

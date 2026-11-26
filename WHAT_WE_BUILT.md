@@ -11,7 +11,7 @@ a score 0-100 and **Low / Medium / High / Very High** - which a command-line scr
 Every scan is **saved to a History** (a PostgreSQL database - AWS RDS later), and every action goes into an
 **activity log** (JSON log lines for CloudWatch + a table the page shows).
 The checks run locally: no link is ever opened and nothing is sent to the internet.
-689 backend tests and 230 browser checks pass.
+695 backend tests and 230 browser checks pass.
 
 ---
 
@@ -51,7 +51,7 @@ The Upwind "Cloud Monitoring Engineer" home assignment (the PDF in this folder) 
 | Risk scoring | ✅ per link, sender, wording and file + ✅ one grade for the whole email, on the page and in the script (5.9) |
 | A script that reads a file and prints a summary | ✅ done (5.10) |
 | History of actions | ✅ saved emails + an activity log, in PostgreSQL (→ RDS on AWS) (5.11) |
-| AWS: Terraform, 2 EC2, ALB, RDS, CloudWatch | ✅ built and tested on AWS (steps 3-7: network, guards, database, 2 servers in Docker, the load balancer, CloudWatch monitoring), destroyed + checked after each test; next: the README + the demo plan |
+| AWS: Terraform, 2 EC2, ALB, RDS, CloudWatch | ✅ built and tested on AWS (steps 3-7: network, guards, database, 2 servers in Docker, the load balancer, CloudWatch monitoring), destroyed + checked after each test; README written; step 7b (15 more alarms, the outside robot, the busiest browsers, AWS's database news) written, to be tested; next: a load test, then the demo plan |
 | Bonus: ElastiCache, Gmail add-on | ⏳ |
 
 ---
@@ -118,7 +118,7 @@ The Upwind "Cloud Monitoring Engineer" home assignment (the PDF in this folder) 
 | `backend/visitor/` | the browser's random ID cookie - whose History is whose |
 | `backend/email_history/` | save / list / open / delete saved emails |
 | `backend/activity_log/` | record every action: a JSON log line + a table row |
-| `backend/tests/` | 689 tests + 22 sample emails |
+| `backend/tests/` | 695 tests + 22 sample emails |
 | `dev/` | the launcher, the database starter, the test script and `check-email.sh` for Ron's Mac |
 | `terraform/` | the AWS setup as code: network, guards, the database, the Docker shelf, the servers, the load balancer, monitoring (logs, alarms, a dashboard) |
 
@@ -564,7 +564,7 @@ build or explain), any AI service (it would mean sending the user's email out).
 
 ## 9. Tests
 
-**Backend - 689 tests, all passing** (`./dev/run-tests.sh`, about 12 seconds; it starts PostgreSQL first -
+**Backend - 695 tests, all passing** (`./dev/run-tests.sh`, about 12 seconds; it starts PostgreSQL first -
 the tests use their own `mail_detector_test` database, set up first, and then run as the LIMITED app user - so
 every History test also proves its 3 rights are enough):
 
@@ -581,7 +581,7 @@ every History test also proves its 3 rights are enough):
 | `test_hard_cases.py` | 32 | worst-case emails: nesting, thousands of parts, garbage, damaged copies of every sample |
 | `test_history.py` | 23 | the cookie (random, HttpOnly, a made-up one replaced); every scan saved, newest first, opens exactly as it was; another browser sees / opens / deletes NOTHING (404 like a missing ID); delete one / all; the 60-day cleanup; NUL characters saved safely; the database down → the scan still works, History says "unavailable", health stays ok |
 | `test_database_setup.py` | 17 | the setup runs again safely and keeps the rows; the app user has EXACTLY read / add / delete on the 2 tables (extra rights given by hand are taken away); it can't create / drop / empty / change tables, add an index, make users or databases, or read the password table; a password is stored only as a SCRAM hash; the setup command says done / fails clearly |
-| `test_activity_log.py` | 23 | uploaded → finished / failed; open / delete / delete-all recorded; the page may report only `exactLinkCopied` (no links, no other codes); someone else's email ID dropped; rows say which server; log lines are JSON with NO email content and no full visitor ID; the load balancer's successful health checks stay out of the log (a failing one stays in) |
+| `test_activity_log.py` | 29 | uploaded → finished / failed; open / delete / delete-all recorded; the page may report only `exactLinkCopied` (no links, no other codes); someone else's email ID dropped; rows say which server; log lines are JSON with NO email content and no full visitor ID; ONE line per request (method, path without "?…", status, time, address, the browser's fingerprint - none without a cookie), the load balancer's successful health checks left out (a failing one and a crash stay in); a faked `X-Forwarded-For` is NOT believed (only our network's), and the box no longer trusts `*` |
 | `test_content.py` · `test_headers.py` · `test_files.py` · `test_api.py` | 34 | the basics of each part and the API; every answer says which server answered (`X-Served-By`), and a strange server name can never break that header line |
 
 **Browser tests - 230 checks, all passing** (208 in tests 4-14 + 22 for the grade card in test 15). Headless Chrome drives the real page: upload and
@@ -642,12 +642,18 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
 | Shipping the app | a **Docker box** on AWS's private shelf (ECR), not a zip or `git clone` (the repo must be private): the same tested box on every server, no package website needed when a server starts, ECR scans it for known security holes |
 | The load balancer | an ALB in both public subnets, port 80 → the 2 servers on 8000; health check `/api/health` every 15 s (2 fails → off the list, 2 OKs → back); not sticky (the History is in the shared database); 30 s goodbye time; broken headers dropped; the Auto Scaling group uses ITS check, so a server whose app stops answering is replaced |
 | Which server answered | `X-Served-By: <the EC2's ID>` on every answer - to watch the 2 servers take turns (not a secret, opens nothing) |
-| Monitoring | CloudWatch only (AWS's free tools, as the PDF asks): ONE dashboard with a row per PDF question, 10 alarms (the free amount), logs kept 7 days, 5 saved searches |
+| Monitoring | CloudWatch only (AWS's own tools, as the PDF asks): ONE dashboard with a row per PDF question, 25 alarms (step 7: 10, step 7b: 15 more - Ron: "think on more things that will alert us"), logs kept 7 days, 7 saved searches |
+| Alarm sensitivity | "balanced": each rings after a few minutes of CLEAR trouble (e.g. failed scans over 30% for 10 minutes, only with 20+ scans) - few false alarms |
+| "One user sends too many" | counted per BROWSER (its cookie's fingerprint), with CloudWatch Contributor Insights: more than 300 requests a minute, 2 minutes in a row. Ron's choice over "per address" (robots without cookies aren't counted - the saved search shows addresses too) |
+| The visitor's address | the app believes `X-Forwarded-For` only from our own network (the load balancer) - it used to trust `*`, so anyone could fake their address |
+| The outside check | a CloudWatch Synthetics robot every 15 minutes (~$0.12 a day), over the internet: the page + `/api/health`; rings after 2 failed runs |
+| CPU above the free 10% | "unlimited" (never slowed down - better for availability) + an alarm when a server borrows more than 30 CPU credits (the extra would be charged) |
+| All visitors together (a flood) | waits for a load test: its alarm (`traffic-high`) is set at ~70% of the measured limit |
 | Alerts | NO email (Ron's choice): the alarms show red / green on the dashboard and in CloudWatch → Alarms |
 | Memory + disk | the CloudWatch agent on each server (AWS can't see memory or disk without it), every minute, with CPU |
 | App logs → CloudWatch | Docker's own `awslogs` setting on the server (the box still can't use the badge), one stream per server named by its ID; non-blocking, so the app never waits for CloudWatch |
 | The database's log | to CloudWatch too: failed logins, errors, queries slower than 1 second - never the values in a query |
-| Health checks in the log | the successful ones are left out (8 a minute per server would drown the real visits); failing ones stay |
+| Visit lines in the log | ours, in JSON, one per request (uvicorn's plain lines switched off); the successful health checks are left out (8 a minute per server would drown the real visits); failing ones stay |
 | Database users | two ("least privilege"): the main user only sets up (tables + the app user); the app runs as `mail_detector_app` - only read / add / delete rows. Both passwords made by machines, kept in Secrets Manager, never in git or the state file |
 
 ---
@@ -675,6 +681,13 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
 - **History is per browser:** another browser, a private window or cleared cookies start a fresh History
   (the old one is still deleted after 60 days). A login would fix that - not needed for now.
 - **No rate limit** on scans or on the page's activity reports yet - on AWS a WAF rule / ALB can do that.
+  A flood is now SEEN (the alarm `one-visitor-flooding`), but not stopped.
+- **The busiest-browser count uses the cookie:** a robot that keeps no cookies (or sends a new one each time)
+  isn't counted as one browser. Its address is in every request line (saved search 6), and `many-4xx` /
+  `slow-answers` / `servers-cpu-high` still notice the effect. Counting per address is a one-line change.
+- **The outside robot runs inside AWS** (its own network, same region) - "outside" OUR network and over the
+  public internet, but not from another country.
+- **`cleanup-stopped` needs 25 hours** to have meaning - in our 1-hour tests it stays grey or green.
 - **AWS: the database is in ONE zone** (the Free plan has no Multi-AZ): if that zone fails, the History is
   down until it's back (scans still work). The fix on a Paid plan: `multi_az = true` in `terraform/database.tf`.
 - **AWS: backups only 1 day back** - the Free plan refuses more (`FreeTierRestrictionError`); a Paid plan allows
@@ -767,15 +780,49 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
    The whole setup costs about $3.10 a day while it runs (AWS's Stockholm price list): the NAT $1.10, the load
    balancer $0.58, the 3 public addresses $0.36, the 2 servers $0.41 + disks $0.04, the database $0.38 + storage
    $0.08, CloudWatch $0.07, the 2 secrets $0.03. Almost all of it is per hour, so destroy after every test.
+   **Step 7b - more alarms (written 27 Nov, to be tested by Ron):** Ron asked "what will alert us, e.g. 50 emails
+   a second?" - we listed everything that can go wrong and whether we'd know; he chose sections 1-4 (site up,
+   speed and capacity, errors, the database), "balanced". 15 new alarms (25 in all):
+   | Alarm | Rings when |
+   |---|---|
+   | `servers-missing` | fewer than 2 healthy servers for 15 minutes (AWS isn't fixing it by itself) |
+   | `startup-failed` | a server's checklist printed `START-UP FAILED at step …` (`server-startup.sh` now says so) |
+   | `app-restarting` | more than 12 app starts in 10 minutes (a crash loop; a deploy makes 4-8) |
+   | `outside-check-failed` | the outside robot (every 15 minutes) failed 2 runs in a row |
+   | `servers-disk-full` | a server's disk over 85% for 5 minutes |
+   | `cpu-extra-cost` | a server borrowed more than 30 CPU credits for 15 minutes (the extra would be charged) |
+   | `database-connections-high` | more than 40 connections for 5 minutes (we open at most 20; it allows ~80) |
+   | `database-memory-low` | under 100 MB free for 10 minutes |
+   | `one-visitor-flooding` | one browser over 300 requests a minute, 2 minutes in a row (a page load is ~65) |
+   | `scans-failing` | over 30% of scans failed in 10 minutes (only with 20+ scans) |
+   | `many-4xx` | over 100 4xx answers in 5 minutes, twice in a row (someone scanning the site) |
+   | `database-slow-queries` | 5+ queries over 1 second in 5 minutes |
+   | `database-login-failed` | 3+ failed database logins in 5 minutes (only our side can reach it) |
+   | `cleanup-stopped` | no 60-day cleanup for 25 hours |
+   | `database-event` | AWS reports a "failure" or "low storage" event for our database |
+   New pieces: `monitoring-outside-check.tf` + `outside-check.js` (the Synthetics robot, its private bucket and
+   small badge - not allowed to make a log book, so destroy leaves nothing behind), `monitoring-database-events.tf`
+   (EventBridge → the log book `/aws/events/mail-detector-database`), in `monitoring-logs.tf` 6 more counters
+   (app starts, cleanups, start-up failed, slow queries, failed logins, database problem events), the
+   busiest-browsers rule (Contributor Insights) and 2 more saved searches; the dashboard grew to 31 boxes.
+   The app now writes ONE JSON line per request (`backend/activity_log/log_every_request.py`, replacing
+   `skip_health_check_lines.py` - uvicorn's plain lines are off), with the browser's fingerprint for the count.
+   And a hole found on the way, closed: the box trusted every `X-Forwarded-For` (`*`), so a visitor could fake
+   their address; now only our network's (`FORWARDED_ALLOW_IPS` from `server-startup.sh`). The servers' CPU mode
+   "unlimited" is now written in `servers.tf` (it was AWS's hidden default). `terraform init` is needed once
+   (the new "archive" add-on zips the robot's script). Checked: 695 tests; `terraform validate`; the fake
+   `apply` (31 boxes, none overlapping, 25 alarms, 10 counters, 7 searches, the robot's zip, the network setting);
+   the checklist's failure line tested 4 ways. Expected `Plan: 99 to add` (65 + 34). About $0.25 a day more
+   (the robot ~$0.12, the extra alarms and counters).
 
    **The PDF's 5 monitoring questions - where the answer is:**
 
    | Question | Answer |
    |---|---|
-   | Are the EC2 instances healthy? | dashboard row 1: the load balancer's list (healthy / unhealthy), servers running vs wanted, EC2's machine check; alarms `server-unhealthy`, `site-down`; EC2 → Target Groups → Targets |
-   | How much CPU / system resources? | row 2: CPU, memory, disk per server (the agent), CPU credits, the database's CPU / connections / memory / storage; 4 alarms |
-   | How many requests reach the load balancer? | row 3: requests per minute + the total for the time range |
-   | Are requests succeeding or failing? | row 4: 2xx / 4xx / 5xx (ours and the load balancer's), answer time p50 / p95 / p99, scans finished / failed; alarms `app-5xx`, `load-balancer-5xx`, `slow-answers`, `app-errors` |
+   | Are the EC2 instances healthy? | dashboard row 1: the load balancer's list (healthy / unhealthy), servers running vs wanted, EC2's machine check, the outside robot, app starts, start-up failures; alarms `server-unhealthy`, `site-down`, `servers-missing`, `startup-failed`, `app-restarting`, `outside-check-failed`; EC2 → Target Groups → Targets |
+   | How much CPU / system resources? | row 2: CPU, memory, disk per server (the agent), CPU credits saved / borrowed, the database's CPU / connections / memory / storage; 8 alarms |
+   | How many requests reach the load balancer? | row 3: requests per minute + the total for the time range + the 10 busiest browsers; alarm `one-visitor-flooding` |
+   | Are requests succeeding or failing? | row 4: 2xx / 4xx / 5xx (ours and the load balancer's), answer time p50 / p95 / p99, scans finished / failed / % failed, the database's slow queries / failed logins / AWS's news; alarms `app-5xx`, `load-balancer-5xx`, `slow-answers`, `app-errors`, `scans-failing`, `many-4xx` + 4 for the database |
    | Where can the app's logs be viewed? | row 5 + CloudWatch → Log groups → `/mail-detector/app` (a stream per server = its `X-Served-By` ID), Logs Insights saved searches, Live Tail; still `docker logs` on the server |
 2. **Bonus:** ElastiCache; a Gmail add-on.
 3. **Later:** QR codes in pictures; the remote service for "very high" (bad-link lists, domain age).

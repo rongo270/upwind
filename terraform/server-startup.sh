@@ -7,7 +7,9 @@
 #   3. open our 2 password boxes (Secrets Manager)
 #   4. the database setup, ONCE per server (tables + the limited user) - as the MAIN user, only here
 #   5. start the app - as the LIMITED user, read-only, restarted by itself if it crashes; its lines go
-#      to the log book /mail-detector/app (stream = this server's ID)
+#      to the log book /mail-detector/app (stream = this server's ID). It believes the visitor's address
+#      ("X-Forwarded-For") only from our own network, where the load balancer is (FORWARDED_ALLOW_IPS).
+#   If a step fails: one line "START-UP FAILED at step …" → the alarm startup-failed.
 #
 # The passwords are never printed (never add "set -x" here) and touch the disk only in one root-only file.
 # This script's output: CloudWatch → Log groups → /mail-detector/startup → this server's ID
@@ -18,6 +20,12 @@
 #            the log books from monitoring-logs.tf
 
 set -euo pipefail
+
+# If ANY step fails, say so in ONE clear line at the end - the alarm startup-failed looks for
+# "START-UP FAILED" in the log book (monitoring-logs.tf). step() names each step as it starts.
+STEP="0. getting ready"
+step() { STEP="$1"; echo "== $1"; }
+trap 'code=$?; if [ "$code" != 0 ]; then echo "START-UP FAILED at step $STEP (exit code $code)"; fi' EXIT
 
 REGION="${region}"
 IMAGE="${image_uri}"
@@ -32,7 +40,7 @@ TOKEN="$(curl -s -X PUT http://169.254.169.254/latest/api/token -H 'X-aws-ec2-me
 SERVER_NAME="$(curl -s -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/meta-data/instance-id)"
 unset TOKEN
 
-echo "== 1. Docker + the CloudWatch agent ($SERVER_NAME)"
+step "1. Docker + the CloudWatch agent ($SERVER_NAME)"
 dnf install -y docker amazon-cloudwatch-agent
 systemctl enable --now docker
 
@@ -68,7 +76,7 @@ AGENT
 /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl -a fetch-config -m ec2 -s -c "file:$AGENT_SETTINGS" \
   || echo "WARNING: the CloudWatch agent didn't start; the app starts anyway"
 
-echo "== 2. Our box from the shelf"
+step "2. Our box from the shelf"
 aws ecr get-login-password --region "$REGION" \
   | docker login --username AWS --password-stdin "$${IMAGE%%/*}"
 for try in 1 2 3 4 5; do
@@ -77,7 +85,7 @@ for try in 1 2 3 4 5; do
   sleep 10
 done
 
-echo "== 3. The 2 password boxes"
+step "3. The 2 password boxes"
 secret() { aws secretsmanager get-secret-value --region "$REGION" --secret-id "$1" --query SecretString --output text; }
 field()  { python3 -c 'import json, sys; print(json.load(sys.stdin)[sys.argv[1]])' "$1"; }
 MAIN_SECRET="$(secret "${main_secret_arn}")"
@@ -88,7 +96,7 @@ APP_USER="$(field username <<<"$APP_SECRET")"
 APP_PASSWORD="$(field password <<<"$APP_SECRET")"
 unset MAIN_SECRET APP_SECRET
 
-echo "== 4. Database setup: the tables + $APP_USER (as the main user - only here)"
+step "4. Database setup: the tables + $APP_USER (as the main user - only here)"
 # The passwords go to the box by NAME only (-e PGPASSWORD), so they're never on a command line.
 for try in $(seq 1 10); do
   if PGPASSWORD="$MAIN_PASSWORD" APP_DATABASE_PASSWORD="$APP_PASSWORD" \
@@ -104,7 +112,7 @@ for try in $(seq 1 10); do
 done
 unset MAIN_PASSWORD   # the main password is never kept on this server
 
-echo "== 5. Start the app (as $APP_USER)"
+step "5. Start the app (as $APP_USER)"
 # The app's settings - in a file only root can read (the box gets them when it starts).
 install -d -m 700 /etc/mail-detector
 umask 077
@@ -112,6 +120,7 @@ cat > /etc/mail-detector/app.env <<SETTINGS
 DATABASE_URL=$DATABASE user=$APP_USER
 PGPASSWORD=$APP_PASSWORD
 SERVER_NAME=$SERVER_NAME
+FORWARDED_ALLOW_IPS=${our_network}
 SETTINGS
 unset APP_PASSWORD
 

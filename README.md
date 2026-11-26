@@ -45,7 +45,7 @@ flowchart LR
     end
     ecr["ECR<br/>the Docker image"]
     sm["Secrets Manager<br/>2 database passwords"]
-    cw["CloudWatch<br/>dashboard, 10 alarms, logs"]
+    cw["CloudWatch<br/>dashboard, 25 alarms, logs,<br/>an outside robot"]
 
     user -->|"http :80"| alb
     alb -->|":8000 + health check"| s1
@@ -65,6 +65,7 @@ flowchart LR
 | **Auto Scaling group** of 2 (one per zone), judged by the load balancer's health check | a dead server **or a dead app** is replaced by AWS by itself; updates replace one server at a time |
 | **Docker image in ECR**, built during `terraform apply` | the same tested box on every server; the image's name is a fingerprint of the code |
 | **Least privilege** | the app's database user may only read / add / delete rows; the servers' IAM role may only read our 2 secrets, pull our image, write into our 2 log groups and use Session Manager; the container can't use the role (IMDSv2, hop limit 1) |
+| **The visitor's real address** | the app believes `X-Forwarded-For` only from inside our network (the load balancer), so a visitor can't fake it |
 | **No secrets in git or in the Terraform state** | RDS keeps the main password; the app's password is made "write-only" |
 | One NAT, one-zone database, 1 day of backups | cost, and the Free plan (no Multi-AZ, at most 1 day of backups) |
 
@@ -74,7 +75,7 @@ Needs Python 3.12+ and PostgreSQL 16 (`brew install postgresql@16`).
 
 ```bash
 ./dev/open-app.sh          # installs what's missing, starts the database + the server → http://localhost:8000
-./dev/run-tests.sh         # 689 tests
+./dev/run-tests.sh         # 695 tests
 ./dev/check-email.sh backend/tests/sample_emails/01-simple-phishing.eml
 ```
 
@@ -87,8 +88,8 @@ Docker Desktop running (the image is built during `apply`).
 
 ```bash
 cd terraform
-terraform init
-terraform plan        # Plan: 65 to add
+terraform init        # again after an add-on is added (e.g. "archive", for the outside robot)
+terraform plan        # Plan: 99 to add
 terraform apply       # about 15 minutes (the database takes ~10); prints website, dashboard, app_logs, alarms
 cd .. && ./dev/send-traffic.sh "$(cd terraform && terraform output -raw website)"   # traffic for the graphs
 cd terraform && terraform destroy   # then check in the AWS website that nothing is left
@@ -100,24 +101,35 @@ Everything is on one CloudWatch dashboard (`terraform output dashboard`), one ro
 
 | Question | Where the answer is |
 |---|---|
-| Are the EC2 instances healthy? | the load balancer's healthy / unhealthy servers, servers running vs wanted, EC2's machine check; alarms `server-unhealthy`, `site-down` |
-| How much CPU / system resources? | CPU, memory and disk per server (the CloudWatch agent, every minute), CPU credits, the database's CPU / connections / memory / storage |
-| How many requests reach the load balancer? | requests per minute + the total for the chosen time range |
-| Are requests succeeding or failing? | 2xx / 4xx / 5xx (the app's and the load balancer's own), answer time p50 / p95 / p99, scans finished vs failed; alarms `app-5xx`, `load-balancer-5xx`, `slow-answers`, `app-errors` |
-| Where can the application logs be viewed? | CloudWatch Logs `/mail-detector/app` (one stream per server, named by its instance ID, the same ID as the `X-Served-By` header), `/mail-detector/startup`, the database's log; 5 saved Logs Insights searches; Live Tail |
+| Are the EC2 instances healthy? | the load balancer's healthy / unhealthy servers, servers running vs wanted, EC2's machine check, an **outside robot** (CloudWatch Synthetics, every 15 min over the internet), app restarts, failed start-ups |
+| How much CPU / system resources? | CPU, memory and disk per server (the CloudWatch agent, every minute), CPU credits saved / borrowed, the database's CPU / connections / memory / storage |
+| How many requests reach the load balancer? | requests per minute, the total for the chosen time range, and the **10 busiest browsers** (Contributor Insights) |
+| Are requests succeeding or failing? | 2xx / 4xx / 5xx (the app's and the load balancer's own), answer time p50 / p95 / p99, scans finished vs failed (and %), the database's slow queries / failed logins / AWS's events about it |
+| Where can the application logs be viewed? | CloudWatch Logs `/mail-detector/app` (one stream per server, named by its instance ID, the same ID as the `X-Served-By` header; one JSON line per request and per action), `/mail-detector/startup`, the database's log, AWS's database events; 7 saved Logs Insights searches; Live Tail |
 
-Each of the 10 alarms says in its description what it means and where to look first.
+**25 alarms**, "balanced" (they ring after a few minutes of clear trouble), each saying in its description what
+it means and where to look first:
+
+| Area | Alarms |
+|---|---|
+| Site up | `site-down`, `server-unhealthy`, `servers-missing` (15 min), `startup-failed`, `app-restarting` (crash loop), `outside-check-failed` |
+| Capacity | `servers-cpu-high`, `servers-memory-high`, `servers-disk-full`, `cpu-extra-cost`, `one-visitor-flooding` (one browser, 300+ requests a minute) |
+| Errors | `app-5xx`, `load-balancer-5xx`, `slow-answers` (p95 > 3 s), `app-errors`, `scans-failing` (30%+), `many-4xx` (someone scanning the site) |
+| Database | `database-cpu-high`, `database-storage-low`, `database-connections-high`, `database-memory-low`, `database-slow-queries`, `database-login-failed`, `cleanup-stopped`, `database-event` |
+
 Tested by stopping the app on one server: the site kept working on the other, `server-unhealthy` turned red,
 and AWS replaced the server by itself.
 
 ## Cost
 
-About **$3.10 a day** while everything runs (AWS's Stockholm price list): the NAT $1.10, the load balancer $0.58,
-the 2 servers $0.45, the database $0.46, 3 public IPv4 addresses $0.36, CloudWatch and secrets ~$0.10.
+About **$3.35 a day** while everything runs (AWS's Stockholm price list): the NAT $1.10, the load balancer $0.58,
+the 2 servers $0.45, the database $0.46, 3 public IPv4 addresses $0.36, CloudWatch (alarms, counters, the
+outside robot) and secrets ~$0.35.
 Almost all of it is per hour, so the setup is destroyed after every test.
 
 ## Known limits
 
 Plain http (https needs a domain, or CloudFront in front) · a one-zone database · no alert emails (the alarms show
-on the dashboard) · no rate limit / WAF yet · the checks are local only (no domain-age or bad-link lists yet).
+on the dashboard) · a flood is detected but not stopped (no rate limit / WAF yet) · the checks are local only
+(no domain-age or bad-link lists yet).
 The full list: [WHAT_WE_BUILT.md, section 11](WHAT_WE_BUILT.md#11-known-limits-honest-list).

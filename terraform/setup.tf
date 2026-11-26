@@ -6,7 +6,8 @@
 # No secrets and no account ID in any .tf file - this folder goes into git.
 #
 # How to run (from this folder):
-#   terraform init      once: downloads the AWS add-on into .terraform/ (changes nothing in AWS)
+#   terraform init      once: downloads the add-ons (AWS + archive) into .terraform/ (changes nothing in AWS)
+#                       - again after an add-on is added here
 #   terraform plan      shows what it WOULD build (changes nothing)
 #   terraform apply     shows the plan, asks "yes", builds
 #   terraform destroy   deletes everything built here, asks "yes"
@@ -21,6 +22,11 @@ terraform {
     aws = {
       source  = "hashicorp/aws"
       version = "~> 6.74" # any 6.x from 6.74 on, never 7 (a new main version can change things)
+    }
+    # Makes a .zip on the Mac: the outside robot's script (monitoring-outside-check.tf). Nothing in AWS.
+    archive = {
+      source  = "hashicorp/archive"
+      version = "~> 2.7"
     }
   }
 }
