@@ -98,6 +98,11 @@ resource "aws_autoscaling_group" "servers" {
 
   force_delete = true # destroy doesn't wait for the servers to stop politely
 
+  # If a launch fails for a moment, AWS tries again by itself — so Terraform keeps waiting (up to 10 minutes)
+  # instead of giving up at the first failure. (It happened once: AWS's own Auto Scaling helper role was made
+  # 5 seconds before the first launch and wasn't ready yet; the second try a minute later worked.)
+  ignore_failed_scaling_activities = true
+
   # The Auto Scaling group itself doesn't get the provider's default tags — so here.
   tag {
     key                 = "Project"

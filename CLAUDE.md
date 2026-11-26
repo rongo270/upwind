@@ -56,7 +56,7 @@ job/
 │   │                               a free private path to S3 (the box's pieces skip the NAT)
 │   ├── security-groups.tf          THE GUARDS, all on one page: anyone →80→ load balancer →8000→ servers
 │   │                               →5432→ database; servers →443 out. No SSH
-│   ├── database.tf                 RDS PostgreSQL 16 (one zone, 7 days of backups, SSL required) + TWO users:
+│   ├── database.tf                 RDS PostgreSQL 16 (one zone, 1 day of backups, SSL required) + TWO users:
 │   │                               the main one (password kept by AWS) only sets up; the app runs as
 │   │                               mail_detector_app (only read / add / delete rows) — its password in Secrets Manager
 │   ├── container-registry.tf       THE SHELF (ECR) for the Docker box: scanned, names never reused, last 5 kept;

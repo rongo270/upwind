@@ -3,7 +3,8 @@
 #
 #   ONE zone (zone a): two zones (Multi-AZ) isn't included in the Free plan. If zone a fails, the
 #   History is down until it's back — the site still scans emails, it just doesn't save them.
-#   Backups: 7 days, automatic — they protect the data against mistakes (a wrong delete).
+#   Backups: 1 day, automatic — they protect the data against mistakes (a wrong delete). 1 day is the most
+#   the Free plan allows (AWS refused 7: "FreeTierRestrictionError"); a Paid plan allows up to 35.
 #
 # Two database users — "least privilege" (each part gets only what it needs):
 #   main user  mail_detector_admin  made by AWS with the database. Its password is made AND kept by AWS
@@ -74,13 +75,13 @@ resource "aws_db_instance" "main" {
   parameter_group_name   = aws_db_parameter_group.main.name
 
   # Backups + updates
-  backup_retention_period    = 7    # days of automatic backups: the data can go back to any minute in them
+  backup_retention_period    = 1    # day of automatic backups (the Free plan's most): back to any minute in it
   auto_minor_version_upgrade = true # small 16.x security updates, done by AWS in its maintenance time
   apply_immediately          = true # OUR changes happen now, not in the next maintenance time
 
   # So `terraform destroy` really deletes everything — no paid leftovers:
   skip_final_snapshot      = true  # no last copy kept after the delete
-  delete_automated_backups = true  # the 7 days of backups go too
+  delete_automated_backups = true  # the backups go too
   deletion_protection      = false # Terraform is allowed to delete it
 
   tags = { Name = "${var.project}-database" }

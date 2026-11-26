@@ -633,7 +633,7 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
 | Getting into a server | no SSH (port 22 closed) — Session Manager in the AWS website |
 | https | not yet — it needs our own domain + a certificate; the site is plain http for now |
 | Terraform state | the local `terraform.tfstate` (gitignored — holds secrets); no shared S3 state |
-| AWS database | RDS PostgreSQL 16, `db.t4g.micro`, 20 GB encrypted, private, SSL required, 7 days of backups |
+| AWS database | RDS PostgreSQL 16, `db.t4g.micro`, 20 GB encrypted, private, SSL required, 1 day of backups (the Free plan refused 7) |
 | Database zones | ONE (zone a) — two zones (Multi-AZ) isn't in the Free plan |
 | Servers | an Auto Scaling group: always 2 (one per zone); a dead one is replaced by AWS by itself; `t4g.micro` |
 | Updating the app | new code + `terraform apply` → a new box, and the servers are replaced ONE AT A TIME |
@@ -669,6 +669,8 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
 - **No rate limit** on scans or on the page's activity reports yet — on AWS a WAF rule / ALB can do that.
 - **AWS: the database is in ONE zone** (the Free plan has no Multi-AZ): if that zone fails, the History is
   down until it's back (scans still work). The fix on a Paid plan: `multi_az = true` in `terraform/database.tf`.
+- **AWS: backups only 1 day back** — the Free plan refuses more (`FreeTierRestrictionError`); a Paid plan allows
+  up to 35 days (`backup_retention_period` in `terraform/database.tf`).
 - **AWS: plain http, no https** — https needs our own domain name + a certificate.
 - **Who sees whose History is guarded by the app** (`WHERE visitor_id = …` everywhere, tested), not by the
   database: the app user can read every row of the 2 tables. The database's row-level security could add a
@@ -696,7 +698,7 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
    10.0.0.0/16, 2 zones, 2 public + 2 private subnets, internet gateway, one NAT, routes, the default guard
    emptied) and `security-groups.tf` (the 3 guards). `terraform validate` passes.
    **Step 4 — the database (written 26 Nov, not built yet):** `terraform/database.tf` — RDS PostgreSQL 16 in
-   zone a (private, SSL required, 7 days of backups, nothing left behind by destroy), the main user's password
+   zone a (private, SSL required, 1 day of backups, nothing left behind by destroy), the main user's password
    made and kept by AWS, and the app user's password made by Secrets Manager's password maker as an
    "ephemeral" value written "write-only" — so it's never in `terraform.tfstate`. Creating the app user and
    the tables happens in step 5 (the servers can reach the database; your Mac can't).
