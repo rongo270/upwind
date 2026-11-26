@@ -1,11 +1,12 @@
 // The Scan button: takes the email from the input area, sends it to the server
-// to be split into headers / content / files, and shows the result.
-// (The real phishing check will be added here later.)
+// to be split and graded, and shows the result. The server also saves it to the History —
+// a small note under the result says whether it was saved (history/saved-note.js).
 import { getEmailInput } from "../email-input/get-email-input.js";
 import { parseEmailOnServer } from "../api/parse-email.js";
 import { showFileResult, showPastedResult, showError } from "../result/show-result.js";
 import { setTranslatedText } from "../language/translate.js";
 import { switchToResultMode } from "./scan-mode.js";
+import { hideSavedNote, showSavedNote } from "../history/saved-note.js";
 
 export function setupScanButton() {
   document.getElementById("scan-button").addEventListener("click", scan);
@@ -18,6 +19,7 @@ async function scan() {
     return;
   }
 
+  hideSavedNote();
   setScanning(true);
   const reply = await parseEmailOnServer(input.kind === "file" ? input.file : input.text);
   setScanning(false);
@@ -32,6 +34,7 @@ async function scan() {
   } else {
     showPastedResult(input.text, reply.email);
   }
+  showSavedNote(reply.email.savedId);  // → history/saved-note.js
   switchToResultMode();
 }
 

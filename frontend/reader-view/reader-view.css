@@ -19,11 +19,6 @@
   background: #f4f6f8;
 }
 
-/* The page behind the window doesn't scroll */
-body.has-open-window {
-  overflow: hidden;
-}
-
 /* The dark area + the window */
 .reader-view {
   position: fixed;

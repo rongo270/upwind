@@ -3,28 +3,51 @@
 Creates the FastAPI app, adds the API routes (api/), and serves the web page (../frontend).
 Run from backend/:  .venv/bin/uvicorn main:app --port 8000
 API test page:      http://localhost:8000/docs
+The database (PostgreSQL — AWS RDS later) is found through DATABASE_URL → database/connect.py
 """
 
-import logging
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
+from activity_log.json_log_format import setup_json_logs
+from activity_log.record_action import log_server_event
+from api.activity_route import router as activity_router
 from api.health_route import router as health_router
+from api.history_route import router as history_router
 from api.parse_route import router as parse_router
+from database.connect import close_database
+from database.delete_old_rows import start_daily_cleanup
+from visitor.visitor_cookie import give_every_browser_an_id
 
 FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+setup_json_logs()  # every log line as JSON, for CloudWatch → activity_log/json_log_format.py
+
+
+@asynccontextmanager
+async def server_life(app: FastAPI):
+    log_server_event("serverStarted")      # → activity_log/record_action.py
+    cleanup = start_daily_cleanup()        # the 60-day cleanup → database/delete_old_rows.py
+    yield
+    cleanup.cancel()
+    close_database()                       # → database/connect.py
+
 
 app = FastAPI(
     title="Mail Detector API",
-    description="Splits an email into headers, content and files.",
+    description="Grades an email for phishing, and keeps each browser's History.",
+    lifespan=server_life,
 )
 
 app.include_router(health_router)
 app.include_router(parse_router)
+app.include_router(history_router)   # saved emails  → api/history_route.py
+app.include_router(activity_router)  # activity log  → api/activity_route.py
+
+app.middleware("http")(give_every_browser_an_id)  # the visitor cookie → visitor/visitor_cookie.py
 
 
 @app.middleware("http")

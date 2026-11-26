@@ -37,7 +37,9 @@ async function runAction(button) {
 }
 
 // invoice.eml → invoice-links.txt;  pasted text → pasted-email-links.txt
+// (an email opened from History keeps its file name: savedFileName)
 function fileNameFor(tab, result) {
-  const base = result.file ? result.file.name.replace(/\.[^.]*$/, "") : "pasted-email";
+  const name = result.file?.name ?? result.savedFileName;
+  const base = name ? name.replace(/\.[^.]*$/, "") : "pasted-email";
   return tab === "raw" ? `${base}.txt` : `${base}-${tab}.txt`;
 }

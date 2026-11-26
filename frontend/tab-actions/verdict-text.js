@@ -27,9 +27,11 @@ const COUNT_KEYS = { links: "verdictLinksCount", files: "verdictFilesCount" };
 const LABEL_WIDTH = 11;
 const LEVEL_WIDTH = 17;
 
-export function verdictText({ email, rawText, file }) {
+export function verdictText({ email, rawText, file, savedFileName }) {
   const verdict = email.verdict;
-  const name = file ? file.name : translate("resultPasted", { count: rawText.length.toLocaleString("en-US") });
+  const name = file?.name ?? savedFileName ?? (rawText !== null
+    ? translate("resultPasted", { count: rawText.length.toLocaleString("en-US") })
+    : translate("historyPasted"));  // a pasted email opened from History
   const lines = [translate("cliTitle", { app: translate("appName"), file: name }), ""];
 
   lines.push(`${translate(levelKey(verdict.level)).toUpperCase()} · ${translate("verdictScore", { score: verdict.score })}`

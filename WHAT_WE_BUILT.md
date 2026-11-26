@@ -1,6 +1,6 @@
 # Mail Detector — what we built
 
-*A detailed write-up of the work so far (up to 25 Nov 2026). The file map with every file is in `CLAUDE.md`.*
+*A detailed write-up of the work so far (up to 26 Nov 2026). The file map with every file is in `CLAUDE.md`.*
 
 **In short:** Mail Detector is a web app that takes an email (a `.eml` / `.txt` file or pasted text) and
 tells you how likely it is to be phishing — and **why**. It splits the email into its parts, finds every
@@ -8,8 +8,10 @@ link (even hidden ones), shows the email safely "as the reader sees it", and run
 the sender, the wording, the attachments** — each giving **Low / Medium / High** with plain-language
 reasons, in **English and Hebrew**. The four are then combined into **one grade for the whole email** —
 a score 0–100 and **Low / Medium / High / Very High** — which a command-line script also prints.
-Everything runs locally: no link is ever opened and nothing is sent to the internet.
-624 backend tests and 230 browser checks pass.
+Every scan is **saved to a History** (a PostgreSQL database — AWS RDS later), and every action goes into an
+**activity log** (JSON log lines for CloudWatch + a table the page shows).
+The checks run locally: no link is ever opened and nothing is sent to the internet.
+668 backend tests and 230 browser checks pass.
 
 ---
 
@@ -22,7 +24,7 @@ Everything runs locally: no link is ever opened and nothing is sent to the inter
 5. [The parts, one by one](#5-the-parts-one-by-one)
    - 5.1 The page · 5.2 Splitting the email · 5.3 Finding links · 5.4 The reader view
    - 5.5 Link risk · 5.6 The sender check · 5.7 The wording check · 5.8 The attachment check
-   - 5.9 The whole-email grade · 5.10 The command-line script
+   - 5.9 The whole-email grade · 5.10 The command-line script · 5.11 History + the activity log
 6. [The grading rules (the same everywhere)](#6-the-grading-rules-the-same-everywhere)
 7. [Safety rules we keep](#7-safety-rules-we-keep)
 8. [Outside packages — and why](#8-outside-packages--and-why)
@@ -48,7 +50,7 @@ The Upwind "Cloud Monitoring Engineer" home assignment (the PDF in this folder) 
 | Attachment analysis | ✅ done, incl. links inside PDF / Office files (5.8) |
 | Risk scoring | ✅ per link, sender, wording and file + ✅ one grade for the whole email, on the page and in the script (5.9) |
 | A script that reads a file and prints a summary | ✅ done (5.10) |
-| History of actions | ⏳ (a database → RDS on AWS) |
+| History of actions | ✅ saved emails + an activity log, in PostgreSQL (→ RDS on AWS) (5.11) |
 | AWS: Terraform, 2 EC2, ALB, RDS, CloudWatch | ⏳ not started |
 | Bonus: ElastiCache, Gmail add-on | ⏳ |
 
@@ -59,7 +61,8 @@ The Upwind "Cloud Monitoring Engineer" home assignment (the PDF in this folder) 
 | What | How |
 |---|---|
 | Open the app | double-click **Mail Detector.app** (it runs `dev/open-app.sh`) → http://localhost:8000 |
-| What the launcher does | installs packages only when `requirements.txt` changed (`dev/setup-backend.sh`), stops any old server, starts a new one, waits for `/api/health`, opens the browser |
+| What the launcher does | installs packages only when `requirements.txt` changed (`dev/setup-backend.sh`), makes sure PostgreSQL runs (`dev/start-database.sh`), stops any old server, starts a new one, waits for `/api/health`, opens the browser |
+| The database | PostgreSQL 16 (Homebrew), started by `dev/start-database.sh`; databases `mail_detector` (real) and `mail_detector_test` (tests only). Stop it: `brew services stop postgresql@16`. Look inside: `psql -h localhost mail_detector` |
 | Stop the server | `pkill -f "uvicorn main:app"` |
 | API test page | http://localhost:8000/docs |
 | Backend tests | `./dev/run-tests.sh` (add `-v` for every test's name) |
@@ -71,7 +74,12 @@ The Upwind "Cloud Monitoring Engineer" home assignment (the PDF in this folder) 
 - `POST /api/parse` — the raw email in → everything out (JSON). Refuses more than **25 MB**, gives up after
   **10 seconds**. Errors are codes the page translates: `errorTooBig` (413), `errorEmptyFile`,
   `errorTooComplex`, `errorCannotParse` (422).
-- `GET /api/health` — "ok" (for the launcher, and later for the AWS load balancer).
+  It also saves the scan to the History and answers `savedId` (null = the database is down: not saved).
+- `GET /api/history` · `GET /api/history/{id}` · `DELETE /api/history/{id}` · `DELETE /api/history` —
+  this browser's saved emails (5.11). Database down → 503 `historyUnavailable`.
+- `GET /api/activity` · `POST /api/activity` — this browser's activity log; the page may report only
+  `exactLinkCopied` (5.11).
+- `GET /api/health` — "ok" (for the launcher, and later for the AWS load balancer). It never touches the database.
 
 ---
 
@@ -82,9 +90,9 @@ The Upwind "Cloud Monitoring Engineer" home assignment (the PDF in this folder) 
 - **Import straight from the file that has the function** — every import line says where a function lives.
 - **Every file starts with a comment:** what it does, **"Called by"** and **"Uses"**; main call sites have a `# → file.py` arrow.
 - `frontend/main.js` and `backend/main.py` are **tables of contents** — they only switch the parts on.
-- **All page text** is in `frontend/language/texts.js`, always in English **and** Hebrew (274 texts each).
+- **All page text** is in `frontend/language/texts.js`, always in English **and** Hebrew (309 texts each).
   The backend sends **codes** (`brandLookAlike`), never sentences. The command-line script reads the same file.
-- **Every safety limit** is in `backend/email_parsing/limits.py` (37 limits).
+- **Every safety limit** is in `backend/email_parsing/limits.py` (46 limits).
 - `CLAUDE.md` holds these rules and the full file map, kept up to date.
 
 **The folders:**
@@ -92,7 +100,7 @@ The Upwind "Cloud Monitoring Engineer" home assignment (the PDF in this folder) 
 | Folder | What it does |
 |---|---|
 | `frontend/` | the page — plain HTML / CSS / JavaScript, no framework, no build step |
-| `backend/api/` | the web addresses (`/api/parse`, `/api/health`) |
+| `backend/api/` | the web addresses (`/api/parse`, `/api/history`, `/api/activity`, `/api/health`) |
 | `backend/email_parsing/` | splits an email into headers, message text and files |
 | `backend/link_finding/` | finds every link, wherever it hides |
 | `backend/reader_view/` | the safe copy of the email, shown like a mail app |
@@ -103,8 +111,12 @@ The Upwind "Cloud Monitoring Engineer" home assignment (the PDF in this folder) 
 | `backend/file_risk/` | is each attachment dangerous? |
 | `backend/verdict/` | ONE grade for the whole email (score 0–100 + level) |
 | `backend/cli/` + `backend/check_email.py` | the command-line script that prints the grade |
-| `backend/tests/` | 624 tests + 22 sample emails |
-| `dev/` | the launcher, the test script and `check-email.sh` for Ron's Mac |
+| `backend/database/` | the PostgreSQL connection, the two tables, the 60-day cleanup |
+| `backend/visitor/` | the browser's random ID cookie — whose History is whose |
+| `backend/email_history/` | save / list / open / delete saved emails |
+| `backend/activity_log/` | record every action: a JSON log line + a table row |
+| `backend/tests/` | 668 tests + 22 sample emails |
+| `dev/` | the launcher, the database starter, the test script and `check-email.sh` for Ron's Mac |
 
 ---
 
@@ -128,9 +140,14 @@ backend/email_parsing/split_email.py   THE ENTRY — in this order:
    9. reader_view/make_reader_view.py   → the safe copy of the email
   10. verdict/score_email.py            → ONE grade for the whole email (last — it reads all the above)
    ▼
-JSON: {headers, sender, content, wording, files, links, readerView, warnings, verdict}
+   ▼
+back in parse_route.py: email_history/save_email.py saves it (→ savedId); activity_log/record_action.py
+   writes emailUploaded → scanFinished (or scanFailed) to the log AND the activity_log table
+   ▼
+JSON: {headers, sender, content, wording, files, links, readerView, warnings, verdict, savedId}
    ▼
 the page fills the tabs: Headers (+ Sender box) · Content (+ Wording box, marks) · Links (+ filter) · Files · Raw
+   + "✓ Saved to your History" under the result line
 ```
 Each attachment is read **once** (`file_risk/inspect_file.py` remembers it) — link finding needs its links,
 the attachment check needs its risks.
@@ -437,6 +454,55 @@ The strongest signs: …        Not checked: …
 - **The exit code is the level:** 0 Low · 1 Medium · 2 High · 3 Very High · 4 the file couldn't be read,
   so other scripts can act on it.
 
+### 5.11 History + the activity log (`backend/database/`, `visitor/`, `email_history/`, `activity_log/` + `frontend/history/`, `frontend/activity/`)
+
+The assignment's "History of actions", in two parts — and the data that "RDS stores and retrieves" in Part 2.
+
+**Who is who — a cookie, no login** (`visitor/visitor_cookie.py`): the first visit gets a random ID (UUID) in a
+cookie — `HttpOnly` (scripts can't read it), `SameSite=Lax` (other sites can't use it), `Secure` on https,
+renewed on every visit. Every read, open and delete checks the owner: someone else's email ID answers
+**404, exactly like an ID that doesn't exist**. A different browser (or cleared cookies) = a fresh History.
+
+**The database — PostgreSQL, the same engine as RDS** (`database/`): one setting, `DATABASE_URL`, says where it
+is (the Mac by default; RDS on AWS, password from Secrets Manager — never in git). A small pool of open
+connections is reused. The tables are made when the server first reaches the database (`tables.sql`, with a lock
+so two AWS servers can't trip over each other). **If the database is down the scan still works** — it just isn't
+saved, the page says so, and after one 2-second wait it isn't tried again for 15 seconds (scans stay fast).
+The health check never touches the database, so a database problem can't make the load balancer drop both servers.
+
+**Table `saved_emails` — one row per scanned email:**
+
+| Column | What it holds |
+|---|---|
+| `id` | random UUID — can't be guessed |
+| `visitor_id` | whose email (the cookie) |
+| `scanned_at` | when — deleted after **60 days** |
+| `file_name` | `invoice.eml`, empty when pasted (the page sends it in the `X-File-Name` header) |
+| `sender`, `subject` | for the list, cut to 300 characters |
+| `level`, `score` | the grade, for the badge |
+| `result` | the **full result** (every tab opens again as it was; 1–5 KB each). Bigger than 10 MB → only the list line is kept. **The original email is not saved.** |
+
+**Table `activity_log` — one row per action:** `id` (in order), `happened_at`, `visitor_id`, `action`, `email_id`
+(emptied if that email is deleted — the row stays), `details` (small JSON: size, level, score, milliseconds,
+error code), `server_name` (which EC2 — shows both servers working).
+
+**The actions** (`activity_log/action_codes.py`): `emailUploaded` · `scanFinished` · `scanFailed` ·
+`savedEmailOpened` · `savedEmailDeleted` · `historyCleared` · `exactLinkCopied` (a High-risk link copied
+WITHOUT the safe `[.]` form — reported by the page, the only action it may report). Server events, log only:
+`serverStarted` · `oldEmailsCleaned` · `databaseUnavailable`.
+
+**Every action is written twice** (`activity_log/record_action.py`): a **JSON log line** (for CloudWatch Logs
+Insights — `activity_log/json_log_format.py`) and a **table row** (for the page). **No email text, links or
+addresses** in either. The log shows the visitor only as an 8-letter fingerprint — enough to follow one person,
+useless as their cookie.
+
+**The 60-day cleanup** (`database/delete_old_rows.py`) runs when the server starts and every 24 hours.
+
+**The page:** a **History** button (top corner) opens a window with two tabs — **My emails** (badge, score, date,
+subject, sender, file name; Open / Delete; Delete all) and **Activity** (each action as a sentence, newest first).
+**Open** shows the saved email in the normal result screen — the grade card, every tab and the reader view work;
+the Raw tab says the original isn't kept. The command-line script saves nothing (it has no browser / cookie).
+
 ---
 
 ## 6. The grading rules (the same everywhere)
@@ -478,6 +544,7 @@ first, each with a coloured dot (strong / medium / weak).
 | **URLExtract** 1.10.0 | a second opinion for links written without `http://` (with a budget — it is slow on junk) |
 | **idna** 3.20 | other-alphabet web addresses, exactly as a browser reads them |
 | **publicsuffixlist** 1.1.2.20261125 | who OWNS an address (the Public Suffix List inside the package — no internet) |
+| **psycopg[binary]** 3.3.9 + **psycopg-pool** 3.3.3 | talks to PostgreSQL (the Mac and RDS) with plain SQL; the pool reuses connections and replaces broken ones |
 | **pytest** 9.2.0 + **httpx** 0.28.1 | tests only (not needed on the server) |
 
 Everything else is Python's own library: `email`, `zipfile`, `zlib`, `unicodedata`, `html.parser`, `re` …
@@ -489,7 +556,8 @@ build or explain), any AI service (it would mean sending the user's email out).
 
 ## 9. Tests
 
-**Backend — 624 tests, all passing** (`./dev/run-tests.sh`, about 10 seconds):
+**Backend — 668 tests, all passing** (`./dev/run-tests.sh`, about 12 seconds; it starts PostgreSQL first —
+the tests use their own `mail_detector_test` database):
 
 | File | Tests | What it proves |
 |---|---|---|
@@ -502,6 +570,8 @@ build or explain), any AI service (it would mean sending the user's email out).
 | `test_attachments.py` | 67 | fake programs / macros / PDF scripts / booby-trapped ZIPs (built in the test), normal files stay Low, bombs |
 | `test_reader_view.py` | 57 | 41 attack tricks — none survives the safe copy; links and pictures marked |
 | `test_hard_cases.py` | 32 | worst-case emails: nesting, thousands of parts, garbage, damaged copies of every sample |
+| `test_history.py` | 23 | the cookie (random, HttpOnly, a made-up one replaced); every scan saved, newest first, opens exactly as it was; another browser sees / opens / deletes NOTHING (404 like a missing ID); delete one / all; the 60-day cleanup; NUL characters saved safely; the database down → the scan still works, History says "unavailable", health stays ok |
+| `test_activity_log.py` | 21 | uploaded → finished / failed; open / delete / delete-all recorded; the page may report only `exactLinkCopied` (no links, no other codes); someone else's email ID dropped; rows say which server; log lines are JSON with NO email content and no full visitor ID |
 | `test_content.py` · `test_headers.py` · `test_files.py` · `test_api.py` | 32 | the basics of each part and the API |
 
 **Browser tests — 230 checks, all passing** (208 in tests 4–14 + 22 for the grade card in test 15). Headless Chrome drives the real page: upload and
@@ -540,6 +610,14 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
 | Trusted sender | lowers only the wording, one level, under strict conditions; card / ID / bank requests never |
 | Smoking guns | Very High by themselves (disguised program, double extension, direction flip, program inside, fake login page, HTML smuggling) |
 | Mostly pictures | a "couldn't read" note only, not a warning sign (QR codes later) |
+| History — who | a random ID in a cookie, no login |
+| History — what | the list line + the full result; not the original email |
+| History — how long | 60 days, then deleted (emails AND activity) |
+| History — where | PostgreSQL on the Mac now, RDS on AWS later |
+| Activity log | uploaded / finished / failed / opened / deleted / delete all + `exactLinkCopied`; server events in the log only |
+| Table names | `saved_emails` and `activity_log` |
+| History window | a button → a window with "My emails" + "Activity" |
+| The script | saves nothing (page only) |
 | Git | Ron commits and pushes himself |
 
 ---
@@ -564,13 +642,19 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
   domain with no tricks = 30. The link has no sign we can see locally, so there's no story bonus — only the
   future domain-age check can catch it.
 - **A reply quoting an old phishing email:** the quoted links still count.
+- **History is per browser:** another browser, a private window or cleared cookies start a fresh History
+  (the old one is still deleted after 60 days). A login would fix that — not needed for now.
+- **No rate limit** on scans or on the page's activity reports yet — on AWS a WAF rule / ALB can do that.
+- **The visitor ID is stored as-is** in the database: whoever can read the database could act as that browser
+  (the log only has a fingerprint). Storing a hash of it instead is a small later step.
 
 ---
 
 ## 12. What is left
 
-1. **History:** save every scan to a database and show a History list (→ RDS on AWS).
-2. **AWS (Part 2):** Terraform — 2 EC2 behind an ALB, RDS, and CloudWatch (EC2 health, CPU, ALB requests,
-   success / failure, logs), a dashboard and alarms; then `terraform destroy` (the $100 budget).
-3. **Bonus:** ElastiCache; a Gmail add-on.
-4. **Later:** QR codes in pictures; the remote service for "very high" (bad-link lists, domain age).
+1. **AWS (Part 2):** Terraform — 2 EC2 behind an ALB, RDS (PostgreSQL; `DATABASE_URL` + the password from
+   Secrets Manager, a limited app user, `sslmode=require`), and CloudWatch (EC2 health, CPU, ALB requests,
+   success / failure, the JSON logs via the CloudWatch agent), a dashboard and alarms; then `terraform destroy`
+   (the $100 budget).
+2. **Bonus:** ElastiCache; a Gmail add-on.
+3. **Later:** QR codes in pictures; the remote service for "very high" (bad-link lists, domain age).

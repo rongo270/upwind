@@ -27,6 +27,8 @@ has one obvious place, and everything about it is there.
   inside the locked frame (sandbox without scripts + a no-internet rule). Never loosen that frame.
 - **Links that leave the page are defanged** (`hxxps://evil[.]com`) — Copy / Download (`tab-actions/defang.js`).
 - **Every safety limit lives in `backend/email_parsing/limits.py`.**
+- **Logs and the activity table never hold email content** — only codes, numbers and IDs
+  (`activity_log/record_action.py`). The History reads and deletes only the visitor's OWN rows.
 - **Keep the map below up to date** whenever a file is added, moved or removed.
 
 ## How we work
@@ -45,22 +47,27 @@ job/
 ├── Mail Detector.app               double-click → runs dev/open-app.sh
 ├── .gitignore                      keeps secrets, .venv, logs, Terraform state and the PDF out of git
 ├── dev/                            tools for running the project on Ron's Mac
-│   ├── open-app.sh                 installs if needed, (re)starts the backend, opens http://localhost:8000
+│   ├── open-app.sh                 installs if needed, starts the database, (re)starts the backend, opens http://localhost:8000
 │   ├── setup-backend.sh            creates backend/.venv and installs packages (only when needed)
+│   ├── start-database.sh           starts PostgreSQL 16 (Homebrew) + creates mail_detector / mail_detector_test
 │   ├── run-tests.sh                runs all backend tests
 │   └── check-email.sh              grades ONE email in the terminal → backend/check_email.py
 ├── backend/                        Python server (FastAPI) — serves the page AND the API
 │   ├── main.py                     table of contents: creates the app, adds routes, serves frontend/
 │   ├── check_email.py              THE COMMAND-LINE SCRIPT: an email file → the grade printed (--language he, --json);
 │   │                               exit code = the level (0 Low · 1 Medium · 2 High · 3 Very High · 4 can't read)
-│   ├── requirements.txt            packages the server needs (fastapi, uvicorn, urlextract, idna, publicsuffixlist)
+│   ├── requirements.txt            packages the server needs (fastapi, uvicorn, urlextract, idna, publicsuffixlist,
+│   │                               psycopg + psycopg-pool for PostgreSQL)
 │   ├── requirements-dev.txt        packages only for tests (pytest, httpx)
 │   ├── pytest.ini                  test settings
 │   ├── server.log                  the running server's log (not in git)
 │   ├── api/                        the web addresses (routes)
-│   │   ├── parse_route.py          POST /api/parse — email in → headers/content/files out
-│   │   ├── read_upload.py          reads the uploaded email, stops at 25 MB
-│   │   └── health_route.py         GET /api/health — "ok" (for the launcher and the AWS load balancer)
+│   │   ├── parse_route.py          POST /api/parse — email in → the result out; saves it to History (savedId)
+│   │   │                           + logs emailUploaded → scanFinished / scanFailed
+│   │   ├── read_upload.py          reads the uploaded email, stops at 25 MB; its file name (X-File-Name header)
+│   │   ├── history_route.py        GET/DELETE /api/history[/{id}] — this browser's saved emails (503 when no database)
+│   │   ├── activity_route.py       GET /api/activity — this browser's activity; POST — the page reports exactLinkCopied
+│   │   └── health_route.py         GET /api/health — "ok" (for the launcher and the AWS load balancer; no database)
 │   ├── email_parsing/              splitting an email into parts (uses Python's built-in "email" library)
 │   │   ├── split_email.py          THE ENTRY: split_email(bytes) → headers, sender, content, wording, files, links,
 │   │   │                           readerView, warnings
@@ -172,10 +179,32 @@ job/
 │   │   ├── summary_text.py         the grade as plain text (the same words as the page)
 │   │   ├── page_texts.py           reads frontend/language/texts.js, so the script and the page say the same
 │   │   └── defang.py               links → hxxps://evil[.]com (the same rules as tab-actions/defang.js)
+│   ├── database/                   PostgreSQL — on the Mac now, AWS RDS later (only DATABASE_URL changes)
+│   │   ├── connect.py              THE ENTRY: database_connection() from a pool; DatabaseUnavailableError when down
+│   │   │                           (then no retry for 15 s, so scans stay fast); DATABASE_URL picks the database
+│   │   ├── tables.sql              THE TWO TABLES: saved_emails + activity_log (every column explained)
+│   │   ├── create_tables.py        runs tables.sql once (a lock, so two AWS servers can't clash)
+│   │   ├── delete_old_rows.py      the 60-day cleanup: at start, then every 24 hours
+│   │   └── safe_text.py            NUL / broken letters → "�" (PostgreSQL refuses them)
+│   ├── visitor/
+│   │   └── visitor_cookie.py       each browser's random ID cookie (HttpOnly, SameSite) — whose History is whose
+│   ├── email_history/              the saved emails (table saved_emails) — always only the visitor's OWN
+│   │   ├── save_email.py           a scan → one row: file name, sender, subject, level, score + the FULL result
+│   │   ├── list_emails.py          the list lines, newest first
+│   │   ├── get_email.py            one email with its result (someone else's → None, like a missing one)
+│   │   └── delete_emails.py        delete one / all
+│   ├── activity_log/               every action: a JSON log line (→ CloudWatch) + a row (table activity_log)
+│   │   ├── action_codes.py         EVERY action code: visitor actions, the page's (exactLinkCopied), server events
+│   │   ├── record_action.py        THE ENTRY: record_action (log + row) / log_server_event (log only);
+│   │   │                           no email content; the visitor as an 8-letter fingerprint in the log
+│   │   ├── list_actions.py         one visitor's activity, newest first (+ the email's name if still saved)
+│   │   ├── json_log_format.py      every log line of ours as JSON (time, level, server, message + fields)
+│   │   └── server_name.py          which server (SERVER_NAME or the machine's name — which EC2 on AWS)
 │   └── tests/
 │       ├── sample_emails/          22 fake test emails, one per hard case (drag them into the page!)
 │       │                           21-risky-attachments / 22-normal-attachments: the attachment check
-│       ├── conftest.py             shared test helpers
+│       ├── conftest.py             shared test helpers; points DATABASE_URL at mail_detector_test;
+│       │                           browser (a new cookie), empty_history, database_down
 │       ├── test_headers.py         test_content.py   test_files.py   test_links.py
 │       ├── test_link_risk.py       every trick → High/Medium, and legitimate look-alikes must stay LOW;
 │       │                           trackers hiding a real brand site → LOW, hiding a fake → still caught
@@ -191,6 +220,10 @@ job/
 │       ├── test_check_email.py     the command-line script: exit code = level, links defanged, Hebrew, JSON
 │       ├── test_reader_view.py     41 known attack tricks — none may survive the safe copy
 │       ├── test_hard_cases.py      worst cases: nesting, thousands of parts, garbage, damaged copies
+│       ├── test_history.py         the cookie; saved, listed, opened as it was; another browser sees NOTHING;
+│       │                           delete; 60-day cleanup; the database down → the scan still works
+│       ├── test_activity_log.py    every step recorded; the page may report only exactLinkCopied; JSON log lines
+│       │                           with no email content
 │       └── test_api.py             the server: parse, too big, empty, garbage, health, page
 └── frontend/                       the web page (plain HTML/CSS/JS, no framework)
     ├── index.html                  page layout only
@@ -211,7 +244,20 @@ job/
     │   ├── get-email-input.js      gives back the file + text, or the pasted text, or what's missing
     │   └── email-input.css
     ├── api/                        talking to the backend
-    │   └── parse-email.js          parseEmailOnServer: POST /api/parse, turns failures into error keys
+    │   ├── parse-email.js          parseEmailOnServer: POST /api/parse (+ X-File-Name), turns failures into error keys
+    │   ├── call-server.js          callServer: one request → { data } or { errorKey } (History + Activity)
+    │   ├── history-api.js          fetchSavedEmails / fetchSavedEmail / deleteSavedEmail / deleteAllSavedEmails
+    │   └── activity-api.js         fetchActivity / reportAction (fire and forget)
+    ├── history/                    the History button + window ("My emails" tab), saved-email note
+    │   ├── history-window.js       the button, the window (open / close / Escape), its two tabs
+    │   ├── saved-emails-list.js    "My emails": badge, score, date, subject, sender, file — Open / Delete / Delete all
+    │   ├── open-saved-email.js     a saved email → the normal result screen (Raw tab: "original not kept")
+    │   ├── saved-note.js           "✓ Saved to your History" / "not saved" under the result line
+    │   ├── format-date-time.js     26/11/2026, 10:42 (the same in both languages)
+    │   └── history.css
+    ├── activity/                   the activity log on the page
+    │   ├── activity-list.js        the "Activity" tab: one sentence per action code, newest first
+    │   └── report-risky-copy.js    "Copy exact" on a High-risk link → reportAction("exactLinkCopied")
     ├── scan/                       the Scan button — the real phishing check will start here
     │   ├── scan-button.js          on Scan: get the email → send to server → show result
     │   ├── scan-mode.js            input mode ↔ result mode, "Scan another email" (starts fresh)
@@ -233,8 +279,8 @@ job/
     │   ├── link-hover-box.js       the box: where a link goes / a picture would load from (+ risk score later)
     │   └── reader-view.css
     └── result/                     everything under the Scan button
-        ├── show-result.js          info line / error + the grade card + fills the five tabs
-        ├── current-result.js       remembers the last scan (for Copy / Download and the reader view)
+        ├── show-result.js          info line / error + the grade card + fills the five tabs; showSavedResult (History)
+        ├── current-result.js       remembers the last scan (for Copy / Download, the reader view, the copy report)
         ├── verdict-card.js         THE GRADE CARD above the tabs: level + score + bar, why (the stories), notes,
         │                           the strongest signs, "not checked"
         ├── verdict-chips.js        the card's part chips [Sender High] … — click → that part's tab
@@ -243,7 +289,7 @@ job/
         ├── verdict-card.css        the card's look (colour follows the level; phone layout)
         ├── risk-display.js         shared by links AND the sender: risk badge + colours, reasons list,
         │                           link number, "found in" texts
-        ├── link-copy-buttons.js    shared: "Copy safe" (defanged) / "Copy exact" for one link
+        ├── link-copy-buttons.js    shared: "Copy safe" (defanged) / "Copy exact" for one link (→ activity/report-risky-copy.js)
         ├── warnings-list.js        yellow reading warnings
         ├── check-box.js            a check's box: level + reasons — Sender (Headers tab) and Wording (Content tab)
         ├── text-marks.js           marks the found words in a text (as plain text nodes — never HTML)
@@ -253,7 +299,7 @@ job/
         ├── links-filter.js         All · High · Medium · Low filter with counts (Copy / Download follow it);
         │                           setLinksFilter for the grade card's Links chip
         ├── files-tab.js            the list of files, each with its risk badge + reasons
-        ├── raw-tab.js              the email exactly as it is (cut to 200 KB)
+        ├── raw-tab.js              the email exactly as it is (cut to 200 KB); from History: "original not kept"
         ├── format-size.js          bytes → "12 KB" / "25 MB" (formatSize)
         └── result.css
 ```
@@ -263,7 +309,7 @@ Planned, not built yet:
   typosquatting against the top 1M domains; cached in ElastiCache. Never sends users' links out.
 - Wording: text inside pictures (OCR, with QR codes later); languages other than English and Hebrew.
 - Sender checks that need the internet (remote service): really proving DKIM signatures (DNS), domain age.
-- Saving scan history (RDS), `terraform/` (AWS).
+- `terraform/` (AWS): RDS for the History (DATABASE_URL + Secrets Manager), CloudWatch for the JSON logs.
 
 ## Reminders for Ron (say them at the right time)
 
@@ -276,4 +322,7 @@ Planned, not built yet:
 - **API test page:** http://localhost:8000/docs
 - **Run the tests:** `./dev/run-tests.sh` (add `-v` to see every test's name).
 - **Grade one email in the terminal:** `./dev/check-email.sh path/to/email.eml` (`--language he`, `--json`).
-- **Server errors:** `backend/server.log`.
+- **Server errors:** `backend/server.log` (our lines are JSON — one per action).
+- **The database:** PostgreSQL 16 runs in the background (`./dev/start-database.sh` starts it; stop it with
+  `brew services stop postgresql@16`). Look inside: `psql -h localhost mail_detector`.
+  The tests use their own database, `mail_detector_test`.

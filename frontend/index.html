@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="result/verdict-card.css">
   <link rel="stylesheet" href="tab-actions/tab-actions.css">
   <link rel="stylesheet" href="reader-view/reader-view.css">
+  <link rel="stylesheet" href="history/history.css">
   <script type="module" src="main.js"></script>
 </head>
 <body>
@@ -21,6 +22,11 @@
   <button id="language-switch" class="language-switch" type="button" data-current="en" data-i18n-label="switchLabel">
     <span data-lang="en">EN</span>
     <span data-lang="he">עב</span>
+  </button>
+
+  <!-- Opens the History window (saved emails + activity) — code in history/ -->
+  <button id="history-button" class="history-button" type="button">
+    <span aria-hidden="true">🕘</span> <span data-i18n="historyButton">History</span>
   </button>
 
   <main class="card">
@@ -62,6 +68,8 @@
     <!-- Scan result: info line, warnings, and four tabs — code in result/ -->
     <section id="result" class="result" hidden>
       <p id="result-line" class="result-line" role="status"></p>
+      <!-- "✓ Saved to your History" — history/saved-note.js -->
+      <p id="history-saved-note" class="history-saved-note" hidden></p>
 
       <!-- ONE grade for the whole email — result/verdict-card.js (made by backend/verdict/) -->
       <section id="verdict-card" class="verdict-card" data-i18n-label="verdictTitle" aria-label="Overall" hidden>
@@ -215,6 +223,38 @@
       <p id="reader-view-files" class="reader-view-files" hidden>
         <span aria-hidden="true">📎</span> <span data-i18n="readerAttachments">Attachments:</span> <bdi id="reader-view-file-names"></bdi>
       </p>
+    </div>
+  </div>
+
+  <!-- The History window — code in history/ ("My emails") and activity/ ("Activity").
+       "60 days" = KEEP_DAYS in backend/email_parsing/limits.py -->
+  <div id="history-window" class="history-window" hidden>
+    <div class="history-window-box" role="dialog" aria-modal="true" aria-labelledby="history-title">
+      <div class="history-window-top">
+        <h2 id="history-title" data-i18n="historyTitle">History</h2>
+        <button id="history-close" class="history-close" type="button" data-i18n-label="close" aria-label="Close">✕</button>
+      </div>
+      <p class="history-note" data-i18n="historyNote">Kept for 60 days, only in this browser.</p>
+
+      <div id="history-tabs" class="tabs" role="tablist">
+        <button id="history-tab-emails" class="tab" type="button" role="tab" data-tab="emails"
+                aria-selected="true" aria-controls="history-panel-emails" data-i18n="historyTabEmails">My emails</button>
+        <button id="history-tab-activity" class="tab" type="button" role="tab" data-tab="activity"
+                aria-selected="false" aria-controls="history-panel-activity" data-i18n="historyTabActivity">Activity</button>
+      </div>
+
+      <!-- My emails — history/saved-emails-list.js -->
+      <div id="history-panel-emails" class="history-panel" role="tabpanel" aria-labelledby="history-tab-emails">
+        <p id="history-emails-status" class="history-status" hidden></p>
+        <ul id="history-emails-list" class="history-list"></ul>
+        <button id="history-delete-all" class="history-delete-all" type="button" data-i18n="historyDeleteAll" hidden>Delete all</button>
+      </div>
+
+      <!-- Activity — activity/activity-list.js -->
+      <div id="history-panel-activity" class="history-panel" role="tabpanel" aria-labelledby="history-tab-activity" hidden>
+        <p id="history-activity-status" class="history-status" hidden></p>
+        <ul id="history-activity-list" class="history-list"></ul>
+      </div>
     </div>
   </div>
 

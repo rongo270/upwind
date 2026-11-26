@@ -19,7 +19,7 @@ const DIRECTION_MARKS = /[⁦-⁩]/g; // invisible marks used on screen — not 
 // tab = "verdict" (the grade card) | "headers" | "content" | "links" | "files" | "raw"
 export function textForTab(tab, result) {
   const { email, rawText } = result;
-  if (tab === "raw") return rawText;
+  if (tab === "raw") return rawText ?? "";  // null = opened from History: the original isn't kept
   const text = {
     verdict: () => verdictText(result),
     headers: () => headersText(email.headers, email.sender),

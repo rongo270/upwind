@@ -1,0 +1,234 @@
+/* Look of the History button, the "Saved to your History" note, and the History window
+   (its "My emails" list — and the "Activity" list, made by activity/activity-list.js). */
+
+/* The button in the top corner — opposite the EN | עב switch */
+.history-button {
+  position: fixed;
+  top: 16px;
+  inset-inline-start: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: 1px solid #d9e2ec;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  color: #1f2933;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.history-button:hover {
+  background: #f4f6f8;
+}
+
+/* Under the result line after a scan */
+.history-saved-note {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: #2f7d4f;
+}
+
+.history-saved-note.is-warning {
+  color: #8d5b00;
+}
+
+/* The dark area + the window */
+.history-window {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(15, 23, 42, 0.6);
+}
+
+.history-window-box {
+  display: flex;
+  flex-direction: column;
+  width: min(720px, 100%);
+  height: min(720px, 100%);
+  padding: 16px 20px 20px;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.history-window-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.history-window-top h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.history-close {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: #eef2f6;
+  color: #1f2933;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.history-close:hover {
+  background: #e4e7eb;
+}
+
+.history-note {
+  margin: 4px 0 12px;
+  font-size: 13px;
+  color: #52606d;
+}
+
+/* Each tab's panel scrolls by itself; the tabs stay in place */
+.history-panel {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-top: 12px;
+}
+
+.history-status {
+  margin: 8px 0;
+  color: #52606d;
+}
+
+.history-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* One saved email */
+.saved-email {
+  padding: 12px 0;
+  border-bottom: 1px solid #e4e7eb;
+  overflow-wrap: anywhere;
+}
+
+.saved-email-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.saved-email-score {
+  font-weight: 700;
+}
+
+.saved-email-when {
+  color: #52606d;
+}
+
+.saved-email-subject {
+  margin-top: 6px;
+  font-weight: 700;
+}
+
+.saved-email-from {
+  margin-top: 2px;
+  font-size: 13px;
+  color: #52606d;
+}
+
+.saved-email-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.saved-email-button {
+  padding: 5px 12px;
+  border: 1px solid #cbd2d9;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1f2933;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.saved-email-button:hover {
+  background: #f4f6f8;
+}
+
+.saved-email-button.is-main {
+  border-color: #1f2933;
+  background: #1f2933;
+  color: #ffffff;
+}
+
+.saved-email-button.is-main:hover {
+  background: #323f4b;
+}
+
+.saved-email-cant-open {
+  font-size: 13px;
+  color: #8d5b00;
+}
+
+.history-delete-all {
+  margin-top: 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #b42318;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.history-delete-all:hover {
+  text-decoration: underline;
+}
+
+/* One activity line (activity/activity-list.js) */
+.activity-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #e4e7eb;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.activity-when {
+  color: #52606d;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.activity-item.is-scanFailed .activity-text,
+.activity-item.is-exactLinkCopied .activity-text {
+  color: #b42318;
+}
+
+/* Phones: the window fills the screen */
+@media (max-width: 560px) {
+  .history-window {
+    padding: 0;
+  }
+
+  .history-window-box {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+  }
+}
