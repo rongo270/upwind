@@ -46,6 +46,12 @@ job/
 ├── WHAT_WE_BUILT.md                a detailed write-up of everything built so far (update it after each step)
 ├── Mail Detector.app               double-click → runs dev/open-app.sh
 ├── .gitignore                      keeps secrets, .venv, logs, Terraform state and the PDF out of git
+├── terraform/                      THE AWS SETUP AS CODE (Part 2) — run from here: init → plan → apply → destroy
+│   ├── setup.tf                    the AWS add-on, region eu-north-1, the Project tag on everything, shared ports
+│   ├── network.tf                  VPC, 2 zones, public subnets (load balancer + NAT), private subnets (servers +
+│   │                               database), internet gateway, ONE NAT, routes, the default guard emptied
+│   └── security-groups.tf          THE GUARDS, all on one page: anyone →80→ load balancer →8000→ servers
+│                                   →5432→ database; servers →443 out. No SSH
 ├── dev/                            tools for running the project on Ron's Mac
 │   ├── open-app.sh                 installs if needed, starts the database, (re)starts the backend, opens http://localhost:8000
 │   ├── setup-backend.sh            creates backend/.venv and installs packages (only when needed)
@@ -309,7 +315,9 @@ Planned, not built yet:
   typosquatting against the top 1M domains; cached in ElastiCache. Never sends users' links out.
 - Wording: text inside pictures (OCR, with QR codes later); languages other than English and Hebrew.
 - Sender checks that need the internet (remote service): really proving DKIM signatures (DNS), domain age.
-- `terraform/` (AWS): RDS for the History (DATABASE_URL + Secrets Manager), CloudWatch for the JSON logs.
+- `terraform/` (AWS) — next files: database.tf (RDS for the History: DATABASE_URL + Secrets Manager),
+  servers.tf (2 EC2 + their IAM role + the startup script), load-balancer.tf, monitoring.tf (CloudWatch:
+  the JSON logs, alarms), outputs.tf.
 
 ## Reminders for Ron (say them at the right time)
 

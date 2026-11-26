@@ -51,7 +51,7 @@ The Upwind "Cloud Monitoring Engineer" home assignment (the PDF in this folder) 
 | Risk scoring | ✅ per link, sender, wording and file + ✅ one grade for the whole email, on the page and in the script (5.9) |
 | A script that reads a file and prints a summary | ✅ done (5.10) |
 | History of actions | ✅ saved emails + an activity log, in PostgreSQL (→ RDS on AWS) (5.11) |
-| AWS: Terraform, 2 EC2, ALB, RDS, CloudWatch | ⏳ not started |
+| AWS: Terraform, 2 EC2, ALB, RDS, CloudWatch | ⏳ step 3 of 8: the network + the guards written (`terraform/`), not built yet |
 | Bonus: ElastiCache, Gmail add-on | ⏳ |
 
 ---
@@ -68,6 +68,7 @@ The Upwind "Cloud Monitoring Engineer" home assignment (the PDF in this folder) 
 | Backend tests | `./dev/run-tests.sh` (add `-v` for every test's name) |
 | Grade one email in the terminal | `./dev/check-email.sh path/to/email.eml` (`--language he`, `--json`) |
 | Server errors | `backend/server.log` |
+| AWS (Terraform) | from `terraform/`: `terraform init` (once) → `plan` (shows only) → `apply` (builds) → `destroy` (deletes all). Sign in first with `aws login` |
 | Try it | drag any file from `backend/tests/sample_emails/` into the page (22 fake test emails) |
 
 **The API:**
@@ -117,6 +118,7 @@ The Upwind "Cloud Monitoring Engineer" home assignment (the PDF in this folder) 
 | `backend/activity_log/` | record every action: a JSON log line + a table row |
 | `backend/tests/` | 668 tests + 22 sample emails |
 | `dev/` | the launcher, the database starter, the test script and `check-email.sh` for Ron's Mac |
+| `terraform/` | the AWS setup as code: network, guards (and later the database, servers, load balancer, monitoring) |
 
 ---
 
@@ -619,6 +621,11 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
 | History window | a button → a window with "My emails" + "Activity" |
 | The script | saves nothing (page only) |
 | Git | Ron commits and pushes himself |
+| AWS network | option B: the servers in PRIVATE subnets (no public address), one NAT for their trips out (~$1.20/day) |
+| AWS guards | all in one file (`security-groups.tf`): anyone → 80 → load balancer → 8000 → servers → 5432 → database |
+| Getting into a server | no SSH (port 22 closed) — Session Manager in the AWS website |
+| https | not yet — it needs our own domain + a certificate; the site is plain http for now |
+| Terraform state | the local `terraform.tfstate` (gitignored — holds secrets); no shared S3 state |
 
 ---
 
@@ -662,5 +669,9 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
    (short-lived access — no keys on disk, no extra IAM user); the **Free plan only** — no card, no upgrade (the PDF's rule). The servers will use
    Amazon Linux 2023's own **Python 3.12**: all 668 tests pass on 3.12, and every package has a ready-made
    Linux build for both Intel (`t3`) and ARM (`t4g`) servers.
+   **Step 3 — the network (written 26 Nov, not built yet):** `terraform/setup.tf` (the AWS add-on 6.74 — it
+   understands `aws login` —, Stockholm, the tag `Project = mail-detector` on everything), `network.tf` (VPC
+   10.0.0.0/16, 2 zones, 2 public + 2 private subnets, internet gateway, one NAT, routes, the default guard
+   emptied) and `security-groups.tf` (the 3 guards). `terraform validate` passes.
 2. **Bonus:** ElastiCache; a Gmail add-on.
 3. **Later:** QR codes in pictures; the remote service for "very high" (bad-link lists, domain age).
