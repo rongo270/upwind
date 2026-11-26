@@ -3,18 +3,35 @@
 
 # secrets — never commit these
 .env
+.env.*
 *.pem
 *.tfvars
+*.tfvars.json
+# AWS sign-in files belong in ~/.aws (your home folder), never in the project
+.aws/
 
 # Terraform
+# the downloaded AWS plugin — big, re-downloaded by "terraform init"
 .terraform/
+# Terraform's record of what it built — holds secrets (e.g. the database password)
 *.tfstate
 *.tfstate.*
+# a saved plan — can hold secrets too
+*.tfplan
+# personal local changes, not for everyone
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+# Terraform's own settings (can hold tokens)
+.terraformrc
+terraform.rc
+# (.terraform.lock.hcl is NOT ignored on purpose: it pins the plugin versions, so it belongs in git)
 
 # Python
 __pycache__/
 .venv/
 .pytest_cache/
 
-# server logs
+# server logs (also Terraform's crash.log)
 *.log

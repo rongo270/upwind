@@ -656,5 +656,11 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
    Secrets Manager, a limited app user, `sslmode=require`), and CloudWatch (EC2 health, CPU, ALB requests,
    success / failure, the JSON logs via the CloudWatch agent), a dashboard and alarms; then `terraform destroy`
    (the $100 budget).
+   **Ready so far (26 Nov):** the AWS CLI 2.42 and Terraform 1.17 are installed on the Mac; the region is
+   **Stockholm (`eu-north-1`)** — the account is a new-style "project" (AWS Builder ID sign-in), and a project
+   works in ONE region, chosen when it was created; sign-in is `aws login` with the Builder ID login + MFA
+   (short-lived access — no keys on disk, no extra IAM user); the **Free plan only** — no card, no upgrade (the PDF's rule). The servers will use
+   Amazon Linux 2023's own **Python 3.12**: all 668 tests pass on 3.12, and every package has a ready-made
+   Linux build for both Intel (`t3`) and ARM (`t4g`) servers.
 2. **Bonus:** ElastiCache; a Gmail add-on.
 3. **Later:** QR codes in pictures; the remote service for "very high" (bad-link lists, domain age).
