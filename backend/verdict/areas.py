@@ -4,7 +4,8 @@
      level      "none" (nothing to check: no headers / no links / no files) · low · medium · high · veryHigh
      signs      the warning signs (medium and strong - weak notes never count), each with where it was:
                 {"area": "links", "link": 2, "url": "https://…"} / {"area": "files", "file": "invoice.pdf"}
-     smoking_gun  a sign real emails practically never have (grade_rules.SMOKING_GUNS)
+     smoking_gun  a sign real emails practically never have (grade_rules.SMOKING_GUNS for files,
+                  a Very High link, or the sender on a list of known bad sites - grade_rules.ON_A_BAD_LIST)
      count / risky  how many links / files, and how many have warning signs
   Links and files: the part is as risky as its WORST link / file - never an average (one bad link
   among 200 newsletter links still counts fully).
@@ -15,7 +16,7 @@ Uses:       grade_rules.py
 
 from dataclasses import dataclass, field
 
-from verdict.grade_rules import LEVELS, SMOKING_GUNS, at_least, share_of
+from verdict.grade_rules import LEVELS, ON_A_BAD_LIST, SMOKING_GUNS, at_least, share_of
 
 WEB_SCHEMES = ("http", "https")
 
@@ -49,7 +50,8 @@ def check_area(name: str, check: dict | None) -> Area:
     """The sender or the wording: one level + its reasons. No sender (pasted text) → "none"."""
     if not check:
         return Area(name)
-    return Area(name, level=check["level"], signs=[{**reason, "area": name} for reason in warning_signs(check)])
+    signs = [{**reason, "area": name} for reason in warning_signs(check)]
+    return Area(name, level=check["level"], signs=signs, smoking_gun=any(s["code"] in ON_A_BAD_LIST for s in signs))
 
 
 def many_area(name: str, items: list[dict]) -> Area:

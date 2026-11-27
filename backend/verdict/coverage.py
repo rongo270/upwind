@@ -10,17 +10,20 @@
      mostlyPictures       mostly pictures, almost no text - we can't read text in pictures yet (QR codes later)
      attachedEmail        an attached email: its links were checked, but it isn't graded as a whole email
      checkFailed          a check crashed (logged) - the result may miss something
+     badListMissing       the list of known bad sites isn't installed (./dev/update-domain-lists.sh) -
+                          only said when there are links or a sender to look up
      nothingToCheck       no text, no links, no files
   notes(result, areas, trusted) → information shown with the grade
      wordingLowered       the sender is confirmed and its links are its own → the wording counts one level lower
      insideAttachedEmail  some warning signs are inside an ATTACHED email (e.g. a phishing email forwarded to you)
 
 Called by:  score_email.py
-Uses:       grade_rules.py, ../email_parsing/limits.py
+Uses:       grade_rules.py, ../email_parsing/limits.py, ../domain_lists/look_up_domain.py (list_date)
 """
 
 import re
 
+from domain_lists.look_up_domain import list_date
 from email_parsing.limits import FEW_WORDS
 from verdict.grade_rules import at_least
 
@@ -52,6 +55,8 @@ def not_checked(result: dict, areas: dict) -> list[dict]:
         found.append(item("attachedEmail"))
     if any("checkCouldNotRun" in codes_in(check) for check in all_checks(result)):
         found.append(item("checkFailed"))
+    if (sender is not None or areas["links"].level != "none") and list_date() is None:
+        found.append(item("badListMissing"))
     if content.get("source", "none") == "none" and areas["links"].level == "none" and areas["files"].level == "none":
         found.append(item("nothingToCheck"))
     return found

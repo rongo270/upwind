@@ -11,7 +11,8 @@ own level (../risk_common/risk_levels.py). The grade COMBINES them into a score 
        malware       = a risky file + (wording that pushes you, or a fake sender)
        scam          = a fake sender + wording that pushes you   (no link or file needed)
 3. The level:  80-100 Very High · 50-79 High · 25-49 Medium · 0-24 Low ("no warning signs" - never "safe")
-Smoking guns (Very High by themselves - Ron's choice): things real emails practically never carry.
+Smoking guns (Very High by themselves - Ron's choice): things real emails practically never carry -
+the attachment signs below, and a link or sender ON A LIST OF KNOWN BAD SITES (ON_A_BAD_LIST).
 The trusted-sender discount (Ron's choice) lowers only the wording, one level - trust.py.
 
 Called by:  score_email.py, stories.py, areas.py, trust.py
@@ -29,6 +30,9 @@ BANDS = [(80, "veryHigh"), (50, "high"), (25, "medium"), (0, "low")]
 # Attachment signs a real email practically never has → Very High by themselves.
 SMOKING_GUNS = {"disguisedProgram", "doubleExtension", "nameHidesEnding", "programInside",
                 "fakeLoginPage", "buildsFileInPage"}
+# A link or the sender on a list of known bad sites (../domain_lists/) → Very High by itself.
+# ("onBadListKnownSite" - a well-known site on the list, maybe hacked - is only a strong sign.)
+ON_A_BAD_LIST = {"onBadList"}
 # Wording that the trusted-sender discount never lowers.
 NEVER_LOWERED = {"asksForPrivateData"}
 MOST_TOP_REASONS = 5

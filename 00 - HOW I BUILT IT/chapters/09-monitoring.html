@@ -1,0 +1,151 @@
+<!doctype html>
+<!-- CHAPTER 9 - ניטור (step 7). Sub-tabs: what to monitor (the minimum, the monitoring file, the alarms, the
+     scripts), the tests (dashboard, logs, Logs Insights), stopping the app on one server. Each: a brief, what Ron
+     did, "how I thought" with his choice. Only Ron's words.
+     Called by: OPEN ME.html (tab + card 9), look/tab-bar.js (tabs, back / next)
+     Uses:      ../look/journey.css, theme-switch.js, tab-bar.js, sub-tabs.js, screenshots.js, ../screenshots/17-26.png -->
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>9 - ניטור · בניית Mail Detector</title>
+  <script src="../look/theme-switch.js"></script>
+  <link rel="stylesheet" href="../look/journey.css">
+</head>
+<body data-tab="9" data-root="../">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../OPEN%20ME.html"><span class="brand-mark">✉</span> Mail Detector</a>
+    <button class="theme-switch" type="button">☾ כהה</button>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+
+<main class="page">
+  <header class="chapter-head">
+    <span class="eyebrow">פרק 9 · שלב 7 · 26-27/11</span>
+    <h1>ניטור</h1>
+  </header>
+
+  <div class="subtabs" role="tablist">
+    <button data-sub="plan">מה מנטרים</button>
+    <button data-sub="tests">הבדיקות</button>
+    <button data-sub="stop">עצירת האפליקציה</button>
+  </div>
+
+  <!-- ===== what to monitor ===== -->
+  <section class="subpanel" data-sub="plan">
+    <p class="brief">ושלב 7 והאחרון זה השלב של ה-monitoring. זה הדבר המרכזי ביותר.
+      מה שנעשה פה: נחשוב טוב-טוב מה אנחנו רוצים כאן - איזה ניטור אנחנו רוצים.</p>
+
+    <div class="did-title">מה עשיתי</div>
+    <h3>דברים מינימליים</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><td>תקינות השרתים</td><td>EC2 status checks, וגם ALB health checks</td></tr>
+        <tr><td>שימוש במעבד</td><td>CloudWatch CPU metrics</td></tr>
+        <tr><td>שימוש בזיכרון ובדיסק</td><td>CloudWatch Agent, אולי</td></tr>
+        <tr><td>כמות בקשות</td><td>ALB request count</td></tr>
+        <tr><td>בקשות מוצלחות ונכשלות</td><td>HTTP 2xx / 4xx / 5xx</td></tr>
+        <tr><td>זמני תגובה</td><td>ALB response time</td></tr>
+        <tr><td>לוגים של האפליקציה</td><td>עם Docker ו-CloudWatch Logs</td></tr>
+      </table>
+    </div>
+
+    <h3>קובץ monitoring</h3>
+    <p>נוסיף קובץ חדש, monitoring, שיכלול את הרכיבים הבאים:</p>
+    <div class="grid-2">
+      <div class="mini"><b class="mini-title">קבוצות לוגים (Log Groups)</b>קבוצה אחת ללוגים של האפליקציה, וקבוצה נוספת ללוגים של תהליך הפעלת השרתים. הלוגים יישמרו למשך שבעה ימים.</div>
+      <div class="mini"><b class="mini-title">מדדים מתוך הלוגים (Metric Filters)</b>נוכל לספור סריקות מוצלחות, סריקות כושלות, שגיאות באפליקציה ובעיות בחיבור למסד הנתונים.</div>
+      <div class="mini"><b class="mini-title">לוח בקרה (Dashboard)</b>ניצור מסך מרכזי שבו נוכל לראות את כל המדדים וההתראות במקום אחד.</div>
+      <div class="mini"><b class="mini-title">התראות (Alarms)</b>נגדיר עשר התראות שיזהו תקלות ובעיות ביצועים בתשתית ובאפליקציה.</div>
+      <div class="mini"><b class="mini-title">חקירת לוגים (Logs Insights)</b>ניצור שאילתות מוכנות שיעזרו לנו לחקור שגיאות, סריקות איטיות ופעולות משתמשים.</div>
+    </div>
+
+    <h3>ההתראות</h3>
+    <details class="thinking">
+      <summary><span class="tag">איך חשבתי</span> מה נחשב חשוד</summary>
+      <div>
+        <p>נחליט גם מה יהיו המדדים שאנחנו רואים כחשודים.</p>
+        <div class="choice"><b>מה בחרתי:</b> ההתראות שנגדיר:</div>
+        <div class="table-wrap">
+          <table>
+            <tr><td>שרת לא תקין</td><td>במשך שתי דקות</td></tr>
+            <tr><td>האתר לא זמין</td><td>אין אף שרת תקין</td></tr>
+            <tr><td>שגיאות באפליקציה</td><td>לפחות חמש שגיאות 5xx בחמש דקות</td></tr>
+            <tr><td>שגיאות במאזן העומסים</td><td>שגיאות 502, 503, 504</td></tr>
+            <tr><td>זמני תגובה איטיים</td><td>מדד P95 מעל שלוש שניות במשך חמש דקות</td></tr>
+            <tr><td>עומס מעבד בשרתים</td><td>מעל 80% במשך עשר דקות</td></tr>
+            <tr><td>עומס זיכרון בשרתים</td><td>מעל 85%</td></tr>
+            <tr><td>עומס מעבד במסד הנתונים</td><td>מעל 80% במשך עשר דקות</td></tr>
+            <tr><td>מחסור באחסון במסד הנתונים</td><td>פחות מ-2GB פנויים</td></tr>
+            <tr><td>שגיאות בלוגים</td><td>שגיאה באפליקציה או בחיבור למסד הנתונים</td></tr>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <h3>סקריפטים</h3>
+    <p>ניצור סקריפטים שיבדקו את הדברים האלה באמצעות שליחת מיילים לדוגמה, ובקשות תקינות ושגויות.
+      המטרה היא לייצר תעבורה באופן מבוקר, לבדוק את חלוקת העומסים בין השרתים, ולוודא שמערכת הניטור מציגה את המדדים והלוגים בצורה תקינה.</p>
+    <div class="commits"><span class="commits-label">קומיט:</span><span class="commit"><span class="hash">82b22f6</span>Load Balancer and Monitoring</span></div>
+  </section>
+
+  <!-- ===== the tests ===== -->
+  <section class="subpanel" data-sub="tests">
+    <p class="brief">נעשה <code>terraform plan</code>, ונתחיל בבדיקות. נריץ את הסקריפט שקלוד נתן לנו: להריץ 66 מיילים לדוגמה,
+      כולל בקשות שגויות בכוונה, ונראה אם הצלחנו לנטר את זה.</p>
+
+    <div class="did-title">מה עשיתי</div>
+    <h3>הדשבורד</h3>
+    <p>ניכנס לדשבורד:</p>
+    <figure class="shot" data-shot="17"></figure>
+    <figure class="shot" data-shot="18"></figure>
+
+    <h3>הלוגים</h3>
+    <p>נראה את הלוגים. אנחנו רואים בהחלט הרבה מאוד לוגים, לשני השרתים הנפרדים:</p>
+    <div class="shots">
+      <figure class="shot" data-shot="19"></figure>
+      <figure class="shot" data-shot="20"></figure>
+    </div>
+
+    <h3>Logs Insights</h3>
+    <p>נלך עכשיו ל-CloudWatch, ונריץ אחת מ-5 השאילתות שעשינו לבדיקות (שמופיעות ב-<code>monitoring-logs.tf</code>).</p>
+    <p>נריץ את השאילתה שמנתחת את הלוגים ומציגה כמה סריקות כל שרת ביצע, לפי רמת הסיכון וזמני הסריקה. סרקנו את 2 השרתים וקיבלנו את התוצאה הזאת:</p>
+    <figure class="shot" data-shot="21"></figure>
+    <p>אפשר לשחק כאן ולהציג רק שרת אחד, לדוגמה, או רק סיכון מסוים. אנחנו רואים פה שהשרת הראשון ביצע 33 סריקות והשני 34, שהסריקה הכי איטית היא 2 שניות,
+      וגם אפשר לראות איך התחלקו המיילים. בדקתי גם ב-Live Tail איך זה נראה, וזה עובד טוב.</p>
+  </section>
+
+  <!-- ===== stopping the app ===== -->
+  <section class="subpanel" data-sub="stop">
+    <p class="brief">נבדוק עוד פעם מה קורה כשהאפליקציה נעצרת באחד מתוך השרתים (ולא השרת עצמו).
+      האתר עדיין עובד כרגיל, והמערכת זיהתה שיש תקלה ופתחה שרת נוסף.</p>
+
+    <div class="did-title">מה עשיתי</div>
+    <div class="shots">
+      <figure class="shot" data-shot="22"></figure>
+      <figure class="shot" data-shot="23"></figure>
+    </div>
+    <p>עצרתי את האפליקציה, והשרת עובר עכשיו רק על השרת האחר (אחרי בדיקה), והאתר עדיין עובד כרגיל. המערכת זיהתה שיש תקלה ופתחה שרת נוסף.</p>
+    <div class="shots">
+      <figure class="shot" data-shot="24"></figure>
+      <figure class="shot" data-shot="25"></figure>
+    </div>
+    <p>נוודא שהכל פועל עם סקריפט נוסף, שיראה לנו אם זה חזר לעבוד על 2 שרתים נפרדים. הבדיקה עברה (בנוסף, גם ב-CloudWatch הכל תקין).</p>
+    <figure class="shot" data-shot="26"></figure>
+    <div class="highlight">
+      <p>זהו, פחות או יותר סיימנו את כל המטלה - או לפחות את מה שצריך לעשות. עכשיו יש עוד כמה דברים שאני אעשה.</p>
+      <p>ומגניב, נראה שיש לי עוד 40 דולר לבזבוזים, בגלל שעשיתי את ה-EC2.</p>
+    </div>
+  </section>
+
+  <nav id="chapter-nav" class="chapter-nav"></nav>
+</main>
+
+<script src="../look/tab-bar.js"></script>
+<script src="../look/sub-tabs.js"></script>
+<script src="../look/screenshots.js"></script>
+</body>
+</html>

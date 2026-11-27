@@ -1,6 +1,7 @@
 """The strongest warning signs of the whole email, RANKED - what the grade shows first.
 
-Order:  1. smoking guns (an EXE disguised as a PDF …)   2. strong signs   3. medium signs
+Order:  1. smoking guns (an EXE disguised as a PDF, a site on a list of known bad sites …)
+        2. strong signs   3. medium signs
         inside each group: the part that adds the most to the grade first, then the order they were found
 Then the STORY first: the strongest sign of EACH part comes before any second sign of a part - so the
 top 5 shows the fake sender AND the risky link AND the wording, not five signs about the sender.
@@ -14,9 +15,13 @@ Called by:  score_email.py
 Uses:       grade_rules.py
 """
 
-from verdict.grade_rules import MOST_TOP_REASONS, SMOKING_GUNS
+from verdict.grade_rules import MOST_TOP_REASONS, ON_A_BAD_LIST, SMOKING_GUNS
 
 STRENGTH_ORDER = {"strong": 1, "medium": 2}
+
+
+def is_smoking_gun(area_name: str, code: str) -> bool:
+    return (area_name == "files" and code in SMOKING_GUNS) or code in ON_A_BAD_LIST
 
 
 def top_reasons(areas: dict) -> tuple[list[dict], int]:
@@ -27,7 +32,7 @@ def top_reasons(areas: dict) -> tuple[list[dict], int]:
             if key in seen:
                 continue
             seen.add(key)
-            group = 0 if area.name == "files" and sign["code"] in SMOKING_GUNS else STRENGTH_ORDER.get(sign["strength"], 3)
+            group = 0 if is_smoking_gun(area.name, sign["code"]) else STRENGTH_ORDER.get(sign["strength"], 3)
             ranked.append(((group, -area.share, order), sign))
     ranked.sort(key=lambda pair: pair[0])
     signs = [sign for _key, sign in ranked]

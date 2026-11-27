@@ -9,7 +9,7 @@ Strength:
   weak   - shown as a note only; never raises the level
 
 Level (decide_level):
-  veryHigh - on a list of known bad links  (later: the remote service - not produced yet)
+  veryHigh - on a list of known bad sites (VERY_HIGH_CODES - ../domain_lists/bad_list_findings.py)
   high     - any strong finding, or 2+ different medium findings
   medium   - 1 medium finding
   low      - nothing else (weak notes may still be shown). "Low", never "safe": local checks can't
@@ -22,6 +22,7 @@ Uses:       nothing of ours
 
 LEVELS = ["low", "medium", "high", "veryHigh"]   # from least to most risky
 STRENGTHS = ["strong", "medium", "weak"]         # from strongest to weakest
+VERY_HIGH_CODES = {"onBadList"}                  # on a list of known bad sites - Very High by itself
 MAX_VALUE_CHARS = 200
 
 
@@ -32,6 +33,8 @@ def finding(code: str, strength: str, **values) -> dict:
 
 
 def decide_level(findings: list[dict]) -> str:
+    if any(f["code"] in VERY_HIGH_CODES for f in findings):
+        return "veryHigh"
     if any(f["strength"] == "strong" for f in findings):
         return "high"
     medium_kinds = {f["code"] for f in findings if f["strength"] == "medium"}

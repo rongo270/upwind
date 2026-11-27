@@ -1,0 +1,82 @@
+<!doctype html>
+<!-- CHAPTER 8 - Load Balancer: the ALB's 3 parts, the health checks, what it gives us, sticky or not, and the
+     tests. A brief, what Ron did, "how I thought" with his choice. Only Ron's words.
+     Called by: OPEN ME.html (tab + card 8), look/tab-bar.js (tabs, back / next)
+     Uses:      ../look/journey.css, theme-switch.js, tab-bar.js, terms.js, term-tips.js, screenshots.js, ../screenshots/16.png -->
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>8 - Load Balancer · בניית Mail Detector</title>
+  <script src="../look/theme-switch.js"></script>
+  <link rel="stylesheet" href="../look/journey.css">
+</head>
+<body data-tab="8" data-root="../">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../OPEN%20ME.html"><span class="brand-mark">✉</span> Mail Detector</a>
+    <button class="theme-switch" type="button">☾ כהה</button>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+
+<main class="page">
+  <header class="chapter-head">
+    <span class="eyebrow">פרק 8 · שלב 6 · 26/11</span>
+    <h1>Load Balancer</h1>
+  </header>
+
+  <p class="brief">נקים Application <span class="term" data-term="alb">Load Balancer</span> ציבורי שמאזין בפורט 80.
+    הוא יחלק את הבקשות בין השרתים התקינים שלנו, ויבדוק באופן קבוע את תקינות האפליקציה.
+    נוכל לראשונה להיכנס לאפליקציה בענן דרך הדפדפן.</p>
+
+  <div class="did-title">מה עשיתי</div>
+  <p>הגיע הזמן ל-Load Balancer. נחלק את זה ל-3 רכיבים:</p>
+  <div class="grid-3">
+    <div class="mini"><b class="mini-title">Application Load Balancer</b>מאזן עומסים. יהיה ציבורי, ימוקם בשתי הרשתות הציבוריות שלנו, יקבל בקשות בפורט 80 ויעביר אותן לשרתים הפרטיים בפורט 8000.</div>
+    <div class="mini"><b class="mini-title">Target Group</b>קבוצת יעדים: קבוצת השרתים שאליהם יועברו הבקשות. נשתמש בשיטת Round Robin, כלומר חלוקת הבקשות בין השרתים התקינים לפי תור.</div>
+    <div class="mini"><b class="mini-title">Listener</b>מאזין: חוק שמגדיר שבקשות שמגיעות לפורט 80 יועברו לקבוצת היעדים.</div>
+  </div>
+
+  <h3>הגדרות בדיקות התקינות</h3>
+  <div class="flow">
+    <div>נבדוק את תקינות האפליקציה כל 15 שניות באמצעות הנתיב <code>api/health</code>, ונצפה לקבל קוד 200</div>
+    <div class="arrow">←</div>
+    <div>לאחר שתי בדיקות כושלות ברצף, השרת יסומן כלא תקין, ולא יקבל בקשות כל עוד יש שרת תקין אחר</div>
+    <div class="arrow">←</div>
+    <div>לאחר שתי בדיקות מוצלחות ברצף, השרת יחזור לקבל בקשות</div>
+  </div>
+  <p>נגדיר 30 שניות לסיום בקשות קיימות בעת הסרת שרת.</p>
+
+  <h3>החיבור ל-Auto Scaling</h3>
+  <p>נעדכן את <code>servers.tf</code> כך שכל שרת חדש שיוקם באמצעות Auto Scaling יצטרף באופן אוטומטי לקבוצת היעדים.
+    בנוסף, נחבר את בדיקות התקינות של מאזן העומסים למנגנון ההחלפה האוטומטי, כך שגם תקלה באפליקציה - ולא רק תקלה בשרת - תוכל לגרום להחלפתו.</p>
+  <details class="thinking">
+    <summary><span class="tag">איך חשבתי</span> להצמיד משתמש לשרת?</summary>
+    <div>
+      <p>היסטוריית הסריקות צריכה להישמר בלי קשר לשרת שקיבל את הבקשה.</p>
+      <div class="choice"><b>מה בחרתי:</b> לא נצמיד משתמש לשרת מסוים, כי שני השרתים מחוברים לאותו מסד נתונים.</div>
+    </div>
+  </details>
+
+  <h3>בדיקה</h3>
+  <p>נבדוק ששני השרתים תקינים, שהיסטוריית הסריקות נשמרת בלי קשר לשרת שקיבל את הבקשה,
+    נמחק בכוונה שרת אחד ונבדוק שהאפליקציה ממשיכה לעבוד בזמן שמוקם שרת חלופי (עוד פעם), ונבדוק את כמות הבקשות שהגיעו למאזן העומסים בלשונית Monitoring.</p>
+  <ul class="checklist">
+    <li>בדיקת האתר: <code>http://mail-detector-1619539216.eu-north-1.elb.amazonaws.com</code></li>
+    <li>בדיקה שההיסטוריה נשמרת גם כשמרעננים: עובד.</li>
+    <li>נבדוק שמאזן העומסים מחלק בין השרתים: עובד.</li>
+  </ul>
+  <figure class="shot" data-shot="16"></figure>
+  <div class="commits"><span class="commits-label">קומיט:</span><span class="commit"><span class="hash">82b22f6</span>Load Balancer and Monitoring</span></div>
+
+  <nav id="chapter-nav" class="chapter-nav"></nav>
+</main>
+
+<script src="../look/tab-bar.js"></script>
+<script src="../look/terms.js"></script>
+<script src="../look/term-tips.js"></script>
+<script src="../look/screenshots.js"></script>
+</body>
+</html>

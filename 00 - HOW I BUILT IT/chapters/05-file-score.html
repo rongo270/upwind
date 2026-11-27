@@ -1,0 +1,110 @@
+<!doctype html>
+<!-- CHAPTER 5 - ציון הקובץ: how the score is built (4 levels, 5 options per part, no plain average), the
+     phishing calculator, and Ron's thinking in a fold-out. Only Ron's words.
+     Called by: OPEN ME.html (tab, card 5, the calculator's button), look/tab-bar.js (tabs, back / next)
+     Uses:      ../look/journey.css, theme-switch.js, tab-bar.js, score-calculator.js -->
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5 - ציון הקובץ · בניית Mail Detector</title>
+  <script src="../look/theme-switch.js"></script>
+  <link rel="stylesheet" href="../look/journey.css">
+</head>
+<body data-tab="5" data-root="../">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../OPEN%20ME.html"><span class="brand-mark">✉</span> Mail Detector</a>
+    <button class="theme-switch" type="button">☾ כהה</button>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+
+<main class="page">
+  <header class="chapter-head">
+    <span class="eyebrow">פרק 5 · 25-26/11</span>
+    <h1>ציון הקובץ</h1>
+  </header>
+
+  <p class="brief">המדדים שאנחנו הולכים לדבר עליהם הם מה הסיכוי שהאימייל חשוד - באחוזים ובמילים.
+    לא נעשה ממוצע רגיל בין הקטגוריות, כי יכול להיות מייל פישינג בלי לינקים או קבצים מצורפים, ולא נרצה שהחוסר שלהם יוריד את הציון.</p>
+
+  <div class="did-title">מה עשיתי</div>
+  <h3>נדרג ככה</h3>
+  <div class="grid-4">
+    <div class="mini"><span class="pill veryhigh">80-100</span><br>מאוד מסוכן</div>
+    <div class="mini"><span class="pill high">50-79</span><br>מסוכן</div>
+    <div class="mini"><span class="pill medium">25-49</span><br>בינוני</div>
+    <div class="mini"><span class="pill low">0-24</span><br>נמוך</div>
+  </div>
+
+  <h3>לכל קטגוריה יהיו 5 אפשרויות</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><td>אין חשד</td><td><b>0%</b></td></tr>
+      <tr><td>חשד בינוני</td><td><b>30%</b></td></tr>
+      <tr><td>חשד גבוה</td><td><b>60%</b></td></tr>
+      <tr><td>חשד גבוה מאוד (למשל 2 לינקים בחשד גבוה)</td><td><b>70%</b></td></tr>
+      <tr><td>מופלל</td><td><b>90%</b></td></tr>
+    </table>
+  </div>
+
+  <h3>איך מחשבים</h3>
+  <p>תחילה נחפש בקטגוריה מסוימת אם היא חשודה. לדוגמה, אנחנו רואים שהיא מסוכנת (60%) - אז כבר אנחנו ב-60% (גבוה).
+    ואם בנוסף אנחנו רואים שבעוד קטגוריה, נגיד בתוכן, היא בינונית (30%), אז נוסיף 12% (30% מתוך 40 הנקודות שנותרו ל-100).
+    ובנוסף עוד 10 נקודות בגלל שיש שילוב (2 שילובים זה 20). ככה יוצא שיש לנו סיכוי גבוה מאוד, של 82%.</p>
+
+  <details class="thinking">
+    <summary><span class="tag">איך חשבתי</span> למה לא ממוצע</summary>
+    <div>
+      <p>הדרך הכי פשוטה וקלה לדעתי היא לתת ציון לכל נושא ולסכם את כל הנושאים ל-100.
+        הרעיון הזה כללי, כי למשל אם יש לינק מופלל בלי קובץ, זה עדיין יהיה כנראה 100%.</p>
+      <p>לא נעשה ממוצע רגיל בין הקטגוריות, כי יכול להיות מייל פישינג בלי לינקים או קבצים מצורפים, ולא נרצה שהחוסר שלהם יוריד את הציון.</p>
+      <div class="choice"><b>מה בחרתי:</b> בלי ממוצע. כל קטגוריה חשודה מוסיפה מתוך הנקודות שנותרו ל-100, ועוד 10 נקודות על כל שילוב (2 שילובים זה 20).</div>
+    </div>
+  </details>
+
+  <h2 id="calculator">Phishing Calculator</h2>
+  <div class="score-demo score-calculator">
+    <div class="calc-parts">
+      <div class="part part-sender"><label for="calc-sender">שולח</label>
+        <select id="calc-sender" data-part="sender">
+          <option value="0">אין חשד - 0%</option><option value="30">חשד בינוני - 30%</option>
+          <option value="60" selected>חשד גבוה - 60%</option><option value="70">חשד גבוה מאוד - 70%</option><option value="90">מופלל - 90%</option>
+        </select></div>
+      <div class="part part-wording"><label for="calc-wording">ניסוח</label>
+        <select id="calc-wording" data-part="wording">
+          <option value="0">אין חשד - 0%</option><option value="30" selected>חשד בינוני - 30%</option>
+          <option value="60">חשד גבוה - 60%</option><option value="70">חשד גבוה מאוד - 70%</option><option value="90">מופלל - 90%</option>
+        </select></div>
+      <div class="part part-links"><label for="calc-links">לינקים</label>
+        <select id="calc-links" data-part="links">
+          <option value="0" selected>אין חשד - 0%</option><option value="30">חשד בינוני - 30%</option>
+          <option value="60">חשד גבוה - 60%</option><option value="70">חשד גבוה מאוד - 70%</option><option value="90">מופלל - 90%</option>
+        </select></div>
+      <div class="part part-files"><label for="calc-files">קבצים</label>
+        <select id="calc-files" data-part="files">
+          <option value="0" selected>אין חשד - 0%</option><option value="30">חשד בינוני - 30%</option>
+          <option value="60">חשד גבוה - 60%</option><option value="70">חשד גבוה מאוד - 70%</option><option value="90">מופלל - 90%</option>
+        </select></div>
+    </div>
+    <ul class="calc-steps"></ul>
+    <div class="score-bar" role="img" aria-label="הציון, לפי החלקים"></div>
+    <div class="bands">
+      <div class="b-low">נמוך 0-24</div>
+      <div class="b-med">בינוני 25-49</div>
+      <div class="b-high">מסוכן 50-79</div>
+      <div class="b-vhigh">מאוד מסוכן 80-100</div>
+    </div>
+    <div class="score-total"><b class="calc-score">82</b><span class="pill calc-level veryhigh">מאוד מסוכן</span></div>
+  </div>
+  <div class="commits"><span class="commits-label">קומיט:</span><span class="commit"><span class="hash">61a9b5e</span>Score Point added</span></div>
+
+  <nav id="chapter-nav" class="chapter-nav"></nav>
+</main>
+
+<script src="../look/tab-bar.js"></script>
+<script src="../look/score-calculator.js"></script>
+</body>
+</html>

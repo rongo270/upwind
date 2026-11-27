@@ -37,3 +37,6 @@ __pycache__/
 
 # server logs (also Terraform's crash.log)
 *.log
+
+# Ron's own to-do page (not for the reviewers)
+/MY TODO - only for me.html

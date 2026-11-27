@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- CHAPTER 2 - העלאת קובץ: the upload (a file or pasted text) and, briefly, splitting the email into headers,
+     content, files (+ raw) with Python's email library and FastAPI. A brief, what Ron did, his thinking in a
+     fold-out, and what he learned at the end. Only Ron's words.
+     Called by: OPEN ME.html (tab + card 2), look/tab-bar.js (tabs, back / next)
+     Uses:      ../look/journey.css, theme-switch.js, tab-bar.js, screenshots.js, ../screenshots/02.png -->
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2 - העלאת קובץ · בניית Mail Detector</title>
+  <script src="../look/theme-switch.js"></script>
+  <link rel="stylesheet" href="../look/journey.css">
+</head>
+<body data-tab="2" data-root="../">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../OPEN%20ME.html"><span class="brand-mark">✉</span> Mail Detector</a>
+    <button class="theme-switch" type="button">☾ כהה</button>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+
+<main class="page">
+  <header class="chapter-head">
+    <span class="eyebrow">פרק 2 · 24/11</span>
+    <h1>העלאת קובץ</h1>
+  </header>
+
+  <p class="brief">עכשיו נעשה אפשרות להוסיף אימייל בקובץ <code>.txt</code> או <code>.eml</code>, או כמובן להדביק את האימייל.
+    נכתוב תוכנה שאפשר להעלות אליה קובץ, והקוד יפרק אותו, כמו שאמרנו, ל-3 חלקים: headers, תוכן וקבצים - ובנוסף raw.</p>
+
+  <div class="did-title">מה עשיתי</div>
+  <p>אשלח לקלוד בדיוק מה לעשות, בדגש על לעשות את הכל מסודר - קבצים איפה שצריך ותיקיות מסודרות. ולבסוף, הפלט אחרי שמוסיפים את הקובץ יהיה הטקסט של ההודעה.</p>
+  <p>קלוד סיים את העבודה. עכשיו אני אסתכל על מה שהוא עשה: הקוד מחולק לקבצים ותיקיות כמו שביקשתי.
+    נראה אם הקוד עובד - אתן לו מייל רנדומלי של Gmail.</p>
+  <figure class="shot" data-shot="2"></figure>
+  <p class="note">שכחתי לצלם תמונה בשלב הזה, אז שמתי כאן תמונה שצילמתי בשלבים הבאים.</p>
+  <div class="commits"><span class="commits-label">קומיט:</span><span class="commit"><span class="hash">a47a78b</span>File Upload</span></div>
+
+  <h2>פירוק המייל</h2>
+  <p>נשתמש בספרייה המובנית של Python, שמיועדת לפירוק ולפענוח מיילים - ככה נפרק כל אחד מהנושאים.
+    תחילה נפרק רק את ה-header, התוכן והקבצים, ורק אחרי זה נפרק את הקישורים מהתוכן.</p>
+  <p>ניתן עכשיו לקלוד לעשות בדיוק את מה שביקשנו. אוקיי, נראה נהדר - נעשה קומיט, ואחרי זה נעשה עוד בדיקות.</p>
+  <details class="thinking">
+    <summary><span class="tag">איך חשבתי</span> איזה backend</summary>
+    <div>
+      <p>עכשיו זה הזמן גם שנחליט איזה backend נעשה - כמובן, אם זה לא היה ברור, נשתמש ב-Python.</p>
+      <div class="choice"><b>מה בחרתי:</b> Python עם FastAPI, כי ה-backend שלנו נועד בעיקר לקבל נתונים מהפרונט, לעבד אותם ולהחזיר תוצאות,
+        ואין צורך בדברים מורכבים כמו מערכת משתמשים וכו׳.</div>
+    </div>
+  </details>
+  <div class="commits"><span class="commits-label">קומיט:</span><span class="commit"><span class="hash">a9d2765</span>Backend: split emails into headers, content and files</span></div>
+
+  <section class="learned">
+    <h2>מה למדתי</h2>
+    <details>
+      <summary>מה ראיתי בתוך קובץ המייל</summary>
+      <div>
+        <p>נתתי לו את קובץ המייל כדי לראות איך זה נראה, וזה נראה מסובך מאוד. את האימייל שלי קל לראות כי אני מזהה אותו,
+          אבל חוץ מזה יש הרבה מאוד אותיות שיוצרות כותרת, ואפילו התו ׳ נכתב כ-<code>=E2=80=99</code>, ועוד הרבה דברים שלי קשה לראות.
+          אבל אני מניח שלמחשב יהיה קל לזהות.</p>
+      </div>
+    </details>
+  </section>
+
+  <nav id="chapter-nav" class="chapter-nav"></nav>
+</main>
+
+<script src="../look/tab-bar.js"></script>
+<script src="../look/screenshots.js"></script>
+</body>
+</html>

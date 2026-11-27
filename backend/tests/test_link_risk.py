@@ -130,6 +130,32 @@ def test_legitimate_links_stay_low(url, text, to):
     assert risk["level"] == "low", risk
 
 
+# ---------- Israeli brands (brands.json): look-alikes caught, the real sites - and their neighbours - LOW ----------
+
+@pytest.mark.parametrize("url, code", [
+    ("https://discountbank.co", "brandWrongEnding"),
+    ("https://bezeq-login.com", "brandWithSecurityWord"),
+    ("https://shufersa1.co.il", "brandLookAlike"),          # 1 → l
+    ("https://e1al.com/booking", "brandLookAlike"),
+    ("https://kvish6.com/pay", "brandWrongEnding"),        # the toll-road SMS trick
+])
+def test_israeli_look_alikes_are_high(url, code):
+    risk = risk_of(url)
+    assert risk["level"] == "high", risk
+    assert code in codes(risk), risk
+
+
+@pytest.mark.parametrize("url", [
+    "https://www.max.co.il", "https://www.cal-online.co.il", "https://www.btl.gov.il", "https://www.taxes.gov.il",
+    "https://www.americanexpress.co.il", "https://www.americanexpress.co.in",     # Amex's country sites
+    # real sites that a careless brand word would flag (measured on the Tranco top 1 million):
+    "https://www.clalbit.co.il", "https://www.leumi.co.il", "https://www.max.com",
+    "https://www.t-mobile.com", "https://www.paubox.com", "https://www.cellcom.com",
+])
+def test_real_israeli_sites_and_their_neighbours_stay_low(url):
+    assert risk_of(url)["level"] == "low", url
+
+
 def test_pictures_and_scripts_are_not_downloads():
     email = ("From: a@example.com\nContent-Type: text/html\n\n"
              '<img src="https://cdn.example/jquery.min.js"><img src="https://cdn.example/app.exe">').encode()

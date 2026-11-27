@@ -1,0 +1,279 @@
+<!doctype html>
+<!-- CHAPTER 7 - Terraform והקמת AWS. Sub-tabs: Terraform (what it is, the account, building alone or with
+     Claude, setup.tf), network (2.1: network.tf, public or private, security groups, the first test),
+     database (2.2: RDS), servers + Docker (2.3), tests in the cloud (and deleting a server on purpose).
+     Each: a brief, what Ron did, "how I thought" with his choice. Only Ron's words.
+     Called by: OPEN ME.html (tab + card 7), look/tab-bar.js (tabs, back / next)
+     Uses:      ../look/journey.css, theme-switch.js, tab-bar.js, sub-tabs.js, terms.js, term-tips.js, screenshots.js,
+                ../screenshots/08-15.png -->
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7 - Terraform והקמת AWS · בניית Mail Detector</title>
+  <script src="../look/theme-switch.js"></script>
+  <link rel="stylesheet" href="../look/journey.css">
+</head>
+<body data-tab="7" data-root="../">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../OPEN%20ME.html"><span class="brand-mark">✉</span> Mail Detector</a>
+    <button class="theme-switch" type="button">☾ כהה</button>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+
+<main class="page">
+  <header class="chapter-head">
+    <span class="eyebrow">פרק 7 · חלק 2 - הקמת תשתית AWS · 26/11</span>
+    <h1>Terraform והקמת AWS</h1>
+  </header>
+
+  <div class="subtabs" role="tablist">
+    <button data-sub="terraform">Terraform</button>
+    <button data-sub="network">2.1 רשת</button>
+    <button data-sub="database">2.2 מסד נתונים</button>
+    <button data-sub="servers">2.3 שרתים ו-Docker</button>
+    <button data-sub="tests">בדיקות בענן</button>
+  </div>
+
+  <!-- ===== Terraform ===== -->
+  <section class="subpanel" data-sub="terraform">
+    <p class="brief"><span class="term" data-term="terraform">Terraform</span> הוא כלי שמאפשר להקים, להגדיר ולנהל תשתיות באמצעות קוד (Infrastructure as Code - IaC),
+      במקום ליצור משאבים ידנית דרך הממשק של <span class="term" data-term="aws">AWS</span>.</p>
+
+    <div class="did-title">מה עשיתי</div>
+    <p>אנחנו מגדירים בקבצי הקוד את התשתית הרצויה - למשל שרתי <span class="term" data-term="ec2">EC2</span>, מסדי נתונים ורשתות - ו-Terraform דואג ליצור, לעדכן או למחוק את המשאבים בהתאם להגדרות שלנו.</p>
+    <div class="flow">
+      <div><b><code>init</code></b></div>
+      <div class="arrow">←</div>
+      <div><b><code>plan</code></b></div>
+      <div class="arrow">←</div>
+      <div><b><code>apply</code></b></div>
+      <div class="arrow">←</div>
+      <div><b><code>destroy</code></b></div>
+    </div>
+
+    <h3>חשבון והתקנות</h3>
+    <p>נתחיל ביצירת חשבון ב-AWS, כמו שכתוב בהנחיות. נראה שכן צריך פרטי אשראי לפיקדון, אבל זה בסדר.</p>
+    <p>תחילה נתקין את הדברים שאנחנו צריכים: Terraform, ו-AWS CLI (ניהול יותר קל לבנייה ההתחלתית, יחד עם קלוד), והתאמות של גרסת Python במחשב ובשרת.
+      את השרת רציתי לעשות בפרנקפורט (הכי קרוב), אבל מסתבר שברירת המחדל היא סטוקהולם - אז השרת הולך להיות שם!</p>
+    <ul class="checklist">
+      <li>תחילה נעשה דברים קטנים שחייבים לעשות, כמו MFA: עשיתי.</li>
+      <li>נעשה <code>aws login</code>, כדי להתחבר מהטרמינל וכדי להפעיל את Terraform.</li>
+    </ul>
+    <details class="thinking">
+      <summary><span class="tag">איך חשבתי</span> לבנות לבד, או עם קלוד</summary>
+      <div>
+        <p>מכיוון שההקמה של התשתית היא לדעתי הכי חשובה לראיון ולמטלה, אני אעשה את זה בלי קלוד, ואקים את זה לבד.
+          כשנצטרך לכתוב קוד ולחבר את הכל, אז אולי אשתמש בו.</p>
+        <p>אוקיי, עשיתי עכשיו מחקר יותר מעמיק וראיתי סרטונים, והבנתי משהו שלא ידעתי: Terraform זה בעצם כלי שעוזר לנו לעשות את כל התשתית.
+          במקום שעכשיו אני אעשה את הכל ידנית באתר, זה בעצם עוזר לי לבנות את הכל בעזרת קוד - הרבה יותר מגניב וקל - ואחרי זה גם לנהל את הכל.</p>
+        <div class="choice"><b>מה בחרתי:</b> אוקיי חחחח, אז כן אעשה את זה עם קלוד, וכמובן אלמד תוך כדי. האמת, בהחלט מגניב שזה תומך בכל כך הרבה דברים.</div>
+      </div>
+    </details>
+
+    <h3>setup.tf</h3>
+    <p>דבר ראשון יש לנו את <code>setup.tf</code>. שם אנחנו מגדירים:</p>
+    <div class="grid-4">
+      <div class="mini"><b class="mini-title">הספק</b>AWS.</div>
+      <div class="mini"><b class="mini-title">מיקום</b>סטוקהולם. התחברות - עשינו כבר.</div>
+      <div class="mini"><b class="mini-title">מצב</b>יתאר לנו מה קיים בענן, מה צריך ליצור ומה למחוק.</div>
+      <div class="mini"><b class="mini-title">תווית זיהוי</b>שנדע למה שייכים השרתים שנעשה.</div>
+    </div>
+  </section>
+
+  <!-- ===== 2.1 network ===== -->
+  <section class="subpanel" data-sub="network">
+    <p class="brief">הקובץ <code>network.tf</code> אחראי על הקמת הרשת של הפרויקט: איפה נמקם את המשאבים, איך הם יתקשרו,
+      אילו חלקים ברשת יהיו מחוברים לאינטרנט ואילו לא.</p>
+
+    <div class="did-title">מה עשיתי</div>
+    <p>את זה כמובן קלוד עושה, אבל אני כאן בשביל ללמוד, ואני אכתוב כאן בקצרה על כל דבר.</p>
+    <div class="table-wrap">
+      <table>
+        <tr><td><b>VPC</b></td><td>רשת פרטית שבה נקים את התשתית: טווח, כמות רשתות וכו׳. ממש רשת פרטית אנחנו עושים.</td></tr>
+        <tr><td><b>אזורים (zones)</b></td><td>כל שרת מחולק לכמה מקומות ולאזורים, אז אנחנו מחליטים איזה אזורים זה יהיה. נבחר לנו 2 אזורים, למקרה שאחד מהם יקרוס.
+          זה ממש-ממש מגניב, כי זה בדיוק מה שלמדתי לקראת הראיון אצלכם, ועכשיו אני מיישם את זה.</td></tr>
+        <tr><td><b>2 רשתות</b></td><td>אנחנו מכינים 2 רשתות, כדי שבהמשך נוכל לחלק את התעבורה בין 2 השרתים.</td></tr>
+        <tr><td><b>Internet Gateway</b></td><td>רכיב שמחבר אותנו לאינטרנט.</td></tr>
+        <tr><td><b>נתיבים ציבוריים ופרטיים</b></td><td>מגדירים לאן התעבורה ברשת שלנו תנותב, ואיך כל תת-רשת תתקשר עם האינטרנט.</td></tr>
+        <tr><td><b>Default Security Group</b></td><td>מגדירה אילו חיבורים נכנסים ויוצאים מותרים למשאבים שמשויכים אליה ברשת שלנו. בהמשך נקשיח אותה עם חוקים שלנו.</td></tr>
+      </table>
+    </div>
+    <details class="thinking">
+      <summary><span class="tag">איך חשבתי</span> שרתים ציבוריים או רשת פרטית</summary>
+      <div>
+        <p>כאן אני צריך להחליט: האם לעשות שרתים ציבוריים, שכולם יכולים לגשת ישר לשרתים עצמם, או שימוש ברשת פרטית - שזה מאובטח יותר,
+          והמשתמשים בהכרח יגיעו לשרתים דרך ה-<span class="term" data-term="alb">Load Balancer</span>. החיסרון היחיד בפרטי: זה עולה 1.2 דולר ליום, ו-8.5 דולר לשבוע.</p>
+        <div class="choice"><b>מה בחרתי:</b> רשת פרטית. מכיוון שלא ייקח לכם יותר משבוע לבדוק את זה, ויש את ה-100 דולר החינמיים - אני אעשה את זה מאובטח יותר.</div>
+      </div>
+    </details>
+
+    <h3>security-groups.tf</h3>
+    <p>קובץ <code>security-groups.tf</code> מגדיר מי יכול לתקשר עם כל רכיב בתשתית שלנו, באילו פורטים, ואילו חיבורים ייחסמו. במילים אחרות - firewall.</p>
+    <div class="flow">
+      <div><b>משתמשים</b></div>
+      <div class="arrow">← <span class="port">80</span> ←</div>
+      <div><b>Load Balancer</b></div>
+      <div class="arrow">← <span class="port">8000</span> ←</div>
+      <div><b>שרתים</b></div>
+      <div class="arrow">← <span class="port">5432</span> ←</div>
+      <div><b>מסד הנתונים</b></div>
+    </div>
+    <div class="grid-3">
+      <div class="mini"><b class="mini-title">מאזן העומסים</b>מאפשר למשתמשים להיכנס לאפליקציה, ומאפשר למאזן העומסים להעביר את הבקשות לשרתים שלנו. נגדיר פורט למשתמשים ופורט להעברת בקשות.</div>
+      <div class="mini"><b class="mini-title">שרתים (EC2 Security Group)</b>מגדירה מי יכול לשלוח בקשות לשרתים שלנו, ולאילו שירותים השרתים יכולים לפנות. נחסום כמובן SSH לאבטחה.</div>
+      <div class="mini"><b class="mini-title">מסד הנתונים</b>מאפשרת רק לשרתי האפליקציה שלנו לגשת למסד הנתונים, וחוסמת חיבורים ממקורות אחרים. הפורט הוא 5432, של PostgreSQL.</div>
+    </div>
+
+    <h3>בדיקה</h3>
+    <p>עכשיו נבדוק אם זה פועל: נעשה <code>init</code>, ובאותו שלב נעשה גם קומיט.</p>
+    <figure class="shot" data-shot="8"></figure>
+    <p>עכשיו <code>terraform plan</code> - ראיתי שטוב - ונעשה גם <code>terraform apply</code>. נבדוק באתר:</p>
+    <ul class="checklist">
+      <li>VPC: פועל.</li>
+      <li>ה-subnet מחולק ל-2 אזורים, כמו שרצינו.</li>
+      <li>Internet gateways: יש, וגם מחובר לזה tag, והוא משויך ל-VPC שלו.</li>
+      <li>Route tables: יש 2, כמו שעשינו - הפרטי מופנה ל-NAT, והציבורי ל-IGW (האינטרנט).</li>
+      <li>גם NAT gateways פעיל, וכל ה-security פעיל ועובד כמתוכנן.</li>
+    </ul>
+    <figure class="shot" data-shot="9"></figure>
+    <p>סיימנו עם כל הבדיקות, ונעשה <code>terraform destroy</code>.</p>
+    <div class="commits"><span class="commits-label">קומיט:</span><span class="commit"><span class="hash">3feccbc</span>Terraform step 3: network and security groups</span></div>
+  </section>
+
+  <!-- ===== 2.2 database ===== -->
+  <section class="subpanel" data-sub="database">
+    <p class="brief">מסד נתונים (Amazon <span class="term" data-term="rds">RDS</span>): שירות של AWS שמאפשר להפעיל מסד נתונים בענן, כאשר AWS אחראית על חלק גדול מהתחזוקה שלו.
+      כמובן שמשתמשים ב-PostgreSQL - אין מה להרחיב.</p>
+
+    <div class="did-title">מה עשיתי</div>
+    <p>הקובץ <code>database.tf</code>. כמו בשלב הקודם, נעשה כאן כמה הגדרות:</p>
+    <div class="grid-2">
+      <div class="mini"><b class="mini-title">גודל</b><code>db.t4g.micro</code>, כמו שקלוד המליץ, שזה הכי קטן: 2 מעבדים וזיכרון של 1GB (RAM), וביצועי burstable שאפשר להתמודד איתם עם עומסים זמניים (חצי דולר ליום).</div>
+      <div class="mini"><b class="mini-title">אחסון</b>20GB, עם הצפנה.</div>
+      <div class="mini"><b class="mini-title">מיקום מסד הנתונים</b>באיזה חלק של הרשת שלנו מסד הנתונים יפעל ומי יוכל לגשת אליו. נבחר בפרטי, שרק שרתי האפליקציה יוכלו לגשת אליו. 2, כי RDS דורש לפני פריסה 2 אזורי זמינות.</div>
+      <div class="mini"><b class="mini-title">הצפנת החיבור</b>SSL/TLS, שזו הצפנה סטנדרטית שמגינה על המידע שעובר בין שרתי האפליקציה למסד הנתונים.</div>
+      <div class="mini"><b class="mini-title">ניהול סיסמאות</b>שירות של AWS ששומר בצורה מאובטחת את סיסמת מסד הנתונים, ומאפשר רק לגורמים מורשים לקבל אותה. יתרון: הסיסמה לא תהיה בקוד או בגיט, ולא תישמר בקובץ (0.4 דולר בחודש).</div>
+      <div class="mini"><b class="mini-title">השמדה</b>נוכל למחוק את מסד הנתונים באמצעות Terraform, בלי להשאיר גיבויים מיותרים שעלולים לעלות כסף.</div>
+    </div>
+    <details class="thinking">
+      <summary><span class="tag">איך חשבתי</span> אזור אחד או שניים</summary>
+      <div>
+        <p>הבחירה היחידה שקלוד ממליץ עליה זה רק אזור אחד שבו נשמור את הנתונים. אבל מכיוון שאנחנו שואפים למצוינות, אנחנו נעשה את זה ב-2 אזורים,
+          ונראה שכשהשרת יקרוס במקום אחד זה יישמר לנו, וככה נשמור על זמינות ואמינות.</p>
+        <div class="choice"><b>מה בחרתי:</b> אזור אחד. לצערי המנוי החינמי אינו תומך ב-multi-az, אז לא נעשה זאת.</div>
+      </div>
+    </details>
+    <details class="thinking">
+      <summary><span class="tag">איך חשבתי</span> משתמש ומנהל</summary>
+      <div>
+        <p>בשלב זה גם נגביל את הדברים שמשתמש רגיל יכול לעשות.</p>
+        <div class="choice"><b>מה בחרתי:</b> משתמש רגיל יוכל רק לקרוא, לכתוב ולמחוק רשומות, ושום דבר אחר. מנהל יוכל לנהל יותר ולעשות פקודות גדולות יותר.
+          ו-2 סיסמאות: אחת למנהל הראשי, והשנייה למשתמש.</div>
+      </div>
+    </details>
+    <ul class="checklist">
+      <li>סטטוס: פעיל.</li>
+      <li>2 אזורים: לא פעיל.</li>
+      <li>אזור: סטוקהולם.</li>
+      <li>מוצפן.</li>
+      <li>backup ליום אחד.</li>
+    </ul>
+  </section>
+
+  <!-- ===== 2.3 servers + Docker ===== -->
+  <section class="subpanel" data-sub="servers">
+    <p class="brief"><code>servers.tf</code> - הקמת 2 שרתי Linux, אחד בכל תת-רשת פרטית.
+      כל שרת יתקין Docker, יוריד את ה-Image מהענן, יקבל את הסיסמאות, יכין את מסד הנתונים ויפעיל את הקונטיינר באופן אוטומטי.</p>
+
+    <div class="did-title">מה עשיתי</div>
+    <p>נחלק את זה ל-3 חלקים:</p>
+    <div class="grid-3">
+      <div class="mini"><b class="mini-title">חלק ראשון: שרתים</b>הקמה של 2 השרתים. מערכת: Amazon Linux 2023. גודל: כמו לפני, <code>t4g.micro</code>. דיסק אחסון מוצפן בנפח של 8GB.
+        <br><b>כאן לשים לב:</b> אנחנו נשתמש ב-Auto Scaling Group, שאחראי שאם שרת נופל או מזוהה כתקול, AWS יוצר שרת חדש במקומו באופן אוטומטי.</div>
+      <div class="mini"><b class="mini-title">חלק שני: הרשאות לשרתים (IAM)</b>מאפשרות לשרתים לקבל סיסמאות, להוריד את קוד האפליקציה ולתקשר עם שירותי AWS. אנחנו ניתן להם בסך הכל 4 הרשאות:
+        <ul><li>גישה לסיסמאות שלהם</li><li>גישה ל-ECR, להורדת קוד האפליקציה מהאחסון שלנו (image)</li><li>שליחת לוגים ל-CloudWatch</li><li>וגישה לנו לנהל את השרתים לצורך תחזוקה וחקירות</li></ul></div>
+      <div class="mini"><b class="mini-title">חלק שלישי: סקריפט הפעלה</b>מגדיר מה כל שרת יבצע באופן אוטומטי כשהוא עולה: התקנת Python, משתמש עם הרשאות מוגבלות במערכת ההפעלה,
+        הורדת האפליקציה והספריות שהיא דורשת, הכנת מסד הנתונים, קבלת סיסמת מסד הנתונים, החסימה של הרשאות ה-IAM שאמרנו, והפעלת האפליקציה כ-service.
+        (כל זה משתנה, כי אנחנו משתמשים עכשיו בדוקר.)</div>
+    </div>
+    <details class="thinking">
+      <summary><span class="tag">איך חשבתי</span> איך הקוד מגיע לשרת</summary>
+      <div>
+        <p>קלוד ממליץ שנוריד את הספריות היישר מהגיט או מהאחסון בענן.</p>
+        <div class="choice"><b>מה בחרתי:</b> Docker. אני חושב שאולי עדיף לעשות Docker, ששם יהיו כל הספריות וכל הקוד שאנחנו צריכים.</div>
+      </div>
+    </details>
+    <h3>Docker</h3>
+    <p>נכתוב <code>Dockerfile</code> שיש בו את כל מה שאנחנו צריכים: Python 3.12, הספריות הנוספות שאנחנו משתמשים בהן, תעודת אבטחה של AWS בתוך הדוקר -
+      כדי לוודא שהוא מדבר עם מסד הנתונים הנכון - העתקה של הקוד עצמו, ויצירת משתמש שירוץ בתוך הקונטיינר. בנוסף נעדכן גם את המשתמש שמסד הנתונים משתמש בו, וניתן הרשאות.</p>
+    <p>בניתי את ה-image מהדוקר והרצתי אותו - הוא בהחלט עובד. עכשיו נחבר את הכל לשרת, ונעלה את ה-image ל-ECR, שזה שירות של AWS לאחסון וניהול של Docker images.
+      ושם השרת שלנו יוריד את ה-image בסופו של דבר.</p>
+    <h3>הקבצים</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><td><code>container-registry.tf</code></td><td>נקים מאגר פרטי (ECR) בענן, שבו נשמור את ה-Docker Images שלנו. המאגר יסרוק את ה-Images לאיתור חולשות אבטחה, ישמור את חמש הגרסאות האחרונות, וימנע דריסה של גרסה קיימת.</td></tr>
+        <tr><td><code>push-image.sh</code></td><td>סקריפט שאחראי לבנות את ה-Image במחשב שלי ולהעלות אותו ל-ECR באופן אוטומטי, כשהקוד משתנה ונריץ <code>terraform apply</code>.</td></tr>
+        <tr><td><code>server-permissions.tf</code></td><td>נגדיר את הרשאות ה-IAM של השרתים כמו שתכננו קודם, כולל הורדת ה-Image מ-ECR וקבלת הסיסמאות מ-Secrets Manager.</td></tr>
+        <tr><td><code>server-startup.sh</code></td><td>כל שרת יתקין Docker, יוריד את ה-Image מהענן, יקבל את הסיסמאות, יכין את מסד הנתונים ויפעיל את הקונטיינר באופן אוטומטי.</td></tr>
+        <tr><td><code>network.tf</code> (עדכון)</td><td>נוסיף S3 Gateway Endpoint, שיאפשר לשרתים להוריד את שכבות ה-Image דרך נתיב פרטי של AWS במקום דרך ה-NAT, וכך נחסוך בעלויות תעבורה.</td></tr>
+      </table>
+    </div>
+    <p>מבחינת אבטחה, הקונטיינר יהיה במצב קריאה בלבד, עם הרשאות מוגבלות ובלי גישה לפרטי ההרשאות של השרת.</p>
+    <p>בנוסף, כשנעדכן את האפליקציה בעתיד, התכנון הוא להחליף את השרתים בהדרגה (Rolling Update), כדי לשמור על זמינות האפליקציה בזמן העדכון.</p>
+    <ul class="checklist">
+      <li>כתבנו והרצנו בדיקות בתוך המחשב שלי, לראות שהקונטיינר באמת עובד ושהוא מתחבר למסד נתונים (במחשב שלי).</li>
+      <li>בדקנו גם שהמייל באמת נשמר.</li>
+    </ul>
+  </section>
+
+  <!-- ===== tests in the cloud ===== -->
+  <section class="subpanel" data-sub="tests">
+    <p class="brief">לאחר הקמת התשתית בענן, בדקנו בהצלחה את תקינות השרתים, הפעלת הקונטיינר, החיבור למסד הנתונים, שמירת הסריקות, הלוגים והגדרות האבטחה.
+      בנוסף, מחקנו בכוונה אחד מהשרתים, כדי לוודא שמנגנון ה-Auto Scaling מזהה את המחסור ומקים שרת חדש באופן אוטומטי. הבדיקה הצליחה.</p>
+
+    <div class="did-title">מה עשיתי</div>
+    <p>עכשיו נבדוק (כמעט) את הכל: את הקמת הרשת עוד פעם, הקמת מסד הנתונים, יצירת הסיסמאות למסד, שמירה ושליחה ל-2 השרתים,
+      וכמובן הקמת 2 שרתי EC2 באמצעות Auto Scaling Group, התקנת Docker בכל שרת והורדת ה-image, הפעלת האפליקציות וחיבורן למסד הנתונים ב-RDS.</p>
+    <p>נעשה <code>terraform plan</code> ו-<code>apply</code>. זה אמור לקחת זמן, כי אנחנו גם מקימים את מסד הנתונים.</p>
+    <div class="commits"><span class="commits-label">קומיטים:</span>
+      <span class="commit"><span class="hash">3e632bc</span>Add Docker and AWS infrastructure</span>
+      <span class="commit"><span class="hash">9e171bb</span>Add Docker and AWS infrastructure (Fixed)</span>
+    </div>
+    <ul class="checklist">
+      <li>נכנס ל-EC2 ונבדוק ש-2 השרתים תקינים: תקינים.</li>
+      <li>נתחבר לאחד מהשרתים ונריץ את הפקודה <code>sudo docker ps</code>: בהחלט פועל. <span class="muted">[10]</span></li>
+      <li>נבדוק אם האפליקציה עצמה מגיבה: <code>curl -s localhost:8000/api/health</code>: פועל. <span class="muted">[11]</span></li>
+      <li>נבדוק חיבור למסד הנתונים על ידי מייל לדוגמה, וגם את הלוגים: פועל. <span class="muted">[12]</span></li>
+      <li>בדיקת אבטחה: הקונטיינר לא יכול לגשת לפרטי ההרשאות של שרת ה-EC2, בעזרת hop limit: פועל. <span class="muted">[13]</span></li>
+      <li>בדיקת RDS: הכל פועל ומוגדר לפי ההגדרות שלנו.</li>
+      <li>בדיקת image: מאובטח.</li>
+    </ul>
+    <figure class="shot" data-shot="10"></figure>
+    <figure class="shot" data-shot="11"></figure>
+    <figure class="shot" data-shot="12"></figure>
+    <figure class="shot" data-shot="13"></figure>
+
+    <h3>מוחקים שרת</h3>
+    <p>עכשיו נעשה בדיקה מאוד חשובה: מה קורה כשהשרת נמחק? ניכנס ל-EC2 ונמחק שרת.</p>
+    <figure class="shot" data-shot="14"></figure>
+    <div class="highlight">
+      <p>מחקתי, ועכשיו אני מחכה לראות מה יקרה...</p>
+      <p class="big">וזה הצליח!!!!!!</p>
+      <figure class="shot" data-shot="15"></figure>
+    </div>
+  </section>
+
+  <nav id="chapter-nav" class="chapter-nav"></nav>
+</main>
+
+<script src="../look/tab-bar.js"></script>
+<script src="../look/sub-tabs.js"></script>
+<script src="../look/terms.js"></script>
+<script src="../look/term-tips.js"></script>
+<script src="../look/screenshots.js"></script>
+</body>
+</html>

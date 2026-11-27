@@ -10,8 +10,9 @@ reasons, in **English and Hebrew**. The four are then combined into **one grade 
 a score 0-100 and **Low / Medium / High / Very High** - which a command-line script also prints.
 Every scan is **saved to a History** (a PostgreSQL database - AWS RDS later), and every action goes into an
 **activity log** (JSON log lines for CloudWatch + a table the page shows).
-The checks run locally: no link is ever opened and nothing is sent to the internet.
-695 backend tests and 230 browser checks pass.
+The checks run locally: no link is ever opened and nothing is sent to the internet - also the **list of
+~385,000 known bad sites**, one plain text file refreshed by hand (5.12).
+748 backend tests and 230 browser checks pass.
 
 ---
 
@@ -25,6 +26,7 @@ The checks run locally: no link is ever opened and nothing is sent to the intern
    - 5.1 The page · 5.2 Splitting the email · 5.3 Finding links · 5.4 The reader view
    - 5.5 Link risk · 5.6 The sender check · 5.7 The wording check · 5.8 The attachment check
    - 5.9 The whole-email grade · 5.10 The command-line script · 5.11 History + the activity log
+   - 5.12 The list of known bad sites
 6. [The grading rules (the same everywhere)](#6-the-grading-rules-the-same-everywhere)
 7. [Safety rules we keep](#7-safety-rules-we-keep)
 8. [Outside packages - and why](#8-outside-packages--and-why)
@@ -109,6 +111,7 @@ The Upwind "Cloud Monitoring Engineer" home assignment (the PDF in this folder) 
 | `backend/reader_view/` | the safe copy of the email, shown like a mail app |
 | `backend/risk_common/` | the rules SHARED by all checks (grading, brands, owners, look-alike letters …) |
 | `backend/link_risk/` | how risky each link is |
+| `backend/domain_lists/` | the list of known bad sites (one plain text file): the refresh (download, filter with the well-known sites, keep one) and the lookup |
 | `backend/sender_risk/` | is the sender who they say they are? |
 | `backend/content_risk/` | does the text sound like phishing? |
 | `backend/file_risk/` | is each attachment dangerous? |
@@ -118,8 +121,8 @@ The Upwind "Cloud Monitoring Engineer" home assignment (the PDF in this folder) 
 | `backend/visitor/` | the browser's random ID cookie - whose History is whose |
 | `backend/email_history/` | save / list / open / delete saved emails |
 | `backend/activity_log/` | record every action: a JSON log line + a table row |
-| `backend/tests/` | 695 tests + 22 sample emails |
-| `dev/` | the launcher, the database starter, the test script and `check-email.sh` for Ron's Mac |
+| `backend/tests/` | 748 tests + 22 sample emails |
+| `dev/` | the launcher, the database starter, the test script, `check-email.sh` and `update-domain-lists.sh` for Ron's Mac |
 | `terraform/` | the AWS setup as code: network, guards, the database, the Docker shelf, the servers, the load balancer, monitoring (logs, alarms, a dashboard) |
 
 ---
@@ -238,6 +241,7 @@ Each link gets **Low / Medium / High** and the reasons. **Strong** signs (High b
 | Dangerous files | `invoice.pdf.exe`, `setup.exe` (also hidden in `?file=` and encoded twice) |
 | The text shows another site | the link text says `mybank.com`, the link goes to another **owner** |
 | A wrapper hiding a risky link | Safe Links around `paypa1.com` → as risky as what it hides, and names it ("hides link #3") |
+| **On the list of known bad sites** | **Very High** by itself (5.12) - or High when the whole site is a fairly well-known one (maybe hacked) |
 
 **Medium** signs: the brand mentioned in the name / path (`paypal-fees-guide.com`, `evil.com/paypal/`),
 shorteners (`bit.ly`), free hosting (`*.github.io`), a login page over plain `http`, unusual ports, IP
@@ -258,9 +262,16 @@ How it works, in short:
 - **Look-alike letters:** Unicode's official look-alike table (`confusables.txt`, v18) + hacker digits
   (3→e 4→a 5→s 7→t) give each name a "skeleton"; `paypa1` and `paypal` have the same skeleton.
 - **Letters apart:** adding / removing / changing / swapping one letter = 1 (Damerau-Levenshtein).
-- **48 brands** in `brands.json`, each with the domains it really owns (+ country endings). Short brands
+- **73 brands** in `brands.json`, each with the domains it really owns (+ country endings). Short brands
   (`ups`, `apple`) count only as a whole word, so `groups.google.com` and `pineapple.com` are fine; brand
   words that are also normal words or surnames (`ledger`, `outlook`, `mizrahi`) too (`commonWords`).
+- **25 of them Israeli, added 27 Nov** (Discount, FIBI, Yahav, Massad, Mercantile, One Zero, Max, Cal, Amex,
+  PayBox, Bituach Leumi, the Tax Authority, the Police, Bezeq, Meuhedet, El Al, Shufersal, Rami Levy, the
+  Electric Company, Israel Railways, Kvish 6, 10bis, Migdal, Egged …). Each was **tried on all 1 million Tranco
+  sites first**: obvious picks were left out or narrowed because they would flag real sites - "Clalit" flags
+  `clalbit.co.il` (a real insurer), "Leumit" flags `leumi.co.il` (Bank Leumi!), "HOT" 70 sites incl.
+  `t-mobile.com`, "Cellcom" `cellcom.com`, "Max" `max.com`, "Cal" 202 sites. Left: 4 small sites with one
+  medium sign.
 - **The Links tab:** each link with its number, risk badge, reasons, real site, how it was written, where it
   was found - **never clickable**. A **filter** All · High · Medium · Low (with counts); Copy follows it.
 
@@ -405,7 +416,8 @@ These match the part rules: one strong sign = 60 = High, one medium sign = 30 = 
 
 **Smoking guns - Very High by themselves:** a program disguised as a document, a double extension or a
 direction flip in an attachment's name, a program hidden inside a document / PDF, a fake login page sent as a
-file, "HTML smuggling". (Later: a link on a known-bad list.)
+file, "HTML smuggling" - and **a link or the sender on the list of known bad sites** (5.12), which also
+comes first among the strongest signs.
 
 **The only way DOWN - a trusted sender** (`trust.py`): the **wording** counts one level lower when ALL are true:
 DMARC passed in results written by **your** mail server · the sender has no warning signs · no link or file
@@ -511,6 +523,82 @@ subject, sender, file name; Open / Delete; Delete all) and **Activity** (each ac
 **Open** shows the saved email in the normal result screen - the grade card, every tab and the reader view work;
 the Raw tab says the original isn't kept. The command-line script saves nothing (it has no browser / cookie).
 
+### 5.12 The list of known bad sites (`backend/domain_lists/` + `dev/update-domain-lists.sh`)
+
+**ONE plain text file** (`backend/domain_lists/data/bad-domains.txt`, 10.8 MB, **in git**) - no database (Ron:
+"I don't want another DB" - and a plain list also suits a Gmail add-on later). Sorted A to Z, one bad name per
+line. It goes into the Docker box with `backend/`, so both servers read the same list. **Nothing goes to the
+internet while scanning**; the lists are downloaded only when Ron runs the refresh (Ron's choice: "a fixed list
++ a refresh command", e.g. the day before the demo; ~25 seconds).
+
+```
+# Mail Detector - the list of known bad sites. Made by ./dev/update-domain-lists.sh - don't edit it by hand.
+# built on: 2026-11-27                         (+ the counts, the MIT notice)
+0-amazon.weebly.com                            a bad name - one per line, each name once
+hacked-shop.example 250000                     a "softer" site (below): + its place in Tranco
+```
+
+**ONE bad list - Phishing.Database** (Ron's choice: URLhaus taken out - it needed a secret key, and it lists
+malware servers, not phishing). **The good list is Tranco; from Cisco Umbrella only its good hostnames are used**
+(Ron's choice, "A"). Both are used only during the refresh - they test every "bad" name and are then thrown away
+(22.7 MB downloaded, 58.8 MB unzipped, 0 MB kept); only the 268 ranks of the softer sites stay. Measured: Tranco
+alone would leave 19 real hostnames Very High (`p.liadm.com`, `mc.yandex.ru` … pixels in normal newsletters),
+Umbrella alone 106 - so Tranco is the main one and Umbrella the small extra. **Keep one** (Ron's idea): a name is left out when a
+name above it is on the list too (`0046.paypal-merchant.ru` when `paypal-merchant.ru` is listed - the lookup
+checks the name above anyway): 6,281 names. Not under a softer site - there the page's own line keeps it Very High.
+
+| Source | What | License |
+|---|---|---|
+| **Phishing.Database** | 392,063 phishing domains that are **still active** (checked every hour) | MIT - its notice is at the top of the file |
+| **Tranco** | THE GOOD LIST: the 1 million most visited sites (list `PY22J`) - top sites, their `www.`/`mail.` …, "well known"; only 268 ranks are kept | research list (its sources include CC BY-NC data - fine for this non-profit project) |
+| **Cisco Umbrella** | the 1 million busiest **hostnames** - only its good hostnames, used ONLY by the safety filter, not kept in the file | free of charge |
+| *URLhaus - NOT used* | malware servers (not phishing); needs a secret abuse.ch key - Ron's choice: Phishing.Database only | - |
+| *OpenPhish - NOT used* | its free feed's terms allow personal use only - no "detection", nothing shown to others (checked 27 Nov) | - |
+
+**The safety filter - a real site is never called bad** (measured 27 Nov: 321 of 392,063 dropped):
+
+| Dropped because it is … | Examples |
+|---|---|
+| a top-100,000 site itself (74) | `gravatar.com`, `pastebin.com`, `bit.ly` |
+| under a brand's own domain in `brands.json` (157) | `sites.google.com`, `l.instagram.com`, `docs.google.com` |
+| a busy real hostname - Umbrella's top 100,000 (23) | `mc.yandex.ru`, `cdn.jotfor.ms`, `firebasestorage.googleapis.com` |
+| a top site's own service name - `www.` / `mail.` / `cdn.` … (67) | `help.mail.ru`, `app.qonto.com` |
+
+The first try ("drop everything under a top-100,000 site") dropped **52,436** - and 47,000 of them were real
+phishing pages on free site builders (`x.weebly.com`, `x.000webhostapp.com`, `x.glitch.me`): the platform is
+famous, the page isn't. So those stay.
+
+**The grade** (Ron's choice: "a smoking gun, but softer for known sites"):
+- **on the list → Very High** by itself - a link (also a picture or a script: an email that loads anything from
+  a bad site is a bad sign) **or the sender's domain**. 99.9% of the list.
+- **the whole site is on the list, and it is fairly well known** (Tranco 100,001 - 1,000,000) → **High**:
+  maybe a real shop that was hacked and cleaned since. 268 names (0.1%).
+- One page under a known site (`my-blog.blogspot.sn`) stays Very High.
+- The reason names the list and its date, the bad name defanged:
+  "on a list of known bad sites: 0-amazon[.]weebly[.]com (Phishing.Database, list from 27/11/2026)".
+- No list installed → "Not checked: the list of known bad sites" (the scan still works).
+
+**How it works:** the host AND every name above it, up to its owner (`login.secure.evil.com` → `secure.evil.com`
+→ `evil.com`, never past the owner: an entry `x.pages.dev` never makes all of pages.dev bad). On the first scan
+the file is read into memory **once, exactly as it is**, plus a small table of where each line starts. A lookup
+is a **phone-book search**: open the middle line - is the name before it or after it? - then the middle of that
+half … 19 steps find any name among 385,000. The file is made under a new name and swapped in at once (never
+half a file). The downloads are untrusted text: every line is checked (a plain domain or IP only), limits in
+`limits.py`.
+
+**Measured 27 Nov with the real list** (the ways compared, each in a fresh process):
+
+| Way | Memory per app copy | 50 links | Start-up |
+|---|---|---|---|
+| **The sorted text file, as it is (built)** | **+12 MB** (~24 MB a server, 2.4% of 1 GB) | **0.46 ms** | 20 ms |
+| A JSON file loaded into Python (a set of names) | +82 MB | 0.015 ms | 38 ms |
+| JSON with the 1 million good names too | +290 MB | 0.023 ms | 302 ms |
+| The SQLite file (the first version) | +6 MB | 0.14 ms | - |
+
+A whole email with 50 links: 19.9 ms with the list, 19.5 ms without - the list adds ~2%. A shorter list was
+checked too: only 7.9% of the names would be caught by the brand check anyway - the other 92% are the list's
+whole value, so every name is kept.
+
 ---
 
 ## 6. The grading rules (the same everywhere)
@@ -522,7 +610,7 @@ All four checks use **one** set of rules (`backend/risk_common/risk_levels.py`):
 | **High** | any **strong** finding, or **2 different medium** findings |
 | **Medium** | 1 medium finding |
 | **Low** | nothing else - weak findings are shown as notes but never raise the level |
-| *Very high* | for one link: kept for later (known bad-link lists, a remote service). For the **whole email**: 80+ (5.9) |
+| **Very high** | a link or the sender **on the list of known bad sites** (5.12). For the **whole email**: 80+ (5.9) |
 
 We say **"Low", never "Safe"** - local checks can't prove something is safe, only that no warning signs were
 found. A check that crashes is logged and skipped - the scan always finishes. Reasons are shown strongest
@@ -564,14 +652,16 @@ build or explain), any AI service (it would mean sending the user's email out).
 
 ## 9. Tests
 
-**Backend - 695 tests, all passing** (`./dev/run-tests.sh`, about 12 seconds; it starts PostgreSQL first -
+**Backend - 748 tests, all passing** (`./dev/run-tests.sh`, about 12 seconds; it starts PostgreSQL first -
 the tests use their own `mail_detector_test` database, set up first, and then run as the LIMITED app user - so
-every History test also proves its 3 rights are enough):
+every History test also proves its 3 rights are enough; and a TINY fake list of bad sites, example domains
+only - never the real one, so the results never depend on the day of the last refresh):
 
 | File | Tests | What it proves |
 |---|---|---|
 | `test_wording.py` | 120 | every phrase kind in English AND Hebrew, disguised words, "never" / "if", normal emails stay Low, marks land on the right words, worst cases |
-| `test_link_risk.py` | 97 | every link trick → High / Medium; real look-alikes (`groups.google.com`, `pineapple.com`, Hebrew sites) stay Low; trackers hiding a real brand site stay Low, hiding a fake are still caught |
+| `test_link_risk.py` | 114 | every link trick → High / Medium; real look-alikes (`groups.google.com`, `pineapple.com`, Hebrew sites) stay Low; trackers hiding a real brand site stay Low, hiding a fake are still caught; Israeli look-alikes caught, the real Israeli sites and their neighbours (`clalbit.co.il`, `leumi.co.il`, `max.com`) Low |
+| `test_domain_lists.py` | 36 | ONE line per name, sorted A to Z; only the softer sites keep a rank; keep one (and what it must NOT leave out); real sites never bad (each filter reason), pages on big platforms stay bad; the date + the MIT notice in the file; the lookup stops at the owner; Very High / High / the sender; no list or a broken one (no date, half a line, not ASCII) → "not checked"; the downloads' bad lines skipped, too big refused, a failed download says why; both languages; in git and in the box; the REAL file sorted and readable; fast |
 | `test_links.py` | 77 | links are found in every place, read like a browser, unwrapped |
 | `test_sender_risk.py` | 68 | sender tricks caught; sending services, people on Gmail, real replies stay Low; a fake "pass" is never believed |
 | `test_verdict.py` | 66 | the whole-email grade: the design's example table; the promises tried on EVERY combination of the four parts (a worse part never lowers it, a missing part counts like a clean one, always 0-100); stories, smoking guns, ranking, "not checked"; the trust discount and every way to abuse it |
@@ -606,7 +696,12 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
 |---|---|
 | Frontend | plain HTML / CSS / JS, no framework - simple to deploy and to explain |
 | Name | "Mail Detector", English + Hebrew |
-| Risk | levels (Low / Medium / High, "very high" later), not a number; "Low", never "Safe" |
+| Risk | levels (Low / Medium / High / Very High), not a number; "Low", never "Safe" |
+| Known bad sites | ONE fixed list + a refresh command Ron runs (not every day by itself); Phishing.Database (active) only - URLhaus taken out; the good list = Tranco's full 1 million (not the top 10,000 - Israeli banks rank 46,000-436,000) + only Umbrella's good hostnames; a new-domains list skipped (domain age waits for the remote service) |
+| One copy | ONE plain text file, in git and in the box (not a database - not SQLite, not RDS, not ElastiCache): sorted, one line per name, read once into memory (+13 MB per app copy), a phone-book search (0.01 ms a link); "keep one" leaves out names a name above covers |
+| A hit on the list | a smoking gun (Very High), softer (High) for a fairly well-known whole site; the top 100,000 never on it |
+| The safety filter | drop only real sites (a top site, a brand's own, a busy hostname from Umbrella, a top site's service name) - not everything under a big site (that lost 47,000 real phishing pages) |
+| Israeli brands | 25 added - only ones that flag no real site among Tranco's 1 million |
 | Links | a filter by risk level; copy a link on click, never open it |
 | Shared rules | move the shared building blocks to `risk_common/` |
 | Sender | the same grading as links; a mailing list never hides a failure |
@@ -660,8 +755,12 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
 
 ## 11. Known limits (honest list)
 
-- **No internet checks yet:** domain age, known-bad-link lists (URLhaus, OpenPhish …), top-1M typosquatting,
-  really proving DKIM signatures (needs DNS) - planned for a remote service ("very high").
+- **No internet checks yet:** domain age, top-1M typosquatting, really proving DKIM signatures (needs DNS),
+  live bad-link lists - planned for a remote service.
+- **The list of known bad sites is as fresh as its last refresh** (`./dev/update-domain-lists.sh`): a phishing
+  site made after it isn't on it, one taken down since still is. It knows **sites**, not single links: one bad
+  page on a big shared site (`sites.google.com/view/…`) isn't on it - the safety filter keeps those sites off.
+  It lists phishing sites only (Phishing.Database) - malware servers (URLhaus) were left out on purpose.
 - **Hidden destinations:** a link shortener or redirect that only shows its target when visited can't be
   followed (we never visit links).
 - **Locked files** (password-protected ZIPs / documents) can't be looked into; RAR / 7z aren't opened.
@@ -825,4 +924,9 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
    | Are requests succeeding or failing? | row 4: 2xx / 4xx / 5xx (ours and the load balancer's), answer time p50 / p95 / p99, scans finished / failed / % failed, the database's slow queries / failed logins / AWS's news; alarms `app-5xx`, `load-balancer-5xx`, `slow-answers`, `app-errors`, `scans-failing`, `many-4xx` + 4 for the database |
    | Where can the app's logs be viewed? | row 5 + CloudWatch → Log groups → `/mail-detector/app` (a stream per server = its `X-Served-By` ID), Logs Insights saved searches, Live Tail; still `docker logs` on the server |
 2. **Bonus:** ElastiCache; a Gmail add-on.
-3. **Later:** QR codes in pictures; the remote service for "very high" (bad-link lists, domain age).
+3. **Later:** QR codes in pictures; the remote service (live bad-link lists, domain age, typosquatting against
+   the top 1 million).
+4. **Done 27 Nov - the list of known bad sites** (5.12): `backend/domain_lists/` + `./dev/update-domain-lists.sh`,
+   25 Israeli brands; then switched from SQLite to ONE plain text file in git (no database) + "keep one";
+   Phishing.Database only (URLhaus taken out); 748 tests. Not yet: seeing it on AWS (the next apply carries the
+   file in the box).

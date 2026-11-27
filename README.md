@@ -1,11 +1,15 @@
 # Mail Detector
 
+> **How I built it, step by step (Hebrew, with screenshots):** download the repo and double-click
+> **[`00 - HOW I BUILT IT/OPEN ME.html`](00%20-%20HOW%20I%20BUILT%20IT/)** - it opens in your browser, no install or internet
+> needed. (GitHub shows `.html` files as code, so open it on your computer.)
+
 An email **phishing detector** with a simple web page and a command-line script, deployed on **AWS with
 Terraform**: 2 EC2 servers behind an Application Load Balancer, Amazon RDS (PostgreSQL) and CloudWatch monitoring.
 Built for the Upwind *Cloud Monitoring Engineer* home assignment.
 
 The full write-up (every check, every decision, every limit): **[WHAT_WE_BUILT.md](WHAT_WE_BUILT.md)**.
-Where each file is and what it does: **[CLAUDE.md](CLAUDE.md)**. Screenshots: **[docs/screenshots/](docs/screenshots/)**.
+Where each file is and what it does: **[CLAUDE.md](CLAUDE.md)**. Screenshots: **[00 - HOW I BUILT IT/screenshots/](00%20-%20HOW%20I%20BUILT%20IT/screenshots/)**.
 
 ## What it does
 
@@ -14,7 +18,8 @@ with the reasons behind it:
 
 | Check | Examples |
 |---|---|
-| **Suspicious links** | raw / disguised IP addresses, brand look-alikes (`paypa1.com`, mixed alphabets), shorteners, hidden redirects, the text shows one site but the link goes to another |
+| **Suspicious links** | raw / disguised IP addresses, brand look-alikes (`paypa1.com`, mixed alphabets, 25 Israeli brands too), shorteners, hidden redirects, the text shows one site but the link goes to another |
+| **Known bad sites** | ~385,000 active phishing sites (Phishing.Database) in ONE plain text file (no database, in git) - a link or a sender on it is **Very High**; real sites are filtered out with Tranco + Cisco Umbrella; refreshed by hand: `./dev/update-domain-lists.sh` |
 | **Spoofed sender** | SPF / DKIM / DMARC failures, a brand's name from free mail, look-alike domains, odd Reply-To, fake "RE:" |
 | **Suspicious wording** | urgency, threats, prizes, password / payment requests (English + Hebrew) |
 | **Attachments** | disguised programs, double extensions, Office macros, PDF scripts, locked or bomb archives (read in memory, never opened) |
@@ -74,8 +79,9 @@ flowchart LR
 Needs Python 3.12+ and PostgreSQL 16 (`brew install postgresql@16`).
 
 ```bash
+./dev/update-domain-lists.sh   # optional: a fresher list of known bad sites (~25 s; the file in git works as is)
 ./dev/open-app.sh          # installs what's missing, starts the database + the server → http://localhost:8000
-./dev/run-tests.sh         # 695 tests
+./dev/run-tests.sh         # 748 tests
 ./dev/check-email.sh backend/tests/sample_emails/01-simple-phishing.eml
 ```
 
@@ -87,6 +93,7 @@ Needs the AWS CLI signed in with `aws login` (short-lived credentials, no access
 Docker Desktop running (the image is built during `apply`).
 
 ```bash
+./dev/update-domain-lists.sh   # optional: refresh the list of known bad sites - it goes INTO the box
 cd terraform
 terraform init        # again after an add-on is added (e.g. "archive", for the outside robot)
 terraform plan        # Plan: 99 to add
@@ -131,5 +138,6 @@ Almost all of it is per hour, so the setup is destroyed after every test.
 
 Plain http (https needs a domain, or CloudFront in front) · a one-zone database · no alert emails (the alarms show
 on the dashboard) · a flood is detected but not stopped (no rate limit / WAF yet) · the checks are local only
-(no domain-age or bad-link lists yet).
+(no domain age yet) · the list of known bad sites is as fresh as its last refresh, and knows sites, not single
+pages on big shared sites.
 The full list: [WHAT_WE_BUILT.md, section 11](WHAT_WE_BUILT.md#11-known-limits-honest-list).

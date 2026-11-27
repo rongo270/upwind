@@ -8,7 +8,7 @@
 3. a link that HIDES other links (Safe Links, redirects, data: pages, javascript:) gets the level
    of the worst link it hides - clicking it leads there
 A check that crashes on a strange link is logged and skipped: the scan never breaks because of it.
-Nothing here uses the internet.
+Nothing here uses the internet (the list of known bad sites is a local file - check_bad_list.py).
 
 Called by:  ../email_parsing/split_email.py
 Uses:       the check_*.py files, ../risk_common/risk_levels.py, ../risk_common/brand_match.py (all_brands)
@@ -19,6 +19,7 @@ import logging
 from email_parsing.limits import MAX_UNWRAP_DEPTH
 from link_risk.check_address_tricks import check_address_tricks
 from link_risk.check_alphabets import check_alphabets
+from link_risk.check_bad_list import check_bad_list
 from link_risk.check_brand_lookalike import check_brand_lookalike
 from link_risk.check_file_link import check_file_link
 from link_risk.check_risky_places import check_risky_places
@@ -29,6 +30,7 @@ from risk_common.risk_levels import decide_level, finding, is_more_risky, sort_f
 logger = logging.getLogger("mail_detector.link_risk")
 
 CHECKS = [
+    check_bad_list,
     check_address_tricks,
     check_file_link,
     check_alphabets,

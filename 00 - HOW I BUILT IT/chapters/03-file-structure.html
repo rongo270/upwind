@@ -1,0 +1,147 @@
+<!doctype html>
+<!-- CHAPTER 3 - מבנה הקובץ: how an email file is built. Sub-tabs: Headers (the structure of each line first;
+     SPF / DKIM / DMARC only on click), content, files, links (URL). What Ron learned at the end. Only Ron's words.
+     Called by: OPEN ME.html (tab + card 3), look/tab-bar.js (tabs, back / next)
+     Uses:      ../look/journey.css, theme-switch.js, tab-bar.js, sub-tabs.js, screenshots.js, ../screenshots/04.png -->
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3 - מבנה הקובץ · בניית Mail Detector</title>
+  <script src="../look/theme-switch.js"></script>
+  <link rel="stylesheet" href="../look/journey.css">
+</head>
+<body data-tab="3" data-root="../">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../OPEN%20ME.html"><span class="brand-mark">✉</span> Mail Detector</a>
+    <button class="theme-switch" type="button">☾ כהה</button>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+
+<main class="page">
+  <header class="chapter-head">
+    <span class="eyebrow">פרק 3 · 24/11</span>
+    <h1>מבנה הקובץ</h1>
+  </header>
+
+  <p class="brief">אני אעמיק טיפה ואלמד: איך נראים קבצי המייל? האם יש להם אותו מבנה ואותו סדר?
+    האם מיילים מ-Gmail ומ-Outlook יהיו באותו מבנה של קובץ? אשאל את הצ׳אט.</p>
+
+  <div class="subtabs" role="tablist">
+    <button data-sub="headers">Headers</button>
+    <button data-sub="content">תוכן</button>
+    <button data-sub="files">קבצים</button>
+    <button data-sub="links">קישורים (URL)</button>
+  </div>
+
+  <!-- ===== headers ===== -->
+  <section class="subpanel" data-sub="headers">
+    <p class="brief">מה ניקח מה-headers: כתובת שולח, כתובת תגובה, SPF, DKIM, DMARC, כתובת החזרה, מסלול המייל ושם השולח.</p>
+
+    <div class="did-title">המבנה, שורה אחרי שורה</div>
+    <div class="table-wrap">
+      <table>
+        <tr><td><b>מי מקבל</b><br><code>To</code></td><td>תחילה יש לך את מי מקבל את המייל - לדוגמה המייל שלך.</td><td></td></tr>
+        <tr><td><b>המסלול</b><br><code>Received</code></td><td>זה לא המייל שקיבלת, אלא איך קיבלת אותו - לדוגמה כל התעבורה של המייל. במייל שנשלח אליי כתובה למשל כתובת,
+          וזה נשלח עם SMTP - פרוטוקול להעברת מיילים, שזה מגניב כי זה משהו שלמדתי - ובנוסף id, date, time.
+          הדבר הזה מאוד-מאוד ארוך, כי הוא מלא במידע על ניתוב, חתימות ואבטחה.</td><td></td></tr>
+        <tr><td><b>ממי</b><br><code>From</code></td><td>ממי התקבל המייל.</td><td><span class="pill high">חשוב</span></td></tr>
+        <tr><td><b>כתובת תגובה</b><br><code>Reply-To</code></td><td>הכתובת שתשלח תגובה אליה.</td><td><span class="pill high">חשוב</span></td></tr>
+        <tr><td><b>כותרת</b><br><code>Subject</code></td><td>כותרת המייל.</td><td><span class="pill high">חשוב</span></td></tr>
+      </table>
+    </div>
+
+    <details class="thinking">
+      <summary><span class="tag">עוד</span> SPF, DKIM ו-DMARC</summary>
+      <div>
+        <p>בנוסף לזה יש עוד 3 דברים חשובים, שלא ידעתי שהם בדיקות:</p>
+        <div class="grid-3">
+          <div class="mini"><b class="mini-title">SPF</b>האם השרת מורשה לשלוח מייל בשם הדומיין.
+            לדוגמה, מישהו רוצה לשלוח מייל בשם <code>@paypal</code>, אבל אין לו בכלל הרשאה לשלוח מהדומיין הזה.</div>
+          <div class="mini"><b class="mini-title">DKIM</b>האם החתימה הדיגיטלית תקינה, והמידע החתום במייל לא שונה בדרך.
+            אם מישהו רוצה לשלוח מ-PayPal, אבל אין לו חתימה דיגיטלית.</div>
+          <div class="mini"><b class="mini-title">DMARC</b>האם לפחות אחת מהבדיקות הקודמות הצליחה,
+            והדומיין שאומת תואם לדומיין של כתובת השולח.</div>
+        </div>
+        <p>הדבר הזה יהיה רלוונטי בבדיקות שלנו, כי הם יכולים להיות סימנים להתחזות.</p>
+      </div>
+    </details>
+
+    <section class="learned">
+      <h2>מה למדתי</h2>
+      <details>
+        <summary>אפשר לשלוח מייל בשם דומיין של מישהו אחר</summary>
+        <div>
+          <p>מעניין לדעת את זה, כי אני חשבתי שאי אפשר לעשות את זה, ועכשיו גיליתי שכן.
+            מה ש-Gmail עושים במצב כזה: לפעמים מעבירים את המיילים האלה לספאם, ולפעמים חוסמים.</p>
+          <p>הסיבה שזה לא תמיד חוסם: לפעמים אתה יכול לשלוח מייל, וזה עובר דרך שרת נוסף שלא מורשה מהדומיין המקורי.
+            או למשל DKIM יכול להיכשל כשמערכת דואר הוסיפה משהו לתוכן המייל - למשל הודעת אבטחה - ובכך שינתה את התוכן החתום.</p>
+        </div>
+      </details>
+    </section>
+  </section>
+
+  <!-- ===== content ===== -->
+  <section class="subpanel" data-sub="content">
+    <p class="brief">מיילים שבאים להפחיד אותך - כמו דחיפות, הפחדה, אימות פרטים, פיתוי ופרסים - ייתנו תוצאה גבוהה שהמייל חשוד.</p>
+
+    <div class="did-title">בדיקת ניסוח וכותרת המייל</div>
+    <div class="grid-4">
+      <div class="mini">דחיפות</div>
+      <div class="mini">הפחדה</div>
+      <div class="mini">אימות פרטים</div>
+      <div class="mini">בקשת מידע רגיש</div>
+      <div class="mini">פיתוי ופרסים</div>
+      <div class="mini">שגיאות כתיב</div>
+      <div class="mini">דרישה לסודיות</div>
+    </div>
+  </section>
+
+  <!-- ===== files ===== -->
+  <section class="subpanel" data-sub="files">
+    <p class="brief">בדיקת קבצים: סיומת מסוכנת, סיומת כפולה, תמיכה במאקרו, קובץ מוגן בסיסמה, סוג הקובץ בפועל, ומוניטין הקובץ.
+      את בדיקות הקבצים נרחיב בהמשך.</p>
+
+    <div class="did-title">איך הקובץ מגיע בתוך המייל</div>
+    <p>אני שם לב שהקובץ (המטלה) נכתב ב-base64, שנראה כמו ג׳יבריש - אבל לפחות גיליתי שהקובץ מגיע יחד עם קובץ המייל עצמו.
+      מה שאומר שאם אני רוצה לעשות גם אפשרות של העתק והדבק, אני צריך לחשוב מה עושים עם הקבצים.</p>
+    <figure class="shot" data-shot="4"></figure>
+  </section>
+
+  <!-- ===== links ===== -->
+  <section class="subpanel" data-sub="links">
+    <p class="brief">בדיקת קישורים - נעמיק בזה יותר מאוחר, אבל בכללי: כתובת IP, דומיין מופלל, גיל הדומיין, סיומת הקישור, דומיין מתחזה, ״קישור מקוצר״,
+      וגם יכולים להוסיף כתובת היעד (הטקסט במייל לא קשור לקישור).</p>
+
+    <div class="did-title">איך מוצאים קישורים</div>
+    <p>נחפש קישורים בתוך התוכן על ידי זה שנחפש <code>http</code> או <code>https</code> בתוך הטקסט, ודרך שנייה זה נשתמש בעזרת ספרייה.</p>
+    <details class="thinking">
+      <summary><span class="tag">איך חשבתי</span> איזו ספרייה</summary>
+      <div>
+        <ol class="options">
+          <li>נחפש <code>http</code> או <code>https</code> בתוך הטקסט.</li>
+          <li>ספריית BeautifulSoup, שהצ׳אט ממליץ לי עליה, שמוציאה ומחלצת כתובות מתוך תגיות קישור.
+            אוקיי, עכשיו ראיתי שהספרייה שהוא הציע לא להיט, כי אחרי חקירה היא לא מצליחה להוציא כתובות כמו <code>example.com</code>, או כתובות שיש בתוך תמונות.</li>
+          <li class="picked">אז הוא המליץ לי להשתמש בעוד ספרייה, URLExtract, שמכסה גם את המקרה הזה.</li>
+          <li class="picked">אפשרות נוספת, שלדעתי אפשרית: פשוט לעשות ״ספרייה״ משלנו במקום להשתמש במה שהוא מציע. אתן לקלוד לכתוב ונבדוק מקרי קצה.</li>
+        </ol>
+        <div class="choice"><b>מה בחרתי:</b> לדעתי נלך כרגע על 2 הספריות, ואולי נכין ספרייה משלנו בהמשך.
+          יש לשים לב לא להתבלבל בין כתובות מיילים ו-false positive. בהמשך נריץ בדיקות ו-worst case, ואם נראה שזה לא מספיק טוב - פשוט נעשה ספרייה משלנו.</div>
+        <p>אני ממשיך לחקור כמובן, ורואה שגם כתובות IPv6 יכולות להתפספס בשימוש רק ב-2 הספריות האלה, אז נוסיף בדיקה.
+          ועוד דברים, כמו כתובות בשפות אחרות - אין ברירה, נעשה זאת ידנית.</p>
+      </div>
+    </details>
+  </section>
+
+
+  <nav id="chapter-nav" class="chapter-nav"></nav>
+</main>
+
+<script src="../look/tab-bar.js"></script>
+<script src="../look/sub-tabs.js"></script>
+<script src="../look/screenshots.js"></script>
+</body>
+</html>

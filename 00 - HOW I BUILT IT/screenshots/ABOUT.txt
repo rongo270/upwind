@@ -1,0 +1,36 @@
+THE SCREENSHOTS - [1]-[26] from Ron's draft, shown on the pages by ../look/screenshots.js (NN.png).
+Made from Ron's originals (Desktop/עבודה/N.heic) as PNG, so every browser can show them.
+
+PRIVATE DETAILS ARE COVERED with grey boxes in these copies (the repo will be public; the originals are untouched):
+  02, 05, 06  - Ron's Gmail address and the recruiter's name (05 also: the bookmarks bar, cut off)
+  03          - the personal part of the tracking-pixel link
+  10-13, 23   - the AWS account number
+  19, 20      - Ron's home IP address on every request line
+
+ #   chapter  what it shows
+ 01  1  the first page: "Phishing Detector - Hello World"
+ 02  1  the assignment email, split into tabs - the Headers tab (SPF / DKIM / DMARC pass)
+ 03  2  the Links tab: the tracking pixel found inside an image
+ 04  2  the Files tab: the assignment PDF inside the email
+ 05  2  the reader view ("As the reader sees it") with the tracking-pixel badge
+ 06  4  History - "My emails"
+ 07  4  History - "Activity" (uploaded, scanned)
+ 08  5  terraform init
+ 09  5  the subnets in the AWS website (public + private, zones 1a and 1b)
+ 10  5  sudo docker ps on a server - the box is healthy
+ 11  5  curl /api/health -> {"status":"ok"}
+ 12  5  a sample email saved through the server (savedId) + the log lines
+ 13  5  the box can NOT reach the server's credentials (169.254.169.254 -> timed out)
+ 14  5  "Terminate (delete) instance"
+ 15  5  Auto Scaling launches a replacement by itself
+ 16  6  x-served-by: the load balancer takes turns between the 2 servers
+ 17  6  the dashboard, rows 1-2 (healthy? CPU / memory / disk)
+ 18  6  the dashboard, rows 3-4 (requests, success / failure)
+ 19  6  the app's log lines, server 1
+ 20  6  the app's log lines, server 2
+ 21  6  Logs Insights: scans per server and risk level
+ 22  6  the load balancer's list: one server unhealthy (the app was stopped)
+ 23  6  the alarm server-unhealthy is ringing
+ 24  6  Auto Scaling replaces the server after the health-check failure
+ 25  6  the graph back to green
+ 26  6  x-served-by: back to 2 servers (one of them new)

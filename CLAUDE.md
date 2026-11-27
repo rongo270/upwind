@@ -45,10 +45,26 @@ job/
 ├── CLAUDE.md                       this file - rules + map
 ├── README.md                       the repo's FRONT PAGE: what it is, the AWS picture (Mermaid), run / deploy / destroy,
 │                                   the 5 monitoring answers, cost - short, links to WHAT_WE_BUILT.md for details
-├── docs/screenshots/               Ron's screenshots of the tests on AWS (the assignment asks for them)
+├── 00 - HOW I BUILT IT/            THE STORY for the reviewers - ONLY Ron's own Hebrew words from his notebook (typos
+│   │                               fixed) - plain HTML, opens with a double-click, no internet
+│   ├── OPEN ME.html                HOME: the title, Ron's intro, the numbers, AWS Structure, the Phishing Calculator
+│   │                               (+ button → chapter 5), the brief (one card per chapter)
+│   ├── chapters/                   one page per tab: 01-first-steps (sub-tabs 1.1 / 1.2), 02-file-upload,
+│   │                               03-file-structure + 04-file-parts (sub-tabs Headers / content / files / links),
+│   │                               05-file-score, 06-history, 07-terraform-and-aws (5 sub-tabs), 08-load-balancer,
+│   │                               09-monitoring (3 sub-tabs), 10-extra (monitoring 2.0, steps 8-9, Ron's 5 terms);
+│   │                               each: brief → what I did → "how I thought" (ends with "מה בחרתי") → lessons
+│   ├── look/                       journey.css (light + dark), theme-switch.js, tab-bar.js (THE LIST of the 10 tabs, ready
+│   │                               or not + back / next), sub-tabs.js, terms.js (Ron's 5 terms) + term-tips.js,
+│   │                               screenshots.js (NN.png, number only), score-calculator.js (pick a level per part →
+│   │                               the score, same rules as backend/verdict/grade_rules.py + stories.py)
+│   └── screenshots/                01-26.png = [1]-[26] of Ron's draft (ABOUT.txt: what each shows); private details
+│                                   (Gmail, the recruiter's name, AWS account number, home IP) covered with grey boxes
+├── MY TODO - only for me.html      Ron's private to-do page (NOT in git): the 15-item plan Claude suggested on 27/11
 ├── WHAT_WE_BUILT.md                a detailed write-up of everything built so far (update it after each step)
 ├── Mail Detector.app               double-click → runs dev/open-app.sh
-├── .gitignore                      keeps secrets, .venv, logs, Terraform state (+ terraform/.build/) and the PDF out of git
+├── .gitignore                      keeps secrets, .venv, logs, Terraform state (+ terraform/.build/) and the PDF
+│                                   out of git (the list of known bad sites IS in git)
 ├── Dockerfile                      THE BOX the AWS servers run: Python 3.12 + packages + backend/ + frontend/,
 │                                   as user mailapp (no rights), AWS's database certificate inside; NO secrets;
 │                                   believes X-Forwarded-For only from FORWARDED_ALLOW_IPS (our network on AWS)
@@ -100,6 +116,8 @@ job/
 │   │                               + sets both up (database/setup_database.py) - like an AWS server at start
 │   ├── run-tests.sh                runs all backend tests
 │   ├── check-email.sh              grades ONE email in the terminal → backend/check_email.py
+│   ├── update-domain-lists.sh      THE REFRESH of the list of known bad sites (by hand, ~20 s) →
+│   │                               backend/domain_lists/build_domain_list.py (no keys, no secrets)
 │   └── send-traffic.sh             sends real visits to OUR site on AWS (the 22 samples + 2 bad requests) so the
 │                                   dashboard moves; prints each answer code and which server gave it
 ├── backend/                        Python server (FastAPI) - serves the page AND the API
@@ -149,7 +167,8 @@ job/
 │   │   ├── tracking_pixel.py       the rule: is a picture an invisible tracking pixel? (1-3 px or hidden)
 │   │   └── link_list.py            one list: merges duplicates, keeps every place found, adds hidden links
 │   ├── risk_common/                SHARED by the link checks and the sender checks - the same rules for both
-│   │   ├── risk_levels.py          THE RULES: strong → High · 2 medium → High · 1 medium → Medium · else Low
+│   │   ├── risk_levels.py          THE RULES: on the bad list → Very High · strong → High · 2 medium → High ·
+│   │   │                           1 medium → Medium · else Low
 │   │   ├── brand_match.py          does a web address imitate a brand / your company? (look-alike, typo, wrong ending…)
 │   │   ├── alphabets.py            mixed alphabets (pаypal), all-Cyrillic look-alikes (аррӏе.com), look_alike_mix for words
 │   │   ├── owner_domain.py         who owns a web address (publicsuffixlist: shop.co.uk, user.github.io)
@@ -159,10 +178,29 @@ job/
 │   │   ├── hidden_characters.py    invisible characters: which are tricks, which are innocent (emoji, Hebrew marks)
 │   │   ├── file_name_risk.py       the file-name rule (double extension, programs, disk images, archives) - links + files
 │   │   ├── risk_lists.py           reads the lists in each folder's data/
-│   │   └── data/                   EDITABLE LISTS: brands.json (commonWords = whole word only), free_mail.txt,
+│   │   └── data/                   EDITABLE LISTS: brands.json (73 - 25 Israeli, each tried on Tranco's 1M first;
+│   │                               commonWords = whole word only), free_mail.txt,
 │   │                               security_words.txt, file_endings.json, confusables.txt (Unicode 18)
+│   ├── domain_lists/               THE LIST OF KNOWN BAD SITES - ONE plain text file (no database), looked up while
+│   │   │                           scanning (no internet)
+│   │   ├── build_domain_list.py    THE REFRESH (run by dev/update-domain-lists.sh): download → the safety filter
+│   │   │                           (the good lists: a top site / a brand's own / a busy Umbrella hostname / a top
+│   │   │                           site's www. - never "bad") → ONE line per name → the softer sites keep their
+│   │   │                           rank → KEEP ONE (a name above covers the ones below) → data/bad-domains.txt
+│   │   │                           (+ THE FILE'S FORMAT)
+│   │   ├── download_sources.py     the 3 sources: Phishing.Database (THE bad list), Tranco (THE good list), Umbrella
+│   │   │                           (only its good hostnames); Phishing.Database's MIT notice; not URLhaus / OpenPhish (why)
+│   │   ├── read_sources.py         the untrusted downloads → clean names (bad lines skipped)
+│   │   ├── look_up_domain.py       THE LOOKUP: the file read into memory once, as it is (+13 MB per app copy);
+│   │   │                           the host + the names above it, up to its owner - a phone-book search (bisect)
+│   │   │                           (DOMAIN_LIST_FILE = the tests' fake list)
+│   │   ├── bad_list_findings.py    THE RULE: on the list → onBadList (Very High); the whole site fairly well known
+│   │   │                           (the rank on its line) → onBadListKnownSite (High); the name defanged
+│   │   └── data/                   bad-domains.txt (10.8 MB, IN git, sorted A to Z: "name", or "name 250000" for a
+│   │                               softer site - made by the refresh only, goes into the box)
 │   ├── link_risk/                  how risky is each link? local checks only - no internet
 │   │   ├── score_links.py          THE ENTRY: runs every check → level + reasons; wrappers take hidden links' risk
+│   │   ├── check_bad_list.py       on the list of known bad sites → ../domain_lists/bad_list_findings.py
 │   │   ├── check_address_tricks.py IP / disguised IP / @ tricks / hidden characters / javascript: / data:
 │   │   ├── check_file_link.py      a link to a dangerous file (path + ?parameters), clickable links only
 │   │   ├── check_alphabets.py      mixed alphabets → ../risk_common/alphabets.py
@@ -178,7 +216,8 @@ job/
 │   │   ├── sender_addresses.py     From / Reply-To / Sender / Return-Path read SAFELY (split raw, THEN decode)
 │   │   ├── check_authentication.py SPF / DKIM / DMARC failed, missing, unconfirmed; mailing lists; DMARC for another domain
 │   │   ├── check_display_name.py   the name vs. the address: "PayPal" <x@paypa1…>, company name from Gmail, your company
-│   │   ├── check_sender_domain.py  the From domain: brand look-alikes, alphabets (same rules as links), free mail
+│   │   ├── check_sender_domain.py  the From domain: brand look-alikes, alphabets (same rules as links), free mail,
+│   │   │                           on the list of known bad sites (../domain_lists/)
 │   │   ├── check_reply_paths.py    Reply-To to free mail / a look-alike / another domain; bounces; "on behalf of"
 │   │   ├── check_fake_reply.py     "RE:" with no earlier email; invisible characters in the subject
 │   │   ├── sender_lists.py         the lists below + free mail / sending service / hidden-character questions
@@ -225,7 +264,8 @@ job/
 │   │   ├── trust.py                the only way down: a confirmed, consistent sender lowers the WORDING one level
 │   │   ├── stories.py              parts that work together: link phishing · malware · scam (no link / file needed)
 │   │   ├── top_reasons.py          the strongest signs, ranked (smoking guns first, one of each part first)
-│   │   └── coverage.py             what couldn't be checked (no headers, locked files, mostly pictures …) + notes
+│   │   └── coverage.py             what couldn't be checked (no headers, locked files, mostly pictures, no list of
+│   │                               bad sites …) + notes
 │   ├── cli/                        the command-line script's parts
 │   │   ├── summary_text.py         the grade as plain text (the same words as the page)
 │   │   ├── page_texts.py           reads frontend/language/texts.js, so the script and the page say the same
@@ -260,10 +300,16 @@ job/
 │       ├── sample_emails/          22 fake test emails, one per hard case (drag them into the page!)
 │       │                           21-risky-attachments / 22-normal-attachments: the attachment check
 │       ├── conftest.py             shared test helpers; sets up mail_detector_test, then the tests run as the
-│       │                           LIMITED user; browser (a new cookie), empty_history, database_down, setup_connection
+│       │                           LIMITED user; browser (a new cookie), empty_history, database_down, setup_connection;
+│       │                           the TINY fake list of bad sites (FAKE_BAD_NAMES - example domains, never the real one)
 │       ├── test_headers.py         test_content.py   test_files.py   test_links.py
 │       ├── test_link_risk.py       every trick → High/Medium, and legitimate look-alikes must stay LOW;
-│       │                           trackers hiding a real brand site → LOW, hiding a fake → still caught
+│       │                           trackers hiding a real brand site → LOW, hiding a fake → still caught;
+│       │                           Israeli look-alikes caught, the real Israeli sites + their neighbours LOW
+│       ├── test_domain_lists.py    the list of known bad sites: ONE line per name, sorted, keep one, real sites
+│       │                           never bad, the lookup stops at the owner, Very High / High / the sender,
+│       │                           no list or a broken one → "not checked", the untrusted downloads, a failed
+│       │                           download says why, the MIT notice, in git + in the box, the REAL file sorted
 │       ├── test_sender_risk.py     sender tricks → High/Medium; sending services, people on Gmail, real replies → LOW;
 │       │                           a fake "pass" is never believed
 │       ├── test_wording.py         every phrase kind in English AND Hebrew, disguised words, "never" / "if",
@@ -364,8 +410,8 @@ job/
 ```
 
 Planned, not built yet:
-- **"Very high risk"** - a remote service with bad-link lists (URLhaus, OpenPhish, PhishTank), domain age,
-  typosquatting against the top 1M domains; cached in ElastiCache. Never sends users' links out.
+- **A remote service** - LIVE bad-link lists (the local list in `backend/domain_lists/` is BUILT - refreshed by
+  hand), domain age, typosquatting against the top 1M domains; cached in ElastiCache. Never sends users' links out.
 - Wording: text inside pictures (OCR, with QR codes later); languages other than English and Hebrew.
 - Sender checks that need the internet (remote service): really proving DKIM signatures (DNS), domain age.
 - `terraform/` (AWS) - steps 3-7 built and tested; step 7b (15 more alarms, the outside robot, the busiest
@@ -384,6 +430,8 @@ Planned, not built yet:
 - **API test page:** http://localhost:8000/docs
 - **Run the tests:** `./dev/run-tests.sh` (add `-v` to see every test's name).
 - **Grade one email in the terminal:** `./dev/check-email.sh path/to/email.eml` (`--language he`, `--json`).
+- **Refresh the list of known bad sites:** `./dev/update-domain-lists.sh` (~25 s; commit the file, then restart the app, or
+  `terraform apply` to put it into the box). Without the file the app works, and says "not checked".
 - **Server errors:** `backend/server.log` (our lines are JSON - one per action). On AWS: CloudWatch →
   Log groups → `/mail-detector/app` (or `cd terraform && terraform output dashboard`).
 - **Traffic for the AWS dashboard:** `./dev/send-traffic.sh "$(cd terraform && terraform output -raw website)"`.

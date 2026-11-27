@@ -1,0 +1,191 @@
+<!doctype html>
+<!-- CHAPTER 4 - חלקי הקובץ: checking each part. Sub-tabs like chapter 3: Headers (the sender check), content
+     (the content check), files (the file check), links (finding the links - step 1.a, the reader view, is a link
+     dangerous, the tracking-URL fix). Each: a brief, what Ron did, "how I thought" with his choice, and what he
+     learned - only in its own sub-tab. Only Ron's words.
+     Called by: OPEN ME.html (tab + card 4), look/tab-bar.js (tabs, back / next)
+     Uses:      ../look/journey.css, theme-switch.js, tab-bar.js, sub-tabs.js, screenshots.js, ../screenshots/03,05.png -->
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4 - חלקי הקובץ · בניית Mail Detector</title>
+  <script src="../look/theme-switch.js"></script>
+  <link rel="stylesheet" href="../look/journey.css">
+</head>
+<body data-tab="4" data-root="../">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../OPEN%20ME.html"><span class="brand-mark">✉</span> Mail Detector</a>
+    <button class="theme-switch" type="button">☾ כהה</button>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+
+<main class="page">
+  <header class="chapter-head">
+    <span class="eyebrow">פרק 4 · 24-26/11</span>
+    <h1>חלקי הקובץ</h1>
+  </header>
+
+  <div class="subtabs" role="tablist">
+    <button data-sub="headers">Headers</button>
+    <button data-sub="content">תוכן</button>
+    <button data-sub="files">קבצים</button>
+    <button data-sub="links">קישורים (URL)</button>
+  </div>
+
+  <!-- ===== headers: the sender check ===== -->
+  <section class="subpanel" data-sub="headers">
+    <p class="brief">עכשיו אתחיל לעבוד על ה-headers - בדיקת ה-SPF, DKIM ו-DMARC, כמו שהרחבנו מוקדם יותר.
+      גם כאן נסווג בין סיכון גבוה, בינוני, ואין סכנה.</p>
+
+    <div class="did-title">מה עשיתי</div>
+    <p>נעשה זאת בבדיקות:</p>
+    <ol>
+      <li>חילוץ המייל.</li>
+      <li>נבדוק התחזות למותגים ודומיינים (בנוסף, שימוש בפונקציות שהשתמשנו בהן ב-url).</li>
+      <li>בדיקה של SPF, DKIM, DMARC.</li>
+      <li>אימות אמינות: השוואה בין שרת הדואר שכתב את תוצאות האימות לשרת שמופיע אצל מי שמקבל.</li>
+      <li>זיהוי שירותי דיוור לגיטימיים.</li>
+    </ol>
+    <p><span class="pill high">סיכון גבוה</span> <span class="pill medium">בינוני</span> <span class="pill low">אין סכנה</span></p>
+    <div class="commits"><span class="commits-label">קומיט:</span><span class="commit"><span class="hash">79db5ef</span>Header Check</span></div>
+  </section>
+
+  <!-- ===== content: the content check ===== -->
+  <section class="subpanel" data-sub="content">
+    <p class="brief">בדיקת תוכן: האם התוכן מאיים?</p>
+
+    <div class="did-title">מה עשיתי</div>
+    <p>מה שנעשה: נחפש מילות מפתח - כמו ״הזדרז״, ״ייחסם״, ״זכית״ - ומילים דומות לדברים האלה, ונחפש גם הקשר. אם נמצא, אז:</p>
+    <div class="grid-2">
+      <div class="mini"><span class="pill high tag">גבוה</span><b class="mini-title">סיכון גבוה</b>״זכית ב-״, הודעה שקיבלתי כסף שכוללת סכום גבוה.</div>
+      <div class="mini"><span class="pill medium tag">בינוני</span><b class="mini-title">סיכון בינוני</b>״זכית באייפון״.</div>
+    </div>
+    <div class="commits"><span class="commits-label">קומיט:</span><span class="commit"><span class="hash">9e0a907</span>Content Check</span></div>
+  </section>
+
+  <!-- ===== files: the file check ===== -->
+  <section class="subpanel" data-sub="files">
+    <p class="brief">קובץ עם סיומת <code>exe</code>, <code>bat</code>, <code>ps1</code> ייתן לנו תוצאה גבוהה.
+      בשרתים כמו Gmail ו-Outlook קבצים אלה חסומים כברירת מחדל, אבל לא בהכרח אצל כל ספקי המייל.</p>
+
+    <div class="did-title">מה עשיתי</div>
+    <div class="grid-2">
+      <div class="mini"><span class="pill high tag">גבוה</span><b class="mini-title">סיכון גבוה</b>
+        סיומת כפולה, קובץ הרצה או סקריפט, תווים שמשנים את כיוון הטקסט.</div>
+      <div class="mini"><span class="pill medium tag">בינוני</span><b class="mini-title">סיכון בינוני</b>
+        תמונות דיסק (<code>img</code>, <code>iso</code>), קבצים דחוסים (<code>zip</code>, <code>rar</code>, <code>7z</code>), ומסמכים שתומכים במאקרו (<code>docm</code>, <code>xlsm</code>).</div>
+    </div>
+    <div class="commits"><span class="commits-label">קומיט:</span><span class="commit"><span class="hash">53c3c10</span>file check</span></div>
+  </section>
+
+  <!-- ===== links ===== -->
+  <section class="subpanel" data-sub="links">
+    <p class="brief">אחרי שיש לנו את כל ההפרדה של כל השדות, אני רוצה שנחשוב על דרך לדעת אם לינק מסוכן או לא.
+      יש הרבה מאוד דרכים להסתיר לינקים. כמובן שבסופו של דבר לא בהכרח נצליח לכסות את כולם, אבל בהחלט ננסה.</p>
+
+    <div class="did-title">מה עשיתי</div>
+
+    <h3>שלב 1.א - חילוץ הקישורים</h3>
+    <p>הגיע הזמן לעבוד ולחלץ את ה-url. תחילה סיכמתי שאעשה זאת עם 2 הספריות שאמרנו
+      (ואחרי זה אוסיף את 2 ה-worst case של IPv6 והכתובות בשפה אחרת), אבל אשמע גם מה יש לקלוד להציע - אולי יהיו לו עוד רעיונות.</p>
+    <p>בנוסף נבדוק גם url ב-headers, וב-html, txt ו-emails שנוספים במייל. קלוד גם מציע לבדוק בקבצים של PDF ו-Word, אבל את זה נעשה אולי יותר מאוחר, כשניגע בקבצים.</p>
+    <details class="thinking">
+      <summary><span class="tag">איך חשבתי</span> BeautifulSoup או URLExtract</summary>
+      <div>
+        <p>קלוד טוען שאין באמת מה להשתמש בספרייה BeautifulSoup, כי השתמשנו כבר ב-<code>html.parser</code>, שמנתח את ה-html (כשניתחנו את המייל).</p>
+        <p>אבל ספריית URLExtract בהחלט עוזרת לנו, כי היא מכילה 1,438 סיומות דומיינים מוכרות (וגם 150 בשפות אחרות). אבל היא יכולה לפספס, כמו שאמרנו, כתובות IP.</p>
+        <div class="choice"><b>מה בחרתי:</b> URLExtract, בלי BeautifulSoup - אין צורך בה.</div>
+      </div>
+    </details>
+    <p>קלוד סיים. עכשיו נקרא ונבין את הקוד שהוא עשה. סיכום: המערכת יודעת לחלץ קישורים ממגוון מקומות:</p>
+    <div class="grid-3">
+      <div class="mini"><b class="mini-title">טקסט</b>קישורים רגילים, קישורים בלי HTTP, כתובות IP, קישורים מוסווים, תווים בלתי נראים, וקישורים שמפוצלים בין שורות.</div>
+      <div class="mini"><b class="mini-title">אתר (html)</b>קישורים לחיצים, טופסי התחברות מזויפים, תמונות, הפניות אוטומטיות, CSS, JavaScript, כפתורים מוסתרים ועוד.</div>
+      <div class="mini"><b class="mini-title">ועוד</b>בנוסף לזה גם מה-headers, וכמו שאמרנו - גם מקבצי <code>.txt</code> רגילים ו-html.</div>
+    </div>
+    <p>המערכת יודעת להתמודד עם קישורים מוסתרים בתוך קישורים אחרים - לדוגמה קישור מקודד שמופיע בצורה אחרת, או קישור שמוביל לקישור שני והלאה.</p>
+    <p>המערכת כרגע לוקחת את כל מה שהיא רואה שחשוד וכותבת אותו (כרגע בלי ציון), כמו סימני <code>@</code>, IP ותווים מוסתרים. מאוחר יותר נסווג אותם עם ציון.</p>
+    <p>הקובץ <code>real_address</code> מנתח את הקישורים ומזהה ניסיונות התחמקות כמו: סיומת כפולה, כתובת IP מוסתרת, Unicode וכו׳.</p>
+    <div class="commits"><span class="commits-label">קומיט:</span><span class="commit"><span class="hash">27fdf65</span>Find Link In Email</span></div>
+
+    <h3>Reader view</h3>
+    <p>בשביל הנראות והבדיקות אני אשכלל את הנראות ואת הדברים שאפשר לעשות. לדוגמה, לכל תת-סעיף, למשל לינקים, אני אעשה אפשרות לעשות דף שלם של כל הלינקים -
+      בעיקר לבדיקה. וככה לכל תתי-הנושאים.</p>
+    <p>ואנסה לעשות גם UI שיראה מה המשתמש רואה במייל עצמו, ואילו דברים נסתרים שם. כל זה בעיקר לבדיקה ולנוחות.</p>
+    <figure class="shot" data-shot="5"></figure>
+    <div class="commits"><span class="commits-label">קומיטים:</span>
+      <span class="commit"><span class="hash">75e5ff8</span>Reader view</span>
+      <span class="commit"><span class="hash">3f28d07</span>Copy Link in view</span>
+    </div>
+
+    <h3>האם לינק מסוכן</h3>
+    <p>כמו שלמדנו, יש הרבה מאוד דרכים להסתיר לינקים - כמו סיומת קובץ כפולה, שימוש ב-http, חוסר התאמה בין הקישור המוצג ליעד.
+      יש הרבה-הרבה מאוד דברים שאנחנו צריכים לחשוב עליהם.</p>
+    <p>תחילה נעשה את כל מה שאנחנו יכולים לעשות לוקאלית, כמו:</p>
+    <div class="grid-2">
+      <div class="mini"><b class="mini-title">מניפולציות בכתובת</b>שימוש ב-IP, שימוש ב-IP מוסווה (לדוגמה <code>3232235777</code>),
+        שימוש מטעה ב-<code>@</code>, שימוש בתווים מוסתרים, שימוש בתווים מקודדים (לדוגמה <code>%65</code> במקום האות e), שימוש בתווים ברוחב מלא, ושימוש בקישורים מסוג js או data.</div>
+      <div class="mini"><b class="mini-title">סיומות קבצים חשודות וסיומת כפולה</b>כמו exe: שימוש בספריית <code>urlsplit</code> כדי לחלץ את הכתובת האמיתית, השוואת סיומות מסוכנות וכו׳.</div>
+      <div class="mini"><b class="mini-title">ערבוב אלפבית</b>לדוגמה אותיות קיריליות יחד עם אותיות באנגלית.</div>
+      <div class="mini"><b class="mini-title">זיהוי התחזות למותגים</b>לשמור כמות קטנה כרגע של מותגים (בהמשך נרחיב אותה) ולבדוק אם יש שינוי. לדוגמה, אם יש אות שונה ב-<code>paypa1</code>, הוא יזהה את זה.</div>
+    </div>
+    <details class="thinking">
+      <summary><span class="tag">איך חשבתי</span> ציון או דירוג</summary>
+      <div>
+        <p>בנוסף נעשה ממוצע של כל הלינקים, נחשב וניתן ציון, כמובן מתוך 100, כמו שאמרנו לפני (שישתכלל עם כל שאר הדברים).</p>
+        <div class="choice"><b>מה בחרתי:</b> החלטתי במקום לתת ציון - לתת דירוגים:</div>
+        <div class="table-wrap">
+          <table>
+            <tr><td><span class="pill veryhigh">סיכון גבוה מאוד</span></td><td>100% חשוד.</td></tr>
+            <tr><td><span class="pill high">סיכון גבוה</span></td><td>משתמשים בטריק ידוע שיש לנו לשינוי הכתובת, או משהו קרוב לזה.</td></tr>
+            <tr><td><span class="pill medium">בינוני</span></td><td>משהו שיכול להיות חשוד, אבל יכול להיות שזה בסדר.</td></tr>
+            <tr><td><span class="pill low">לא חשוד</span></td><td>אין שום דבר חשוד.</td></tr>
+          </table>
+        </div>
+        <p>אנחנו בסופו של דבר גם נצליב את כל ה-url יחד עם ה-header, כדי להיות יותר בטוחים.</p>
+      </div>
+    </details>
+    <p>אוקיי, סך הכל נראה טוב. בדקתי עם כמה אימיילים וזה עובד - זה הצליח למצוא דברים חשודים.
+      אעשה קומיט, אסתכל על הקוד שקלוד עשה ואבדוק עם עוד מיילים.</p>
+    <div class="commits"><span class="commits-label">קומיט:</span><span class="commit"><span class="hash">ef52a72</span>Link risk: local checks, levels and reasons</span></div>
+    <p class="note">את כל עניין הדומיינים המופללים וכו׳ אנחנו נעשה אחרי שתהיה לנו גישה לקונטיינר בענן שנוכל לקבל את הקוד.</p>
+
+    <h3>Tracking URL fix</h3>
+    <p>מצאתי בעיה: ה-wrap של Amazon (AWS), שעוטף בתוכו לינק של Google, נקרא כחשוד, כי הוא חשב כאילו הוא מנסה להתחזות לגוגל.
+      נתקן את זה על ידי כך שנכניס לרשימה כתובות url בטוחות שידועות כ-trackers.</p>
+    <div class="commits"><span class="commits-label">קומיט:</span><span class="commit"><span class="hash">0d44dc2</span>Tracking URL fix</span></div>
+
+    <section class="learned">
+      <h2>מה למדתי</h2>
+      <details>
+        <summary>התמונה במייל ששלחתם (פיקסל מעקב)</summary>
+        <div>
+          <p>בבדיקות שעשיתי גיליתי משהו מגניב ממש-ממש. מן הסתם שמתי את המייל ששלחתם, והלינק באמת תפס משהו חשוד מאוד:
+            המייל ששלחתם לי בא עם תמונה. התמונה הזאת נפתחת אוטומטית, וזה שולח לכם הודעה כשפתחתי את המייל.</p>
+          <p>זה מגניב ממש, ולא חשבתי שזה אפשרי אפילו. ככה אפשר לראות אם מישהו פתח את המייל או לא, וכמובן גם כמה פעמים. זה מה שזה תפס:</p>
+          <figure class="shot" data-shot="3"></figure>
+        </div>
+      </details>
+      <details>
+        <summary>קישורים שמובילים לקישורים אחרים</summary>
+        <div>
+          <p>קלוד גם מזהיר על לינקים שיכולים להוביל ללינקים אחרים, לדוגמה:</p>
+          <pre><code>https://www.google.com/url?q=https://evil.example/login</code></pre>
+          <p>ה-parser יכול להסתכל רק על ה-<code>.com</code> ולא על ההמשך, ולכן לאשר. לא חשבתי על הדבר הזה, וזה מאוד מעניין. בקלות יכולנו ליפול בפח.</p>
+        </div>
+      </details>
+    </section>
+  </section>
+
+  <nav id="chapter-nav" class="chapter-nav"></nav>
+</main>
+
+<script src="../look/tab-bar.js"></script>
+<script src="../look/sub-tabs.js"></script>
+<script src="../look/screenshots.js"></script>
+</body>
+</html>

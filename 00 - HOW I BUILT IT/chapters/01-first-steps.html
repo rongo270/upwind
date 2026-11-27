@@ -1,0 +1,116 @@
+<!doctype html>
+<!-- CHAPTER 1 - צעדים ראשונים. Two sub-tabs: 1.1 what was asked + the big thinking, 1.2 building the app
+     (Hello World, git, Hebrew). Each: a brief, then what Ron did, his thinking in fold-outs. Only Ron's words.
+     Called by: OPEN ME.html (tab + card 1), look/tab-bar.js (tabs, back / next)
+     Uses:      ../look/journey.css, theme-switch.js, tab-bar.js, sub-tabs.js, terms.js, term-tips.js, screenshots.js,
+                ../screenshots/01.png -->
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1 - צעדים ראשונים · בניית Mail Detector</title>
+  <script src="../look/theme-switch.js"></script>
+  <link rel="stylesheet" href="../look/journey.css">
+</head>
+<body data-tab="1" data-root="../">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../OPEN%20ME.html"><span class="brand-mark">✉</span> Mail Detector</a>
+    <button class="theme-switch" type="button">☾ כהה</button>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+
+<main class="page">
+  <header class="chapter-head">
+    <span class="eyebrow">פרק 1 · 24/11</span>
+    <h1>צעדים ראשונים</h1>
+  </header>
+
+  <div class="subtabs" role="tablist">
+    <button data-sub="asked">1.1 מה ביקשו והחשיבה הגדולה</button>
+    <button data-sub="building">1.2 בניית האפליקציה</button>
+  </div>
+
+  <!-- ===== 1.1 ===== -->
+  <section class="subpanel" data-sub="asked">
+    <p class="brief">המטרה הכללית של המטלה היא לבנות אפליקציית ווב לזיהוי מיילים חשודים (פישינג).
+      מה שאני רואה קודם זו בעיקר שאלה: איך יודעים אם מייל חשוד או לא, ואיך מחשבים את הציון?</p>
+
+    <div class="did-title">מה ביקשו ממני</div>
+    <div class="grid-3">
+      <div class="mini"><b class="mini-title">האפליקציה</b>המשתמש מעלה קובץ של המייל, שבו יש את כל הנתונים של המייל - למשל מי שלח ומה התוכן - והמערכת מנתחת את כל המייל:
+        מי שלח, הקישורים, הניסוחים והקבצים המצורפים. בסוף המערכת מחשבת ציון סיכון, מציגה את הסיבות לציון ולחשד, ושומרת היסטוריית בדיקות.</div>
+      <div class="mini"><b class="mini-title">AWS וניטור</b>לפרוס את האפליקציה ב-<span class="term" data-term="aws">AWS</span> באמצעות <span class="term" data-term="terraform">Terraform</span>,
+        להריץ אותה על שני שרתי <span class="term" data-term="ec2">EC2</span> עם <span class="term" data-term="alb">Load Balancer</span> ומסד נתונים <span class="term" data-term="rds">RDS</span>,
+        ולדאוג לאבטחה, הרשאות, זמינות ואמינות. בנוסף להציג יכולות ניטור: תקינות השרתים, צריכת משאבים, תעבורת בקשות, שגיאות ולוגים.</div>
+      <div class="mini"><b class="mini-title">GitHub</b>בסיום להעלות את הקוד והתיעוד ל-GitHub (ובהמשך להציג את מה שעשיתי ולהדגים את המערכת בלייב).</div>
+    </div>
+    <p>לעבודה הזאת אני הולך להשתמש בקלוד בעיקר לכתיבת הקוד, ואשתמש בצ׳אט ובקלוד להתייעצויות - איך הכי נכון לעשות את המטלה.</p>
+
+    <div class="did-title">החשיבה הגדולה</div>
+    <p>הדרך הכי פשוטה וקלה לדעתי היא לתת ציון לכל נושא ולסכם את כל הנושאים ל-100. לדוגמה:</p>
+    <div class="grid-4">
+      <div class="mini"><b class="mini-title">30%</b>כתובת האימייל (מי שלח)</div>
+      <div class="mini"><b class="mini-title">35%</b>לינק חשוד בתוך המייל</div>
+      <div class="mini"><b class="mini-title">15%</b>ניסוח</div>
+      <div class="mini"><b class="mini-title">10%</b>קובץ חשוד</div>
+    </div>
+    <details class="thinking">
+      <summary><span class="tag">איך חשבתי</span> ממוצע של כל הנושאים?</summary>
+      <div>
+        <p>הרעיון הזה כללי, כי למשל אם יש לינק מופלל בלי קובץ, זה עדיין יהיה כנראה 100%. אז צריך לחשוב איך ליישם את זה.</p>
+        <div class="choice"><b>מה בחרתי:</b> לא נעשה ממוצע רגיל בין הקטגוריות, כי יכול להיות מייל פישינג בלי לינקים או קבצים מצורפים,
+          ולא נרצה שהחוסר שלהם יוריד את הציון. <a href="05-file-score.html">איך זה עובד - בפרק 5 ←</a></div>
+      </div>
+    </details>
+
+    <p>בנוסף יש גם את השאלה איך יודעים אם הלינק חשוד, אם האימייל חשוד, הקובץ והניסוח. את זה צריך לחלק לכמה חלקים:</p>
+    <div class="grid-2">
+      <div class="mini"><b class="mini-title">שולח חשוד</b>אם השולח הוא כמו הדוגמה הקלאסית <code>paypa1.com</code>, רואים שהאימייל מאוד חשוד וייתן לנו תוצאה גבוהה,
+        כי השולח מנסה לנצל דומיין מוכר ולהטעות אותנו (typosquatting).</div>
+      <div class="mini"><b class="mini-title">לינק חשוד</b>אם יש לינק שידוע כמופלל, התוצאה תהיה מאוד גבוהה.</div>
+      <div class="mini"><b class="mini-title">קובץ</b>קובץ עם סיומת <code>exe</code>, <code>bat</code>, <code>ps1</code> ייתן לנו תוצאה גבוהה.
+        בשרתים כמו Gmail ו-Outlook קבצים אלה חסומים כברירת מחדל, אבל לא בהכרח אצל כל ספקי המייל.</div>
+      <div class="mini"><b class="mini-title">ניסוח</b>מיילים שבאים להפחיד אותך - כמו דחיפות, הפחדה, אימות פרטים, פיתוי ופרסים - ייתנו תוצאה גבוהה שהמייל חשוד.</div>
+    </div>
+    <details class="thinking">
+      <summary><span class="tag">איך חשבתי</span> איך נבנה ציון מכל חלק</summary>
+      <div>
+        <p>עכשיו השאלה היא איך נבנה ציון מכל אחד מתתי-הנושאים האלה. לבדוק את עניין הקובץ יכול להיות פשוט מאוד - כמו לבדוק סיומת, סיומת כפולה וכו׳.
+          אבל לבדוק קישור או מייל של שולח יכול להיות יותר מסובך, כמו: מאיפה נקבל את המידע הזה?</p>
+        <div class="choice"><b>מה בחרתי:</b> את כל הדברים האלה נחשוב כשנגיע לחלק של הסיווג. כרגע נשאיר את הפריסה ל-AWS ואת הסיווג לחלקים הבאים.</div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ===== 1.2 ===== -->
+  <section class="subpanel" data-sub="building">
+    <p class="brief">תחילה נתחיל עם החלק הכי פשוט, שזה להריץ את הפרונט של האפליקציה ולהעלות אותה לגיט. נעשה רק דברים מינימליים.</p>
+
+    <div class="did-title">מה עשיתי</div>
+    <figure class="shot" data-shot="1"></figure>
+    <ul class="checklist">
+      <li>הועלה לגיט, והוכנס גם <code>gitignore</code> <span class="commit"><span class="hash">c024c94</span>Hello World</span></li>
+      <li>בנוסף נעשה שהאפליקציה תהיה גם בעברית, לנוחות <span class="commit"><span class="hash">45089e5</span>Add Hebrew/English switch</span></li>
+    </ul>
+    <details class="thinking">
+      <summary><span class="tag">איך חשבתי</span> HTML ו-JS</summary>
+      <div>
+        <div class="choice"><b>מה בחרתי:</b> HTML ו-JS.</div>
+        <p>נשתמש לחלק הזה ב-HTML ו-JS, כי הפרונט לא צריך להיות מתוחכם או מורכב - רק לראות שזה עובד ולהעלות לגיט.</p>
+      </div>
+    </details>
+  </section>
+
+  <nav id="chapter-nav" class="chapter-nav"></nav>
+</main>
+
+<script src="../look/tab-bar.js"></script>
+<script src="../look/sub-tabs.js"></script>
+<script src="../look/terms.js"></script>
+<script src="../look/term-tips.js"></script>
+<script src="../look/screenshots.js"></script>
+</body>
+</html>

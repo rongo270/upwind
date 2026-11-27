@@ -1,0 +1,130 @@
+<!doctype html>
+<!-- CHAPTER 10 - תוספות. Sub-tabs: improving the monitoring (the holes, the 4 groups, more ideas), steps 8-9
+     (the domain list, a place to test everything, "remember"), and Ron's 5 terms. Each: a brief, what Ron did,
+     "how I thought" with his choice. Only Ron's words.
+     Called by: OPEN ME.html (tab + card 10), look/tab-bar.js (tabs, back / next)
+     Uses:      ../look/journey.css, theme-switch.js, tab-bar.js, sub-tabs.js, terms.js, term-tips.js -->
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>10 - תוספות · בניית Mail Detector</title>
+  <script src="../look/theme-switch.js"></script>
+  <link rel="stylesheet" href="../look/journey.css">
+</head>
+<body data-tab="10" data-root="../">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../OPEN%20ME.html"><span class="brand-mark">✉</span> Mail Detector</a>
+    <button class="theme-switch" type="button">☾ כהה</button>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+
+<main class="page">
+  <header class="chapter-head">
+    <span class="eyebrow">פרק 10 · 27/11</span>
+    <h1>תוספות</h1>
+  </header>
+
+  <div class="subtabs" role="tablist">
+    <button data-sub="monitoring">שיפור המוניטורים</button>
+    <button data-sub="steps-8-9">שלב 8 ו-9</button>
+    <button data-sub="terms">מושגים</button>
+  </div>
+
+  <!-- ===== improving the monitoring ===== -->
+  <section class="subpanel" data-sub="monitoring">
+    <p class="brief">עכשיו, אחרי שסיימנו את הכל, נשפר בטירוף את כל העניין של המוניטורים, כי יש לנו הרבה מאוד חורים.</p>
+
+    <div class="did-title">מה עשיתי</div>
+    <p>למשל: מה קורה אם יש עומס - נגיד מישהו שולח 50 מיילים בשנייה? או ששרתים נכשלים בהפעלה ומוחלפים שוב ושוב?
+      או שהקונטיינר גם קורס מחדש? ועוד הרבה דברים. אז עכשיו נתקן את כל הדברים, ונחלק את זה לחלקים.</p>
+    <details class="thinking">
+      <summary><span class="tag">איך חשבתי</span> מי עושה את זה</summary>
+      <div>
+        <div class="choice"><b>מה בחרתי:</b> בשלב הזה אני יותר אתן לקלוד לעשות דברים ״לבד״, לפי מה שאני אגיד לו, ורק בסוף אעשה בדיקות, ולא עכשיו.
+          פחות אעמיק כרגע באיך הוא עושה את זה.</div>
+      </div>
+    </details>
+
+    <div class="grid-2">
+      <div class="mini"><b class="mini-title">זמינות האפליקציה</b>
+        <ul>
+          <li>זיהוי מצב שבו שרתים חדשים נכשלים בהפעלה ומוחלפים שוב ושוב.</li>
+          <li>זיהוי מצב שבו הקונטיינר קורס ומופעל מחדש באופן חוזר (Crash Loop).</li>
+          <li>זיהוי מצב שבו יש פחות משני שרתים במשך 15 דקות.</li>
+          <li>בדיקת זמינות האתר מנקודת מבט של משתמש חיצוני, באמצעות Synthetics (כל 15 דקות).</li>
+        </ul></div>
+      <div class="mini"><b class="mini-title">ביצועים ועומסים</b>
+        <ul>
+          <li>התראה על כמות חריגה של בקשות.</li>
+          <li>בדיקת עומסים שתמדוד את מגבלות המערכת.</li>
+          <li>התראה כשהדיסק של אחד השרתים עובר 85% תפוסה.</li>
+          <li>התראה על מחסור בזיכרון או בחיבורים במסד הנתונים.</li>
+          <li>ניטור חיובים נוספים שנובעים מעומס ממושך על המעבד.</li>
+        </ul></div>
+      <div class="mini"><b class="mini-title">שגיאות</b>
+        <ul>
+          <li>התראה כשיותר מ-30% מהסריקות נכשלות במשך עשר דקות, בכפוף לכמות מינימלית של סריקות.</li>
+          <li>התראה על עלייה חריגה בשגיאות 4xx, שיכולה להעיד על פעילות של בוטים.</li>
+        </ul></div>
+      <div class="mini"><b class="mini-title">מסד נתונים</b>
+        <ul>
+          <li>התראה על שאילתות איטיות.</li>
+          <li>התראה על ניסיונות התחברות שנכשלו.</li>
+          <li>בדיקה שמנגנון המחיקה האוטומטית של מיילים ישנים ממשיך לעבוד.</li>
+          <li>זיהוי כישלון בגיבויים ואירועי תחזוקה של AWS.</li>
+        </ul></div>
+    </div>
+
+    <h3>עוד רעיונות</h3>
+    <p>אגב, וכאן קלוד מציע עוד רעיונות: אם אנחנו רואים פתאום עלייה חדה בכמות המיילים שמסווגים ברמת סיכון גבוהה או גבוהה מאוד, זה עשוי להעיד על קמפיין פישינג.</p>
+    <details class="thinking">
+      <summary><span class="tag">איך חשבתי</span> Monitoring Blind Spot</summary>
+      <div>
+        <p>והדבר הקריטי ביותר, שזה Monitoring Blind Spot: שפתאום אין לנו כלום בגרפים, ואנחנו חושבים כאילו שהכל בסדר - אבל זה לא.</p>
+        <div class="choice"><b>מה בחרתי:</b> זה משהו שאם יהיו משתמשים באופן קבוע נתקן את זה. אבל בגלל שאין לנו, אז אין לנו כל כך צורך בזה -
+          או לפחות במשהו אמין שיגיד לנו שבאמת יש משהו חשוד.</div>
+      </div>
+    </details>
+    <div class="commits"><span class="commits-label">קומיט:</span><span class="commit"><span class="hash">83f6fad</span>Monitoring Improved</span></div>
+  </section>
+
+  <!-- ===== steps 8-9 ===== -->
+  <section class="subpanel" data-sub="steps-8-9">
+    <p class="brief">שלב 8 - בקשר לקוד: רשימה של דומיינים טובים ומופללים לבדיקות שלנו בלינקים.
+      שלב 9 זה בעיקר המוניטורים: לעשות מקום קל שבו אוכל לבדוק את כל הדברים האלה.</p>
+
+    <div class="did-title">מה עשיתי</div>
+    <h3>שלב 8 - דברים אחרונים</h3>
+    <details class="thinking">
+      <summary><span class="tag">איך חשבתי</span> רשימת דומיינים: מתעדכנת, או פעם אחת</summary>
+      <div>
+        <p>לחשוב בפעם האחרונה אם אני רוצה שנעשה רשימה ענקית של דומיינים טובים ומופללים, שנעדכן אותם כל הזמן על ידי סקריפט,
+          או שניקח פעם אחת הרבה מאוד דומיינים, וככה נבדוק כל הזמן את הבדיקות שלנו בלינקים.</p>
+        <div class="choice"><b>מה בחרתי:</b> חשבתי על זה כבר אחרי שלב 5, אבל בגלל שבכל מקרה אין אנשים אמיתיים כרגע, וזה לא בעיה להוריד את השרת, לעדכן אותו ולשים קוד חדש -
+          הרשיתי לעצמי לעשות את זה בסוף-בסוף, אחרי שאבדוק שהכל פועל קודם.</div>
+      </div>
+    </details>
+
+    <h3>שלב 9</h3>
+    <p>שלב 9 זה בעיקר המוניטורים: לעשות מקום קל שבו אוכל לבדוק את כל הדברים האלה - את כל הבקשות, לתת הרבה מאוד בקשות בו-זמנית, ודברים כאלה.</p>
+    <p class="note"><b>לזכור:</b> לפתח את הדומיינים שיש, ואת המיילים.</p>
+  </section>
+
+  <!-- ===== terms ===== -->
+  <section class="subpanel" data-sub="terms">
+    <div class="glossary" id="glossary"></div>
+  </section>
+
+  <nav id="chapter-nav" class="chapter-nav"></nav>
+</main>
+
+<script src="../look/tab-bar.js"></script>
+<script src="../look/sub-tabs.js"></script>
+<script src="../look/terms.js"></script>
+<script src="../look/term-tips.js"></script>
+</body>
+</html>

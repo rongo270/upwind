@@ -1,0 +1,157 @@
+<!doctype html>
+<!-- CHAPTER 6 - היסטוריית פעולות: the checkpoint (what's left of the assignment), what "history" means,
+     PostgreSQL, the visitor ID cookie, the two tables, what is logged, safety, and what happens when the database
+     is down. A brief, what Ron did, "how I thought" with his choice. Only Ron's words.
+     Called by: OPEN ME.html (tab + card 6), look/tab-bar.js (tabs, back / next)
+     Uses:      ../look/journey.css, theme-switch.js, tab-bar.js, screenshots.js, ../screenshots/06-07.png -->
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6 - היסטוריית פעולות · בניית Mail Detector</title>
+  <script src="../look/theme-switch.js"></script>
+  <link rel="stylesheet" href="../look/journey.css">
+</head>
+<body data-tab="6" data-root="../">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../OPEN%20ME.html"><span class="brand-mark">✉</span> Mail Detector</a>
+    <button class="theme-switch" type="button">☾ כהה</button>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+
+<main class="page">
+  <header class="chapter-head">
+    <span class="eyebrow">פרק 6 · 26/11</span>
+    <h1>היסטוריית פעולות</h1>
+  </header>
+
+  <p class="brief">אעשה 2 דברים: גם היסטוריה של המיילים שעשינו, שיישמרו לכל משתמש בנפרד, וגם לוגים.
+    כל משתמש שנכנס בפעם הראשונה לאתר יקבל מזהה אקראי (UUID) שיישמר אצלו ב-cookie.
+    מטעמי אבטחה לא נשמור בלוגים תוכן מיילים, כתובות מייל או לינקים.</p>
+
+  <div class="did-title">מה עשיתי</div>
+
+  <h3>בדיקה קטנה</h3>
+  <p>טוב, נעשה בדיקה קטנה: מה עשינו בינתיים ומה צריך לעשות.</p>
+  <ul class="checklist">
+    <li><bdi><b>Suspicious links</b>, for example URLs with uncommon domains or IP addresses.</bdi></li>
+    <li><bdi><b>Spoofed sender addresses</b> that look similar to legitimate ones.</bdi></li>
+    <li><b>Suspicious Wording</b></li>
+    <li><b>Risk Scoring</b></li>
+    <li><b>Attachment Analysis</b></li>
+  </ul>
+  <p>לגבי תצוגה של ציון סופי של המיילים - יש לנו כבר. לכן נשאר רק <b>History Of Actions</b>.</p>
+
+  <details class="thinking">
+    <summary><span class="tag">איך חשבתי</span> מה זה היסטוריה</summary>
+    <div>
+      <p>אני לא בטוח למה התכוונתם בהיסטוריה, אבל אני מניח שזה אחד מאלה:</p>
+      <ol class="options">
+        <li class="picked">היסטוריה של סריקות שעשינו.</li>
+        <li>שימוש במידע מסריקות קודמות לזיהוי מיילים חשודים חדשים. זה אני מניח שמתקדם מדי - ברור שאני יכול לעשות את זה, אבל אני לא חושב שזה מה שהתכוונתם.</li>
+        <li class="picked">תיעוד פעולות שבוצעו במערכת, למשל העלאה, סריקה, הורדה ומחיקה - שזה הרבה יותר הגיוני.</li>
+      </ol>
+      <div class="choice"><b>מה בחרתי:</b> 2 דברים - גם היסטוריה של מיילים שעשינו, שיישמרו לכל משתמש בנפרד, וגם לוגים.</div>
+    </div>
+  </details>
+  <details class="thinking">
+    <summary><span class="tag">איך חשבתי</span> איזה מסד נתונים</summary>
+    <div>
+      <p>עכשיו השאלה היא באיזה מסד נתונים אני אשתמש.</p>
+      <div class="choice"><b>מה בחרתי:</b> Postgres, כי זה הכי פשוט לדעתי.</div>
+    </div>
+  </details>
+
+  <h3>זיהוי כל משתמש</h3>
+  <p>עכשיו נחשוב גם איך נזהה כל משתמש בנפרד, כי אין לנו מערכת התחברות ואין צורך לבנות אחת כרגע.</p>
+  <div class="flow">
+    <div>כל משתמש שנכנס בפעם הראשונה לאתר</div>
+    <div class="arrow">←</div>
+    <div>יקבל מזהה אקראי (UUID) שיישמר אצלו ב-cookie</div>
+    <div class="arrow">←</div>
+    <div>ובכל פעם שהוא ישלח בקשה לשרת</div>
+    <div class="arrow">←</div>
+    <div>נדע מי המשתמש לפי המזהה הזה</div>
+  </div>
+
+  <h3>2 טבלאות</h3>
+  <div class="grid-2">
+    <div class="table-wrap" style="margin:0">
+      <table>
+        <tr><th colspan="2">טבלה ראשונה: <code>saved_emails</code></th></tr>
+        <tr><td>מזהה ייחודי של הסריקה</td><td><code>id</code></td></tr>
+        <tr><td>מזהה המשתמש (cookie)</td><td><code>visitor_id</code></td></tr>
+        <tr><td>תאריך ושעת הסריקה</td><td><code>scanned_at</code></td></tr>
+        <tr><td>שם הקובץ</td><td><code>file_name</code></td></tr>
+        <tr><td>שולח המייל</td><td><code>sender</code></td></tr>
+        <tr><td>נושא המייל</td><td><code>subject</code></td></tr>
+        <tr><td>רמת הסיכון</td><td><code>level</code></td></tr>
+        <tr><td>ציון (בין 0 ל-100)</td><td><code>score</code></td></tr>
+        <tr><td>תוצאת סריקה</td><td><code>result</code></td></tr>
+      </table>
+    </div>
+    <div class="table-wrap" style="margin:0">
+      <table>
+        <tr><th colspan="2">טבלה שנייה, לוגים: <code>activity_log</code></th></tr>
+        <tr><td>מזהה הפעולה</td><td><code>id</code></td></tr>
+        <tr><td>מועד ביצוע הפעולה</td><td><code>happened_at</code></td></tr>
+        <tr><td>מי ביצע את הפעולה</td><td><code>visitor_id</code></td></tr>
+        <tr><td>סוג הפעולה</td><td><code>action</code></td></tr>
+        <tr><td>מזהה הסריקה שאליה הפעולה קשורה</td><td><code>email_id</code></td></tr>
+        <tr><td>מידע נוסף, כמו ציון, זמן סריקה או קוד שגיאה</td><td><code>details</code></td></tr>
+        <tr><td>איזה שרת ביצע את הפעולה</td><td><code>server_name</code></td></tr>
+      </table>
+    </div>
+  </div>
+  <p>סוגי הפעולות שנשמור בלוגים:</p>
+  <div class="commits">
+    <span class="pill todo">העלאת מייל</span><span class="pill low">סיום סריקה</span><span class="pill high">כישלון בסריקה</span>
+    <span class="pill todo">פתיחת מייל מההיסטוריה</span><span class="pill todo">מחיקה</span><span class="pill medium">העתקת לינק מסוכן</span>
+  </div>
+  <p>את הלוגים נשמור גם ב-DB, בשביל המשתמש, וגם בקובץ <code>server.log</code> בפורמט JSON, בשביל הניטור בהמשך ב-CloudWatch.
+    מטעמי אבטחה לא נשמור בלוגים תוכן מיילים, כתובות מייל או לינקים.</p>
+
+  <h3>כל משתמש רואה רק את שלו</h3>
+  <p>בכל פעם שנשלוף או נמחק מידע ממסד הנתונים, נבדוק גם את ה-<code>visitor_id</code>, כדי לוודא שהמשתמש יכול לגשת רק למיילים שלו.</p>
+  <details class="thinking">
+    <summary><span class="tag">איך חשבתי</span> לשמור את הקובץ המקורי?</summary>
+    <div>
+      <p>הקובץ יכול לשקול הרבה מאוד, מה שיכול להעמיס לנו על ה-DB שלנו.</p>
+      <div class="choice"><b>מה בחרתי:</b> לא לשמור את הקובץ המקורי, אלא רק את כל תוצאות הסריקה.
+        ככה המשתמש יוכל לפתוח מייל ישן ולראות את כל הבדיקות שעשינו ואת הציון שהוא קיבל באותו הזמן.</div>
+    </div>
+  </details>
+
+  <h3>אם מסד הנתונים נופל</h3>
+  <p>כרגע אעשה 2 מסדי נתונים: אחד לשימוש רגיל, ואחד לבדיקות. כמובן שצריך לחשוב על מה קורה אם ה-DB נופל (כל הקטע של המטלה):</p>
+  <div class="flow">
+    <div>אם נופל - נמתין עד 2 שניות לחיבור ל-DB</div>
+    <div class="arrow">←</div>
+    <div>במקרה של כישלון</div>
+    <div class="arrow">←</div>
+    <div>הסריקה תמשיך בלי שמירה בהיסטוריה</div>
+  </div>
+  <div class="shots">
+    <figure class="shot" data-shot="6"></figure>
+    <figure class="shot" data-shot="7"></figure>
+  </div>
+  <ul class="checklist">
+    <li>בדקנו שההיסטוריה עובדת.</li>
+    <li>שמשתמשים לא יכולים לגשת למיילים של אחרים.</li>
+    <li>ושגם במקרה של נפילת ה-DB הסריקה ממשיכה לעבוד.</li>
+  </ul>
+  <div class="commits"><span class="commits-label">קומיטים:</span>
+    <span class="commit"><span class="hash">1d9a312</span>Email History and Activity Logs</span>
+    <span class="commit"><span class="hash">0b80c08</span>Email History and Activity Logs And gitIgnore</span>
+  </div>
+
+  <nav id="chapter-nav" class="chapter-nav"></nav>
+</main>
+
+<script src="../look/tab-bar.js"></script>
+<script src="../look/screenshots.js"></script>
+</body>
+</html>

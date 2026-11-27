@@ -1,0 +1,226 @@
+<!doctype html>
+<!-- THE HOME PAGE - the page to double-click. In this order: the title, Ron's intro + how the page was made,
+     the numbers, the AWS structure, the phishing calculator (+ a button to chapter 5), and the brief - one card per
+     chapter. The chapter tabs at the top come from look/tab-bar.js. Hebrew, right to left.
+     Called by: the reader (double-click), README.md's first line
+     Uses:      look/journey.css, look/theme-switch.js, look/tab-bar.js, look/score-calculator.js, chapters/*.html -->
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>בניית Mail Detector</title>
+  <script src="look/theme-switch.js"></script>
+  <link rel="stylesheet" href="look/journey.css">
+</head>
+<body data-tab="home" data-root="">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top"><span class="brand-mark">✉</span> Mail Detector</a>
+    <button class="theme-switch" type="button">☾ כהה</button>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+
+<main class="wide" id="top">
+
+  <h1 class="home-title">בניית Mail Detector</h1>
+
+  <div class="intro">
+    <p>הדף נועד לי וגם לכם, הבודקים, כדי להבין איך אני חושב ואיך אני בונה את המערכת בצורה הטובה ביותר.
+      כאן אני אשתף את ההתלבטויות שלי ואת דרך העבודה שלי, ואנסה לעשות את הכי טוב שלי.</p>
+    <p>את כל מה שאתם רואים פה כתבתי לבד, כשנעזרתי בצ׳אט בחיפושים, ברעיונות ובדברים. הדף נעשה ע״י קלוד, מתוך טיוטות גדולות שכתבתי לבד.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>4 ימים</b><span>24-27 בנובמבר</span></div>
+    <div class="stat"><b>21</b><span>קומיטים</span></div>
+    <div class="stat"><b>695</b><span>טסטים</span></div>
+    <div class="stat"><b>99</b><span>משאבי AWS ב-Terraform</span></div>
+    <div class="stat"><b>25</b><span>התראות ב-CloudWatch</span></div>
+  </div>
+
+  <!-- ===== AWS structure ===== -->
+  <section class="home-section" id="aws-structure">
+    <h2><span class="icon">☁</span> AWS Structure</h2>
+    <div class="diagram-wrap">
+      <svg class="diagram" viewBox="0 0 980 480" role="img" aria-label="מבנה AWS: הדפדפן נכנס ל-Load Balancer, שמחלק בין שני שרתים ברשת פרטית, שמדברים עם מסד נתונים RDS; השרתים יוצאים דרך NAT ל-ECR, Secrets Manager ו-CloudWatch">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" class="arrow-head"/>
+          </marker>
+          <marker id="arrow-soft" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" class="arrow-head-soft"/>
+          </marker>
+        </defs>
+
+        <!-- the VPC and its two rows -->
+        <rect class="b-vpc" x="210" y="16" width="600" height="448" rx="16"/>
+        <text class="t-zone" x="510" y="38" text-anchor="middle">VPC · 10.0.0.0/16 · Stockholm (eu-north-1)</text>
+        <rect class="b-public" x="230" y="56" width="560" height="110" rx="12"/>
+        <text class="t-zone" x="500" y="77" text-anchor="middle" direction="rtl">רשתות ציבוריות</text>
+        <rect class="b-private" x="230" y="190" width="560" height="258" rx="12"/>
+        <text class="t-zone" x="345" y="213" text-anchor="middle" direction="rtl">רשתות פרטיות · אין כניסה מהאינטרנט</text>
+
+        <!-- public row -->
+        <rect class="b-key" x="560" y="88" width="210" height="62" rx="10"/>
+        <text class="t-name" x="665" y="115" text-anchor="middle">Application Load Balancer</text>
+        <text class="t-sub" x="665" y="135" text-anchor="middle" direction="rtl">פורט 80 · בודק כל 15 שנ׳</text>
+        <rect class="b-node" x="250" y="88" width="190" height="62" rx="10"/>
+        <text class="t-name" x="345" y="115" text-anchor="middle">NAT Gateway</text>
+        <text class="t-sub" x="345" y="135" text-anchor="middle" direction="rtl">הדרך של השרתים החוצה</text>
+
+        <!-- private row -->
+        <rect class="edge-soft" x="558" y="218" width="214" height="188" rx="12"/>
+        <rect class="b-ok" x="570" y="228" width="190" height="70" rx="10"/>
+        <text class="t-name" x="665" y="258" text-anchor="middle" direction="rtl">שרת 1 · EC2</text>
+        <text class="t-sub" x="665" y="278" text-anchor="middle" direction="rtl">אזור a · Docker</text>
+        <rect class="b-ok" x="570" y="326" width="190" height="70" rx="10"/>
+        <text class="t-name" x="665" y="356" text-anchor="middle" direction="rtl">שרת 2 · EC2</text>
+        <text class="t-sub" x="665" y="376" text-anchor="middle" direction="rtl">אזור b · Docker</text>
+        <text class="t-sub" x="665" y="426" text-anchor="middle" direction="rtl">Auto Scaling · תמיד 2</text>
+        <rect class="b-node" x="250" y="280" width="190" height="74" rx="10"/>
+        <text class="t-name" x="345" y="310" text-anchor="middle">RDS · PostgreSQL 16</text>
+        <text class="t-sub" x="345" y="331" text-anchor="middle" direction="rtl">רק השרתים מגיעים אליו</text>
+
+        <!-- the user -->
+        <rect class="b-node" x="835" y="88" width="125" height="62" rx="10"/>
+        <text class="t-name" x="897" y="115" text-anchor="middle" direction="rtl">דפדפן</text>
+        <text class="t-sub" x="897" y="135" text-anchor="middle" direction="rtl">המשתמש</text>
+
+        <!-- AWS services -->
+        <text class="t-zone" x="105" y="40" text-anchor="middle" direction="rtl">שירותי AWS</text>
+        <rect class="b-node" x="20" y="56" width="170" height="58" rx="10"/>
+        <text class="t-name" x="105" y="81" text-anchor="middle">ECR</text>
+        <text class="t-sub" x="105" y="100" text-anchor="middle" direction="rtl">הקופסה של האפליקציה</text>
+        <rect class="b-node" x="20" y="128" width="170" height="58" rx="10"/>
+        <text class="t-name" x="105" y="153" text-anchor="middle">Secrets Manager</text>
+        <text class="t-sub" x="105" y="172" text-anchor="middle" direction="rtl">סיסמת מסד הנתונים</text>
+        <rect class="b-watch" x="20" y="230" width="170" height="112" rx="10"/>
+        <text class="t-name" x="105" y="260" text-anchor="middle">CloudWatch</text>
+        <text class="t-sub" x="105" y="283" text-anchor="middle" direction="rtl">דשבורד · 25 התראות</text>
+        <text class="t-sub" x="105" y="303" text-anchor="middle" direction="rtl">לוגים מכל שרת</text>
+        <text class="t-sub" x="105" y="323" text-anchor="middle" direction="rtl">שאילתות מוכנות</text>
+
+        <!-- edges -->
+        <path class="edge" d="M835 119 H772" marker-end="url(#arrow)"/>
+        <text class="t-edge" x="803" y="110" text-anchor="middle">http :80</text>
+        <path class="edge" d="M640 150 V226" marker-end="url(#arrow)"/>
+        <path class="edge" d="M750 150 V172 H778 V361 H762" marker-end="url(#arrow)"/>
+        <text class="t-edge" x="695" y="183" text-anchor="middle" direction="rtl">פורט 8000</text>
+        <path class="edge" d="M570 263 H505 V305 H442" marker-end="url(#arrow)"/>
+        <path class="edge" d="M570 361 H505 V330 H442" marker-end="url(#arrow)"/>
+        <text class="t-edge" x="473" y="322" text-anchor="middle">5432 · SSL</text>
+        <path class="edge-soft" d="M570 240 H520 V119 H442" marker-end="url(#arrow-soft)"/>
+        <text class="t-edge" x="478" y="180" text-anchor="middle" direction="rtl">רק החוצה</text>
+        <path class="edge-soft" d="M250 119 H205 M205 85 V286"/>
+        <path class="edge-soft" d="M205 85 H192" marker-end="url(#arrow-soft)"/>
+        <path class="edge-soft" d="M205 157 H192" marker-end="url(#arrow-soft)"/>
+        <path class="edge-soft" d="M205 286 H192" marker-end="url(#arrow-soft)"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ===== phishing calculator ===== -->
+  <section class="home-section" id="calculator">
+    <h2><span class="icon">%</span> Phishing Calculator</h2>
+    <div class="score-demo score-calculator">
+      <div class="calc-parts">
+        <div class="part part-sender"><label for="home-sender">שולח</label>
+          <select id="home-sender" data-part="sender">
+            <option value="0">אין חשד - 0%</option><option value="30">חשד בינוני - 30%</option>
+            <option value="60" selected>חשד גבוה - 60%</option><option value="70">חשד גבוה מאוד - 70%</option><option value="90">מופלל - 90%</option>
+          </select></div>
+        <div class="part part-wording"><label for="home-wording">ניסוח</label>
+          <select id="home-wording" data-part="wording">
+            <option value="0">אין חשד - 0%</option><option value="30" selected>חשד בינוני - 30%</option>
+            <option value="60">חשד גבוה - 60%</option><option value="70">חשד גבוה מאוד - 70%</option><option value="90">מופלל - 90%</option>
+          </select></div>
+        <div class="part part-links"><label for="home-links">לינקים</label>
+          <select id="home-links" data-part="links">
+            <option value="0" selected>אין חשד - 0%</option><option value="30">חשד בינוני - 30%</option>
+            <option value="60">חשד גבוה - 60%</option><option value="70">חשד גבוה מאוד - 70%</option><option value="90">מופלל - 90%</option>
+          </select></div>
+        <div class="part part-files"><label for="home-files">קבצים</label>
+          <select id="home-files" data-part="files">
+            <option value="0" selected>אין חשד - 0%</option><option value="30">חשד בינוני - 30%</option>
+            <option value="60">חשד גבוה - 60%</option><option value="70">חשד גבוה מאוד - 70%</option><option value="90">מופלל - 90%</option>
+          </select></div>
+      </div>
+      <ul class="calc-steps"></ul>
+      <div class="score-bar" role="img" aria-label="הציון, לפי החלקים"></div>
+      <div class="bands">
+        <div class="b-low">נמוך 0-24</div>
+        <div class="b-med">בינוני 25-49</div>
+        <div class="b-high">מסוכן 50-79</div>
+        <div class="b-vhigh">מאוד מסוכן 80-100</div>
+      </div>
+      <div class="score-total"><b class="calc-score">82</b><span class="pill calc-level veryhigh">מאוד מסוכן</span></div>
+    </div>
+    <a class="button" href="chapters/05-file-score.html">איך מחשבים את הציון ←</a>
+  </section>
+
+  <!-- ===== the brief ===== -->
+  <section class="home-section" id="brief">
+    <h2><span class="icon">≡</span> בקצרה</h2>
+    <div class="brief-cards">
+      <a class="brief-card" href="chapters/01-first-steps.html">
+        <div class="card-head"><span class="num">1</span><h3>צעדים ראשונים</h3></div>
+        <p>תחילה נתחיל עם החלק הכי פשוט, שזה להריץ את הפרונט של האפליקציה ולהעלות אותה לגיט. נעשה רק דברים מינימליים.</p>
+        <span class="open">לפרק ←</span>
+      </a>
+      <a class="brief-card" href="chapters/02-file-upload.html">
+        <div class="card-head"><span class="num">2</span><h3>העלאת קובץ</h3></div>
+        <p>עכשיו נעשה אפשרות להוסיף אימייל בקובץ .txt או .eml, או כמובן להדביק את האימייל.</p>
+        <span class="open">לפרק ←</span>
+      </a>
+      <a class="brief-card" href="chapters/03-file-structure.html">
+        <div class="card-head"><span class="num">3</span><h3>מבנה הקובץ</h3></div>
+        <p>אני אעמיק טיפה ואלמד: איך נראים קבצי המייל? האם יש להם אותו מבנה ואותו סדר?</p>
+        <span class="open">לפרק ←</span>
+      </a>
+      <a class="brief-card" href="chapters/04-file-parts.html">
+        <div class="card-head"><span class="num">4</span><h3>חלקי הקובץ</h3></div>
+        <p>עכשיו אחרי שיש לנו את כל ההפרדה של כל השדות, אני רוצה שנחשוב על דרך לדעת אם לינק מסוכן או לא.</p>
+        <span class="open">לפרק ←</span>
+      </a>
+      <a class="brief-card" href="chapters/05-file-score.html">
+        <div class="card-head"><span class="num">5</span><h3>ציון הקובץ</h3></div>
+        <p>לא נעשה ממוצע רגיל בין הקטגוריות, כי יכול להיות מייל פישינג בלי לינקים או קבצים מצורפים, ולא נרצה שהחוסר שלהם יוריד את הציון.</p>
+        <span class="open">לפרק ←</span>
+      </a>
+      <a class="brief-card" href="chapters/06-history.html">
+        <div class="card-head"><span class="num">6</span><h3>היסטוריית פעולות</h3></div>
+        <p>אעשה 2 דברים: גם היסטוריה של המיילים שעשינו, שיישמרו לכל משתמש בנפרד, וגם לוגים.</p>
+        <span class="open">לפרק ←</span>
+      </a>
+      <a class="brief-card" href="chapters/07-terraform-and-aws.html">
+        <div class="card-head"><span class="num">7</span><h3>Terraform והקמת AWS</h3></div>
+        <p>Terraform הוא כלי שמאפשר להקים, להגדיר ולנהל תשתיות באמצעות קוד, במקום ליצור משאבים ידנית דרך הממשק של AWS.</p>
+        <span class="open">לפרק ←</span>
+      </a>
+      <a class="brief-card" href="chapters/08-load-balancer.html">
+        <div class="card-head"><span class="num">8</span><h3>Load Balancer</h3></div>
+        <p>נקים Application Load Balancer ציבורי שמאזין בפורט 80. הוא יחלק את הבקשות בין השרתים התקינים שלנו.</p>
+        <span class="open">לפרק ←</span>
+      </a>
+      <a class="brief-card" href="chapters/09-monitoring.html">
+        <div class="card-head"><span class="num">9</span><h3>ניטור</h3></div>
+        <p>זה הדבר המרכזי ביותר. מה שנעשה פה: נחשוב טוב-טוב מה אנחנו רוצים - איזה ניטור.</p>
+        <span class="open">לפרק ←</span>
+      </a>
+      <a class="brief-card" href="chapters/10-extra.html">
+        <div class="card-head"><span class="num">10</span><h3>תוספות</h3></div>
+        <p>עכשיו, אחרי שסיימנו את הכל, נשפר בטירוף את כל העניין של המוניטורים.</p>
+        <span class="open">לפרק ←</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="site-foot">רון · נובמבר 2026</footer>
+</main>
+
+<script src="look/tab-bar.js"></script>
+<script src="look/score-calculator.js"></script>
+</body>
+</html>
