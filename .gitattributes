@@ -1,0 +1,6 @@
+# .gitattributes - keeps line endings the same on every computer.
+# Git on Windows may turn line endings into "CRLF" when it clones. Then the list of known bad sites would
+# silently never match (each name would end with an invisible "\r"), and the .sh scripts wouldn't run.
+# So every text file is kept with plain "LF" line endings - on Windows too. (The repo already stores
+# everything with LF; this only makes sure a Windows clone gets the same.)
+* text=auto eol=lf

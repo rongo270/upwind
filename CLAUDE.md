@@ -44,8 +44,9 @@ has one obvious place, and everything about it is there.
 ```
 job/
 ├── CLAUDE.md                       this file - rules + map
-├── README.md                       the repo's FRONT PAGE: what it is, the AWS picture (Mermaid), run / deploy / destroy,
-│                                   the 5 monitoring answers, cost - short, links to WHAT_WE_BUILT.md for details
+├── README.md                       the repo's FRONT PAGE, MINIMAL (Ron's choice): what it is, how to open HOW I BUILT IT,
+│                                   run it (Mac / Docker - Windows too), the AWS picture (Mermaid) + one block of AWS
+│                                   commands; everything else → WHAT_WE_BUILT.md
 ├── 00 - HOW I BUILT IT/            THE STORY for the reviewers - ONLY Ron's own Hebrew words from his notebook (typos
 │   │                               fixed) - plain HTML, opens with a double-click, no internet
 │   ├── OPEN ME.html                HOME: the title, Ron's intro, the numbers, AWS Structure, the Phishing Calculator
@@ -69,6 +70,8 @@ job/
 │                                   our code; ABOUT.md = one line per email (what it is). Never open their web addresses
 ├── .gitignore                      keeps secrets, .venv, logs, Terraform state (+ terraform/.build/) and the PDF
 │                                   out of git (the list of known bad sites IS in git)
+├── .gitattributes                  every text file keeps LF line endings, also when cloned on Windows (a CRLF clone
+│                                   would silently break the bad-sites lookup and the .sh scripts)
 ├── Dockerfile                      THE BOX the AWS servers run: Python 3.12 + packages + backend/ + frontend/,
 │                                   as user mailapp (no rights), AWS's database certificate inside; NO secrets;
 │                                   believes X-Forwarded-For only from FORWARDED_ALLOW_IPS (our network on AWS)
