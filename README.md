@@ -5,9 +5,10 @@ suspicious links, a spoofed sender, phishing wording, dangerous attachments - an
 It runs on AWS (2 EC2 servers behind a load balancer, RDS, CloudWatch), built with Terraform.
 Built for the Upwind *Cloud Monitoring Engineer* home assignment.
 
-## Start here
+## Recommended: open "How I built it"
 
-Download the repo (**Code → Download ZIP**, then unzip it) and double-click
+The whole story, step by step, with screenshots.
+To open it: download the repo (**Code → Download ZIP**, then unzip it) and double-click
 **`00 - HOW I BUILT IT/OPEN ME.html`**. It opens in your browser - no install, no internet.
 (GitHub shows `.html` files as code, so open it on your computer.)
 
@@ -80,8 +81,3 @@ cd ..
 cd terraform && terraform destroy    # delete everything
 cd .. && ./dev/check-destroyed.sh    # ask AWS that nothing of ours is left
 ```
-
-## More
-
-Every check, the 5 monitoring answers, the 25 alarms, the cost and the limits: **[WHAT_WE_BUILT.md](WHAT_WE_BUILT.md)**.
-Where each file is: **[CLAUDE.md](CLAUDE.md)**.

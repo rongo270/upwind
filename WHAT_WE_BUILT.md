@@ -1,6 +1,6 @@
 # Mail Detector - what we built
 
-*A detailed write-up of the work so far (up to 26 Nov 2026). The file map with every file is in `CLAUDE.md`.*
+*A detailed write-up of the work so far (up to 26 Nov 2026).*
 
 **In short:** Mail Detector is a web app that takes an email (a `.eml` / `.txt` file or pasted text) and
 tells you how likely it is to be phishing - and **why**. It splits the email into its parts, finds every
@@ -102,7 +102,6 @@ The Upwind "Cloud Monitoring Engineer" home assignment (the PDF in this folder) 
 - **All page text** is in `frontend/language/texts.js`, always in English **and** Hebrew (309 texts each).
   The backend sends **codes** (`brandLookAlike`), never sentences. The command-line script reads the same file.
 - **Every safety limit** is in `backend/email_parsing/limits.py` (46 limits).
-- `CLAUDE.md` holds these rules and the full file map, kept up to date.
 
 **The folders:**
 

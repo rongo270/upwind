@@ -40,3 +40,6 @@ __pycache__/
 
 # Ron's own to-do page (not for the reviewers)
 /MY TODO - only for me.html
+
+# Claude's working notes: the rules + the file map (not for the reviewers)
+/CLAUDE.md
