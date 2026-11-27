@@ -24,10 +24,17 @@
     <span data-lang="he">עב</span>
   </button>
 
-  <!-- Opens the History window (saved emails + activity) - code in history/ -->
-  <button id="history-button" class="history-button" type="button">
-    <span aria-hidden="true">🕘</span> <span data-i18n="historyButton">History</span>
-  </button>
+  <!-- The top buttons, side by side in the corner opposite the language switch (look: base.css) -->
+  <div class="top-buttons">
+    <!-- Opens the History window (saved emails + activity) - code in history/ -->
+    <button id="history-button" class="top-button" type="button">
+      <span aria-hidden="true">🕘</span> <span data-i18n="historyButton">History</span>
+    </button>
+    <!-- Back to the start, only while a result shows - code in scan/scan-mode.js -->
+    <button id="new-email-top-button" class="top-button" type="button" hidden>
+      <span aria-hidden="true">+</span> <span data-i18n="newEmail">New email</span>
+    </button>
+  </div>
 
   <main class="card">
     <h1 data-i18n="appName">Mail Detector</h1>

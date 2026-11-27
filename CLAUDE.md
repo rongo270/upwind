@@ -52,10 +52,10 @@ job/
 │   ├── chapters/                   one page per tab: 01-first-steps (sub-tabs 1.1 / 1.2), 02-file-upload,
 │   │                               03-file-structure + 04-file-parts (sub-tabs Headers / content / files / links),
 │   │                               05-file-score, 06-history, 07-terraform-and-aws (5 sub-tabs), 08-load-balancer,
-│   │                               09-monitoring (3 sub-tabs), 10-extra (monitoring 2.0, steps 8-9, Ron's 5 terms);
+│   │                               09-monitoring (3 sub-tabs), 10-extra (monitoring 2.0, expanding the links, Ron's 5 terms);
 │   │                               each: brief → what I did → "how I thought" (ends with "מה בחרתי") → lessons
-│   ├── look/                       journey.css (light + dark), theme-switch.js, tab-bar.js (THE LIST of the 10 tabs, ready
-│   │                               or not + back / next), sub-tabs.js, terms.js (Ron's 5 terms) + term-tips.js,
+│   ├── look/                       journey.css (light + dark), theme-switch.js, tab-bar.js (THE LIST of the 10 tabs in 2 groups →
+│   │                               big buttons; a dropdown on phones; back / next), sub-tabs.js, terms.js (Ron's 5 terms) + term-tips.js,
 │   │                               screenshots.js (NN.png, number only), score-calculator.js (pick a level per part →
 │   │                               the score, same rules as backend/verdict/grade_rules.py + stories.py)
 │   └── screenshots/                01-26.png = [1]-[26] of Ron's draft (ABOUT.txt: what each shows); private details
@@ -333,7 +333,7 @@ job/
 └── frontend/                       the web page (plain HTML/CSS/JS, no framework)
     ├── index.html                  page layout only
     ├── main.js                     table of contents: turns on each part of the page
-    ├── base.css                    page-wide look (font, background, card)
+    ├── base.css                    page-wide look (font, background, card) + the top buttons (History, New email)
     ├── tabs/                       reusable tabs (input tabs + result tabs)
     │   ├── tabs.js                 setupTabs / getActiveTab / openTab
     │   └── tabs.css
@@ -365,7 +365,8 @@ job/
     │   └── report-risky-copy.js    "Copy exact" on a High-risk link → reportAction("exactLinkCopied")
     ├── scan/                       the Scan button - the real phishing check will start here
     │   ├── scan-button.js          on Scan: get the email → send to server → show result
-    │   ├── scan-mode.js            input mode ↔ result mode, "Scan another email" (starts fresh)
+    │   ├── scan-mode.js            input mode ↔ result mode; "Scan another email" (bottom) + "New email" (top,
+    │   │                           next to History) start fresh
     │   └── scan-button.css         Scan + "Scan another email" buttons
     ├── tab-actions/                the Copy / Download buttons on every result tab (and on the grade card)
     │   ├── tab-actions.js          the buttons: copy to clipboard / save as a file

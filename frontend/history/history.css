@@ -1,28 +1,6 @@
-/* Look of the History button, the "Saved to your History" note, and the History window
-   (its "My emails" list - and the "Activity" list, made by activity/activity-list.js). */
-
-/* The button in the top corner - opposite the EN | עב switch */
-.history-button {
-  position: fixed;
-  top: 16px;
-  inset-inline-start: 16px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  border: 1px solid #d9e2ec;
-  border-radius: 999px;
-  background: #ffffff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-  color: #1f2933;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.history-button:hover {
-  background: #f4f6f8;
-}
+/* Look of the "Saved to your History" note and the History window
+   (its "My emails" list - and the "Activity" list, made by activity/activity-list.js).
+   The History button itself is one of the top buttons - its look is in base.css (.top-button). */
 
 /* Under the result line after a scan */
 .history-saved-note {

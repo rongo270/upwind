@@ -166,8 +166,9 @@ the attachment check needs its risks.
 ### 5.1 The page
 
 - **Giving an email:** choose or drop a `.eml` / `.txt` file, or paste the text. After a scan the inputs hide;
-  **"Scan another email"** starts fresh.
-- **English / עברית** switch (top corner); Hebrew turns the whole page right-to-left. English names inside
+  **"Scan another email"** (bottom) or the small **"New email"** (top, next to History) starts fresh.
+- **English / עברית** switch (the top corner opposite History - both flip sides in Hebrew); Hebrew turns the
+  whole page right-to-left. English names inside
   Hebrew text stay readable (`<bdi>` and invisible "isolate" marks).
 - **Result tabs:** Headers · Content · Links (with count) · Files (with count) · Raw.
 - **Copy / Download** on every tab. Links that leave the page are **"defanged"** - `hxxps://evil[.]com` -

@@ -3,7 +3,8 @@
 .language-switch {
   position: fixed;
   top: 16px;
-  inset-inline-end: 16px;
+  right: 16px; /* not "inset-inline-end": with "direction: ltr" below that means right in BOTH languages,
+                  and in Hebrew the History button sat on top of the switch and hid it */
   display: flex;
   direction: ltr; /* keep EN on the left and עב on the right in both languages */
   padding: 3px;
@@ -14,6 +15,12 @@
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
+}
+
+/* Hebrew: the other corner (the top buttons move to the right) */
+html[dir="rtl"] .language-switch {
+  right: auto;
+  left: 16px;
 }
 
 .language-switch span {

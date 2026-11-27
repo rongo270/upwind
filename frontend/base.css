@@ -1,4 +1,4 @@
-/* Page-wide look: font, background and the white card.
+/* Page-wide look: font, background, the white card and the top buttons (History, New email).
    Each feature's own look lives in its folder (e.g. email-input/email-input.css). */
 
 * {
@@ -38,6 +38,47 @@ h1 {
 
 button {
   font: inherit;
+}
+
+/* The top buttons (History, New email) side by side in the top corner: left in English, right in
+   Hebrew. The EN | עב switch sits alone in the other corner (language/language-switch.css). */
+.top-buttons {
+  position: fixed;
+  top: 16px;
+  inset-inline-start: 16px;
+  display: flex;
+  gap: 8px;
+}
+
+/* One small round button up there - the same look for each */
+.top-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: 1px solid #d9e2ec;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  color: #1f2933;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.top-button:hover {
+  background: #f4f6f8;
+}
+
+/* Small phones: a bit tighter, so the two buttons and the switch never touch */
+@media (max-width: 380px) {
+  .top-buttons {
+    gap: 6px;
+  }
+
+  .top-button {
+    padding: 6px 10px;
+  }
 }
 
 /* While a window is open (reader view, History) the page behind it doesn't scroll */

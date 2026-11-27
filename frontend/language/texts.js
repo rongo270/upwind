@@ -24,6 +24,7 @@ export const TEXTS = {
     scan: "Scan",
     scanning: "Scanning…",
     scanAnother: "Scan another email",
+    newEmail: "New email", // the small button at the top, next to History - only while a result shows
 
     // Result - info line and errors (result/show-result.js, api/parse-email.js)
     resultFile: "File: {name} · {size}",
@@ -379,6 +380,7 @@ export const TEXTS = {
     scan: "סריקה",
     scanning: "סורק…",
     scanAnother: "סריקת מייל נוסף",
+    newEmail: "מייל חדש",
 
     // Result - info line and errors (result/show-result.js, api/parse-email.js)
     resultFile: "קובץ: {name} · {size}",

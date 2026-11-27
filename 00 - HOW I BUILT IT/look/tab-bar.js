@@ -1,48 +1,90 @@
-/* THE CHAPTER TABS: the list of the 10 chapters (ONE place), and from it the tab bar under the top bar on every
-   page (home + 10), plus back / next at the bottom of a chapter. ready: false = not rebuilt yet, shown dimmed.
+/* THE CHAPTER TABS: the list of the 10 chapters (ONE place), and from it, on every page (home + 10):
+   - the tab bar under the top bar: big buttons, all visible, in 2 groups (the app 1-6, AWS 7-10)
+   - on a phone instead: one "chapter" menu (a dropdown) - easier to tap than 11 small buttons
+   - back / next at the bottom of a chapter.
    Called by: OPEN ME.html (<body data-tab="home">) and every page in chapters/ (<body data-tab="N" data-root="../">)
-   Uses:      journey.css (.tabs, .chapter-nav) */
+   Uses:      journey.css (.tabs, .tab-group, .tab-menu, .chapter-nav) */
 
 (function () {
-  var TABS = [
-    { file: "01-first-steps.html", title: "צעדים ראשונים", ready: true },
-    { file: "02-file-upload.html", title: "העלאת קובץ", ready: true },
-    { file: "03-file-structure.html", title: "מבנה הקובץ", ready: true },
-    { file: "04-file-parts.html", title: "חלקי הקובץ", ready: true },
-    { file: "05-file-score.html", title: "ציון הקובץ", ready: true },
-    { file: "06-history.html", title: "היסטוריית פעולות", ready: true },
-    { file: "07-terraform-and-aws.html", title: "Terraform והקמת AWS", ready: true },
-    { file: "08-load-balancer.html", title: "Load Balancer", ready: true },
-    { file: "09-monitoring.html", title: "ניטור", ready: true },
-    { file: "10-extra.html", title: "תוספות", ready: true }
+  var GROUPS = [
+    { title: "האפליקציה", tabs: [
+      { file: "01-first-steps.html", title: "צעדים ראשונים" },
+      { file: "02-file-upload.html", title: "העלאת קובץ" },
+      { file: "03-file-structure.html", title: "מבנה הקובץ" },
+      { file: "04-file-parts.html", title: "חלקי הקובץ" },
+      { file: "05-file-score.html", title: "ציון הקובץ" },
+      { file: "06-history.html", title: "היסטוריית פעולות" }
+    ] },
+    { title: "AWS", tabs: [
+      { file: "07-terraform-and-aws.html", title: "Terraform והקמת AWS" },
+      { file: "08-load-balancer.html", title: "Load Balancer" },
+      { file: "09-monitoring.html", title: "ניטור" },
+      { file: "10-extra.html", title: "תוספות" }
+    ] }
   ];
+  var TABS = GROUPS.reduce(function (all, group) { return all.concat(group.tabs); }, []);
 
   function chapterHref(root, tab) { return root + "chapters/" + tab.file; }
 
-  function addTab(bar, href, number, title, isCurrent, isReady) {
-    var item = document.createElement(isReady ? "a" : "span");
-    if (isReady) item.href = href;
-    else { item.className = "soon"; item.title = "בקרוב"; }
-    if (isCurrent) { item.className = "current"; item.setAttribute("aria-current", "page"); }
+  function makeTab(href, number, title, isCurrent) {
+    var tab = document.createElement("a");
+    tab.href = href;
+    if (isCurrent) { tab.className = "current"; tab.setAttribute("aria-current", "page"); }
     var badge = document.createElement("span");
     badge.className = "num";
     badge.textContent = number;
     var words = document.createElement("span");
     words.textContent = title;
-    item.append(badge, words);
-    bar.appendChild(item);
-    return item;
+    tab.append(badge, words);
+    return tab;
   }
 
-  function buildTabs(root, current) {
-    var bar = document.getElementById("tabs");
-    if (!bar) return;
-    bar.setAttribute("aria-label", "הפרקים");
-    addTab(bar, root + "OPEN%20ME.html", "⌂", "בית", current === "home", true);
-    TABS.forEach(function (tab, index) {
-      var item = addTab(bar, chapterHref(root, tab), index + 1, tab.title, current === String(index + 1), tab.ready);
-      if (current === String(index + 1)) item.scrollIntoView({ block: "nearest", inline: "center" });
+  function buildButtons(bar, root, current) {
+    var buttons = document.createElement("div");
+    buttons.className = "tab-buttons";
+    buttons.appendChild(makeTab(root + "OPEN%20ME.html", "⌂", "בית", current === "home"));
+    var number = 0;
+    GROUPS.forEach(function (group) {
+      var box = document.createElement("div");
+      box.className = "tab-group";
+      var label = document.createElement("span");
+      label.className = "tab-group-title";
+      label.textContent = group.title;
+      box.appendChild(label);
+      group.tabs.forEach(function (tab) {
+        number += 1;
+        box.appendChild(makeTab(chapterHref(root, tab), number, tab.title, current === String(number)));
+      });
+      buttons.appendChild(box);
     });
+    bar.appendChild(buttons);
+  }
+
+  function addOption(list, value, text, isCurrent) {
+    var option = document.createElement("option");
+    option.value = value;
+    option.textContent = text;
+    option.selected = isCurrent;
+    list.appendChild(option);
+  }
+
+  function buildPhoneMenu(bar, root, current) {
+    var menu = document.createElement("select");
+    menu.className = "tab-menu";
+    menu.setAttribute("aria-label", "מעבר לפרק");
+    addOption(menu, root + "OPEN%20ME.html", "⌂ בית", current === "home");
+    var number = 0;
+    GROUPS.forEach(function (group) {
+      var part = document.createElement("optgroup");
+      part.label = group.title;
+      group.tabs.forEach(function (tab) {
+        number += 1;
+        addOption(part, chapterHref(root, tab), number + ". " + tab.title, current === String(number));
+      });
+      menu.appendChild(part);
+    });
+    menu.addEventListener("change", function () { location.href = menu.value; });
+    bar.appendChild(menu);
   }
 
   function makeLink(href, className, small, big) {
@@ -61,8 +103,8 @@
     var nav = document.getElementById("chapter-nav");
     if (!nav) return;
     var index = Number(current) - 1;
-    var previous = TABS.slice(0, index).reverse().find(function (tab) { return tab.ready; });
-    var next = TABS.slice(index + 1).find(function (tab) { return tab.ready; });
+    var previous = TABS[index - 1];
+    var next = TABS[index + 1];
     nav.appendChild(previous
       ? makeLink(chapterHref(root, previous), "previous", "→ הפרק הקודם", previous.title)
       : makeLink(root + "OPEN%20ME.html", "previous", "→ חזרה", "בית"));
@@ -74,7 +116,12 @@
   document.addEventListener("DOMContentLoaded", function () {
     var root = document.body.dataset.root || "";
     var current = document.body.dataset.tab || "home";
-    buildTabs(root, current);
+    var bar = document.getElementById("tabs");
+    if (bar) {
+      bar.setAttribute("aria-label", "הפרקים");
+      buildButtons(bar, root, current);
+      buildPhoneMenu(bar, root, current);
+    }
     if (current !== "home") buildBackAndNext(root, current);
   });
 })();
