@@ -1,0 +1,59 @@
+Delivered-To: noa.friedman.il@gmail.com
+Received: by 2002:a05:6a10:4e87:b0:e02:bd02:ea4e with SMTP id mf58csp0498405mdb;
+        Sat, 14 Nov 2026 16:50:12 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IusRMr0IXyFsMnHIkuYock1H+gt+XAGJJKrSzxFGvVi4LoGAtsnY0NW+jZ8Zh4H
+X-Received: by 2002:a17:90b:2778:b0:440:c546:896e with SMTP id 3nsrhotewpkp.658.1794703812852;
+        Sat, 14 Nov 2026 16:50:12 -0800 (PST)
+Return-Path: <award.notification2026@outlook.com>
+Received: from EUR05-VI1-obe.outbound.protection.outlook.com (EUR05-VI1-obe.outbound.protection.outlook.com. [40.92.89.17])
+        by mx.google.com with ESMTPS id fea3cdf7a1-soritoucutsi8770307.131.2026.11.14.16.50.12
+        for <noa.friedman.il@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 14 Nov 2026 16:50:12 -0800 (PST)
+Received-SPF: pass (google.com: domain of award.notification2026@outlook.com designates 40.92.89.17 as permitted sender) client-ip=40.92.89.17;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@outlook.com header.s=selector1 header.b=gwKIedrw;
+       spf=pass (google.com: domain of award.notification2026@outlook.com designates 40.92.89.17 as permitted sender) smtp.mailfrom=award.notification2026@outlook.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=outlook.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+	s=selector1; t=1794703811;
+	bh=6R0kgLC6jFyvjapmlr50WennhP2TAAgczGfGgMn/usn=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
+	b=myO2GIHt7yp3yzVvzJ0bYCtGFrmDW4v4bS6hGNLanhzBq8offHMvkscyJnImqMtttQiO5o
+	 dJW32kD1HLcT30OvRO9LJVyAoUubvYuHxm7RYso7FodS0p60oWBxEP89EVMaTZnE0c8oEV
+	 VOz6jU9VIAOEqILqouXfXzWFoiAkt2nNDZ2ijZlgj+cVpcvX62Zb35atTw0DmLYStywKI/
+	 WwmlUpKPCOBqCJbA9gFoO9ys0labdBpnlh/spNCcc2QgPD2Pde9R3myM0c6mXQWazDlKgu
+	 b05jzkaICMJ5QsZ+ZYuFjwCfC6lm08VAXnATXa2xnsBFwDQuu92k6GWlZ1t9YN==
+From: Microsoft Promotion Award Team <award.notification2026@outlook.com>
+Reply-To: claims.agent.richardwilson@gmail.com
+To: undisclosed-recipients:;
+Subject: Congratulations!!! Your Email Has Won $1,500,000.00 USD
+Date: Sun, 15 Nov 2026 00:50:11 +0000
+Message-ID: <AM9P195MB133444LWA61TGLSH0RMT@AM9P195MB1334.EURP195.PROD.OUTLOOK.COM>
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+Attention: Winner,
+
+We are pleased to inform you that your email address has been selected as one of the lucky winners in the 2026 MICROSOFT INTERNATIONAL EMAIL LOTTERY PROGRAM held on 10th November 2026. Your email was attached to ticket number 56475600545-188 with serial number 5368/02 and drew the lucky numbers 05-12-19-23-37-43, which consequently won you the sum of $1,500,000.00 (One Million Five Hundred Thousand United States Dollars).
+
+To file for your claim, kindly contact our claims agent with the following details:
+
+1. Full Name:
+2. Address:
+3. Country:
+4. Telephone:
+5. Occupation:
+6. Age:
+7. Copy of ID / Passport:
+
+Claims Agent: Mr. Richard Wilson
+Email: claims.agent.richardwilson@gmail.com
+
+Note: All winnings must be claimed not later than 30 days. Please keep this award confidential until your claim has been processed, to avoid double claiming.
+
+Congratulations once again!
+
+Mrs. Elizabeth Morgan
+Lottery Coordinator

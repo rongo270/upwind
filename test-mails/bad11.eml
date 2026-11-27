@@ -1,0 +1,95 @@
+Delivered-To: noa.friedman.il@gmail.com
+Received: by 2002:a05:6a10:c2cd:b0:596:cc97:3307 with SMTP id kr09csp9565879mdb;
+        Thu, 12 Nov 2026 06:21:03 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IhwMHhEvgEL5crnIq6kOUlExDP/CCZKdm/5ZmkYGx3JBed6fM60V8f+HLUZPelW
+X-Received: by 2002:a17:90b:07d8:b0:675:30ff:af48 with SMTP id 8wcv8ipwsvhg.029.1794493263670;
+        Thu, 12 Nov 2026 06:21:03 -0800 (PST)
+Return-Path: <nortonbilling.dept4471@gmail.com>
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
+        by mx.google.com with ESMTPS id 9451fcaeb6-krwpro4mhpsi9203711.546.2026.11.12.06.21.03
+        for <noa.friedman.il@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 12 Nov 2026 06:21:03 -0800 (PST)
+Received-SPF: pass (google.com: domain of nortonbilling.dept4471@gmail.com designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20230601 header.b=1j6N2XoZ;
+       spf=pass (google.com: domain of nortonbilling.dept4471@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=nortonbilling.dept4471@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com;
+	s=20230601; t=1794493258;
+	bh=konkz9nRk1NoV3Q83EqWq9Xuhnvu5cOx9/nkIpUa3WR=;
+	h=mime-version:from:date:message-id:subject:to;
+	b=hHaZGPqi9HLj+SIBIXzOvvgnUYz6t3XLCvsrG5IwG/BfXfjuo/Hmwt+P6FaHWkNarWIXPt
+	 cVmv8Vffh3AZ+s4cg/YJYX70OPBVq4nSVht9jX9nTf1odiU4obr7c41MD5Ex71Idtnsdux
+	 aScm1YEBJz7Ivkgw2W9hc2YYCrjZTi/ISTAesAeWjWXa1WWci0YFyiXuZ2pPLRG2uase/g
+	 2/BksGH6jQpUZJZ2eAis+UuO3R4ojMtIpVBuX3wK+mzWQReIzIvk06ZPBroNTUewTo1Wy0
+	 vbV0RcjgoFdvMw+5/l/FFpOI/5SoQ8JIGP9IDnLRy/W6aAjOP+CjZKrB7OF4cl==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20230601; t=1794493258;
+	h=to:subject:message-id:date:from:mime-version;
+	bh=9YrCisD35hguQ2+xUQ2Fzp3htlVsycGvDIaRQ2LnRv4=;
+	b=kIiulvC2h4pJHggx+TaysVEBAouXEGbMichLoFPBQpGZc6bYddBenmmlpm0MmEM9fUFeQq
+	 tytFSWzhCc76TL9OMMzAYQ1PldMv8UYWsj7t+v4NT/lmVVbr7X8ZXnO3iMinQxeHUrYHp7
+	 IV2SLAKJtDrRFuSF38P+C/DPpVsdb+UY4ebt9u6N/wS768gnjz==
+X-Gm-Message-State: AOJu0YwfJP5Bf2iOiYdB9WYXTIZCv9WDAi9ltfSWa8BnspcWEULBV7rEoRTXq8/W
+From: Norton LifeLock <nortonbilling.dept4471@gmail.com>
+Date: Thu, 12 Nov 2026 06:20:58 -0800
+Message-ID: <CAAxa97qXYU2nFwVvW4YvCNCJa6k28khU5SjFncyidjU3v@mail.gmail.com>
+Subject: Order Confirmation #NL-7739021 - Auto Renewal Successful
+To: noa.friedman.il@gmail.com
+Content-Type: multipart/alternative; boundary="000000000000808204d3c15d"
+MIME-Version: 1.0
+
+--000000000000808204d3c15d
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+
+Norton LifeLock - Order Confirmation
+
+Dear Customer,
+
+Thank you for renewing your subscription. Your membership has been renewed automatically for another 3 years.
+
+Invoice number: NL-7739021
+Product: Norton 360 Deluxe + LifeLock Ultimate Plus (5 Devices) - 3 Years
+Amount: $399.99
+Payment method: Auto-debit
+Transaction ID: NL-7739021-48812
+
+The amount will be reflected in your bank statement within 24 hours.
+
+If you did not authorize this renewal or wish to cancel and get a refund, please call our billing department within 24 hours: +1 (808) 555-0139
+
+Thank you,
+Norton Billing Team
+
+--000000000000808204d3c15d
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div style=3D"font-family:Arial,sans-serif;max-width:600px;border:1px solid=
+ #cccccc;">
+<div style=3D"background:#ffd800;padding:16px;font-size:22px;font-weight:bo=
+ld;">Norton LifeLock</div>
+<div style=3D"padding:20px;font-size:14px;color:#222222;">
+<p><b>Order Confirmation</b></p>
+<p>Dear Customer,</p>
+<p>Thank you for renewing your subscription. Your membership has been renew=
+ed automatically for another 3 years.</p>
+<table cellpadding=3D"6" style=3D"border-collapse:collapse;font-size:13px;w=
+idth:100%;">
+<tr style=3D"background:#f4f4f4;"><td>Invoice number</td><td>NL-7739021</td=
+></tr>
+<tr><td>Product</td><td>Norton 360 Deluxe + LifeLock Ultimate Plus (5 Devic=
+es) - 3 Years</td></tr>
+<tr style=3D"background:#f4f4f4;"><td>Amount</td><td><b>$399.99</b></td></t=
+r>
+<tr><td>Payment method</td><td>Auto-debit</td></tr>
+<tr style=3D"background:#f4f4f4;"><td>Transaction ID</td><td>NL-7739021-488=
+12</td></tr></table>
+<p>The amount will be reflected in your bank statement within 24 hours.</p>
+<p style=3D"background:#fff4cc;padding:10px;">If you did not authorize this=
+ renewal or wish to cancel and get a refund, please call our billing depart=
+ment within 24 hours: <b>+1 (808) 555-0139</b></p>
+<p>Thank you,<br>Norton Billing Team</p></div></div>
+--000000000000808204d3c15d--

@@ -1,0 +1,65 @@
+Received: from DU2PR04CA3545.EURPRD04.PROD.OUTLOOK.COM (2603:10a6:20b:1c0::19)
+ by AM9P195MB7640.EURP195.PROD.OUTLOOK.COM with HTTPS; Mon, 9 Nov 2026 10:31:11 +0000
+Received: from DB1PEPF00049868.eurprd03.prod.outlook.com
+ (2603:10a6:20b:0e2::13) by DU2PR04CA3545.eurprd04.prod.outlook.com
+ (2603:10a6:102:abe::48) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend
+ Transport; Mon, 9 Nov 2026 10:31:10 +0000
+Authentication-Results: spf=pass (sender IP is 209.85.128.45)
+ smtp.mailfrom=gmail.com; dkim=pass (signature was verified)
+ header.d=gmail.com;dmarc=pass action=none
+ header.from=gmail.com;compauth=pass reason=109
+Received-SPF: Pass (protection.outlook.com: domain of gmail.com
+ designates 209.85.128.45 as permitted sender)
+ receiver=protection.outlook.com; client-ip=209.85.128.45;
+ helo=mail-wm1-f45.google.com; pr=C
+Received: from mail-wm1-f45.google.com (209.85.128.45) by
+ DB1PEPF00049868.mail.protection.outlook.com (10.167.175.209) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Mon, 9 Nov 2026 10:31:07 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com;
+	s=20230601; t=1794220265;
+	bh=rQn4qi4PnwwsZinQywZyHR02r/bZvVtQO+OG8cZOnpk=;
+	h=mime-version:from:date:message-id:subject:to;
+	b=1DLmGD7V1r6tOoCdpbxtqSiseTWJa6n6x6v7lj5VMiFJPGiOWMmRSv2mJRZEytvcAWJ5X/
+	 Twmfbt7nlkm1SgwtcSME9wdJMX9di0k+ai4VAOvbieeMeGlLNpCM+qHo4k2JqqoJhyBsOi
+	 wY5G8WJk474mGAnHFuuOubPSVeF3wUMT6cMCKOYMUf/ynm7tvx+iA5mnZjDcYUfACYZb4J
+	 EKQ4br9QFu8xlZ8sHGulNBZcZus8ISQsGlNWo0K/dqvU/R/bo35IaeWDhN+xcS85x5PML2
+	 iEOht8LJeWyzl941kWmI1JTcgAoQnmI4UZncsAyfuJrkzpLqE0eLaCAQbcEBWd==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20230601; t=1794220265;
+	h=to:subject:message-id:date:from:mime-version;
+	bh=wbYpepPOFd0lSvs+2kHtXDyAz9m2mxf6eyADFVmBLGD=;
+	b=rWx4rfv5KjPvtgR4m6u8RRGjSirxF9F4jPGzW30x/MapIPDuxaeEwKlzdH39r84/lBCTOP
+	 chGoGyUCw4oE6zTNiA7Di5KXcROuvqBhozLD8fdgnSD4hcd/c8Ok+fyuRNxdZDe9us2KF4
+	 jYHtBm0CtdwGhcR19kr4RRJDz5LoR1DMkcf2lZEAoLbgHRQjjF==
+X-Gm-Message-State: AOJu0YNIz8Uk+g+AUjKqHG6SWeT/Wzc87Zsxc3TSiGDXW84oB1di0Ep3fEiIkYSx
+From: Yossi Peretz <yossi.peretz.ceo@gmail.com>
+To: dana.mizrahi@orvanta.co.il
+Subject: Quick request
+Date: Mon, 09 Nov 2026 12:31:05 +0200
+Message-ID: <900AC6DC-EE38-487D-BF22-2286FF5B323E@gmail.com>
+X-Mailer: iPhone Mail (22B91)
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Return-Path: yossi.peretz.ceo@gmail.com
+X-MS-Exchange-Organization-ExpirationStartTime: 09 Nov 2026 10:31:07.000 (UTC)
+X-MS-Exchange-Organization-Network-Message-Id: 0a4695f5-d896-4c74-a948-668f2ed15630
+X-MS-Exchange-Organization-AuthSource: DB1PEPF00049868.eurprd03.prod.outlook.com
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+X-MS-Exchange-Transport-EndToEndLatency: 00:00:07.7907213
+
+Hi Dana,
+
+Are you at your desk? I need you to handle a task for me discreetly. I'm in a meeting with investors right now and can't talk on the phone.
+
+I want to surprise a few of our clients with gift cards before the end of the quarter. I need 5 Apple gift cards of $200 each. Please buy them today, scratch the back and send me a clear picture of the codes. I'll make sure you are reimbursed by tomorrow.
+
+Keep this between us for now, I don't want to spoil the surprise.
+
+Yossi Peretz
+CEO, Orvanta Logistics
+
+Sent from my iPhone

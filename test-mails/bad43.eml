@@ -1,0 +1,66 @@
+Received: from DU2PR04CA0053.EURPRD04.PROD.OUTLOOK.COM (2603:10a6:102:5a1::50)
+ by AM9P195MB2026.EURP195.PROD.OUTLOOK.COM with HTTPS; Wed, 25 Nov 2026 11:41:08 +0000
+Received: from DB1PEPF0006A86E.eurprd03.prod.outlook.com
+ (2603:10a6:102:24d::77) by DU2PR04CA0053.eurprd04.prod.outlook.com
+ (2603:10a6:10:084::66) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend
+ Transport; Wed, 25 Nov 2026 11:41:06 +0000
+Authentication-Results: spf=pass (sender IP is 198.51.100.212)
+ smtp.mailfrom=meta-business-appeals.com; dkim=pass (signature was verified)
+ header.d=meta-business-appeals.com;dmarc=pass action=none
+ header.from=meta-business-appeals.com;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of meta-business-appeals.com
+ designates 198.51.100.212 as permitted sender)
+ receiver=protection.outlook.com; client-ip=198.51.100.212;
+ helo=mail.meta-business-appeals.com; pr=C
+Received: from mail.meta-business-appeals.com (198.51.100.212) by
+ DB1PEPF0006A86E.mail.protection.outlook.com (10.167.59.125) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Wed, 25 Nov 2026 11:41:03 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta-business-appeals.com;
+	s=fb1; t=1795606862;
+	bh=yy0m9RYw/9wUbHAiCM/D0D+z8yPa6udI0LTVrabAftL=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
+	b=EPHT03SoG/+3r+2g4MHYloHwSXpbMfuzJEkD7lnOmt0qhzT/CzV9Z05+2LcDSyO/8dR00+
+	 Ic9DJPuWXUhBj8xjy5ezYurC0I/cWNbZPvis61+CN7SSGG4UsoUi2mq52zbFps6oOHGTes
+	 4PgvgTqTZ7o8DhwnSf8bT+oC/M/ydFXMcJgkDxkjknElN2Q9N5x6A4F35aw+UPuoMoHedc
+	 LfGz9uddiWYREcBQIMnUBRi5El9xgFqECcuyLWoJzg2S2QOLQZx2Fm+j36ZRK2re54gekN
+	 Hnt9If6e/M90lnslBQLGCKnlp9S9aqt5XJjbzureUwnYQ3XTn7DMIW02xIaE68==
+From: Meta Business Support <support@meta-business-appeals.com>
+To: noam.levi@orvanta.co.il
+Subject: Your page has been scheduled for deletion - Case #1029384756
+Date: Wed, 25 Nov 2026 03:41:02 -0800
+Message-ID: <d911defa1407db744d506bd9d2d0b35d@meta-business-appeals.com>
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Return-Path: support@meta-business-appeals.com
+X-MS-Exchange-Organization-ExpirationStartTime: 25 Nov 2026 11:41:03.000 (UTC)
+X-MS-Exchange-Organization-Network-Message-Id: 929158fe-6c65-468e-a417-3036cb941b75
+X-MS-Exchange-Organization-AuthSource: DB1PEPF0006A86E.eurprd03.prod.outlook.com
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+X-MS-Exchange-Transport-EndToEndLatency: 00:00:07.7758589
+
+<html><head><meta charset=3D"utf-8"></head>
+<body style=3D"background:#f0f2f5;font-family:Helvetica,Arial,sans-serif;">
+<div style=3D"max-width:560px;margin:0 auto;background:#ffffff;padding:28px=
+;">
+<div style=3D"font-size:22px;font-weight:bold;color:#0866ff;">Meta</div>
+<p style=3D"font-size:18px;font-weight:bold;color:#1c1e21;">Your page has b=
+een scheduled for deletion</p>
+<p style=3D"font-size:14px;color:#1c1e21;">Hi Noam,</p>
+<p style=3D"font-size:14px;color:#1c1e21;">We have received several reports=
+ that your Facebook Page <b>Orvanta Logistics</b> violated our Terms of Ser=
+vice by using copyrighted material without permission.</p>
+<p style=3D"font-size:14px;color:#1c1e21;">As a result, your Page will be p=
+ermanently deleted within <b>24 hours</b>.</p>
+<p style=3D"font-size:14px;color:#1c1e21;">If you believe this is a mistake=
+, you can submit an appeal:</p>
+<p><a href=3D"https://meta-appeal-center.netlify.app/case/1029384756" style=
+=3D"background:#0866ff;color:#ffffff;padding:10px 26px;border-radius:6px;te=
+xt-decoration:none;font-weight:bold;">Submit Appeal</a></p>
+<p style=3D"font-size:13px;color:#65676b;">Case number: #1029384756</p>
+<p style=3D"font-size:11px;color:#8a8d91;">Meta Platforms, Inc., Attention:=
+ Community Support, 1 Meta Way, Menlo Park, CA 94025</p>
+</div></body></html>

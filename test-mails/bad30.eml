@@ -1,0 +1,84 @@
+Received: from DU2PR04CA8543.EURPRD04.PROD.OUTLOOK.COM (2603:10a6:800:d9c::53)
+ by AM9P195MB4246.EURP195.PROD.OUTLOOK.COM with HTTPS; Wed, 18 Nov 2026 11:04:56 +0000
+Received: from DB1PEPF00080B49.eurprd03.prod.outlook.com
+ (2603:10a6:800:fcd::39) by DU2PR04CA8543.eurprd04.prod.outlook.com
+ (2603:10a6:10:94e::90) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend
+ Transport; Wed, 18 Nov 2026 11:04:54 +0000
+Authentication-Results: spf=pass (sender IP is 203.0.113.21)
+ smtp.mailfrom=teams-notification.net; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none
+ header.from=teams-notification.net;compauth=fail reason=001
+Received-SPF: Pass (protection.outlook.com: domain of teams-notification.net
+ designates 203.0.113.21 as permitted sender)
+ receiver=protection.outlook.com; client-ip=203.0.113.21;
+ helo=smtp.teams-notification.net; pr=C
+Received: from smtp.teams-notification.net (203.0.113.21) by
+ DB1PEPF00080B49.mail.protection.outlook.com (10.167.86.27) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Wed, 18 Nov 2026 11:04:53 +0000
+From: Microsoft Teams <noreply@teams-notification.net>
+To: tamar.shapiro@orvanta.co.il
+Subject: You have 3 new messages in Teams
+Date: Wed, 18 Nov 2026 11:04:50 +0000
+Message-ID: <feaedc4c2bf815bbdde88936c2882858@teams-notification.net>
+Content-Type: multipart/alternative;
+ boundary="b1_w79xu2mx9IN9UMxDU0WbLy9o4EuzQy0ib0inUPvxwS"
+MIME-Version: 1.0
+Return-Path: noreply@teams-notification.net
+X-MS-Exchange-Organization-ExpirationStartTime: 18 Nov 2026 11:04:53.000 (UTC)
+X-MS-Exchange-Organization-Network-Message-Id: cb4b3c2a-4848-4422-87d1-4b20d87a64bb
+X-MS-Exchange-Organization-AuthSource: DB1PEPF00080B49.eurprd03.prod.outlook.com
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+X-MS-Exchange-Transport-EndToEndLatency: 00:00:03.4807902
+
+--b1_w79xu2mx9IN9UMxDU0WbLy9o4EuzQy0ib0inUPvxwS
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Avi Cohen sent you messages in a chat
+
+Avi Cohen: Tamar, can you check the shipment file before 3pm?
+Avi Cohen: it's urgent, the client is waiting
+Avi Cohen: ??
+
+Reply in Teams: https://teams.microsoft.com@203.0.113.21/l/chat/0/0?users=
+=3Dtamar.shapiro@orvanta.co.il
+
+--b1_w79xu2mx9IN9UMxDU0WbLy9o4EuzQy0ib0inUPvxwS
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html><head><meta charset=3D"utf-8"></head>
+<body style=3D"background:#f5f5f5;font-family:'Segoe UI',Arial,sans-serif;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0"><tr><td align=3D"=
+center" style=3D"padding:24px;">
+<table width=3D"520" cellpadding=3D"0" cellspacing=3D"0" style=3D"backgroun=
+d:#ffffff;">
+<tr><td style=3D"padding:20px 28px;font-size:18px;color:#464775;"><b>Micros=
+oft Teams</b></td></tr>
+<tr><td style=3D"padding:0 28px;font-size:16px;color:#242424;">You have <b>=
+3 new messages</b> in a chat</td></tr>
+<tr><td style=3D"padding:16px 28px;">
+<div style=3D"background:#f5f5f5;padding:10px;margin-bottom:6px;font-size:1=
+4px;"><b>Avi Cohen</b><br>Tamar, can you check the shipment file before 3pm=
+?</div>
+<div style=3D"background:#f5f5f5;padding:10px;margin-bottom:6px;font-size:1=
+4px;"><b>Avi Cohen</b><br>it's urgent, the client is waiting</div>
+<div style=3D"background:#f5f5f5;padding:10px;font-size:14px;"><b>Avi Cohen=
+</b><br>??</div></td></tr>
+<tr><td style=3D"padding:8px 28px 24px 28px;"><a href=3D"https://teams.micr=
+osoft.com@203.0.113.21/l/chat/0/0?users=3Dtamar.shapiro@orvanta.co.il" styl=
+e=3D"background:#5b5fc7;color:#ffffff;padding:10px 22px;text-decoration:non=
+e;">Reply in Teams</a></td></tr>
+<tr><td style=3D"padding:16px 28px;font-size:11px;color:#616161;border-top:=
+1px solid #e0e0e0;">Install Microsoft Teams now:
+<a href=3D"https://apps.apple.com/app/microsoft-teams/id1113153706" style=
+=3D"color:#616161;">iOS</a> |
+<a href=3D"https://play.google.com/store/apps/details?id=3Dcom.microsoft.te=
+ams" style=3D"color:#616161;">Android</a><br>
+This email was sent from an unmonitored mailbox. Microsoft Corporation, One=
+ Microsoft Way, Redmond, WA 98052</td></tr>
+</table></td></tr></table></body></html>
+--b1_w79xu2mx9IN9UMxDU0WbLy9o4EuzQy0ib0inUPvxwS--

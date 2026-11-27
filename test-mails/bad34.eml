@@ -1,0 +1,68 @@
+Received: from DU2PR04CA3182.EURPRD04.PROD.OUTLOOK.COM (2603:10a6:800:a49::46)
+ by AM9P195MB1712.EURP195.PROD.OUTLOOK.COM with HTTPS; Fri, 20 Nov 2026 09:26:48 +0000
+Received: from DB1PEPF0008F35B.eurprd03.prod.outlook.com
+ (2603:10a6:800:b64::92) by DU2PR04CA3182.eurprd04.prod.outlook.com
+ (2603:10a6:20b:023::63) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend
+ Transport; Fri, 20 Nov 2026 09:26:45 +0000
+Authentication-Results: spf=softfail (sender IP is 198.51.100.230)
+ smtp.mailfrom=deltafreight-orders.com; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none
+ header.from=deltafreight-orders.com;compauth=fail reason=001
+Received-SPF: SoftFail (protection.outlook.com: domain of transitioning
+ deltafreight-orders.com discourages use of 198.51.100.230 as permitted sender)
+ receiver=protection.outlook.com; client-ip=198.51.100.230;
+ helo=srv1.deltafreight-orders.com; pr=C
+Received: from srv1.deltafreight-orders.com (198.51.100.230) by
+ DB1PEPF0008F35B.mail.protection.outlook.com (10.167.58.112) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Fri, 20 Nov 2026 09:26:42 +0000
+From: Sarah Klein - Delta Freight <procurement@deltafreight-orders.com>
+To: noam.levi@orvanta.co.il
+Subject: New Purchase Order PO-2026-1182
+Date: Fri, 20 Nov 2026 10:26:40 +0100
+Message-ID: <000701dbff8a$c7c91f4a$209e3795@deltafreight-orders.com>
+X-Mailer: Microsoft Outlook 16.0
+Content-Type: multipart/mixed;
+ boundary="----=_NextPart_000_0007_01DBUFYH.FNKP7MUV"
+MIME-Version: 1.0
+Return-Path: procurement@deltafreight-orders.com
+X-MS-Exchange-Organization-ExpirationStartTime: 20 Nov 2026 09:26:42.000 (UTC)
+X-MS-Exchange-Organization-Network-Message-Id: 8b169d5e-3aa8-4db1-92e9-7602e0f9abca
+X-MS-Exchange-Organization-AuthSource: DB1PEPF0008F35B.eurprd03.prod.outlook.com
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+X-MS-Exchange-Transport-EndToEndLatency: 00:00:04.6532486
+
+------=_NextPart_000_0007_01DBUFYH.FNKP7MUV
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+Please see attached our new purchase order PO-2026-1182 and kindly send us your best price and delivery time.
+
+We need the goods delivered to our warehouse in Hamburg before 15 December.
+
+Regards,
+Sarah Klein
+Procurement Manager
+Delta Freight GmbH
+
+------=_NextPart_000_0007_01DBUFYH.FNKP7MUV
+Content-Type: application/x-zip-compressed; name="PO-2026-1182.zip"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="PO-2026-1182.zip"
+
+UEsDBBQAAAAIAMFJdF0DjvvGrwAAAE8BAAAUAAAAUE8tMjAyNi0xMTgyLnBkZi5sbmudTUEKwjAQ
+HH2DD9gXRNCbV2mhIF5a8OIlJLEttE1JIurv/Iz/cNIXiLtkdjI7u3sCsNqskeO9IMoPQfBfHHHA
+FRf0mGDh8UDkv8aLNcFhxB47KobMQlF58gFbKkJm0HFKiBqBnoFaZMoynXcIMXsCucGd+PvVnkyj
+pRKWbYrugQk0Rd1IWZ0KufkgWuauj10/tWJdcib5oOTsExvB6UHm4NugRyVVEutdlMmn7FZfUEsD
+BBQAAAAIAMFJdF1u5gcXfgAAAKIAAAAXAAAAUE8tMjAyNi0xMTgyX2RldGFpbHMuanNNjUEKwjAU
+RPc9xdC1aWwWIojLCoKgYC4QzK8JpI3kfzy/iQsRZjXzeKM1bldltmanxnFv4ElcTNxpDTvdLU7n
+y4Q5Fzi8QuQQ12dj6CG1UwiuLImYN4gCn4mxZmnQ0L1dQS6eCo7o/z/6w3erILXJVi1q3E8GIRbM
+MdFQ2Q9QSwECFAMUAAAACADBSXRdA477xq8AAABPAQAAFAAAAAAAAAAAAAAAgAEAAAAAUE8tMjAy
+Ni0xMTgyLnBkZi5sbmtQSwECFAMUAAAACADBSXRdbuYHF34AAACiAAAAFwAAAAAAAAAAAAAAgAHh
+AAAAUE8tMjAyNi0xMTgyX2RldGFpbHMuanNQSwUGAAAAAAIAAgCHAAAAlAEAAAAA
+
+------=_NextPart_000_0007_01DBUFYH.FNKP7MUV--

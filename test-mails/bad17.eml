@@ -1,0 +1,63 @@
+Delivered-To: noa.friedman.il@gmail.com
+Received: by 2002:a05:6a10:e331:b0:62f:a094:59b1 with SMTP id sd10csp6124234mdb;
+        Mon, 16 Nov 2026 01:05:48 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IwM/O4UypqAY2iIPjsdlcx4DwkbnL1oYOEtuWFn/Mego+B70ZTz5VJsKkdLx4Mj
+X-Received: by 2002:a17:90b:f329:b0:205:c794:3a55 with SMTP id bl6twwbgbn9h.500.1794819948690;
+        Mon, 16 Nov 2026 01:05:48 -0800 (PST)
+Return-Path: <amazon.hiring.team2026@gmail.com>
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
+        by mx.google.com with ESMTPS id bd498bdfe5-3tswvbcoeesi0237536.903.2026.11.16.01.05.48
+        for <noa.friedman.il@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 16 Nov 2026 01:05:48 -0800 (PST)
+Received-SPF: pass (google.com: domain of amazon.hiring.team2026@gmail.com designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20230601 header.b=0EMPzqQQ;
+       spf=pass (google.com: domain of amazon.hiring.team2026@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=amazon.hiring.team2026@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com;
+	s=20230601; t=1794819947;
+	bh=beYh7B2XVEHxz8S2x+aWPr7zMmDza8ld3y9CyR2Nuh/=;
+	h=mime-version:from:date:message-id:subject:to;
+	b=FdkG/cU0YHMsCvpcUZ9RbJTcH3VCLwlnMy7xoWrGoP9d6S8Sjn/7foL1RuMoStjCGUIXv1
+	 43YpbOfCM0gKFRAW/dRP6RTbz6egcyibye/QuoHEObxWExtG+PvMihJitof5EPc/lClYL+
+	 t83DE6uZFHJcNoaDmgXBb0thEJM5kHihHHaFtPZdW6cJKgGBQdf7zsRQxARYULEOA48k2v
+	 ElJ7JazO+rZuIaicAt8Q+zCedNk2BA3CcFZ/M59h40bOCNSx+ZWaqE0cCRhmRGvgd7IOzz
+	 Oh1Ik/9np51nzbuoSUxQ9TTZAuAgNbqctQjr8/I6AR3EKpN+UoUGugWjZ71ckC==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20230601; t=1794819947;
+	h=to:subject:message-id:date:from:mime-version;
+	bh=wPZI8rJ8Kg5kdKzdQQZbQNGDubYGVkq7FPsrAamoV0E=;
+	b=k0Eq7UHQG/BBNKbUgJxkaq1AK2ZDuJcS/wdIAk58CjwaSJNMne18VuhdHUuDAqpHanSWHs
+	 cCP8PV++sdtwyvXus8lfxdtwGTyHaMpQBc5YXlEdbhcgsNb+VZEmGd3YUhSY5YGszrmujT
+	 iNGnF+91u2ZjtcAcRnzKg7tNe0rIdcYAr9VeUuRBzEbPKl8vif==
+X-Gm-Message-State: AOJu0Ya/zLd0sy5R6D605fx8O+AN5rnlc1kf3NiV52z1kDTU4z4cuz9EjZMuN4RF
+From: Amazon Careers <amazon.hiring.team2026@gmail.com>
+Date: Mon, 16 Nov 2026 10:05:47 +0100
+Message-ID: <CAJgTRkAO9wZhaODFtRkRGSRvBnDkRTYLluQ4FNcEou7hB@mail.gmail.com>
+Subject: Remote Part-Time Position - $45/hour - Flexible Schedule
+To: noa.friedman.il@gmail.com
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+Your resume was recommended to us by an online recruitment platform. We are currently hiring remote part-time "Product Review Assistants" for Amazon partner stores.
+
+- Work 1-2 hours per day from your phone
+- Daily pay: $150 - $500, paid every day
+- No experience needed
+- Must be 22 years or older
+
+To learn more and start today, contact our HR manager on WhatsApp:
+https://wa.me/447700900184
+
+or on Telegram:
+https://t.me/AmazonHR_Recruit2026
+
+Note: due to high demand, positions are limited. Please reply within 24 hours.
+
+Best regards,
+Jessica Moore
+HR Department, Amazon Careers

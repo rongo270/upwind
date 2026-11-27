@@ -1,0 +1,69 @@
+Received: from DU2PR04CA3095.EURPRD04.PROD.OUTLOOK.COM (2603:10a6:10:2f1::92)
+ by AM9P195MB0555.EURP195.PROD.OUTLOOK.COM with HTTPS; Sat, 21 Nov 2026 06:30:23 +0000
+Received: from DB1PEPF0001E013.eurprd03.prod.outlook.com
+ (2603:10a6:102:3c5::96) by DU2PR04CA3095.eurprd04.prod.outlook.com
+ (2603:10a6:10:32e::97) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend
+ Transport; Sat, 21 Nov 2026 06:30:20 +0000
+Authentication-Results: spf=pass (sender IP is 203.0.113.150)
+ smtp.mailfrom=fedex-invoice-center.com; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none
+ header.from=fedex-invoice-center.com;compauth=fail reason=001
+Received-SPF: Pass (protection.outlook.com: domain of fedex-invoice-center.com
+ designates 203.0.113.150 as permitted sender)
+ receiver=protection.outlook.com; client-ip=203.0.113.150;
+ helo=mail.fedex-invoice-center.com; pr=C
+Received: from mail.fedex-invoice-center.com (203.0.113.150) by
+ DB1PEPF0001E013.mail.protection.outlook.com (10.167.224.4) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Sat, 21 Nov 2026 06:30:17 +0000
+From: FedEx Billing <billing@fedex-invoice-center.com>
+To: michal.azoulay@orvanta.co.il
+Subject: FedEx Invoice 7712-4471 - password protected
+Date: Sat, 21 Nov 2026 00:30:15 -0600
+Message-ID: <fac4339c657207e495cb100c5060da91@fedex-invoice-center.com>
+X-Mailer: PHPMailer 6.8.1 (https://github.com/PHPMailer/PHPMailer)
+Content-Type: multipart/mixed;
+ boundary="b1_bXkF4sOI6dQ8FAmnWhdO1NKSyOXBM4GcaqhMxG0JEA"
+MIME-Version: 1.0
+Return-Path: billing@fedex-invoice-center.com
+X-MS-Exchange-Organization-ExpirationStartTime: 21 Nov 2026 06:30:17.000 (UTC)
+X-MS-Exchange-Organization-Network-Message-Id: 6453c3f6-ea9d-4617-9a36-6c935a4a7abb
+X-MS-Exchange-Organization-AuthSource: DB1PEPF0001E013.eurprd03.prod.outlook.com
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+X-MS-Exchange-Transport-EndToEndLatency: 00:00:05.3890529
+
+--b1_bXkF4sOI6dQ8FAmnWhdO1NKSyOXBM4GcaqhMxG0JEA
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+
+Dear Customer,
+
+Your FedEx invoice is attached.
+
+For your privacy, the file is password protected.
+Password: 4471
+
+Invoice number: 7712-4471
+Amount due: $1,284.30
+Due date: 30 Nov 2026
+
+Please pay before the due date to avoid a late payment fee.
+
+FedEx Billing Online
+
+--b1_bXkF4sOI6dQ8FAmnWhdO1NKSyOXBM4GcaqhMxG0JEA
+Content-Type: application/zip; name="FedEx_Invoice_7712-4471.zip"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="FedEx_Invoice_7712-4471.zip"
+
+UEsDBBQACQAIAFeee12BbzrBrAAAAAAMAAAbABwARmVkRXhfSW52b2ljZV83NzEyLTQ0NzEuZXhl
+VVQJAAP1wglr9cIJa3V4CwABBPUBAAAEAAAAAMMlJk4QILpGdH9M1B38loNZ6BVsYCqfX8YNCRIy
+ed03ZbF4Zu/X8kng4O4Lh3AGWfYM0Bu1UVXuEnXxHtFgu0jByD3YoOh3gQCLscmBV4j7jdisJaSK
+Kd+rTaDz44xrJlaotyH9ipO/yfH9mz25g+Qi7WFEexSKg/kZJywhNPm0rJOFA5cgYfq6yc/ubkFX
+nC7EvoCOyalNxhzP3kyVRbXPmLvYO9PyxfSIVftQSwcIgW86wawAAAAADAAAUEsBAh4DFAAJAAgA
+V557XYFvOsGsAAAAAAwAABsAGAAAAAAAAAAAAKSBAAAAAEZlZEV4X0ludm9pY2VfNzcxMi00NDcx
+LmV4ZVVUBQAD9cIJa3V4CwABBPUBAAAEAAAAAFBLBQYAAAAAAQABAGEAAAARAQAAAAA=
+
+--b1_bXkF4sOI6dQ8FAmnWhdO1NKSyOXBM4GcaqhMxG0JEA--

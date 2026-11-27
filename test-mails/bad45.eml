@@ -1,0 +1,65 @@
+Delivered-To: shira.golan.87@gmail.com
+Received: by 2002:a05:6a10:66b4:b0:e17:2599:8dd9 with SMTP id go49csp2016891mdb;
+        Thu, 26 Nov 2026 08:20:18 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IuWuAMAZ76SCuUYvstkesAecqsu31/Gn05xGkqVZUgcIWf7jWg2CrJWi9PsI2Ca
+X-Received: by 2002:a17:90b:639f:b0:5dc:ee07:ebd9 with SMTP id rxoglq6w7j06.572.1795710018044;
+        Thu, 26 Nov 2026 08:20:18 -0800 (PST)
+Return-Path: <bounce-54388227@linkedin-mail.com>
+Received: from mail-a.linkedin-mail.com (mail-a.linkedin-mail.com. [203.0.113.207])
+        by mx.google.com with ESMTPS id f5caad81d8-h6lukmc9whsi0989059.764.2026.11.26.08.20.18
+        for <shira.golan.87@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 26 Nov 2026 08:20:18 -0800 (PST)
+Received-SPF: pass (google.com: domain of bounce-54388227@linkedin-mail.com designates 203.0.113.207 as permitted sender) client-ip=203.0.113.207;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@linkedin-mail.com header.s=s1 header.b=dqtAukOq;
+       spf=pass (google.com: domain of bounce-54388227@linkedin-mail.com designates 203.0.113.207 as permitted sender) smtp.mailfrom=bounce-54388227@linkedin-mail.com;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=linkedin-mail.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linkedin-mail.com;
+	s=s1; t=1795710014;
+	bh=D9Rz1Ehn65nTDuRzLlEfvi0LW0xGVcZ2DZcJAvj+JhN=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
+	b=anbTg+JHtI2agUbXCbKUYPdXKlzVcfb8gmwnEUTpKnCMvvfytZ23pzOiX3hGjBwvBbMDii
+	 vTP0MQ4fPJ4thsfhmjRkM78TqnZNkV1h2LubPJAXtPC4OyBIgTr6IAuopeG6WblevxRotL
+	 eNO8tD0vNyvqeLHQEyKi1okB9eCLn/unLW8AkAqyimmvIfEPetrm7Ssn0qAlbXg3hLaB1f
+	 kiOJo6llLjYUtrmxBUZdytNchMac6ZrhbfIbA69ofVgrmba6WRk/7LPTqRZ9wpRpf1JhB2
+	 xdUHUmHmO2F2A6XrnDHYG+q2zwcNoiuwPehOH3ixlJVw0NJBmYoTO6h+aIrXsm==
+From: LinkedIn <messages-noreply@linkedin-mail.com>
+To: Shira Golan <shira.golan.87@gmail.com>
+Subject: You appeared in 14 searches this week
+Date: Thu, 26 Nov 2026 16:20:14 +0000
+Message-ID: <b636bca83ca370d4ca476f155cfcd39c@linkedin-mail.com>
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<html><head><meta charset=3D"utf-8"></head>
+<body style=3D"background:#f3f2ef;font-family:-apple-system,Helvetica,Arial=
+,sans-serif;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0"><tr><td align=3D"=
+center" style=3D"padding:24px;">
+<table width=3D"512" cellpadding=3D"0" cellspacing=3D"0" style=3D"backgroun=
+d:#ffffff;">
+<tr><td style=3D"padding:20px 24px;font-size:22px;font-weight:bold;color:#0=
+a66c2;">Linked<span style=3D"background:#0a66c2;color:#ffffff;padding:0 3px=
+;border-radius:2px;">in</span></td></tr>
+<tr><td style=3D"padding:0 24px;font-size:20px;color:#000000;">Shira, you a=
+ppeared in 14 searches this week</td></tr>
+<tr><td style=3D"padding:16px 24px;font-size:14px;color:#666666;">Recruiter=
+s from Wix, monday.com and Check Point looked at your profile.</td></tr>
+<tr><td style=3D"padding:8px 24px 24px 24px;"><a href=3D"https://linkedln.c=
+om/me/search-appearances/?trk=3Deml-email_weekly_search_appearance" style=
+=3D"background:#0a66c2;color:#ffffff;padding:10px 20px;border-radius:24px;t=
+ext-decoration:none;font-weight:bold;">See all searches</a></td></tr>
+<tr><td style=3D"padding:0 24px 24px 24px;font-size:13px;">Or open: <a href=
+=3D"https://linkedln.com/me/search-appearances/?trk=3Deml-email_weekly_sear=
+ch_appearance">https://www.linkedin.com/me/search-appearances/</a></td></tr>
+<tr><td style=3D"padding:16px 24px;font-size:11px;color:#666666;border-top:=
+1px solid #e0e0e0;">This email was intended for Shira Golan. <a href=3D"htt=
+ps://linkedln.com/help/linkedin/answer/4788" style=3D"color:#666666;">Learn=
+ why we included this.</a><br>
+<a href=3D"https://linkedln.com/comm/psettings/email-unsubscribe?trk=3Deml"=
+ style=3D"color:#666666;">Unsubscribe</a><br>
+=C2=A9 2026 LinkedIn Corporation, 1000 West Maude Avenue, Sunnyvale, CA 940=
+85.</td></tr>
+</table></td></tr></table></body></html>

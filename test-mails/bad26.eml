@@ -1,0 +1,66 @@
+Delivered-To: yael.harel.tlv@gmail.com
+Received: by 2002:a05:6a10:6bec:b0:bfc:07dc:28c1 with SMTP id wt67csp9267384mdb;
+        Thu, 19 Nov 2026 10:31:08 -0800 (PST)
+X-Google-Smtp-Source: AGHT+INEWKyiNT1gHizYB0dBHMO1H5rx1i9u7dcrJH+nRhRs24nRmyqibaXvfbqh5eXv
+X-Received: by 2002:a17:90b:ab2f:b0:099:ccea:4e09 with SMTP id bxu7khnsu1oa.098.1795113068675;
+        Thu, 19 Nov 2026 10:31:08 -0800 (PST)
+Return-Path: <no-reply@bit-payments-il.com>
+Received: from mail.bit-payments-il.com (mail.bit-payments-il.com. [203.0.113.162])
+        by mx.google.com with ESMTPS id 3ef26cb69a-kwgymwx5oasi4788969.176.2026.11.19.10.31.08
+        for <yael.harel.tlv@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 19 Nov 2026 10:31:08 -0800 (PST)
+Received-SPF: pass (google.com: domain of no-reply@bit-payments-il.com designates 203.0.113.162 as permitted sender) client-ip=203.0.113.162;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@bit-payments-il.com header.s=bit header.b=jAkAd7Lh;
+       spf=pass (google.com: domain of no-reply@bit-payments-il.com designates 203.0.113.162 as permitted sender) smtp.mailfrom=no-reply@bit-payments-il.com;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=bit-payments-il.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bit-payments-il.com;
+	s=bit; t=1795113063;
+	bh=bePnGr+vZCeYdIrOWzVnBoOQ89xDZeCxF4dFtRNcEmu=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
+	b=AgsrWvJt8sP3kiM42VHT0TkVXyOklTyIXGxdOVgA/qW6DVFS1NzKcs8HDq7qrkNIjNjjhv
+	 ya/QTqxemQynhOb845Y53c8T/CNSkRSW7p8tbIC4OzZv5PmO7NMld3gDykiJNEeiRxx6gV
+	 G51S0JokrZJGHhZKCpvKG6flub9D2K3fnV4SQJCqpg0Cl0wnTouPuHOoLNP0X4lv2uu3t6
+	 D7Ei6B0oHiHBD5FrAuRJ3Hsq1AVA1HHx9u6biB5PJdS6jv9+56PMoeEF0d3xWFIZv7kEA7
+	 wCKSy2CMt4DHDWV2swR3AjaOLgZUH8nEh9Y7+EIXHrGQI+jlKc9Yios/eX8KMI==
+From: bit <no-reply@bit-payments-il.com>
+To: yael.harel.tlv@gmail.com
+Subject: =?utf-8?b?16fXmdeR15zXqiDXlNei15HXqNeUINep15wgODUwIOKCqiDXkdeR15nXmA==?=
+Date: Thu, 19 Nov 2026 18:31:03 +0000
+Message-ID: <eea64b20fb2033d601f57cdae8feea35@bit-payments-il.com>
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html dir=3D"rtl" lang=3D"he"><head><meta charset=3D"utf-8">=
+</head>
+<body dir=3D"rtl" style=3D"margin:0;background:#f4f4f4;font-family:Arial,'S=
+egoe UI',sans-serif;">
+<div style=3D"max-width:600px;margin:0 auto;background:#ffffff;text-align:r=
+ight;">
+<div style=3D"background:#16a8a8;color:#ffffff;padding:16px 24px;font-size:=
+20px;font-weight:bold;">bit</div>
+<div style=3D"padding:24px;font-size:15px;color:#222222;line-height:24px;">
+<p>=D7=94=D7=99=D7=99 =D7=99=D7=A2=D7=9C,</p>
+<p><b>=D7=90=D7=91=D7=99 =D7=9B=D7=94=D7=9F</b> =D7=A9=D7=9C=D7=97/=D7=94 =
+=D7=9C=D7=9A <b>850 =E2=82=AA</b> =D7=91=D7=91=D7=99=D7=98.</p>
+<p style=3D"background:#f1f1f1;padding:10px;">=D7=94=D7=A2=D7=A8=D7=94: "=
+=D7=94=D7=97=D7=96=D7=A8 =D7=A2=D7=9C =D7=94=D7=9B=D7=A8=D7=98=D7=99=D7=A1=
+=D7=99=D7=9D =D7=9C=D7=94=D7=95=D7=A4=D7=A2=D7=94 =F0=9F=8E=B6"</p>
+<p>=D7=9B=D7=93=D7=99 =D7=9C=D7=A7=D7=91=D7=9C =D7=90=D7=AA =D7=94=D7=9B=D7=
+=A1=D7=A3 =D7=9C=D7=97=D7=A9=D7=91=D7=95=D7=9F =D7=94=D7=91=D7=A0=D7=A7 =D7=
+=A9=D7=9C=D7=9A, =D7=99=D7=A9 =D7=9C=D7=90=D7=A9=D7=A8 =D7=90=D7=AA =D7=94=
+=D7=94=D7=A2=D7=91=D7=A8=D7=94 =D7=AA=D7=95=D7=9A 24 =D7=A9=D7=A2=D7=95=D7=
+=AA:</p>
+<p style=3D"padding:10px 0;"><a href=3D"https://bit-payments-il.com/receive=
+/?t=3D8Hq2Lm9Xk" style=3D"background:#16a8a8;color:#ffffff;padding:12px 30p=
+x;text-decoration:none;font-weight:bold;border-radius:4px;">=D7=9C=D7=90=D7=
+=99=D7=A9=D7=95=D7=A8 =D7=A7=D7=91=D7=9C=D7=AA =D7=94=D7=9B=D7=A1=D7=A3</a>=
+</p>
+<p>=D7=90=D7=9D =D7=94=D7=94=D7=A2=D7=91=D7=A8=D7=94 =D7=9C=D7=90 =D7=AA=D7=
+=90=D7=95=D7=A9=D7=A8, =D7=94=D7=99=D7=90 =D7=AA=D7=91=D7=95=D7=98=D7=9C =
+=D7=95=D7=94=D7=9B=D7=A1=D7=A3 =D7=99=D7=95=D7=97=D7=96=D7=A8 =D7=9C=D7=A9=
+=D7=95=D7=9C=D7=97.</p>
+<p>=D7=A6=D7=95=D7=95=D7=AA bit</p>
+</div></div></body></html>

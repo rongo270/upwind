@@ -1,0 +1,55 @@
+Delivered-To: moshe.avraham60@gmail.com
+Received: by 2002:a05:6a10:088a:b0:132:0682:a382 with SMTP id ed90csp9125155mdb;
+        Sun, 22 Nov 2026 10:15:53 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IAerCB0IykvP8LBtKFyIXRJnzNeF4O3klSfYeyLNucYsRkMn518ppErcTqJZxXv
+X-Received: by 2002:a17:90b:a2b2:b0:081:92a7:ba49 with SMTP id 5zrlvt7zvmgs.621.1795371353866;
+        Sun, 22 Nov 2026 10:15:53 -0800 (PST)
+Return-Path: <bounce@costco-member-gift.top>
+Received: from s761.costco-member-gift.top (s761.costco-member-gift.top. [192.0.2.199])
+        by mx.google.com with ESMTPS id 86f0a4367c-9did07b3rlsi0640471.149.2026.11.22.10.15.53
+        for <moshe.avraham60@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 22 Nov 2026 10:15:53 -0800 (PST)
+Received-SPF: pass (google.com: domain of bounce@costco-member-gift.top designates 192.0.2.199 as permitted sender) client-ip=192.0.2.199;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@costco-member-gift.top header.s=default header.b=YRXUpe87;
+       spf=pass (google.com: domain of bounce@costco-member-gift.top designates 192.0.2.199 as permitted sender) smtp.mailfrom=bounce@costco-member-gift.top;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=costco-member-gift.top
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=costco-member-gift.top;
+	s=default; t=1795371351;
+	bh=oeQ8rM9CoMmZSYlTtcrDXx3YpV4eVvt/DWVWROeFDVC=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
+	b=FP9yvt1choSzof4gOEBQsMvxOcdpyV6RwMlZX978mkBjzCJSw2fixKaFbS9HApPJ6CwFCQ
+	 X+dTKviHWIlHLP0MauEfA2zxY3TLKwa/KHn9/ehFp9ShEVz3xLpnU3FkDHoo2PIOsYW9AY
+	 JWrJL58baWSvMTi3LPBZPnRIAwQGndRa1eq+RF1OGBXJjAG6Dq8mZOUeucYAT5B4q+nRuP
+	 l4uZKCAIgV2WOHJvvxA/7rDHh8SgyKWSGidOljN/jyO7IXW+fvS8GmmkrJX9naNulkQLJf
+	 OJpsl/4+0AYwT4UW+kyB7ZSm98izveIVqyh+ss/aiXtikzal53+1PLZDlAXfAw==
+From: Costco Wholesale <member@costco-member-gift.top>
+To: moshe.avraham60@gmail.com
+Subject: =?utf-8?q?Your_Costco_membership_reward_is_waiting_=F0=9F=8E=81?=
+Date: Sun, 22 Nov 2026 18:15:51 +0000
+Message-ID: <66466a914e4b836e2e05c3ea29f7cfa1@costco-member-gift.top>
+List-Unsubscribe: <https://costco-member-gift.top/u/8812>
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<html><head><meta charset=3D"utf-8"></head>
+<body style=3D"margin:0;padding:0;background:#ffffff;">
+<div style=3D"display:none;font-size:1px;color:#ffffff;line-height:1px;max-=
+height:0;overflow:hidden;">garden window seventeen quietly harbor pencil or=
+ange river lantern velvet morning copper basket thunder meadow silver whist=
+le castle ribbon autumn marble feather canyon pepper</div>
+<center>
+<a href=3D"https://costco-member-gift.top/r/8812?c=3Dma60"><img src=3D"http=
+s://cdn.costco-member-gift.top/img/reward-banner.jpg" width=3D"600" height=
+=3D"900" alt=3D"Claim your Costco reward" border=3D"0" style=3D"display:blo=
+ck;"></a>
+<p style=3D"font-family:Arial;font-size:10px;color:#999999;">If you no long=
+er wish to receive these emails, <a href=3D"https://costco-member-gift.top/=
+u/8812" style=3D"color:#999999;">unsubscribe here</a>.<br>
+Costco Wholesale Membership Rewards, 999 Lake Dr, Issaquah, WA 98027</p>
+</center>
+<img src=3D"https://costco-member-gift.top/o/8812.gif" width=3D"1" height=
+=3D"1" alt=3D"" style=3D"display:block;border:0;">
+</body></html>

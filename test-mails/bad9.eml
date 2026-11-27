@@ -1,0 +1,53 @@
+Delivered-To: noa.friedman.il@gmail.com
+Received: by 2002:a05:6a10:6de8:b0:c63:8f2d:05ed with SMTP id z695csp7117762mdb;
+        Wed, 11 Nov 2026 09:55:06 -0800 (PST)
+X-Google-Smtp-Source: AGHT+I9BuBSA5S1v5IvwpH6d8OZa2idDclGC8q8VRNGmUABSIxEBh5BnehJbD0YglRIo
+X-Received: by 2002:a17:90b:5051:b0:cee:64e0:2781 with SMTP id 7r1c98l93nnq.010.1794419706466;
+        Wed, 11 Nov 2026 09:55:06 -0800 (PST)
+Return-Path: <info@netflix-billing-update.com>
+Received: from smtp.netflix-billing-update.com (smtp.netflix-billing-update.com. [203.0.113.37])
+        by mx.google.com with ESMTPS id 6eb06a92fb-8czllhjvbpsi6879150.174.2026.11.11.09.55.06
+        for <noa.friedman.il@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 11 Nov 2026 09:55:06 -0800 (PST)
+Received-SPF: pass (google.com: domain of info@netflix-billing-update.com designates 203.0.113.37 as permitted sender) client-ip=203.0.113.37;
+Authentication-Results: mx.google.com;
+       spf=pass (google.com: domain of info@netflix-billing-update.com designates 203.0.113.37 as permitted sender) smtp.mailfrom=info@netflix-billing-update.com
+From: Netflix <info@netflix-billing-update.com>
+To: noa.friedman.il@gmail.com
+Subject: Your Netflix membership is on hold
+Date: Wed, 11 Nov 2026 17:55:02 +0000
+Message-ID: <4060c62c827b21db79d9850840521174@netflix-billing-update.com>
+X-Mailer: PHPMailer 6.9.1 (https://github.com/PHPMailer/PHPMailer)
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<html><head><meta charset=3D"utf-8"></head>
+<body style=3D"margin:0;background:#ffffff;font-family:Helvetica,Arial,sans=
+-serif;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0"><tr><td align=3D"=
+center">
+<table width=3D"500" cellpadding=3D"0" cellspacing=3D"0">
+<tr><td style=3D"padding:30px 40px 10px 40px;font-size:32px;font-weight:bol=
+d;color:#e50914;">NETFLIX</td></tr>
+<tr><td style=3D"padding:10px 40px;font-size:28px;font-weight:bold;color:#2=
+21f1f;">Your membership is on hold</td></tr>
+<tr><td style=3D"padding:10px 40px;font-size:15px;color:#221f1f;line-height=
+:22px;">Hi Noa,<br><br>
+We're having some trouble with your current billing information. We'll try =
+again, but in the meantime you may want to update your payment details.<br>=
+<br>
+If we can't verify your payment within <b>48 hours</b>, your membership wil=
+l be cancelled.</td></tr>
+<tr><td style=3D"padding:20px 40px;"><a href=3D"https://netfiix-account.com=
+/billing/update?mid=3D48213377" style=3D"display:block;background:#e50914;c=
+olor:#ffffff;text-align:center;padding:14px;text-decoration:none;font-weigh=
+t:bold;">UPDATE ACCOUNT</a></td></tr>
+<tr><td style=3D"padding:10px 40px;font-size:15px;color:#221f1f;">We're her=
+e to help if you need it. Visit the Help Center for more info or contact us=
+.<br><br>-Your friends at Netflix</td></tr>
+<tr><td style=3D"padding:30px 40px;font-size:11px;color:#a9a6a6;">Questions=
+? Call 1-866-579-7172<br>Netflix International B.V.<br>This account email h=
+as been sent to you as part of your Netflix membership.</td></tr>
+</table></td></tr></table></body></html>

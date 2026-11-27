@@ -1,0 +1,64 @@
+Delivered-To: daniel.katz.home@gmail.com
+Received: by 2002:a05:6a10:9fbc:b0:752:41bd:12f1 with SMTP id 0849csp1791284mdb;
+        Sat, 14 Nov 2026 08:03:14 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IaWdF22rJIGcqzcDOz+G8NTePpB6MQ9Vu/ry2mgczBWxFjDYfJYo7mEHltkVc4y
+X-Received: by 2002:a17:90b:27e4:b0:3ef:25e6:d96a with SMTP id qppkfdbacvp9.283.1794672194679;
+        Sat, 14 Nov 2026 08:03:14 -0800 (PST)
+Return-Path: <bounce-201758@samsung-members-rewards.xyz>
+Received: from m1.samsung-members-rewards.xyz (m1.samsung-members-rewards.xyz. [203.0.113.120])
+        by mx.google.com with ESMTPS id a8064610cc-npt7lwmowqsi8874635.007.2026.11.14.08.03.14
+        for <daniel.katz.home@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 14 Nov 2026 08:03:14 -0800 (PST)
+Received-SPF: pass (google.com: domain of bounce-201758@samsung-members-rewards.xyz designates 203.0.113.120 as permitted sender) client-ip=203.0.113.120;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@samsung-members-rewards.xyz header.s=k1 header.b=sd5LtE1Q;
+       spf=pass (google.com: domain of bounce-201758@samsung-members-rewards.xyz designates 203.0.113.120 as permitted sender) smtp.mailfrom=bounce-201758@samsung-members-rewards.xyz;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=samsung-members-rewards.xyz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung-members-rewards.xyz;
+	s=k1; t=1794672189;
+	bh=1ccEfNpbAv6WBZApG0aedg2JrDrluU0KBHSuxXY94MH=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
+	b=Tg90C7RV2CrEQmD2ZyFNHxdu/+3CvswTPQpzbNXe3eAFxUGb27fBQHMVIL4sZps6z8yqMt
+	 Sz87aO2sUs0Zw1pwvpqVCndH0SVXhIbDpsti8oX+3GE8D7vEIsVGieuc0Qjhq5XKj3WgsI
+	 iUAgzsF1rsnBHxStsymQm9VvzO5P7r94vsXxLfiJUi4MdttUTAdBkittUR8AS8ZVDrIy1C
+	 6xdNevdWrwbm14szvP60Aq3WxF2LjJ9w+PUxPD3tpPQd6j7s2wkmzOO9Y8kaSSxXwmswbI
+	 kkPVQSHo8cDpkL2tbpUKa5d1tWnpoPSFsDnJ6poX1OdMPI+ODZgQ72Org0iHaf==
+From: Samsung Members <noreply@samsung-members-rewards.xyz>
+To: daniel.katz.home@gmail.com
+Subject: You've been selected: Galaxy S26 Ultra reward (Ref #SM-88213)
+Date: Sat, 14 Nov 2026 16:03:09 +0000
+Message-ID: <90429bf7a9fc0ec48bcf3809ac1fcdfb@samsung-members-rewards.xyz>
+List-Unsubscribe: <https://samsung-members-rewards.xyz/unsubscribe?u=d4k8>
+X-Mailer: Sendy
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<html><head><meta charset=3D"utf-8"></head>
+<body style=3D"margin:0;background:#f7f7f7;font-family:Arial,sans-serif;">
+<div style=3D"max-width:600px;margin:0 auto;background:#ffffff;text-align:c=
+enter;">
+<div style=3D"background:#000000;color:#ffffff;padding:18px;font-size:22px;=
+letter-spacing:4px;">SAMSUNG</div>
+<div style=3D"padding:30px;">
+<p style=3D"font-size:26px;font-weight:bold;color:#1428a0;">Congratulations=
+!</p>
+<p style=3D"font-size:16px;color:#333333;">You have been selected to receiv=
+e a brand new <b>Samsung Galaxy S26 Ultra</b> as part of our Samsung Member=
+s loyalty program.</p>
+<p style=3D"font-size:15px;color:#333333;">Answer 3 short questions about y=
+our experience with Samsung and pay only the shipping fee of <b>$1.95</b>.<=
+/p>
+<p style=3D"font-size:14px;color:#d0021b;">Only 3 devices left! This offer =
+expires today at midnight.</p>
+<p style=3D"padding:16px;"><a href=3D"https://samsung-members-rewards.xyz/c=
+laim/?uid=3Dd4k8&utm_source=3Dmail&utm_campaign=3Ds26" style=3D"background:=
+#1428a0;color:#ffffff;padding:16px 40px;border-radius:30px;text-decoration:=
+none;font-size:18px;font-weight:bold;">CLAIM MY REWARD</a></p>
+</div>
+<div style=3D"font-size:10px;color:#999999;padding:16px;">You are receiving=
+ this email because you are a valued customer. <a href=3D"https://samsung-m=
+embers-rewards.xyz/unsubscribe?u=3Dd4k8" style=3D"color:#999999;">Unsubscri=
+be</a></div>
+</div></body></html>

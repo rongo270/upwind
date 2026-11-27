@@ -1,0 +1,62 @@
+Received: from DU2PR04CA5550.EURPRD04.PROD.OUTLOOK.COM (2603:10a6:10:e0f::53)
+ by AM9P195MB1212.EURP195.PROD.OUTLOOK.COM with HTTPS; Wed, 18 Nov 2026 13:36:30 +0000
+Received: from DB1PEPF0002DE3C.eurprd03.prod.outlook.com
+ (2603:10a6:10:2d3::62) by DU2PR04CA5550.eurprd04.prod.outlook.com
+ (2603:10a6:10:4c3::25) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend
+ Transport; Wed, 18 Nov 2026 13:36:27 +0000
+Authentication-Results: spf=pass (sender IP is 198.51.100.143)
+ smtp.mailfrom=brightwavesupply.co; dkim=pass (signature was verified)
+ header.d=brightwavesupply.co;dmarc=pass action=none
+ header.from=brightwavesupply.co;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of brightwavesupply.co
+ designates 198.51.100.143 as permitted sender)
+ receiver=protection.outlook.com; client-ip=198.51.100.143;
+ helo=mail.brightwavesupply.co; pr=C
+Received: from mail.brightwavesupply.co (198.51.100.143) by
+ DB1PEPF0002DE3C.mail.protection.outlook.com (10.167.73.74) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Wed, 18 Nov 2026 13:36:25 +0000
+From: Mark Ellison <mark.ellison@brightwavesupply.co>
+To: Dana Mizrahi <dana.mizrahi@orvanta.co.il>
+Subject: RE: PO #45821 - revised quote
+Date: Wed, 18 Nov 2026 13:36:22 +0000
+Message-ID: <45f7d6fad8d339375eef10f819bd8ca1@brightwavesupply.co>
+X-Mailer: Microsoft Outlook 16.0
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Return-Path: mark.ellison@brightwavesupply.co
+X-MS-Exchange-Organization-ExpirationStartTime: 18 Nov 2026 13:36:25.000 (UTC)
+X-MS-Exchange-Organization-Network-Message-Id: 23ea0f0e-debb-401c-a7d2-4175327e3fa6
+X-MS-Exchange-Organization-AuthSource: DB1PEPF0002DE3C.eurprd03.prod.outlook.com
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+X-MS-Exchange-Transport-EndToEndLatency: 00:00:05.0930313
+
+Hi Dana,
+
+As discussed, please find the revised quote for PO #45821 below. The file i=
+s too large to attach, so I've shared it via Dropbox:
+
+https://www.dropbox.com/scl/fi/k2x8q1v7m3n9/Revised_Quote_PO45821.html?rlke=
+y=3D8fj2kd7s9qp1x&dl=3D0
+
+Let me know if you have any questions. We need your approval by end of day =
+to keep the delivery date.
+
+Thanks,
+Mark
+
+-----Original Message-----
+From: Dana Mizrahi <dana.mizrahi@orvanta.co.il>
+Sent: Monday, November 17, 2026 4:12 PM
+To: Mark Ellison <mark.ellison@brightwave-supply.com>
+Subject: PO #45821
+
+Hi Mark,
+
+Could you please send the updated quote for PO #45821?
+
+Thanks,
+Dana

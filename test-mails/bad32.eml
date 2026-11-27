@@ -1,0 +1,90 @@
+Received: from DU2PR04CA7670.EURPRD04.PROD.OUTLOOK.COM (2603:10a6:800:a87::45)
+ by AM9P195MB6529.EURP195.PROD.OUTLOOK.COM with HTTPS; Thu, 19 Nov 2026 07:12:45 +0000
+Received: from DB1PEPF00045738.eurprd03.prod.outlook.com
+ (2603:10a6:102:d40::63) by DU2PR04CA7670.eurprd04.prod.outlook.com
+ (2603:10a6:800:1c8::32) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend
+ Transport; Thu, 19 Nov 2026 07:12:41 +0000
+Authentication-Results: spf=pass (sender IP is 203.0.113.93)
+ smtp.mailfrom=adobe-document-cloud.net; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none
+ header.from=adobe-document-cloud.net;compauth=fail reason=001
+Received-SPF: Pass (protection.outlook.com: domain of adobe-document-cloud.net
+ designates 203.0.113.93 as permitted sender)
+ receiver=protection.outlook.com; client-ip=203.0.113.93;
+ helo=mx1.adobe-document-cloud.net; pr=C
+Received: from mx1.adobe-document-cloud.net (203.0.113.93) by
+ DB1PEPF00045738.mail.protection.outlook.com (10.167.30.138) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Thu, 19 Nov 2026 07:12:38 +0000
+From: Adobe Document Cloud <share@adobe-document-cloud.net>
+To: dana.mizrahi@orvanta.co.il
+Subject: Dana, a document has been shared with you: Payment_Advice_7731.pdf
+Date: Thu, 19 Nov 2026 07:12:37 +0000
+Message-ID: <c2f5be845dca8f743ec40cfadcc6ecfd@adobe-document-cloud.net>
+X-Mailer: PHPMailer 6.8.1 (https://github.com/PHPMailer/PHPMailer)
+Content-Type: multipart/mixed;
+ boundary="b1_1fFLQvAn2l9Ho45NhXdmI5veM082uNKCjCxHtxUn5D"
+MIME-Version: 1.0
+Return-Path: share@adobe-document-cloud.net
+X-MS-Exchange-Organization-ExpirationStartTime: 19 Nov 2026 07:12:38.000 (UTC)
+X-MS-Exchange-Organization-Network-Message-Id: e46e4d7e-6a2a-413c-80c4-7809d7c72ca0
+X-MS-Exchange-Organization-AuthSource: DB1PEPF00045738.eurprd03.prod.outlook.com
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+X-MS-Exchange-Transport-EndToEndLatency: 00:00:06.3297185
+
+--b1_1fFLQvAn2l9Ho45NhXdmI5veM082uNKCjCxHtxUn5D
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html><head><meta charset=3D"utf-8"></head>
+<body style=3D"font-family:Arial,sans-serif;background:#f4f4f4;">
+<div style=3D"max-width:560px;margin:0 auto;background:#ffffff;padding:30px=
+;">
+<div style=3D"font-size:20px;font-weight:bold;color:#eb1000;">Adobe Documen=
+t Cloud</div>
+<p style=3D"font-size:15px;color:#2c2c2c;">KFR Logistics has shared a secur=
+e PDF document with you.</p>
+<p style=3D"font-size:15px;color:#2c2c2c;"><b>Payment_Advice_7731.pdf</b><b=
+r>Size: 214 KB</p>
+<p style=3D"font-size:15px;color:#2c2c2c;">Open the attached PDF and click =
+"View Document" to access it.</p>
+<p style=3D"font-size:11px;color:#8e8e8e;">Adobe and the Adobe logo are eit=
+her registered trademarks or trademarks of Adobe in the United States and/o=
+r other countries.</p>
+</div></body></html>
+--b1_1fFLQvAn2l9Ho45NhXdmI5veM082uNKCjCxHtxUn5D
+Content-Type: application/pdf; name="Payment_Advice_7731.pdf"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Payment_Advice_7731.pdf"
+
+JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4K
+ZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4K
+ZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAg
+MCA2MTIgNzkyXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSA0IDAgUiAvRjIgNSAwIFIgPj4g
+Pj4gL0NvbnRlbnRzIDYgMCBSIC9Bbm5vdHMgWzcgMCBSXSA+PgplbmRvYmoKNCAwIG9iago8PCAv
+VHlwZSAvRm9udCAvU3VidHlwZSAvVHlwZTEgL0Jhc2VGb250IC9IZWx2ZXRpY2EgPj4KZW5kb2Jq
+CjUgMCBvYmoKPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0
+aWNhLUJvbGQgPj4KZW5kb2JqCjYgMCBvYmoKPDwgL0xlbmd0aCA1MDAgPj4Kc3RyZWFtCkJUIC9G
+MiAyMCBUZiA3MiA3MjAgVGQgKEFkb2JlIERvY3VtZW50IENsb3VkKSBUaiBFVApCVCAvRjEgMTEg
+VGYgNzIgNjg4IFRkIChTZWN1cmUgRG9jdW1lbnQgLSBQYXltZW50X0FkdmljZV83NzMxKSBUaiBF
+VApCVCAvRjEgMTEgVGYgNzIgNjcxIFRkICgpIFRqIEVUCkJUIC9GMSAxMSBUZiA3MiA2NTQgVGQg
+KFRoaXMgZG9jdW1lbnQgaXMgcHJvdGVjdGVkIGJ5IEFkb2JlIERvY3VtZW50IENsb3VkLikgVGog
+RVQKQlQgL0YxIDExIFRmIDcyIDYzNyBUZCAoVG8gdmlldyB0aGUgcGF5bWVudCBhZHZpY2UsIGNs
+aWNrIHRoZSBidXR0b24gYmVsb3cgYW5kIHNpZ24gaW4pIFRqIEVUCkJUIC9GMSAxMSBUZiA3MiA2
+MjAgVGQgKHdpdGggdGhlIGVtYWlsIGFjY291bnQgdGhpcyBkb2N1bWVudCB3YXMgc2VudCB0by4p
+IFRqIEVUCjAuMCAwLjM2IDAuNzUgcmcgNzIgNTU5IDIzMCAzNCByZSBmCkJUIC9GMiAxMyBUZiAx
+IDEgMSByZyA5NiA1NzEgVGQgKFZpZXcgRG9jdW1lbnQpIFRqIEVUCmVuZHN0cmVhbQplbmRvYmoK
+NyAwIG9iago8PCAvVHlwZSAvQW5ub3QgL1N1YnR5cGUgL0xpbmsgL1JlY3QgWzcyIDU1OSAzMDIg
+NTkzXSAvQm9yZGVyIFswIDAgMF0gL0EgPDwgL1MgL1VSSSAvVVJJIChodHRwczovL2Fkb2JlLWRv
+Yy1jbG91ZC53ZWIuYXBwL3ZpZXc/ZG9jPTc3MzEmZT1kYW5hLm1penJhaGlAb3J2YW50YS5jby5p
+bCkgPj4gPj4KZW5kb2JqCjggMCBvYmoKPDwgL1Byb2R1Y2VyIChBZG9iZSBQREYgTGlicmFyeSAy
+My4xLjk2KSAvQ3JlYXRpb25EYXRlIChEOjIwMjYxMTE4MDkzMDAwKzAyJzAwJykgPj4KZW5kb2Jq
+CnhyZWYKMCA5CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAxNSAwMDAwMCBuIAowMDAwMDAw
+MDY0IDAwMDAwIG4gCjAwMDAwMDAxMjEgMDAwMDAgbiAKMDAwMDAwMDI3MyAwMDAwMCBuIAowMDAw
+MDAwMzQzIDAwMDAwIG4gCjAwMDAwMDA0MTggMDAwMDAgbiAKMDAwMDAwMDk2OSAwMDAwMCBuIAow
+MDAwMDAxMTU2IDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgOSAvUm9vdCAxIDAgUiAvSW5mbyA4
+IDAgUiA+PgpzdGFydHhyZWYKMTI1NQolJUVPRgo=
+
+--b1_1fFLQvAn2l9Ho45NhXdmI5veM082uNKCjCxHtxUn5D--

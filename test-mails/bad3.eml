@@ -1,0 +1,90 @@
+Received: from DU2PR04CA4808.EURPRD04.PROD.OUTLOOK.COM (2603:10a6:102:5db::44)
+ by AM9P195MB3422.EURP195.PROD.OUTLOOK.COM with HTTPS; Fri, 6 Nov 2026 07:02:51 +0000
+Received: from DB1PEPF0008A97E.eurprd03.prod.outlook.com
+ (2603:10a6:20b:40a::30) by DU2PR04CA4808.eurprd04.prod.outlook.com
+ (2603:10a6:10:7c1::90) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend
+ Transport; Fri, 6 Nov 2026 07:02:48 +0000
+Authentication-Results: spf=pass (sender IP is 198.51.100.61)
+ smtp.mailfrom=docusign-mail.net; dkim=pass (signature was verified)
+ header.d=docusign-mail.net;dmarc=pass action=none
+ header.from=docusign-mail.net;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of docusign-mail.net
+ designates 198.51.100.61 as permitted sender)
+ receiver=protection.outlook.com; client-ip=198.51.100.61;
+ helo=mx3.docusign-mail.net; pr=C
+Received: from mx3.docusign-mail.net (198.51.100.61) by
+ DB1PEPF0008A97E.mail.protection.outlook.com (10.167.232.34) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Fri, 6 Nov 2026 07:02:47 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=docusign-mail.net;
+	s=s1; t=1793948564;
+	bh=3rsNVYWEAbHANBRfc+uwExNmMflE16R6+FWOmeTpK3B=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
+	b=2D2simZA4M53yT5Agte+vx+6m436ujbOhNNbdpFAxfkzEHoyqS0a02x8c8Y65bq5fC0vrj
+	 6y+bLy3hLXOLShlKYTphAxDRS38CfvDfTxeXAIjMiL0gKxzYpJnG62gmXu/6ANyCipmwH8
+	 /d5NPE7NWZMna+zYOCN+vU3p+cf0vT0dLTpFwTmO2DIrNTqxD9tLqQWwXhFPAU5PRTAzmY
+	 fOBFpg2MejJHNHb+utZgFBxPQLeO3J0VLT5fQ17cy0s2f86ypbR9FjiIKcrgf6bAJi4KlE
+	 OaGX64gkl5dgqlqcS8xsnYHlNbSXIbLjc6jYccO9vA+/HrpsbyHKNUvjryN4S7==
+From: HR Department via DocuSign <dse_NA4@docusign-mail.net>
+Reply-To: HR Department <hr.department@docusign-mail.net>
+To: Noam Levi <noam.levi@orvanta.co.il>
+Subject: Please DocuSign: Orvanta_Q4_Salary_Adjustment_2026.pdf
+Date: Fri, 06 Nov 2026 07:02:44 +0000
+Message-ID: <69f58c9b-2a57-4b5c-aded-9f84e7db94ac@docusign-mail.net>
+X-Mailer: DocuSign Envelope Service
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Return-Path: bounces@docusign-mail.net
+X-MS-Exchange-Organization-ExpirationStartTime: 06 Nov 2026 07:02:47.000 (UTC)
+X-MS-Exchange-Organization-Network-Message-Id: de4b3bf0-3731-4589-973d-4b8b2325a1a5
+X-MS-Exchange-Organization-AuthSource: DB1PEPF0008A97E.eurprd03.prod.outlook.com
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+X-MS-Exchange-Transport-EndToEndLatency: 00:00:04.4410890
+
+<html><head><meta charset=3D"utf-8"></head>
+<body style=3D"margin:0;background:#eaeaea;font-family:Helvetica,Arial,sans=
+-serif;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" style=3D"backgrou=
+nd:#eaeaea;"><tr><td align=3D"center" style=3D"padding:24px 0;">
+<table width=3D"640" cellpadding=3D"0" cellspacing=3D"0" style=3D"backgroun=
+d:#ffffff;">
+<tr><td style=3D"padding:24px;font-size:22px;font-weight:bold;color:#1e1e1e=
+;">DocuSign</td></tr>
+<tr><td style=3D"background:#1e4ca1;padding:32px;color:#ffffff;text-align:c=
+enter;">
+<div style=3D"font-size:16px;">HR Department sent you a document to review =
+and sign.</div>
+<div style=3D"padding-top:24px;"><a href=3D"https://www.google.com/url?q=3D=
+https://hr-docs-portal.top/docusign/review?env%3D7Hq2kd9%26u%3Dnoam.levi&sa=
+=3DD&sntz=3D1&usg=3DAOvVaw2xK9mPq3Lr7TbY1cZ0wE4d" style=3D"background:#ffc4=
+23;color:#333333;font-weight:bold;padding:12px 28px;text-decoration:none;fo=
+nt-size:14px;">REVIEW DOCUMENT</a></div>
+</td></tr>
+<tr><td style=3D"padding:24px 32px;font-size:15px;color:#333333;line-height=
+:22px;">
+<b>Orvanta HR Department</b><br>
+Hello Noam Levi,<br><br>
+Please review and sign: <b>Orvanta_Q4_Salary_Adjustment_2026.pdf</b><br>
+This document requires your signature by Friday, November 7, 2026.<br><br>
+Thank you,<br>HR Department</td></tr>
+<tr><td style=3D"padding:0 32px 24px 32px;font-size:12px;color:#666666;line=
+-height:18px;">
+<b>Do Not Share This Email</b><br>
+This email contains a secure link to DocuSign. Please do not share this ema=
+il, link, or access code with others.<br><br>
+<b>Alternate Signing Method</b><br>
+Visit DocuSign.com, click 'Access Documents', and enter the security code:<=
+br>Y1X8D9SZXBEYR94UQJ40S15OTPEA9FIY<br><br>
+<b>About DocuSign</b><br>
+Sign documents electronically in just minutes. It's safe, secure, and legal=
+ly binding.<br><br>
+<b>Questions about the Document?</b><br>
+If you need to modify the document or have questions about the details in t=
+he document, please reach out to the sender by emailing them directly.<br><=
+br>
+<a href=3D"https://support.docusign.com/" style=3D"color:#666666;">Download=
+ the DocuSign App</a></td></tr>
+</table></td></tr></table></body></html>

@@ -1,0 +1,185 @@
+Received: from DU2PR04CA3814.EURPRD04.PROD.OUTLOOK.COM (2603:10a6:10:714::29)
+ by AM9P195MB7981.EURP195.PROD.OUTLOOK.COM with HTTPS; Wed, 18 Nov 2026 05:00:20 +0000
+Received: from DB1PEPF0001D4C6.eurprd03.prod.outlook.com
+ (2603:10a6:102:7cb::10) by DU2PR04CA3814.eurprd04.prod.outlook.com
+ (2603:10a6:800:a67::31) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend
+ Transport; Wed, 18 Nov 2026 05:00:16 +0000
+Authentication-Results: spf=pass (sender IP is 198.2.139.212)
+ smtp.mailfrom=mail123.atl61.mcsv.net; dkim=pass (signature was verified)
+ header.d=mcsv.net; dkim=pass (signature was verified)
+ header.d=cloudweekly.io;dmarc=pass action=none
+ header.from=cloudweekly.io;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of mail123.atl61.mcsv.net
+ designates 198.2.139.212 as permitted sender)
+ receiver=protection.outlook.com; client-ip=198.2.139.212;
+ helo=mail123.atl61.mcsv.net; pr=C
+Received: from mail123.atl61.mcsv.net (198.2.139.212) by
+ DB1PEPF0001D4C6.mail.protection.outlook.com (10.167.250.196) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Wed, 18 Nov 2026 05:00:15 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mcsv.net;
+	s=k2; t=1794978012;
+	bh=xc4kxTcLIfcKGNz+V/zkwR4ET/yHewwI0jNZkAiv6bA=;
+	h=From:Subject:Message-ID:To:Date:MIME-Version:Content-Type;
+	b=eqnm/6CLG2rO1lKk/9qeXvX7oilPhDnTqG7sFUDt9rAY6eZxoa91o85LpSenUpu6VbsPdZ
+	 JmnY72GURC68KG6gvUrcCgWxJhNqTjR8k+OBbImdHmPx8y77QsbA8z87MNjPWlLZjkjyl7
+	 NF64CzgMXiKXOEH/vDNC90rsZtZzOOD7AbYDNxjmRBP4Dv7YKzlWPofMdgVvjMvbWEubZp
+	 TparoiappnCwRSW8V4rzWb/vzxb0Tu82p5Fv59gCwIkg+EVF5V2hyu+SK/SjOSfl1Nnnbz
+	 Ivr/riepjTAKUs0748dbIYo5IjhbIMzxFFoTmz/2VokLl6H/FPmsgSZd6hh9JW==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cloudweekly.io;
+	s=k1; t=1794978012;
+	bh=SJmcyRdeY7nAilVioHGL3r4Lxzb4eEbEe53rZYwdr/j=;
+	h=From:Subject:Message-ID:To:Date:MIME-Version:Content-Type;
+	b=U3ZqW1wdfQZDhgqR51l1EOKvIjA3YjoSwi0xGS5T6hMq42196MN0yFqQwj33BNUeQ2PKx8
+	 t0rmq9IxSKtCG6zdk5AGatDwQPCxdtbCAYkKdM/qFY7Iw51VaB0jPJJ7jZ3aTUgkwOkUrX
+	 lr2kpXH2O1CI+GNNYWCdaiSYxw1yMQCQREp7EgwdLimSRJJ3nzKJ1JaGibqcJWq9sVRMZ7
+	 uDbdMcJIxk/H5035cdwNjYIiut09chGjHDRRwaE2aanTXqNRdUTcL3CpWRCV0xkhd5XifX
+	 uya5OIxDyLU2fg/2cGdGKwsN3nz7cvG4qeC1z8Gu0px49FIRCTDX+ggZeJgk+T==
+Subject: Cloud Weekly #187: cheaper NAT, RDS pooling, quieter alarms
+From: Cloud Weekly <hello@cloudweekly.io>
+Reply-To: Cloud Weekly <hello@cloudweekly.io>
+To: <avi.cohen@orvanta.co.il>
+Date: Wed, 18 Nov 2026 05:00:12 +0000
+Message-ID: <e7df262ce6ca9486bc5a54328626bd54.8f2a4c6e1b.20261118050012.ebf641f357@mail123.atl61.mcsv.net>
+List-ID: 4a9c1e7b3d2f8e6a5c0b1d9e7mc list <4a9c1e7b3d2f8e6a5c0b1d9e7.48213377.list-id.mcsv.net>
+List-Unsubscribe: <https://cloudweekly.us12.list-manage.com/unsubscribe?u=4a9c1e7b3d2f8e6a5c0b1d9e7&id=8f2a4c6e1b&e=3d7f9a1c5e&c=1187290f8e>,
+ <mailto:unsubscribe-mc.us12_4a9c1e7b3d2f8e6a5c0b1d9e7.8f2a4c6e1b-3d7f9a1c5e@unsubscribe.mailchimpapp.net?subject=unsubscribe>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+X-Mailer: Mailchimp Mailer - **CID8f2a4c6e1b1187290f8e**
+X-Campaign: mailchimp4a9c1e7b3d2f8e6a5c0b1d9e7.8f2a4c6e1b
+X-campaignid: mailchimp4a9c1e7b3d2f8e6a5c0b1d9e7.8f2a4c6e1b
+X-Report-Abuse: Please report abuse for this campaign here:
+ https://mailchimp.com/contact/abuse/?u=4a9c1e7b3d2f8e6a5c0b1d9e7&id=8f2a4c6e1b&e=3d7f9a1c5e
+X-MC-User: 4a9c1e7b3d2f8e6a5c0b1d9e7
+Feedback-ID: 48213377:48213377.1187290:us12:mc
+Precedence: bulk
+Content-Type: multipart/alternative; boundary="_----------=_MCPart_0782997516"
+MIME-Version: 1.0
+Return-Path: bounce-mc.us12_48213377.1187290-avi.cohen=orvanta.co.il@mail123.atl61.mcsv.net
+X-MS-Exchange-Organization-ExpirationStartTime: 18 Nov 2026 05:00:15.000 (UTC)
+X-MS-Exchange-Organization-Network-Message-Id: ebeb75e6-8672-4e40-bf16-9939d55570f4
+X-MS-Exchange-Organization-AuthSource: DB1PEPF0001D4C6.eurprd03.prod.outlook.com
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+X-MS-Exchange-Transport-EndToEndLatency: 00:00:04.5567679
+
+--_----------=_MCPart_0782997516
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Cloud Weekly #187
+
+The week in AWS, Kubernetes and Terraform.
+
+** Five ways to cut your NAT gateway bill
+A NAT gateway charges for every gigabyte. Gateway endpoints for S3 and Dyna=
+moDB are free - here is how to find the traffic that should use them.
+Read more: https://cloudweekly.us12.list-manage.com/track/click?u=3D4a9c1e7=
+b3d2f8e6a5c0b1d9e7&id=3D6042af9a28&e=3D3d7f9a1c5e
+
+** Postgres connection pooling on RDS
+Why two small app servers can still run out of connections, and when a pool=
+ in the app is enough.
+Read more: https://cloudweekly.us12.list-manage.com/track/click?u=3D4a9c1e7=
+b3d2f8e6a5c0b1d9e7&id=3D67bbcf41ed&e=3D3d7f9a1c5e
+
+** Alarms that do not cry wolf
+How many data points to alarm on, and why missing data should sometimes cou=
+nt as breaching.
+Read more: https://cloudweekly.us12.list-manage.com/track/click?u=3D4a9c1e7=
+b3d2f8e6a5c0b1d9e7&id=3D439774a18a&e=3D3d7f9a1c5e
+
+** Kubernetes: the deprecations to watch this winter
+The APIs that go away in the next release and the one-line checks that find=
+ them in your cluster.
+Read more: https://cloudweekly.us12.list-manage.com/track/click?u=3D4a9c1e7=
+b3d2f8e6a5c0b1d9e7&id=3D6a12afbaa2&e=3D3d7f9a1c5e
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+Copyright (C) 2026 Cloud Weekly, All rights reserved.
+You are receiving this because you subscribed at cloudweekly.io.
+
+Our mailing address is:
+Cloud Weekly, 548 Market St, San Francisco, CA 94104
+
+Want to change how you receive these emails?
+You can update your preferences (https://cloudweekly.us12.list-manage.com/p=
+rofile?u=3D4a9c1e7b3d2f8e6a5c0b1d9e7&id=3D8f2a4c6e1b&e=3D3d7f9a1c5e&c=3D118=
+7290f8e)
+or unsubscribe (https://cloudweekly.us12.list-manage.com/unsubscribe?u=3D4a=
+9c1e7b3d2f8e6a5c0b1d9e7&id=3D8f2a4c6e1b&e=3D3d7f9a1c5e&c=3D1187290f8e)
+
+--_----------=_MCPart_0782997516
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!doctype html><html><head><meta charset=3D"UTF-8"><title>Cloud Weekly #187=
+</title></head>
+<body style=3D"margin:0;background:#fafafa;font-family:Helvetica,Arial,sans=
+-serif;">
+<span style=3D"display:none;font-size:0;line-height:0;max-height:0;overflow=
+:hidden;">This week: NAT costs, RDS pooling and alarms that do not cry wolf=
+.</span>
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0"><tr><td align=3D"=
+center" style=3D"padding:20px;">
+<table width=3D"600" cellpadding=3D"0" cellspacing=3D"0" style=3D"backgroun=
+d:#ffffff;">
+<tr><td style=3D"padding:24px;background:#1a5fb4;color:#ffffff;"><span styl=
+e=3D"font-size:26px;font-weight:bold;">Cloud Weekly</span><br><span style=
+=3D"font-size:13px;">Issue #187 - November 18, 2026</span></td></tr>
+<tr><td style=3D"padding:8px 24px;"><table width=3D"100%" cellpadding=3D"0"=
+ cellspacing=3D"0">
+<tr><td style=3D"padding:14px 0;border-bottom:1px solid #eeeeee;"><a href=
+=3D"https://cloudweekly.us12.list-manage.com/track/click?u=3D4a9c1e7b3d2f8e=
+6a5c0b1d9e7&id=3D6042af9a28&e=3D3d7f9a1c5e" style=3D"font-size:18px;color:#=
+1a5fb4;text-decoration:none;font-weight:bold;">Five ways to cut your NAT ga=
+teway bill</a><p style=3D"margin:6px 0 0 0;font-size:14px;color:#444444;">A=
+ NAT gateway charges for every gigabyte. Gateway endpoints for S3 and Dynam=
+oDB are free - here is how to find the traffic that should use them.</p></t=
+d></tr>
+<tr><td style=3D"padding:14px 0;border-bottom:1px solid #eeeeee;"><a href=
+=3D"https://cloudweekly.us12.list-manage.com/track/click?u=3D4a9c1e7b3d2f8e=
+6a5c0b1d9e7&id=3D67bbcf41ed&e=3D3d7f9a1c5e" style=3D"font-size:18px;color:#=
+1a5fb4;text-decoration:none;font-weight:bold;">Postgres connection pooling =
+on RDS</a><p style=3D"margin:6px 0 0 0;font-size:14px;color:#444444;">Why t=
+wo small app servers can still run out of connections, and when a pool in t=
+he app is enough.</p></td></tr>
+<tr><td style=3D"padding:14px 0;border-bottom:1px solid #eeeeee;"><a href=
+=3D"https://cloudweekly.us12.list-manage.com/track/click?u=3D4a9c1e7b3d2f8e=
+6a5c0b1d9e7&id=3D439774a18a&e=3D3d7f9a1c5e" style=3D"font-size:18px;color:#=
+1a5fb4;text-decoration:none;font-weight:bold;">Alarms that do not cry wolf<=
+/a><p style=3D"margin:6px 0 0 0;font-size:14px;color:#444444;">How many dat=
+a points to alarm on, and why missing data should sometimes count as breach=
+ing.</p></td></tr>
+<tr><td style=3D"padding:14px 0;border-bottom:1px solid #eeeeee;"><a href=
+=3D"https://cloudweekly.us12.list-manage.com/track/click?u=3D4a9c1e7b3d2f8e=
+6a5c0b1d9e7&id=3D6a12afbaa2&e=3D3d7f9a1c5e" style=3D"font-size:18px;color:#=
+1a5fb4;text-decoration:none;font-weight:bold;">Kubernetes: the deprecations=
+ to watch this winter</a><p style=3D"margin:6px 0 0 0;font-size:14px;color:=
+#444444;">The APIs that go away in the next release and the one-line checks=
+ that find them in your cluster.</p></td></tr>
+</table></td></tr>
+<tr><td style=3D"padding:20px 24px;font-size:12px;color:#777777;text-align:=
+center;">
+<em>Copyright =C2=A9 2026 Cloud Weekly, All rights reserved.</em><br>You ar=
+e receiving this because you subscribed at cloudweekly.io.<br><br>
+<b>Our mailing address is:</b><br>Cloud Weekly, 548 Market St, San Francisc=
+o, CA 94104<br><br>
+Want to change how you receive these emails?<br>You can <a href=3D"https://=
+cloudweekly.us12.list-manage.com/profile?u=3D4a9c1e7b3d2f8e6a5c0b1d9e7&id=
+=3D8f2a4c6e1b&e=3D3d7f9a1c5e&c=3D1187290f8e" style=3D"color:#777777;">updat=
+e your preferences</a> or <a href=3D"https://cloudweekly.us12.list-manage.c=
+om/unsubscribe?u=3D4a9c1e7b3d2f8e6a5c0b1d9e7&id=3D8f2a4c6e1b&e=3D3d7f9a1c5e=
+&c=3D1187290f8e" style=3D"color:#777777;">unsubscribe</a><br><br>
+<a href=3D"http://eepurl.com/iQx7Lw" title=3D"Mailchimp - email marketing m=
+ade easy and fun"><img src=3D"https://eep.io/mc-cdn-images/template_images/=
+branding_logo_text_dark_dtp.svg" alt=3D"Intuit Mailchimp" width=3D"130"></a>
+</td></tr></table></td></tr></table>
+<img src=3D"https://cloudweekly.us12.list-manage.com/track/open.php?u=3D4a9=
+c1e7b3d2f8e6a5c0b1d9e7&id=3D8f2a4c6e1b&e=3D3d7f9a1c5e" height=3D"1" width=
+=3D"1" alt=3D"">
+</body></html>
+--_----------=_MCPart_0782997516--

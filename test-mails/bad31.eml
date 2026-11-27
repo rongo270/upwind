@@ -1,0 +1,85 @@
+Received: from DU2PR04CA9557.EURPRD04.PROD.OUTLOOK.COM (2603:10a6:20b:36e::60)
+ by AM9P195MB7842.EURP195.PROD.OUTLOOK.COM with HTTPS; Thu, 19 Nov 2026 14:44:15 +0000
+Received: from DB1PEPF000DA9F4.eurprd03.prod.outlook.com
+ (2603:10a6:20b:98b::63) by DU2PR04CA9557.eurprd04.prod.outlook.com
+ (2603:10a6:20b:7cf::72) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend
+ Transport; Thu, 19 Nov 2026 14:44:14 +0000
+Authentication-Results: spf=pass (sender IP is 198.51.100.19)
+ smtp.mailfrom=zoom-meetings-us.com; dkim=pass (signature was verified)
+ header.d=zoom-meetings-us.com;dmarc=pass action=none
+ header.from=zoom-meetings-us.com;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of zoom-meetings-us.com
+ designates 198.51.100.19 as permitted sender)
+ receiver=protection.outlook.com; client-ip=198.51.100.19;
+ helo=mail.zoom-meetings-us.com; pr=C
+Received: from mail.zoom-meetings-us.com (198.51.100.19) by
+ DB1PEPF000DA9F4.mail.protection.outlook.com (10.167.183.153) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Thu, 19 Nov 2026 14:44:12 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=zoom-meetings-us.com;
+	s=s2048; t=1795099449;
+	bh=I13pDhy/zYea5QACEjAYBRZj5DsN3jtFP7l3pTSiXPY=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
+	b=B5XpzanqnSoDHASiCVuvQc+4tM3Iwf6xvv1iM55+/A+lI4qovFxe9obsqhilitI6IrHGAf
+	 Sr7UvVv0xpweiS3DIuDj0HR/7dmnZWA+AMXoU4eJJsWeYbcUNZC3cym1pH8LkfUdkoOLqy
+	 KTqQzGLbp3L0KgcME28B8yRjlslv60iuo045nMKE/Y0MV2f+F3Lqe3X/B9iJxyFPQLAbwx
+	 KMTl+M9hzPEvdr+lLxnYChQiRtCLQJK9fwasuv5UvUJACJOh+ICTq7IwtQrshKpDNmuqEW
+	 TI3r6E5gO7H2XdhgbiTlwXMq68VedSB1GsJuhly9yZ5I6j/iKsbgKMaBUDB3Cd==
+From: Zoom <no-reply@zoom-meetings-us.com>
+To: Yossi Peretz <yossi.peretz@orvanta.co.il>
+Subject: Cloud Recording - Board Meeting Q4 is now available
+Date: Thu, 19 Nov 2026 06:44:09 -0800
+Message-ID: <f5e18151400f7e10014902332f6db40d@zoom-meetings-us.com>
+Content-Type: multipart/mixed;
+ boundary="b1_IuAoT6eS3LRsdw6v7H3Q8byYCmAYSUhYq7PiKOKXbi"
+MIME-Version: 1.0
+Return-Path: no-reply@zoom-meetings-us.com
+X-MS-Exchange-Organization-ExpirationStartTime: 19 Nov 2026 14:44:12.000 (UTC)
+X-MS-Exchange-Organization-Network-Message-Id: 63413615-427a-4e95-9cb3-3a9adc60a4f2
+X-MS-Exchange-Organization-AuthSource: DB1PEPF000DA9F4.eurprd03.prod.outlook.com
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+X-MS-Exchange-Transport-EndToEndLatency: 00:00:06.1654012
+
+--b1_IuAoT6eS3LRsdw6v7H3Q8byYCmAYSUhYq7PiKOKXbi
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html><head><meta charset=3D"utf-8"></head>
+<body style=3D"font-family:Lato,Arial,sans-serif;background:#ffffff;color:#=
+232333;">
+<div style=3D"max-width:560px;margin:0 auto;padding:30px;">
+<div style=3D"font-size:28px;font-weight:bold;color:#0b5cff;">zoom</div>
+<p style=3D"font-size:15px;">Hi Yossi,</p>
+<p style=3D"font-size:15px;">Your cloud recording is now available.</p>
+<p style=3D"font-size:15px;">Topic: <b>Board Meeting Q4</b><br>Date: Nov 19=
+, 2026 02:00 PM Jerusalem</p>
+<p style=3D"font-size:15px;">For your convenience the recording is attached=
+ to this email. Open the attached file in your browser to play it.</p>
+<p style=3D"font-size:15px;">Thank you for choosing Zoom.<br>-The Zoom Team=
+</p>
+<p style=3D"font-size:11px;color:#747487;">Copyright =C2=A92026 Zoom Commun=
+ications, Inc. All rights reserved.<br>55 Almaden Blvd, 6th Floor, San Jose=
+, CA 95113</p>
+</div></body></html>
+--b1_IuAoT6eS3LRsdw6v7H3Q8byYCmAYSUhYq7PiKOKXbi
+Content-Type: image/svg+xml; name="Board_Meeting_Q4_Recording.svg"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Board_Meeting_Q4_Recording.svg"
+
+PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDov
+L3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0ODAiIGhlaWdodD0iMTQwIiB2aWV3Qm94PSIw
+IDAgNDgwIDE0MCI+CjxyZWN0IHdpZHRoPSI0ODAiIGhlaWdodD0iMTQwIiByeD0iMTIiIGZpbGw9
+IiMwYjVjZmYiLz4KPGNpcmNsZSBjeD0iNzAiIGN5PSI3MCIgcj0iMzQiIGZpbGw9IiNmZmZmZmYi
+Lz4KPHBvbHlnb24gcG9pbnRzPSI2MCw1MiA5Miw3MCA2MCw4OCIgZmlsbD0iIzBiNWNmZiIvPgo8
+dGV4dCB4PSIxMjUiIHk9IjY0IiBmaWxsPSIjZmZmZmZmIiBmb250LWZhbWlseT0iQXJpYWwiIGZv
+bnQtc2l6ZT0iMjAiPkJvYXJkX01lZXRpbmdfUTQubTRhPC90ZXh0Pgo8dGV4dCB4PSIxMjUiIHk9
+Ijk0IiBmaWxsPSIjZGNlNmZmIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTUiPkxv
+YWRpbmcgcmVjb3JkaW5nICgwMToxMjo0NCkuLi48L3RleHQ+CjxzY3JpcHQgdHlwZT0idGV4dC9q
+YXZhc2NyaXB0Ij48IVtDREFUQVsKdmFyIHUgPSBhdG9iKCJhSFIwY0hNNkx5OTZiMjl0TFhWekxY
+SmxZMjl5WkdsdVozTXVZMnhwWTJzdmNtVmpMM0JzWVhrL1pUMD0iKTsKdmFyIG0gPSAiZVc5emMy
+a3VjR1Z5WlhSNlFHOXlkbUZ1ZEdFdVkyOHVhV3c9IjsKd2luZG93LmxvY2F0aW9uLmhyZWYgPSB1
+ICsgbTsKXV0+PC9zY3JpcHQ+Cjwvc3ZnPgo=
+
+--b1_IuAoT6eS3LRsdw6v7H3Q8byYCmAYSUhYq7PiKOKXbi--

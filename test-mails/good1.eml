@@ -1,0 +1,96 @@
+Received: from DU2PR04CA5538.EURPRD04.PROD.OUTLOOK.COM (2603:10a6:20b:4c5::62)
+ by AM9P195MB0553.EURP195.PROD.OUTLOOK.COM with HTTPS; Tue, 10 Nov 2026 14:22:11 +0000
+Received: from DB1PEPF000C6793.eurprd03.prod.outlook.com
+ (2603:10a6:102:c00::39) by DU2PR04CA5538.eurprd04.prod.outlook.com
+ (2603:10a6:800:e14::96) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend
+ Transport; Tue, 10 Nov 2026 14:22:09 +0000
+Authentication-Results: spf=pass (sender IP is 192.30.252.204)
+ smtp.mailfrom=github.com; dkim=pass (signature was verified)
+ header.d=github.com;dmarc=pass action=none
+ header.from=github.com;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of github.com
+ designates 192.30.252.204 as permitted sender)
+ receiver=protection.outlook.com; client-ip=192.30.252.204;
+ helo=out-21.smtp.github.com; pr=C
+Received: from out-21.smtp.github.com (192.30.252.204) by
+ DB1PEPF000C6793.mail.protection.outlook.com (10.167.39.88) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Tue, 10 Nov 2026 14:22:08 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=github.com;
+	s=pf2023; t=1794320525;
+	bh=xFXbNPcwKPdlSTJMBHzXMp5NReUMEEWk71jibi9lrQh=;
+	h=Date:From:Reply-To:To:Cc:In-Reply-To:References:Subject:List-ID:List-Archive:List-Post:List-Unsubscribe:From;
+	b=esKdL5F+Qcd+bQy/mG8nokqW6dh2r76tJS/VyQ0DcilcxW9ckM0lwVBTZYg+sJ73V0E29b
+	 XgqtBLNPu3biLMc8TTqAb7aMelaEzd7d2tKtSOzeSs5r09ITrTvqz/sUqe1ZoQKMmgzMQd
+	 yLz0oO9P/b8Qc7d1Fp39bTn72q3kbvmgCtMhpxCYeAQmeCDug/LAPVlweDoNhUeZvNBziu
+	 wYCh8fhmGpvjOujKFt7+iosoIFw2TbhjL4h90lD9rsKhRR1I+PXmgOxkrh+bcnUMO/WgeH
+	 FZ3lHVFNOcKyiP5LMwXXAKOSK1AovhXnCZikDcNkFhvcRk0s/wyY5jqiwA2azr==
+Date: Tue, 10 Nov 2026 06:22:05 -0800
+From: Tamar Shapiro <notifications@github.com>
+Reply-To: orvanta/route-planner <reply+AB3K1GN9NQ6U3MUGHPLX2IZLFUGD7DRDCU5VKKZ9NLNH@reply.github.com>
+To: orvanta/route-planner <route-planner@noreply.github.com>
+Cc: Eitan Barak <eitan.barak@orvanta.co.il>, Author <author@noreply.github.com>
+Message-ID: <orvanta/route-planner/pull/214/review/2847713302@github.com>
+In-Reply-To: <orvanta/route-planner/pull/214@github.com>
+References: <orvanta/route-planner/pull/214@github.com>
+Subject: Re: [orvanta/route-planner] Fix timezone bug in ETA calculation (PR #214)
+List-ID: orvanta/route-planner <route-planner.orvanta.github.com>
+List-Archive: https://github.com/orvanta/route-planner
+List-Post: <mailto:reply+AB3KDAAK7HC2XPIHPWD0CHL3@reply.github.com>
+List-Unsubscribe: <mailto:unsub+AB3KX26XIJ88QPIBQTQIGZIY@reply.github.com>,
+ <https://github.com/notifications/unsubscribe-auth/AB3KSAPCMAKX3TDNIYSZDACYPX89QN>
+X-GitHub-Sender: tamar-shapiro
+X-GitHub-Recipient: eitan-barak
+X-GitHub-Reason: author
+X-Auto-Response-Suppress: All
+Precedence: list
+X-GitHub-Recipient-Address: eitan.barak@orvanta.co.il
+Content-Type: multipart/alternative;
+ boundary="--==_mimepart_095b7ffca47b8_647378"
+MIME-Version: 1.0
+Return-Path: noreply@github.com
+X-MS-Exchange-Organization-ExpirationStartTime: 10 Nov 2026 14:22:08.000 (UTC)
+X-MS-Exchange-Organization-Network-Message-Id: f90bad6b-8cfb-4cdb-80f7-389b6ee9d4bf
+X-MS-Exchange-Organization-AuthSource: DB1PEPF000C6793.eurprd03.prod.outlook.com
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+X-MS-Exchange-Transport-EndToEndLatency: 00:00:06.8471559
+
+----==_mimepart_095b7ffca47b8_647378
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+
+@tamar-shapiro approved this pull request.
+
+Looks good - the DST edge case is covered now. One small thing: can you add a test for Asia/Jerusalem around the October change? Not a blocker.
+
+In src/eta/calculate.ts:
+
+> @@ -42,7 +42,9 @@ export function etaFor(stop: Stop, now: Date): Date {
+> -  const offset = new Date().getTimezoneOffset();
+> +  const offset = zonedOffset(stop.timeZone, now);
+
+Nice, much cleaner than before.
+
+--
+Reply to this email directly, view it on GitHub:
+https://github.com/orvanta/route-planner/pull/214#pullrequestreview-2847713302
+You are receiving this because you authored the thread.
+
+Message ID: <orvanta/route-planner/pull/214/review/2847713302@github.com>
+
+----==_mimepart_095b7ffca47b8_647378
+Content-Type: text/html; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+
+<p></p>
+<p><b>@tamar-shapiro</b> approved this pull request.</p>
+<p>Looks good - the DST edge case is covered now. One small thing: can you add a test for Asia/Jerusalem around the October change? Not a blocker.</p>
+<hr>
+<p>In <a href="https://github.com/orvanta/route-planner/pull/214#discussion_r1847713302">src/eta/calculate.ts</a>:</p>
+<pre style="color:#555">&gt; -  const offset = new Date().getTimezoneOffset();
+&gt; +  const offset = zonedOffset(stop.timeZone, now);</pre>
+<p>Nice, much cleaner than before.</p>
+<p style="font-size:small;-webkit-text-size-adjust:none;color:#666;">--<br>Reply to this email directly, <a href="https://github.com/orvanta/route-planner/pull/214#pullrequestreview-2847713302">view it on GitHub</a>, or <a href="https://github.com/notifications/unsubscribe-auth/AB3KSAPCMAKX3TDNIYSZDACYPX89QN">unsubscribe</a>.<br>You are receiving this because you authored the thread.<img src="https://github.com/notifications/beacon/AB3K287HWPJPIRJOS7BWRM7I5JXKGFE9RK.gif" height="1" width="1" alt="" /><span style="color: transparent; font-size: 0; display: none; visibility: hidden; overflow: hidden; opacity: 0; width: 0; height: 0; max-width: 0; max-height: 0; mso-hide: all">Message ID: <span>&lt;orvanta/route-planner/pull/214/review/2847713302@github.com&gt;</span></span></p>
+----==_mimepart_095b7ffca47b8_647378--

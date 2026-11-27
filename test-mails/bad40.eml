@@ -1,0 +1,53 @@
+Delivered-To: daniel.katz.home@gmail.com
+Received: by 2002:a05:6a10:f9cf:b0:41c:9819:246e with SMTP id 9r78csp6480167mdb;
+        Mon, 23 Nov 2026 15:47:09 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IcXc3W4n8CezZ7T20/BLzhMIlnc4yaV1CQb6uCRyPg9wdjylnKwiym9te8Afbtp
+X-Received: by 2002:a17:90b:df8f:b0:65d:3122:0451 with SMTP id rztictgya1nz.885.1795477629912;
+        Mon, 23 Nov 2026 15:47:09 -0800 (PST)
+Return-Path: <alerts@chaseonline-notify.com>
+Received: from smtp2.chaseonline-notify.com (smtp2.chaseonline-notify.com. [203.0.113.180])
+        by mx.google.com with ESMTPS id 5ae1e3b18e-fbc1efv02fsi4932890.234.2026.11.23.15.47.09
+        for <daniel.katz.home@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 23 Nov 2026 15:47:09 -0800 (PST)
+Received-SPF: pass (google.com: domain of alerts@chaseonline-notify.com designates 203.0.113.180 as permitted sender) client-ip=203.0.113.180;
+Authentication-Results: mx.google.com;
+       dkim=fail header.i=@chaseonline-notify.com header.s=dk1 header.b=x5WqZkpc;
+       spf=pass (google.com: domain of alerts@chaseonline-notify.com designates 203.0.113.180 as permitted sender) smtp.mailfrom=alerts@chaseonline-notify.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=chaseonline-notify.com;
+	s=dk1; t=1795477626;
+	bh=PxexQX5ITMPbZmc9/V3Vr68sGFOD1hZNfCLZq945cVQ=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
+	b=kq66W0uIRK5XWbgauEc9uAW8ylG4e/8LUnwDAF4/zwUHP4ZkEpoVzl+UJDIAW7mSYBULDd
+	 jxgW1Q9hz7/lJ3vx0+REzFHPBA4CfBTbB69YenVPXIjTo5j9MNNOQEReYaTA3SdEIdosPk
+	 Ani4QCif+0d9CUiqaFaSyHEPziJkBfwTnpDKWCIqifXvo2v3DryR/2M7Kq+9+AAFNdy+ij
+	 qHC0EZrkgtPKUQoPlQbXFZKwRzkFWRtdTVvK/r8vWLB60lDXrkzTyDsz83/8KHwXhxx2F8
+	 k35Ofuyk0DO9vo4Wvgy0yg8DGxo2jGJNRjFgiu8JTYZtFTV/pFFX8bcjP42y5E==
+From: Chase Fraud Alerts <alerts@chaseonline-notify.com>
+To: daniel.katz.home@gmail.com
+Subject: Fraud Alert: Did you attempt a purchase of $1,249.99 at BESTBUY.COM?
+Date: Mon, 23 Nov 2026 18:47:06 -0500
+Message-ID: <2edfb97a2831604f4dad7f4bd73de998@chaseonline-notify.com>
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: base64
+
+PGh0bWw+PGhlYWQ+PG1ldGEgY2hhcnNldD0idXRmLTgiPjwvaGVhZD4KPGJvZHkgc3R5bGU9ImZv
+bnQtZmFtaWx5OkFyaWFsLHNhbnMtc2VyaWY7YmFja2dyb3VuZDojZjRmNGY0OyI+CjxkaXYgc3R5
+bGU9Im1heC13aWR0aDo2MDBweDttYXJnaW46MCBhdXRvO2JhY2tncm91bmQ6I2ZmZmZmZjsiPgo8
+ZGl2IHN0eWxlPSJiYWNrZ3JvdW5kOiMxMTdhY2E7Y29sb3I6I2ZmZmZmZjtwYWRkaW5nOjE4cHgg
+MjRweDtmb250LXNpemU6MjJweDtmb250LXdlaWdodDpib2xkOyI+Q0hBU0U8L2Rpdj4KPGRpdiBz
+dHlsZT0icGFkZGluZzoyNHB4O2ZvbnQtc2l6ZToxNXB4O2NvbG9yOiM0MTQwNDI7bGluZS1oZWln
+aHQ6MjJweDsiPgo8cD48Yj5GcmF1ZCBBbGVydDwvYj48L3A+CjxwPkRpZCB5b3UgYXR0ZW1wdCBh
+IHB1cmNoYXNlIG9mIDxiPiQxLDI0OS45OTwvYj4gYXQgPGI+QkVTVEJVWS5DT008L2I+IG9uIDEx
+LzIzLzIwMjYgd2l0aCB5b3VyIGRlYml0IGNhcmQgZW5kaW5nIGluIDxiPjQ0MTc8L2I+PzwvcD4K
+PHA+SWYgeW91IGRvbid0IHJlY29nbml6ZSB0aGlzIHRyYW5zYWN0aW9uLCByZXZpZXcgaXQgbm93
+IHRvIGtlZXAgeW91ciBjYXJkIGZyb20gYmVpbmcgYmxvY2tlZDo8L3A+CjxwPjxhIGhyZWY9Imh0
+dHBzOi8vY2hhc2UuY29tLmF1dGgtdmVyaWZ5Lm5ldC9mcmF1ZC9yZXZpZXc/cmVmPUNIUy04ODIx
+MyIgc3R5bGU9ImJhY2tncm91bmQ6IzExN2FjYTtjb2xvcjojZmZmZmZmO3BhZGRpbmc6MTJweCAy
+OHB4O3RleHQtZGVjb3JhdGlvbjpub25lOyI+UmV2aWV3IEFjdGl2aXR5PC9hPjwvcD4KPHA+SWYg
+eW91IG1hZGUgdGhpcyBwdXJjaGFzZSwgeW91IGRvbid0IG5lZWQgdG8gZG8gYW55dGhpbmcuPC9w
+Pgo8cCBzdHlsZT0iZm9udC1zaXplOjEycHg7Y29sb3I6Izc3Nzc3NzsiPkNoYXNlIEZyYXVkIERl
+cGFydG1lbnQ8YnI+SlBNb3JnYW4gQ2hhc2UgQmFuaywgTi5BLiBNZW1iZXIgRkRJQzxicj5QbGVh
+c2UgZG9uJ3QgcmVwbHkgdG8gdGhpcyBhdXRvbWF0ZWQgZW1haWwuPC9wPgo8L2Rpdj48L2Rpdj48
+L2JvZHk+PC9odG1sPg==

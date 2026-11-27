@@ -1,0 +1,55 @@
+Delivered-To: daniel.katz.home@gmail.com
+Received: by 2002:a05:6a10:dac7:b0:b7e:555a:45a6 with SMTP id jz89csp8669499mdb;
+        Tue, 10 Nov 2026 12:07:34 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IyY7IxfyGpNzEbwGkMCsRDHGCYRu3/3U4fqOCH0PVH1lmUbnb3shJzEcEcYH9iy
+X-Received: by 2002:a17:90b:52d4:b0:6be:2b20:7a0b with SMTP id rvhodvi9ay1c.826.1794341254481;
+        Tue, 10 Nov 2026 12:07:34 -0800 (PST)
+Return-Path: <www-data@vps-28811.hostmycloud.net>
+Received: from vps-28811.hostmycloud.net (vps-28811.hostmycloud.net. [192.0.2.140])
+        by mx.google.com with ESMTPS id 5a5890ac8f-zxzfrdzkbfsi4255123.059.2026.11.10.12.07.34
+        for <daniel.katz.home@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 10 Nov 2026 12:07:34 -0800 (PST)
+Received-SPF: neutral (google.com: 192.0.2.140 is neither permitted nor denied by best guess record for domain of www-data@vps-28811.hostmycloud.net) client-ip=192.0.2.140;
+Authentication-Results: mx.google.com;
+       spf=neutral (google.com: 192.0.2.140 is neither permitted nor denied by best guess record for domain of www-data@vps-28811.hostmycloud.net) smtp.mailfrom=www-data@vps-28811.hostmycloud.net
+To: daniel.katz.home@gmail.com
+Subject: Your account has been limited - Case ID: PP-0019-284-731
+X-PHP-Originating-Script: 33:mailer.php
+From: PayPal <service@paypal-notice.com>
+Date: Tue, 10 Nov 2026 21:07:33 +0100
+Message-ID: <0d28cd94b7a7b19b4475674cc8fd6e75@vps-28811.hostmycloud.net>
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<html><head><meta charset=3D"utf-8"><title>PayPal</title></head>
+<body style=3D"background:#f2f2f2;font-family:Arial,Helvetica,sans-serif;">
+<div style=3D"max-width:600px;margin:0 auto;background:#ffffff;padding:30px=
+;">
+<div style=3D"font-size:28px;font-weight:bold;font-style:italic;"><span sty=
+le=3D"color:#003087;">Pay</span><span style=3D"color:#009cde;">Pal</span></=
+div>
+<hr style=3D"border:0;border-top:1px solid #ddd;">
+<p style=3D"font-size:16px;color:#2c2e2f;"><b>Your account has been limited=
+</b></p>
+<p style=3D"font-size:14px;color:#2c2e2f;">Dear Customer,</p>
+<p style=3D"font-size:14px;color:#2c2e2f;">We've noticed some unusual activ=
+ity on your PayPal account and, as a precaution, we've limited what you can=
+ do with it.</p>
+<p style=3D"font-size:14px;color:#2c2e2f;">To restore full access, please c=
+onfirm your information within <b>24 hours</b>. If we don't receive the req=
+uested information, your account will be permanently limited.</p>
+<p style=3D"font-size:14px;color:#2c2e2f;">Case ID Number: PP-0019-284-731<=
+/p>
+<p style=3D"text-align:center;padding:16px 0;"><a href=3D"http://paypal.com=
+.resolution-center.secure-acc0unt.info/webapps/mpp/account-limited/?cmd=3D_=
+login-submit&dispatch=3D5885d80a13c0db1f8e263663d3faee8d" style=3D"backgrou=
+nd:#0070ba;color:#ffffff;padding:12px 40px;border-radius:24px;text-decorati=
+on:none;font-weight:bold;">Confirm Now</a></p>
+<p style=3D"font-size:14px;color:#2c2e2f;">Thanks,<br>PayPal</p>
+<hr style=3D"border:0;border-top:1px solid #ddd;">
+<p style=3D"font-size:11px;color:#6c7378;">Please do not reply to this emai=
+l. Mail sent to this address cannot be answered.<br>Copyright =C2=A9 1999-2=
+026 PayPal. All rights reserved.</p>
+</div></body></html>

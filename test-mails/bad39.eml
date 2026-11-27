@@ -1,0 +1,48 @@
+Delivered-To: shira.golan.87@gmail.com
+Received: by 2002:a05:6a10:55d0:b0:065:2838:0faf with SMTP id bj91csp4722156mdb;
+        Mon, 23 Nov 2026 04:09:14 -0800 (PST)
+X-Google-Smtp-Source: AGHT+ID2a78vUDuNAP000Z0XWW+yV6D1twg0YXjGRtCkhdQxC5g2fJGTQz4WCJp7i42x
+X-Received: by 2002:a17:90b:2437:b0:3ec:8e66:2849 with SMTP id lk8ocvcp4g3z.685.1795435754161;
+        Mon, 23 Nov 2026 04:09:14 -0800 (PST)
+Return-Path: <account-update@amazon-account-hold.com>
+Received: from mail.amazon-account-hold.com (mail.amazon-account-hold.com. [198.51.100.71])
+        by mx.google.com with ESMTPS id c3fdc3d208-nkeuqvaskosi9404704.426.2026.11.23.04.09.14
+        for <shira.golan.87@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 23 Nov 2026 04:09:14 -0800 (PST)
+Received-SPF: softfail (google.com: domain of transitioning account-update@amazon-account-hold.com does not designate 198.51.100.71 as permitted sender) client-ip=198.51.100.71;
+Authentication-Results: mx.google.com;
+       spf=softfail (google.com: domain of transitioning account-update@amazon-account-hold.com does not designate 198.51.100.71 as permitted sender) smtp.mailfrom=account-update@amazon-account-hold.com
+From: "Amazon.com" <account-update@amazon-account-hold.com>
+To: shira.golan.87@gmail.com
+Subject: =?utf-8?q?Your_Amaz=E2=80=8Bon_acc=E2=80=8Bount_is_on_h=E2=80=8Bold_-_action?=
+ =?utf-8?q?_required?=
+Date: Mon, 23 Nov 2026 12:09:12 +0000
+Message-ID: <7db6c792d86e1b2c3ca52acf7c20f4dd@amazon-account-hold.com>
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<html><head><meta charset=3D"utf-8"></head>
+<body style=3D"font-family:Arial,sans-serif;background:#ffffff;color:#11111=
+1;">
+<div style=3D"max-width:600px;margin:0 auto;padding:24px;">
+<div style=3D"font-size:26px;font-weight:bold;">amaz=E2=80=8Bon</div>
+<p style=3D"font-size:18px;">Your acc=E2=80=8Bount is on h=E2=80=8Bold</p>
+<p style=3D"font-size:14px;">Dear Customer,</p>
+<p style=3D"font-size:14px;">We have detected unusual activity on your Amaz=
+=E2=80=8Bon account. For your protection, your account and your pending ord=
+ers are on hold until you ver&shy;ify your information.</p>
+<p style=3D"font-size:14px;">Please sign=E2=80=8B-in within 24 hours to res=
+tore your account. If you do not, your account will be closed and your pend=
+ing orders cancelled.</p>
+<p><a href=3D"https://amazon-account-hold.com/ap/signin?openid.return_to=3D=
+https%3A%2F%2Fwww.amazon.com%2Fyour-account&ref=3Dhold2026" style=3D"backgr=
+ound:#ffd814;border:1px solid #fcd200;color:#0f1111;padding:9px 30px;border=
+-radius:8px;text-decoration:none;">Sign in to your account</a></p>
+<p style=3D"font-size:14px;">Thank you for shopping with us.<br>Amazon.com<=
+/p>
+<p style=3D"font-size:11px;color:#666666;">=C2=A9 2026 Amazon.com, Inc. or =
+its affiliates. All rights reserved. Amazon.com, 410 Terry Avenue N., Seatt=
+le, WA 98109-5210.</p>
+</div></body></html>

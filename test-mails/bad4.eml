@@ -1,0 +1,98 @@
+Received: from DU2PR04CA4890.EURPRD04.PROD.OUTLOOK.COM (2603:10a6:20b:78d::65)
+ by AM9P195MB4034.EURP195.PROD.OUTLOOK.COM with HTTPS; Fri, 6 Nov 2026 12:27:17 +0000
+Received: from DB1PEPF00065BE3.eurprd03.prod.outlook.com
+ (2603:10a6:20b:71d::29) by DU2PR04CA4890.eurprd04.prod.outlook.com
+ (2603:10a6:10:249::68) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend
+ Transport; Fri, 6 Nov 2026 12:27:15 +0000
+Authentication-Results: spf=pass (sender IP is 40.107.236.82)
+ smtp.mailfrom=sharepointonline.com; dkim=pass (signature was verified)
+ header.d=sharepointonline.com;dmarc=pass action=none
+ header.from=sharepointonline.com;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of sharepointonline.com
+ designates 40.107.236.82 as permitted sender)
+ receiver=protection.outlook.com; client-ip=40.107.236.82;
+ helo=NAM12-MW2-obe.outbound.protection.outlook.com; pr=C
+Received: from NAM12-MW2-obe.outbound.protection.outlook.com (40.107.236.82) by
+ DB1PEPF00065BE3.mail.protection.outlook.com (10.167.225.100) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Fri, 6 Nov 2026 12:27:11 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sharepointonline.com;
+	s=selector1; t=1793968030;
+	bh=Pwb547I8vxTHu1qaWe8GGUriVgZYdtAK5m1KToNifwx=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
+	b=8ohPCDsO6Da5CllgJnLWctjAvFzHGlXm0phj7TeT/H2xI9/X38Ax9W8mm7LB8iaWSkHqPl
+	 hfDPj8QIFwPdAqnUlJG1x/4qqLtPxdLPGFPopV+DLmiOF/4Yh1pTlZsugccyywKLr/unzH
+	 OUpc6OFjaCklGlROF/HYS2dn4r3Q+/uk5PTzc/WPghBO/tDed8E63zYcoPyQ4U707jZl0L
+	 sh4V30fqCR/vXqag1l6hkWCiSIEy+xDJVoBKnKiFPGm4Bj7PLLk5Wm25HP/YuyuvNxqJ+z
+	 +G5s6SOa+OVIknkwC9JDz3f4aLymRjP+/NWaI+d/sxuAwCAMvvq7Z5EEtBWQSJ==
+From: John Harlan <no-reply@sharepointonline.com>
+Reply-To: John Harlan <j.harlan@kfrlogistics.com>
+To: Dana Mizrahi <dana.mizrahi@orvanta.co.il>
+Subject: John Harlan shared "KFR_Remittance_Advice_Nov2026" with you
+Date: Fri, 06 Nov 2026 12:27:10 +0000
+Message-ID: <03e74552-bc0f-48d5-a07f-401fe41f5191@odspnotify>
+X-Mailer: Microsoft SharePoint Foundation 2010
+Content-Type: multipart/alternative;
+ boundary="_000_AM9P195MB1225RCVINIIGQ360_"
+MIME-Version: 1.0
+Return-Path: no-reply@sharepointonline.com
+X-MS-Exchange-Organization-ExpirationStartTime: 06 Nov 2026 12:27:11.000 (UTC)
+X-MS-Exchange-Organization-Network-Message-Id: f99be999-55e1-4963-8afc-17172e570ead
+X-MS-Exchange-Organization-AuthSource: DB1PEPF00065BE3.eurprd03.prod.outlook.com
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+X-MS-Exchange-Transport-EndToEndLatency: 00:00:07.2226664
+
+--_000_AM9P195MB1225RCVINIIGQ360_
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+John Harlan shared a file with you
+
+Hi Dana, please see the remittance advice for the November payments and con=
+firm. Thanks, John
+
+KFR_Remittance_Advice_Nov2026
+
+This link will work for anyone.
+
+Open: https://kfrlogistics-my.sharepoint.com/:o:/g/personal/j_harlan_kfrlog=
+istics_com/EkT9xQ2mR3BJp7Lq1vYzW0sB8nX4cF6hD2aG5jK9mP3oRw?e=3D4%3aXqT2p1&at=
+=3D9
+
+Privacy Statement: https://go.microsoft.com/fwlink/?LinkId=3D521839
+
+--_000_AM9P195MB1225RCVINIIGQ360_
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html><head><meta http-equiv=3D"Content-Type" content=3D"text/html; charset=
+=3Dutf-8"></head>
+<body style=3D"font-family:'Segoe UI',Tahoma,sans-serif;background:#ffffff;=
+">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0"><tr><td style=3D"=
+padding:24px;">
+<table width=3D"520" cellpadding=3D"0" cellspacing=3D"0" style=3D"border:1p=
+x solid #edebe9;">
+<tr><td style=3D"padding:24px 28px 8px 28px;font-size:21px;color:#323130;">=
+John Harlan shared a file with you</td></tr>
+<tr><td style=3D"padding:8px 28px;font-size:14px;color:#323130;background:#=
+f3f2f1;">Hi Dana, please see the remittance advice for the November payment=
+s and confirm. Thanks, John</td></tr>
+<tr><td style=3D"padding:20px 28px;font-size:16px;color:#323130;"><span sty=
+le=3D"color:#7719aa;font-weight:bold;">N</span>&nbsp;&nbsp;KFR_Remittance_A=
+dvice_Nov2026</td></tr>
+<tr><td style=3D"padding:0 28px;font-size:12px;color:#605e5c;">This link wi=
+ll work for anyone.</td></tr>
+<tr><td style=3D"padding:20px 28px 28px 28px;"><a href=3D"https://kfrlogist=
+ics-my.sharepoint.com/:o:/g/personal/j_harlan_kfrlogistics_com/EkT9xQ2mR3BJ=
+p7Lq1vYzW0sB8nX4cF6hD2aG5jK9mP3oRw?e=3D4%3aXqT2p1&at=3D9" style=3D"backgrou=
+nd:#0078d4;color:#ffffff;padding:8px 24px;text-decoration:none;font-size:14=
+px;">Open</a></td></tr>
+</table>
+<p style=3D"font-size:11px;color:#605e5c;"><a href=3D"https://go.microsoft.=
+com/fwlink/?LinkId=3D521839" style=3D"color:#605e5c;">Privacy Statement</a>=
+</p>
+</td></tr></table></body></html>
+--_000_AM9P195MB1225RCVINIIGQ360_--

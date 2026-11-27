@@ -1,15 +1,72 @@
 # Mail Detector
 
-> **How I built it, step by step (Hebrew, with screenshots):** download the repo and double-click
-> **[`00 - HOW I BUILT IT/OPEN ME.html`](00%20-%20HOW%20I%20BUILT%20IT/)** - it opens in your browser, no install or internet
-> needed. (GitHub shows `.html` files as code, so open it on your computer.)
-
 An email **phishing detector** with a simple web page and a command-line script, deployed on **AWS with
 Terraform**: 2 EC2 servers behind an Application Load Balancer, Amazon RDS (PostgreSQL) and CloudWatch monitoring.
 Built for the Upwind *Cloud Monitoring Engineer* home assignment.
 
-The full write-up (every check, every decision, every limit): **[WHAT_WE_BUILT.md](WHAT_WE_BUILT.md)**.
-Where each file is and what it does: **[CLAUDE.md](CLAUDE.md)**. Screenshots: **[00 - HOW I BUILT IT/screenshots/](00%20-%20HOW%20I%20BUILT%20IT/screenshots/)**.
+## Start here: how I built it
+
+The folder **[`00 - HOW I BUILT IT`](00%20-%20HOW%20I%20BUILT%20IT/)** tells the whole story, step by step, in my own
+words (Hebrew), with screenshots of every test.
+
+**To open it:** download the repo (**Code → Download ZIP**, then unzip it) or clone it, and **double-click
+`00 - HOW I BUILT IT/OPEN ME.html`**. It opens in your browser - no install and no internet needed.
+(GitHub shows `.html` files as code, so open it on your computer.)
+
+What's inside:
+- **The home page:** the AWS structure, the numbers, and the **Phishing Calculator** - pick a level for each part
+  of an email and see how its score is built.
+- **10 chapters** (the tabs at the top): first steps · file upload · file structure · file parts · file score ·
+  history · Terraform and AWS · load balancer · monitoring · extras.
+- **In every chapter:** a short brief, what I did, "how I thought" boxes (click to open - each one ends with what I
+  chose), and what I learned.
+
+## Run it locally
+
+### On a Mac (the easy way)
+
+Needs **Python 3.12+** and **PostgreSQL 16** (with [Homebrew](https://brew.sh): `brew install postgresql@16`).
+
+```bash
+git clone https://github.com/rongo270/upwind.git
+cd upwind
+./dev/open-app.sh
+```
+
+Or double-click **`Mail Detector.app`** - it runs the same script. It:
+1. installs the Python packages the first time (into `backend/.venv`),
+2. starts PostgreSQL and creates the databases and tables,
+3. starts the server and opens **http://localhost:8000**.
+
+Then drag any of the 22 fake sample emails from `backend/tests/sample_emails/` into the page - for example
+`01-simple-phishing.eml` or `21-risky-attachments.eml`.
+
+No PostgreSQL? The app still works: every scan runs, only the History isn't saved.
+
+To stop it: `pkill -f "uvicorn main:app"` (the server) and `brew services stop postgresql@16` (the database).
+
+### On any computer with Docker
+
+```bash
+docker build -t mail-detector .
+docker run --rm -p 8000:8000 mail-detector
+```
+
+Then open **http://localhost:8000**. Scans work right away; the History also needs a database
+(`-e DATABASE_URL=postgresql://...`).
+
+### More
+
+```bash
+./dev/run-tests.sh                 # all the backend tests (they use their own test database)
+./dev/check-email.sh backend/tests/sample_emails/01-simple-phishing.eml           # grade one email in the terminal
+./dev/check-email.sh backend/tests/sample_emails/01-simple-phishing.eml --language he   # the same, in Hebrew
+./dev/update-domain-lists.sh       # optional: a fresher list of known bad sites (~25 s; the file in git works as is)
+```
+
+- The server's log: `backend/server.log` (one JSON line per action). The API's test page: http://localhost:8000/docs
+- The full technical write-up (every check, every decision, every limit): **[WHAT_WE_BUILT.md](WHAT_WE_BUILT.md)**.
+  Where each file is and what it does: **[CLAUDE.md](CLAUDE.md)**.
 
 ## What it does
 
@@ -74,19 +131,6 @@ flowchart LR
 | **No secrets in git or in the Terraform state** | RDS keeps the main password; the app's password is made "write-only" |
 | One NAT, one-zone database, 1 day of backups | cost, and the Free plan (no Multi-AZ, at most 1 day of backups) |
 
-## Run it on a Mac
-
-Needs Python 3.12+ and PostgreSQL 16 (`brew install postgresql@16`).
-
-```bash
-./dev/update-domain-lists.sh   # optional: a fresher list of known bad sites (~25 s; the file in git works as is)
-./dev/open-app.sh          # installs what's missing, starts the database + the server → http://localhost:8000
-./dev/run-tests.sh         # 748 tests
-./dev/check-email.sh backend/tests/sample_emails/01-simple-phishing.eml
-```
-
-The 22 fake sample emails in `backend/tests/sample_emails/` can be dragged straight into the page.
-
 ## Deploy on AWS
 
 Needs the AWS CLI signed in with `aws login` (short-lived credentials, no access keys), Terraform 1.11+ and
@@ -98,9 +142,38 @@ cd terraform
 terraform init        # again after an add-on is added (e.g. "archive", for the outside robot)
 terraform plan        # Plan: 99 to add
 terraform apply       # about 15 minutes (the database takes ~10); prints website, dashboard, app_logs, alarms
-cd .. && ./dev/send-traffic.sh "$(cd terraform && terraform output -raw website)"   # traffic for the graphs
-cd terraform && terraform destroy   # then check in the AWS website that nothing is left
+cd .. && ./dev/check-site.sh        # does everything REALLY work? a green / red checklist in about a minute
+./dev/send-traffic.sh "$(cd terraform && terraform output -raw website)"   # normal visits, so the graphs move
+cd terraform && terraform destroy   # deletes everything
+cd .. && ./dev/check-destroyed.sh   # asks AWS itself, kind by kind: is nothing of ours left?
 ```
+
+## Test it on AWS: check it, load it, break it
+
+One command per test. Each one first says what should happen, then you watch it happen in the terminal and on
+the dashboard. They only touch our own site (the address `terraform apply` printed), and every break ends by itself.
+
+```bash
+./dev/check-site.sh               # after apply: the 5 monitoring questions, answered from the terminal (✓ / ✗)
+./dev/load-test.sh                # how much can it take? 10 → 25 → 50 → 100 scans a second, 1 minute each
+./dev/break-it.sh stop-app        # stops the app on ONE server - the site keeps working on the other
+./dev/break-it.sh flood           # ONE browser sends ~15 requests a second for 5 minutes
+./dev/break-it.sh bad-requests    # a "robot" asks for missing pages and sends empty emails for 11 minutes
+./dev/break-it.sh busy-cpu        # ONE server's CPU at 100% for 13 minutes (lowest priority - the site stays fast)
+./dev/check-destroyed.sh          # after destroy: "Nothing of ours is left in AWS."
+```
+
+| Test | What you see | The alarm that rings (about when) |
+|---|---|---|
+| `check-site.sh` | the site answers, BOTH servers take turns (`X-Served-By`), both healthy on the load balancer's list, a phishing sample → High, the database saves it and History reads it back, the lines reach CloudWatch from both servers, how many alarms are OK / ringing, the outside robot's last visit | none - all ✓ |
+| `load-test.sh` | per step: the answer time (normal and the slowest 5%), failures, which server answered; it stops at the first step that can't keep up | none - it measures the limit, for a `traffic-high` alarm at 70% of it |
+| `break-it.sh stop-app` | the site still answers (from the other server), the stopped one leaves the load balancer's list, AWS starts a new one | `server-unhealthy` (~2 min); 2 healthy again (~5-10 min) |
+| `break-it.sh flood` | the browser on top of the dashboard's "busiest browsers" | `one-visitor-flooding` (~3-4 min) |
+| `break-it.sh bad-requests` | 404s and failed scans on the dashboard; the robot's paths in the logs | `many-4xx`, `scans-failing` (~10 min) |
+| `break-it.sh busy-cpu` | the CPU graph at 100%, the site still fast | `servers-cpu-high` (~11 min) |
+| `check-destroyed.sh` | every kind of thing we build, checked in AWS (servers, load balancer, NAT, database, secrets, alarms, log books, the robot, IAM roles …) | none - all ✓ |
+
+Needs the AWS CLI signed in (`aws login`) and `jq` (built into macOS). The account number is never printed.
 
 ## Monitoring: the assignment's 5 questions
 

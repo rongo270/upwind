@@ -1,0 +1,67 @@
+Received: from DU2PR04CA1626.EURPRD04.PROD.OUTLOOK.COM (2603:10a6:800:1de::36)
+ by AM9P195MB2638.EURP195.PROD.OUTLOOK.COM with HTTPS; Fri, 13 Nov 2026 07:40:23 +0000
+Received: from DB1PEPF000685E8.eurprd03.prod.outlook.com
+ (2603:10a6:102:e8d::11) by DU2PR04CA1626.eurprd04.prod.outlook.com
+ (2603:10a6:20b:a78::66) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend
+ Transport; Fri, 13 Nov 2026 07:40:20 +0000
+Authentication-Results: spf=pass (sender IP is 203.0.113.52)
+ smtp.mailfrom=dhl-parcel-redelivery.com; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none
+ header.from=dhl-parcel-redelivery.com;compauth=fail reason=001
+Received-SPF: Pass (protection.outlook.com: domain of dhl-parcel-redelivery.com
+ designates 203.0.113.52 as permitted sender)
+ receiver=protection.outlook.com; client-ip=203.0.113.52;
+ helo=mail.dhl-parcel-redelivery.com; pr=C
+Received: from mail.dhl-parcel-redelivery.com (203.0.113.52) by
+ DB1PEPF000685E8.mail.protection.outlook.com (10.167.241.225) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Fri, 13 Nov 2026 07:40:19 +0000
+From: DHL Express <noreply@dhl-parcel-redelivery.com>
+To: tamar.shapiro@orvanta.co.il
+Subject: DHL: Your parcel is on hold - action required (AWB 4821773019)
+Date: Fri, 13 Nov 2026 07:40:16 +0000
+Message-ID: <ac623a16971378f33bedf342ea7b43e0@dhl-parcel-redelivery.com>
+X-Mailer: PHPMailer 6.8.0 (https://github.com/PHPMailer/PHPMailer)
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Return-Path: noreply@dhl-parcel-redelivery.com
+X-MS-Exchange-Organization-ExpirationStartTime: 13 Nov 2026 07:40:19.000 (UTC)
+X-MS-Exchange-Organization-Network-Message-Id: 662fae94-b534-4097-ac9a-aefe321715c3
+X-MS-Exchange-Organization-AuthSource: DB1PEPF000685E8.eurprd03.prod.outlook.com
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+X-MS-Exchange-Transport-EndToEndLatency: 00:00:05.3385631
+
+<html><head><meta charset=3D"utf-8"></head>
+<body style=3D"margin:0;background:#f2f2f2;font-family:Frutiger,Arial,sans-=
+serif;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0"><tr><td align=3D"=
+center" style=3D"padding:20px 0;">
+<table width=3D"600" cellpadding=3D"0" cellspacing=3D"0" style=3D"backgroun=
+d:#ffffff;">
+<tr><td style=3D"background:#ffcc00;padding:18px 24px;font-size:26px;font-w=
+eight:bold;font-style:italic;color:#d40511;">DHL</td></tr>
+<tr><td style=3D"padding:24px;font-size:14px;color:#333333;line-height:21px=
+;">
+<p style=3D"font-size:18px;"><b>Your parcel is on hold</b></p>
+<p>Dear Customer,</p>
+<p>Your shipment with waybill number <b>4821773019</b> could not be deliver=
+ed because the customs duties of <b>2.99 EUR</b> have not been paid.</p>
+<p>Please pay within <b>48 hours</b>, otherwise the parcel will be returned=
+ to the sender.</p>
+<p style=3D"padding:10px 0;"><a href=3D"https://bit.ly/3Dhl-Redeliv4821" st=
+yle=3D"background:#d40511;color:#ffffff;padding:12px 26px;text-decoration:n=
+one;font-weight:bold;">Pay &amp; Schedule Delivery</a></p>
+<p>Track your shipment: <a href=3D"https://www.dhl.com/il-en/home/tracking.=
+html">dhl.com/tracking</a></p>
+<p>Thank you for choosing DHL Express.</p></td></tr>
+<tr><td style=3D"padding:16px 24px;font-size:11px;color:#888888;border-top:=
+1px solid #eeeeee;">
+<a href=3D"https://www.dhl.com/global-en/home/footer/terms-of-use.html" sty=
+le=3D"color:#888888;">Terms of Use</a> | <a href=3D"https://www.dhl.com/glo=
+bal-en/home/footer/privacy-notice.html" style=3D"color:#888888;">Privacy No=
+tice</a><br>
+=C2=A9 2026 DHL International GmbH. All rights reserved.</td></tr>
+</table></td></tr></table></body></html>

@@ -1,0 +1,71 @@
+Delivered-To: shira.golan.87@gmail.com
+Received: by 2002:a05:6a10:affd:b0:71c:db74:6ac3 with SMTP id jk12csp3340511mdb;
+        Thu, 26 Nov 2026 02:12:15 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IB3+DrfLBmm7L39dt5DQzdxi+5I3ai26D3+ap/1lYY3kFRlbh+y0LZ0AfBeSfKg
+X-Received: by 2002:a17:90b:0544:b0:e05:bc87:3ad7 with SMTP id cyky0atq4kpb.799.1795687935393;
+        Thu, 26 Nov 2026 02:12:15 -0800 (PST)
+Return-Path: <gifts@wolt-gift-il.com>
+Received: from mail.wolt-gift-il.com (mail.wolt-gift-il.com. [192.0.2.161])
+        by mx.google.com with ESMTPS id f8e92c5d1c-nfktv18vkhsi6190836.011.2026.11.26.02.12.15
+        for <shira.golan.87@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 26 Nov 2026 02:12:15 -0800 (PST)
+Received-SPF: pass (google.com: domain of gifts@wolt-gift-il.com designates 192.0.2.161 as permitted sender) client-ip=192.0.2.161;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@wolt-gift-il.com header.s=w1 header.b=oNsh6VXp;
+       spf=pass (google.com: domain of gifts@wolt-gift-il.com designates 192.0.2.161 as permitted sender) smtp.mailfrom=gifts@wolt-gift-il.com;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=wolt-gift-il.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wolt-gift-il.com;
+	s=w1; t=1795687932;
+	bh=3fcyyd063rJpOVK0fYGHsjjqXXa7nYrUupAMaydJZp3=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
+	b=MffHdqWN7ephSGj7PgLxiXWLxhGvQNDVDfOJLZrsakWSB58XgrLV385SrXBx0zD6NU0PR9
+	 HvZrwlYYi/OemrZKZdQJEDRVBbOUYiNi+kNrhl1qdNfTX55GZWCflBNtnTdbEzWxs4loM1
+	 cpGMyIfCiBIfsCpc5luTiYk5qdcTSU0gTQHISL0uiWN9mH1xE0FaAciLt+q8hwCDbv/qHF
+	 Q1dAw25ZT+tH/uIR7waSaPE3xM/3a/7b6H9QTSJXO3rHEMu/sy30ZqBCGYHNnEhrb4egbt
+	 5FD+V/oHc2rhwgkNwoIBs8qm+F6kmqZ8e1uTOstQAFG/tTIdSF6kstKmDnIQ+W==
+From: Wolt Israel <gifts@wolt-gift-il.com>
+To: shira.golan.87@gmail.com
+Subject: =?utf-8?b?8J+OgSDXlteb15nXqiDXkdep15XXkdeoINee16rXoNeUINep15wgMjAwIOKCqiA=?=
+ =?utf-8?b?15zXldeV15zXmCE=?=
+Date: Thu, 26 Nov 2026 10:12:12 +0000
+Message-ID: <84d2462587defc40b9b6392125f22b79@wolt-gift-il.com>
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html dir=3D"rtl" lang=3D"he"><head><meta charset=3D"utf-8">=
+</head>
+<body dir=3D"rtl" style=3D"margin:0;background:#f4f4f4;font-family:Arial,'S=
+egoe UI',sans-serif;">
+<div style=3D"max-width:600px;margin:0 auto;background:#ffffff;text-align:r=
+ight;">
+<div style=3D"background:#009de0;color:#ffffff;padding:16px 24px;font-size:=
+20px;font-weight:bold;">Wolt</div>
+<div style=3D"padding:24px;font-size:15px;color:#222222;line-height:24px;">
+<p style=3D"font-size:22px;font-weight:bold;">=D7=9E=D7=96=D7=9C =D7=98=D7=
+=95=D7=91! =F0=9F=8E=89</p>
+<p>=D7=A0=D7=91=D7=97=D7=A8=D7=AA =D7=91=D7=90=D7=95=D7=A4=D7=9F =D7=90=D7=
+=A7=D7=A8=D7=90=D7=99 =D7=9E=D7=91=D7=99=D7=9F =D7=9C=D7=A7=D7=95=D7=97=D7=
+=95=D7=AA =D7=95=D7=95=D7=9C=D7=98 =D7=9C=D7=A7=D7=91=D7=9C <b>=D7=A9=D7=95=
+=D7=91=D7=A8 =D7=9E=D7=AA=D7=A0=D7=94 =D7=91=D7=A9=D7=95=D7=95=D7=99 200 =
+=E2=82=AA</b> =D7=9C=D7=A8=D7=92=D7=9C 6 =D7=A9=D7=A0=D7=99=D7=9D =D7=9C=D7=
+=95=D7=95=D7=9C=D7=98 =D7=91=D7=99=D7=A9=D7=A8=D7=90=D7=9C.</p>
+<p>=D7=9B=D7=9C =D7=9E=D7=94 =D7=A9=D7=A6=D7=A8=D7=99=D7=9A =D7=9C=D7=A2=D7=
+=A9=D7=95=D7=AA =D7=94=D7=95=D7=90 =D7=9C=D7=A2=D7=A0=D7=95=D7=AA =D7=A2=D7=
+=9C 3 =D7=A9=D7=90=D7=9C=D7=95=D7=AA =D7=A7=D7=A6=D7=A8=D7=95=D7=AA =D7=95=
+=D7=9C=D7=A9=D7=9C=D7=9D 1.90 =E2=82=AA =D7=93=D7=9E=D7=99 =D7=94=D7=A4=D7=
+=A2=D7=9C=D7=94.</p>
+<p style=3D"color:#d0021b;"><b>=D7=94=D7=94=D7=98=D7=91=D7=94 =D7=91=D7=AA=
+=D7=95=D7=A7=D7=A3 =D7=9C-24 =D7=A9=D7=A2=D7=95=D7=AA =D7=91=D7=9C=D7=91=D7=
+=93!</b></p>
+<p style=3D"padding:10px 0;"><a href=3D"https://wolt-gift-il.com/claim?u=3D=
+sg87" style=3D"background:#009de0;color:#ffffff;padding:12px 30px;text-deco=
+ration:none;font-weight:bold;border-radius:4px;">=D7=9C=D7=9E=D7=99=D7=9E=
+=D7=95=D7=A9 =D7=94=D7=A9=D7=95=D7=91=D7=A8</a></p>
+<p style=3D"font-size:12px;color:#888888;">=D7=A7=D7=99=D7=91=D7=9C=D7=AA =
+=D7=94=D7=95=D7=93=D7=A2=D7=94 =D7=96=D7=95 =D7=9B=D7=99 =D7=90=D7=AA/=D7=
+=94 =D7=9C=D7=A7=D7=95=D7=97/=D7=94 =D7=A8=D7=A9=D7=95=D7=9D/=D7=94. <a hre=
+f=3D"https://wolt-gift-il.com/unsubscribe">=D7=9C=D7=94=D7=A1=D7=A8=D7=94</=
+a></p>
+</div></div></body></html>

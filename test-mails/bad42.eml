@@ -1,0 +1,87 @@
+Received: from DU2PR04CA8760.EURPRD04.PROD.OUTLOOK.COM (2603:10a6:102:39d::73)
+ by AM9P195MB3635.EURP195.PROD.OUTLOOK.COM with HTTPS; Wed, 25 Nov 2026 07:58:27 +0000
+Received: from DB1PEPF000B7097.eurprd03.prod.outlook.com
+ (2603:10a6:20b:9b3::80) by DU2PR04CA8760.eurprd04.prod.outlook.com
+ (2603:10a6:102:3b1::33) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend
+ Transport; Wed, 25 Nov 2026 07:58:25 +0000
+Authentication-Results: spf=pass (sender IP is 209.85.221.53)
+ smtp.mailfrom=gmail.com; dkim=pass (signature was verified)
+ header.d=gmail.com;dmarc=pass action=none
+ header.from=gmail.com;compauth=pass reason=109
+Received-SPF: Pass (protection.outlook.com: domain of gmail.com
+ designates 209.85.221.53 as permitted sender)
+ receiver=protection.outlook.com; client-ip=209.85.221.53;
+ helo=mail-wr1-f53.google.com; pr=C
+Received: from mail-wr1-f53.google.com (209.85.221.53) by
+ DB1PEPF000B7097.mail.protection.outlook.com (10.167.208.136) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Wed, 25 Nov 2026 07:58:21 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com;
+	s=20230601; t=1795593500;
+	bh=aZn0GuTb1KNX5RXZjZOygR6BTJAXrucGMIr0Qh+cKSD=;
+	h=mime-version:from:date:message-id:subject:to;
+	b=6g5JbYtgh00vP+TpT3LH6CvMvlBq5QEBawWEjmmv3T5buW5xZFvYVtajhu3R7aCyHc+mOz
+	 w3OmpFp4adSCx4EaHTDSN+cB/GkgKmUhXM8zJrgVnk9DrkZsYcD0KkG5XhXCB1VJJFqDv+
+	 SjZ0h7gJe5m7OLokVamtmwcjHWlivui+Uodr1f2fLegOQAbu2rFP3Qafnv174oRwMX9OlX
+	 U/BdMsTJRgsqLziApol5h5B+xk6luW7parP5GAQm+n3w9xq68rCrO2HY8b4DiC1TYNagrO
+	 SV6rei71Z2A0Q1VCW8/iqJCHjJrHH/TXo9Z5ha/FB+R79JsPtYy9vjxgrdKe4A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20230601; t=1795593500;
+	h=to:subject:message-id:date:from:mime-version;
+	bh=PP9prSBEcWBiN2kUgPBcGVTpmt0uJVjaJ6pQ4V3/xF4=;
+	b=RdBVxQTEx7xxAzHR9DDax1xmeb51pO1qjVR2MR6WdNwSmQRhMjn+plHUkXHaAAqB9l2ukf
+	 bAnfuhQv+SLgO0accivmD/JFatu/+BtwqgSbz1IDXm8QZSXfNYBFCQ6LgN3jO27zjU7Nxe
+	 vOYt6kXKR7uGKc3en6MOIouv+YOMV3ofh8kqL9RIEL4+q6GpET==
+X-Gm-Message-State: AOJu0YPdUuDwQVrRb3KpR4yw1pf0i6CSM4d3O6InuFYDmdK3CiN19hs97fgzYvlO
+From: Orvanta IT Helpdesk <it.helpdesk.orvanta@gmail.com>
+Date: Wed, 25 Nov 2026 09:58:20 +0200
+Message-ID: <CA3p7CWOxHoQtfAuY4q4SWUGMCcmZgrBe1dVzvorHC5axO@mail.gmail.com>
+Subject: Mailbox Storage Full - 99% (4.98 GB / 5 GB)
+To: michal.azoulay@orvanta.co.il
+Content-Type: multipart/alternative; boundary="000000000000a8c28c748c48"
+MIME-Version: 1.0
+Return-Path: it.helpdesk.orvanta@gmail.com
+X-MS-Exchange-Organization-ExpirationStartTime: 25 Nov 2026 07:58:21.000 (UTC)
+X-MS-Exchange-Organization-Network-Message-Id: 720ebdb0-da15-4544-94f3-b1344c967f30
+X-MS-Exchange-Organization-AuthSource: DB1PEPF000B7097.eurprd03.prod.outlook.com
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+X-MS-Exchange-Transport-EndToEndLatency: 00:00:02.5012647
+
+--000000000000a8c28c748c48
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+
+Dear user,
+
+Your mailbox michal.azoulay@orvanta.co.il has reached its storage limit (4.98 GB / 5 GB).
+
+You will not be able to send or receive new messages until you validate your account to get additional free storage.
+
+Validate here: https://docs.google.com/forms/d/e/1FAIpQLSdK3v8xQm2Lr7pT9wY4nB6cZ1aE5fH8jJ0kM3oP6sR9uV2xYz/viewform?usp=sf_link
+
+Failure to validate within 24 hours will result in permanent loss of incoming messages.
+
+Orvanta IT Helpdesk
+
+--000000000000a8c28c748c48
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div style=3D"font-family:Arial;font-size:14px;">Dear user=
+,<br><br>
+Your mailbox <b>michal.azoulay@orvanta.co.il</b> has reached its storage li=
+mit.<br><br>
+<div style=3D"width:300px;height:14px;background:#eeeeee;border:1px solid #=
+cccccc;"><div style=3D"width:298px;height:14px;background:#d93025;"></div><=
+/div>
+<span style=3D"font-size:12px;">4.98 GB / 5 GB (99%)</span><br><br>
+You will not be able to send or receive new messages until you validate you=
+r account to get additional free storage.<br><br>
+<a href=3D"https://docs.google.com/forms/d/e/1FAIpQLSdK3v8xQm2Lr7pT9wY4nB6c=
+Z1aE5fH8jJ0kM3oP6sR9uV2xYz/viewform?usp=3Dsf_link">Validate here</a><br><br>
+<span style=3D"color:#d93025;">Failure to validate within 24 hours will res=
+ult in permanent loss of incoming messages.</span><br><br>
+Orvanta IT Helpdesk</div></div>
+--000000000000a8c28c748c48--

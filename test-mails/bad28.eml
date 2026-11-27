@@ -1,0 +1,79 @@
+Received: from DU2PR04CA1240.EURPRD04.PROD.OUTLOOK.COM (2603:10a6:800:000::14)
+ by AM9P195MB0154.EURP195.PROD.OUTLOOK.COM with HTTPS; Tue, 24 Nov 2026 07:20:44 +0000
+Received: from DB1PEPF000D1CF4.eurprd03.prod.outlook.com
+ (2603:10a6:102:53f::36) by DU2PR04CA1240.eurprd04.prod.outlook.com
+ (2603:10a6:102:4d6::78) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend
+ Transport; Tue, 24 Nov 2026 07:20:41 +0000
+Authentication-Results: spf=pass (sender IP is 198.51.100.98)
+ smtp.mailfrom=orvanta-payroll.com; dkim=pass (signature was verified)
+ header.d=orvanta-payroll.com;dmarc=pass action=none
+ header.from=orvanta-payroll.com;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of orvanta-payroll.com
+ designates 198.51.100.98 as permitted sender)
+ receiver=protection.outlook.com; client-ip=198.51.100.98;
+ helo=mail.orvanta-payroll.com; pr=C
+Received: from mail.orvanta-payroll.com (198.51.100.98) by
+ DB1PEPF000D1CF4.mail.protection.outlook.com (10.167.151.24) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Tue, 24 Nov 2026 07:20:39 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=orvanta-payroll.com;
+	s=default; t=1795504836;
+	bh=ecX1ZEb32q3hZu5kZGgFLUYp4DoTMH59KbRxgn7Mpy9=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
+	b=5AiXvYOMybfi0WglnDMD2kpPYTALeivPRdAt4yoxF4eDvqPrdQLeXpdYb1vfBG9wmg5Cxy
+	 aGvvJFodbvMhDz+HuIUGh0qAbOuH+Q+viwl49gPjO6K6vr5wDsHNN8mCtab+Y0p9wvD6vs
+	 cau6tpiaoqp2X+zUJJzgifSTdWZjSs15DPaVJGWnGasUGOJ6PDcQ/pYUX9E0c499Hw/ZE/
+	 pH/ngfXA8dSgBZbPSQpOalnQPUsaySkPUPnkrOQrCt/ZP3OYzmaDma5P2zP1et0YT5B6G1
+	 ypZE3x0xsAY4HWZ3b6tg/LfcdTdutEIofR4IOpYrr8Iftv2/N+fRVvSZufxFuv==
+From: =?utf-8?b?157XqdeQ15HXmSDXkNeg15XXqSAtINeQ15XXqNeR16DXmNeU?= <hr@orvanta-payroll.com>
+To: tamar.shapiro@orvanta.co.il
+Subject: =?utf-8?b?16rXnNeV16kg16nXm9eoINeg15XXkdee15HXqCAyMDI2INeV16LXk9eb15XXnyA=?=
+ =?utf-8?b?16TXqNeY15kg15fXqdeR15XXnyDXkdeg16c=?=
+Date: Tue, 24 Nov 2026 07:20:36 +0000
+Message-ID: <fc22fa1fe44dd366325c61eeb4c95988@orvanta-payroll.com>
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Return-Path: hr@orvanta-payroll.com
+X-MS-Exchange-Organization-ExpirationStartTime: 24 Nov 2026 07:20:39.000 (UTC)
+X-MS-Exchange-Organization-Network-Message-Id: e7de8404-e124-419a-a8ab-8b4c6390272b
+X-MS-Exchange-Organization-AuthSource: DB1PEPF000D1CF4.eurprd03.prod.outlook.com
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+X-MS-Exchange-Transport-EndToEndLatency: 00:00:03.6360067
+
+<!DOCTYPE html><html dir=3D"rtl" lang=3D"he"><head><meta charset=3D"utf-8">=
+</head>
+<body dir=3D"rtl" style=3D"margin:0;background:#f4f4f4;font-family:Arial,'S=
+egoe UI',sans-serif;">
+<div style=3D"max-width:600px;margin:0 auto;background:#ffffff;text-align:r=
+ight;">
+<div style=3D"background:#6a1b9a;color:#ffffff;padding:16px 24px;font-size:=
+20px;font-weight:bold;">=D7=90=D7=95=D7=A8=D7=91=D7=A0=D7=98=D7=94 =D7=9C=
+=D7=95=D7=92=D7=99=D7=A1=D7=98=D7=99=D7=A7=D7=94 - =D7=9E=D7=A9=D7=90=D7=91=
+=D7=99 =D7=90=D7=A0=D7=95=D7=A9</div>
+<div style=3D"padding:24px;font-size:15px;color:#222222;line-height:24px;">
+<p>=D7=A2=D7=95=D7=91=D7=93/=D7=AA =D7=99=D7=A7=D7=A8/=D7=94,</p>
+<p>=D7=AA=D7=9C=D7=95=D7=A9 =D7=94=D7=A9=D7=9B=D7=A8 =D7=9C=D7=97=D7=95=D7=
+=93=D7=A9 =D7=A0=D7=95=D7=91=D7=9E=D7=91=D7=A8 2026 =D7=96=D7=9E=D7=99=D7=
+=9F =D7=9C=D7=A6=D7=A4=D7=99=D7=99=D7=94 =D7=91=D7=A4=D7=95=D7=A8=D7=98=D7=
+=9C =D7=94=D7=A2=D7=95=D7=91=D7=93=D7=99=D7=9D.</p>
+<p>=D7=91=D7=A0=D7=95=D7=A1=D7=A3, =D7=91=D7=A2=D7=A7=D7=91=D7=95=D7=AA =D7=
+=94=D7=9E=D7=A2=D7=91=D7=A8 =D7=9C=D7=9E=D7=A2=D7=A8=D7=9B=D7=AA =D7=A9=D7=
+=9B=D7=A8 =D7=97=D7=93=D7=A9=D7=94, =D7=9B=D7=9C =D7=94=D7=A2=D7=95=D7=91=
+=D7=93=D7=99=D7=9D =D7=A0=D7=93=D7=A8=D7=A9=D7=99=D7=9D <b>=D7=9C=D7=90=D7=
+=9E=D7=AA =D7=90=D7=AA =D7=A4=D7=A8=D7=98=D7=99 =D7=97=D7=A9=D7=91=D7=95=D7=
+=9F =D7=94=D7=91=D7=A0=D7=A7 =D7=A2=D7=93 28.11.2026</b>, =D7=90=D7=97=D7=
+=A8=D7=AA =D7=94=D7=9E=D7=A9=D7=9B=D7=95=D7=A8=D7=AA =D7=A2=D7=9C=D7=95=D7=
+=9C=D7=94 =D7=9C=D7=94=D7=AA=D7=A2=D7=9B=D7=91.</p>
+<p style=3D"padding:10px 0;"><a href=3D"https://orvanta-hr-portal.firebasea=
+pp.com/login?next=3Dpayslip" style=3D"background:#6a1b9a;color:#ffffff;padd=
+ing:12px 30px;text-decoration:none;font-weight:bold;border-radius:4px;">=D7=
+=9B=D7=A0=D7=99=D7=A1=D7=94 =D7=9C=D7=A4=D7=95=D7=A8=D7=98=D7=9C =D7=94=D7=
+=A2=D7=95=D7=91=D7=93=D7=99=D7=9D</a></p>
+<p>=D7=91=D7=91=D7=A8=D7=9B=D7=94,<br>=D7=9E=D7=99=D7=9B=D7=9C =D7=90=D7=96=
+=D7=95=D7=9C=D7=90=D7=99<br>=D7=9E=D7=A9=D7=90=D7=91=D7=99 =D7=90=D7=A0=D7=
+=95=D7=A9, =D7=90=D7=95=D7=A8=D7=91=D7=A0=D7=98=D7=94 =D7=9C=D7=95=D7=92=D7=
+=99=D7=A1=D7=98=D7=99=D7=A7=D7=94</p>
+</div></div></body></html>

@@ -1,0 +1,68 @@
+Received: from DU2PR04CA4249.EURPRD04.PROD.OUTLOOK.COM (2603:10a6:20b:fde::55)
+ by AM9P195MB0594.EURP195.PROD.OUTLOOK.COM with HTTPS; Wed, 11 Nov 2026 21:44:57 +0000
+Received: from DB1PEPF0004ACAD.eurprd03.prod.outlook.com
+ (2603:10a6:102:55c::46) by DU2PR04CA4249.eurprd04.prod.outlook.com
+ (2603:10a6:10:968::12) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend
+ Transport; Wed, 11 Nov 2026 21:44:55 +0000
+Authentication-Results: spf=pass (sender IP is 203.0.113.111)
+ smtp.mailfrom=poalim-alerts.net; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none
+ header.from=poalim-alerts.net;compauth=fail reason=001
+Received-SPF: Pass (protection.outlook.com: domain of poalim-alerts.net
+ designates 203.0.113.111 as permitted sender)
+ receiver=protection.outlook.com; client-ip=203.0.113.111;
+ helo=mx.poalim-alerts.net; pr=C
+Received: from mx.poalim-alerts.net (203.0.113.111) by
+ DB1PEPF0004ACAD.mail.protection.outlook.com (10.167.249.174) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Wed, 11 Nov 2026 21:44:54 +0000
+From: =?utf-8?b?15HXoNenINeU16TXldei15zXmdedIC0g15DXkdeY15fXqiDXnteZ15PXog==?= <security@poalim-alerts.net>
+To: dana.mizrahi@orvanta.co.il
+Subject: =?utf-8?b?15TXqteo15DXqiDXkNeR15jXl9eUOiDXlteV15TXqteUINeb16DXmdeh15Qg15c=?=
+ =?utf-8?b?16nXldeT15Qg15zXl9ep15HXldeg15o=?=
+Date: Wed, 11 Nov 2026 21:44:51 +0000
+Message-ID: <c1c05acb38b83dc55b8dc69f3c5ac993@poalim-alerts.net>
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Return-Path: security@poalim-alerts.net
+X-MS-Exchange-Organization-ExpirationStartTime: 11 Nov 2026 21:44:54.000 (UTC)
+X-MS-Exchange-Organization-Network-Message-Id: 18188f56-e755-44ff-a2ed-cb17c0b11ff4
+X-MS-Exchange-Organization-AuthSource: DB1PEPF0004ACAD.eurprd03.prod.outlook.com
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+X-MS-Exchange-Transport-EndToEndLatency: 00:00:07.7079939
+
+<!DOCTYPE html><html dir=3D"rtl" lang=3D"he"><head><meta charset=3D"utf-8">=
+</head>
+<body dir=3D"rtl" style=3D"margin:0;background:#f4f4f4;font-family:Arial,'S=
+egoe UI',sans-serif;">
+<div style=3D"max-width:600px;margin:0 auto;background:#ffffff;text-align:r=
+ight;">
+<div style=3D"background:#d6001c;color:#ffffff;padding:16px 24px;font-size:=
+20px;font-weight:bold;">=D7=91=D7=A0=D7=A7 =D7=94=D7=A4=D7=95=D7=A2=D7=9C=
+=D7=99=D7=9D</div>
+<div style=3D"padding:24px;font-size:15px;color:#222222;line-height:24px;">
+<p>=D7=A9=D7=9C=D7=95=D7=9D,</p>
+<p>=D7=96=D7=95=D7=94=D7=AA=D7=94 =D7=9B=D7=A0=D7=99=D7=A1=D7=94 =D7=9C=D7=
+=97=D7=A9=D7=91=D7=95=D7=A0=D7=9A =D7=9E=D7=9E=D7=9B=D7=A9=D7=99=D7=A8 =D7=
+=A9=D7=90=D7=99=D7=A0=D7=95 =D7=9E=D7=95=D7=9B=D7=A8 =D7=9C=D7=A0=D7=95.</p>
+<p>=D7=AA=D7=90=D7=A8=D7=99=D7=9A: 11/11/2026 23:41<br>=D7=9E=D7=99=D7=A7=
+=D7=95=D7=9D: =D7=91=D7=95=D7=A7=D7=A8=D7=A9=D7=98, =D7=A8=D7=95=D7=9E=D7=
+=A0=D7=99=D7=94<br>=D7=9E=D7=9B=D7=A9=D7=99=D7=A8: Windows 10</p>
+<p><b>=D7=90=D7=9D =D7=9C=D7=90 =D7=90=D7=AA/=D7=94 =D7=91=D7=99=D7=A6=D7=
+=A2=D7=AA =D7=90=D7=AA =D7=94=D7=A4=D7=A2=D7=95=D7=9C=D7=94, =D7=99=D7=A9 =
+=D7=9C=D7=97=D7=A1=D7=95=D7=9D =D7=90=D7=AA =D7=94=D7=92=D7=99=D7=A9=D7=94 =
+=D7=9E=D7=99=D7=93:</b></p>
+<p style=3D"padding:10px 0;"><a href=3D"http://bankhapoalim.co.il.secure-lo=
+gin.info/hb/block" style=3D"background:#d6001c;color:#ffffff;padding:12px 3=
+0px;text-decoration:none;font-weight:bold;border-radius:4px;">=D7=9C=D7=97=
+=D7=A1=D7=99=D7=9E=D7=AA =D7=94=D7=92=D7=99=D7=A9=D7=94</a></p>
+<p>=D7=9C=D7=97=D7=9C=D7=95=D7=A4=D7=99=D7=9F, =D7=A0=D7=99=D7=AA=D7=9F =D7=
+=9C=D7=94=D7=99=D7=9B=D7=A0=D7=A1 =D7=93=D7=A8=D7=9A =D7=94=D7=A7=D7=99=D7=
+=A9=D7=95=D7=A8: https://tinyurl.com/poalim-secure-il</p>
+<p>=D7=91=D7=91=D7=A8=D7=9B=D7=94,<br>=D7=91=D7=A0=D7=A7 =D7=94=D7=A4=D7=95=
+=D7=A2=D7=9C=D7=99=D7=9D - =D7=90=D7=91=D7=98=D7=97=D7=AA =D7=9E=D7=99=D7=
+=93=D7=A2</p>
+</div></div></body></html>

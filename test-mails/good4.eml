@@ -1,0 +1,111 @@
+Received: from AM9P195MB2447.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:3c1::49)
+ by AM9P195MB7917.EURP195.PROD.OUTLOOK.COM with HTTPS; Thu, 19 Nov 2026 08:41:17 +0000
+Received: from AM9P195MB2447.EURP195.PROD.OUTLOOK.COM ([fe80::8cad:cfff:fe71:855c]) by
+ AM9P195MB2447.EURP195.PROD.OUTLOOK.COM ([fe80::8cad:cfff:fe71:855c%4]) with mapi id
+ 15.20.8293.014; Thu, 19 Nov 2026 08:41:16 +0000
+From: Tamar Shapiro <tamar.shapiro@orvanta.co.il>
+To: Dana Mizrahi <dana.mizrahi@orvanta.co.il>
+CC: Yossi Peretz <yossi.peretz@orvanta.co.il>
+Subject: Q4 delivery report - draft for your review
+Thread-Topic: Q4 delivery report - draft for your review
+Thread-Index: AdtZs9p+qayajvhm1TpkNYjy9S8B==
+Date: Thu, 19 Nov 2026 08:41:15 +0000
+Message-ID: <AM9P195MB24478RLIRBHA8STKK6LN@AM9P195MB2447.EURP195.PROD.OUTLOOK.COM>
+Accept-Language: en-US, he-IL
+Content-Language: en-US
+Content-Type: multipart/mixed; boundary="_000_AM9P195MB6206LZJEFUELQMYU_"
+MIME-Version: 1.0
+X-MS-Has-Attach: yes
+X-MS-TNEF-Correlator: 
+authentication-results: dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=orvanta.co.il;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: AM9P195MB2447:EE_|AM9P195MB7917:EE_
+x-ms-exchange-organization-authas: Internal
+x-ms-exchange-organization-authmechanism: 04
+x-ms-exchange-organization-authsource: AM9P195MB2447.EURP195.PROD.OUTLOOK.COM
+X-MS-Exchange-Organization-SCL: -1
+X-MS-Exchange-Organization-Network-Message-Id: 03e0bb9d-2cf6-4489-b818-4927d3b4bd69
+
+--_000_AM9P195MB6206LZJEFUELQMYU_
+Content-Type: multipart/alternative;
+ boundary="_000_AM9P195MB2073DWNELXVMPUML_"
+
+--_000_AM9P195MB2073DWNELXVMPUML_
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi Dana,
+
+Attached is the draft of the Q4 delivery report. The on-time rate is up to =
+94.2%, and the Haifa port delays are in section 3.
+
+Could you check the cost numbers in the table on page 2 before I send it to=
+ Yossi on Sunday?
+
+Thanks,
+Tamar
+
+Tamar Shapiro | Operations Analyst
+Orvanta Logistics Ltd. | 7 HaMelacha St, Petah Tikva
+Tel: 03-555-0147
+
+--_000_AM9P195MB2073DWNELXVMPUML_
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html><head><meta http-equiv=3D"Content-Type" content=3D"text/html; charset=
+=3Dutf-8"><style><!-- p.MsoNormal {margin:0cm;font-size:11.0pt;font-family:=
+"Calibri",sans-serif;} --></style></head><body lang=3D"EN-US"><div class=3D=
+"WordSection1"><p class=3D"MsoNormal">Hi Dana,</p>
+<p class=3D"MsoNormal">&nbsp;</p>
+<p class=3D"MsoNormal">Attached is the draft of the Q4 delivery report. The=
+ on-time rate is up to 94.2%, and the Haifa port delays are in section 3.</=
+p>
+<p class=3D"MsoNormal">&nbsp;</p>
+<p class=3D"MsoNormal">Could you check the cost numbers in the table on pag=
+e 2 before I send it to Yossi on Sunday?</p>
+<p class=3D"MsoNormal">&nbsp;</p>
+<p class=3D"MsoNormal">Thanks,</p>
+<p class=3D"MsoNormal">Tamar</p>
+<p class=3D"MsoNormal">&nbsp;</p>
+<p class=3D"MsoNormal">Tamar Shapiro | Operations Analyst</p>
+<p class=3D"MsoNormal">Orvanta Logistics Ltd. | 7 HaMelacha St, Petah Tikva=
+</p>
+<p class=3D"MsoNormal">Tel: 03-555-0147</p>
+</div></body></html>
+--_000_AM9P195MB2073DWNELXVMPUML_--
+
+--_000_AM9P195MB6206LZJEFUELQMYU_
+Content-Type: application/pdf; name="Q4_Delivery_Report_DRAFT.pdf"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Q4_Delivery_Report_DRAFT.pdf"
+
+JVBERi0xLjQKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4K
+ZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4K
+ZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAg
+MCA2MTIgNzkyXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSA0IDAgUiAvRjIgNSAwIFIgPj4g
+Pj4gL0NvbnRlbnRzIDYgMCBSID4+CmVuZG9iago0IDAgb2JqCjw8IC9UeXBlIC9Gb250IC9TdWJ0
+eXBlIC9UeXBlMSAvQmFzZUZvbnQgL0hlbHZldGljYSA+PgplbmRvYmoKNSAwIG9iago8PCAvVHlw
+ZSAvRm9udCAvU3VidHlwZSAvVHlwZTEgL0Jhc2VGb250IC9IZWx2ZXRpY2EtQm9sZCA+PgplbmRv
+YmoKNiAwIG9iago8PCAvTGVuZ3RoIDY2NSA+PgpzdHJlYW0KQlQgL0YyIDIwIFRmIDcyIDcyMCBU
+ZCAoT3J2YW50YSBMb2dpc3RpY3MgLSBRNCBEZWxpdmVyeSBSZXBvcnQgXChEUkFGVFwpKSBUaiBF
+VApCVCAvRjEgMTEgVGYgNzIgNjg4IFRkIChQcmVwYXJlZCBieTogVGFtYXIgU2hhcGlybywgT3Bl
+cmF0aW9ucykgVGogRVQKQlQgL0YxIDExIFRmIDcyIDY3MSBUZCAoUGVyaW9kOiBPY3RvYmVyIC0g
+RGVjZW1iZXIgMjAyNiBcKHRvIGRhdGVcKSkgVGogRVQKQlQgL0YxIDExIFRmIDcyIDY1NCBUZCAo
+KSBUaiBFVApCVCAvRjEgMTEgVGYgNzIgNjM3IFRkICgxLiBPbi10aW1lIGRlbGl2ZXJ5IHJhdGU6
+IDk0LjIlIFwoUTM6IDkxLjglXCkpIFRqIEVUCkJUIC9GMSAxMSBUZiA3MiA2MjAgVGQgKDIuIEF2
+ZXJhZ2UgZGVsaXZlcnkgdGltZTogMi4zIGRheXMpIFRqIEVUCkJUIC9GMSAxMSBUZiA3MiA2MDMg
+VGQgKDMuIEhhaWZhIHBvcnQgZGVsYXlzOiAxMSBzaGlwbWVudHMsIGF2ZXJhZ2UgMS42IGRheXMg
+bGF0ZSkgVGogRVQKQlQgL0YxIDExIFRmIDcyIDU4NiBUZCAoNC4gQ29zdCBwZXIgZGVsaXZlcnk6
+IDExOCBJTFMgXCh0YXJnZXQgMTE1IElMU1wpKSBUaiBFVApCVCAvRjEgMTEgVGYgNzIgNTY5IFRk
+ICgpIFRqIEVUCkJUIC9GMSAxMSBUZiA3MiA1NTIgVGQgKERyYWZ0IC0gZm9yIGludGVybmFsIHJl
+dmlldyBvbmx5LikgVGogRVQKZW5kc3RyZWFtCmVuZG9iago3IDAgb2JqCjw8IC9Qcm9kdWNlciAo
+TWljcm9zb2Z0OiBQcmludCBUbyBQREYpIC9DcmVhdGlvbkRhdGUgKEQ6MjAyNjExMTgwOTMwMDAr
+MDInMDAnKSA+PgplbmRvYmoKeHJlZgowIDgKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDE1
+IDAwMDAwIG4gCjAwMDAwMDAwNjQgMDAwMDAgbiAKMDAwMDAwMDEyMSAwMDAwMCBuIAowMDAwMDAw
+MjU3IDAwMDAwIG4gCjAwMDAwMDAzMjcgMDAwMDAgbiAKMDAwMDAwMDQwMiAwMDAwMCBuIAowMDAw
+MDAxMTE4IDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgOCAvUm9vdCAxIDAgUiAvSW5mbyA3IDAg
+UiA+PgpzdGFydHhyZWYKMTIxNQolJUVPRgo=
+
+--_000_AM9P195MB6206LZJEFUELQMYU_--

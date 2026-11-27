@@ -1,0 +1,71 @@
+Delivered-To: yael.harel.tlv@gmail.com
+Received: by 2002:a05:6a10:b45c:b0:9b0:690d:7f80 with SMTP id z831csp2018565mdb;
+        Tue, 24 Nov 2026 07:33:46 -0800 (PST)
+X-Google-Smtp-Source: AGHT+I5EYYy5Qs3xpUowvQLPRY1nsb7OhyxDMa5NI2cveBeSkuwbaFOwEd4+wLAkb7HP
+X-Received: by 2002:a17:90b:a81b:b0:6d0:3ce7:4c97 with SMTP id rrvdpqtot351.480.1795534426990;
+        Tue, 24 Nov 2026 07:33:46 -0800 (PST)
+Return-Path: <service@paypal.com>
+Received: from mx0.slc.paypal.com (mx0.slc.paypal.com. [173.0.84.226])
+        by mx.google.com with ESMTPS id e5bf2596d0-nugdt2pmsesi3173296.655.2026.11.24.07.33.46
+        for <yael.harel.tlv@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 24 Nov 2026 07:33:46 -0800 (PST)
+Received-SPF: pass (google.com: domain of service@paypal.com designates 173.0.84.226 as permitted sender) client-ip=173.0.84.226;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@paypal.com header.s=pp-dkim1 header.b=66MPBdJv;
+       spf=pass (google.com: domain of service@paypal.com designates 173.0.84.226 as permitted sender) smtp.mailfrom=service@paypal.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=paypal.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=paypal.com;
+	s=pp-dkim1; t=1795534425;
+	bh=aBjT/lAxRGjlQeKolB8NNwa/QBaWXrNbL50yW95o5Nw=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
+	b=q6DGHBy/7m0sCqCaMJMnwKUDN8XOmYe1iQ7KG4pHnyocqcf6mX47cwG8Gb3Oo1NZcegOMN
+	 8G4nkgMOm37A0Y8RSx1V5Wrju2g5dfzpZ5CF8RSSGB6zvygptQiLeU13QYpvpneZGdLhzs
+	 Oq/DeIMmMNqTTuDcFSGe77zd6sMXkS2we85A/stwcCxGbgCvWttMNDdy3MCpW8wn+dcOoa
+	 JbXLsmZ6ehN656kvCEIjyklApCn6ULFOFEOEFAA2qzqbgydsGmG/+IuEF46NDwmu9l+xkJ
+	 TGNlWLKchJwXxkLjDnfxbdX4kqjVFmttutfPB8c/np5exEZk3lEibeNYVxAKua==
+From: "service@paypal.com" <service@paypal.com>
+To: yael.harel.tlv@gmail.com
+Subject: Invoice from Geek Squad Support (0012874)
+Date: Tue, 24 Nov 2026 07:33:45 -0800
+Message-ID: <1795534425.485620.1006e7a537@paypal.com>
+X-Email-Type-Id: PPX001089:fdf3c6f2b64aa
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<html><head><meta charset=3D"utf-8"></head>
+<body style=3D"background:#f5f7fa;font-family:Helvetica,Arial,sans-serif;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0"><tr><td align=3D"=
+center" style=3D"padding:24px;">
+<table width=3D"600" cellpadding=3D"0" cellspacing=3D"0" style=3D"backgroun=
+d:#ffffff;">
+<tr><td style=3D"padding:24px 32px;font-size:26px;font-weight:bold;font-sty=
+le:italic;"><span style=3D"color:#003087;">Pay</span><span style=3D"color:#=
+009cde;">Pal</span></td></tr>
+<tr><td style=3D"padding:0 32px;font-size:22px;color:#2c2e2f;">Geek Squad S=
+upport sent you an invoice</td></tr>
+<tr><td style=3D"padding:20px 32px;font-size:14px;color:#2c2e2f;">
+<table cellpadding=3D"4" style=3D"font-size:14px;"><tr><td>Amount due:</td>=
+<td><b>$499.00 USD</b></td></tr>
+<tr><td>Due on:</td><td>Due on receipt</td></tr><tr><td>Invoice number:</td=
+><td>0012874</td></tr></table>
+<p style=3D"background:#f5f7fa;padding:12px;"><b>Seller note to customer:</=
+b><br>Your Geek Squad Total Protection plan has been renewed for $499.00. T=
+he amount will be charged to your account within 24 hours. If you did not a=
+uthorize this charge, call our support team immediately at +1 (808) 555-018=
+7 to cancel and receive a full refund.</p>
+<p><a href=3D"https://www.paypal.com/invoice/p/#INV2-K7M3-Q9XA-2B4R-8TNF" s=
+tyle=3D"background:#0070ba;color:#ffffff;padding:12px 32px;border-radius:24=
+px;text-decoration:none;font-weight:bold;">View and Pay Invoice</a></p>
+</td></tr>
+<tr><td style=3D"padding:20px 32px;font-size:11px;color:#6c7378;border-top:=
+1px solid #eaeced;">
+<a href=3D"https://www.paypal.com/us/smarthelp/home" style=3D"color:#6c7378=
+;">Help &amp; Contact</a> | <a href=3D"https://www.paypal.com/us/webapps/mp=
+p/ua/privacy-full" style=3D"color:#6c7378;">Privacy</a><br>
+PayPal is committed to preventing fraudulent emails. Emails from PayPal wil=
+l always contain your full name.<br>
+Copyright =C2=A9 1999-2026 PayPal, Inc. All rights reserved. PayPal is loca=
+ted at 2211 N. First St., San Jose, CA 95131.</td></tr>
+</table></td></tr></table></body></html>

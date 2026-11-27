@@ -36,7 +36,8 @@ has one obvious place, and everything about it is there.
 - Go slowly, one small step at a time. **Ask Ron questions before starting each step.**
 - Explain in simple English. Ron wants to understand every piece.
 - Never commit or push - Ron does that himself.
-- Test emails must be fake (example domains) - the repo may become public.
+- Test emails must be fake (example domains) - the repo may become public. **Except `test-mails/`**: there Ron chose
+  realistic made-up look-alike sites (paypal-notice.com, kvish6-tashlum.top), like real phishing.
 
 ## Where things are
 
@@ -63,6 +64,9 @@ job/
 ├── MY TODO - only for me.html      Ron's private to-do page (NOT in git): the 15-item plan Claude suggested on 27/11
 ├── WHAT_WE_BUILT.md                a detailed write-up of everything built so far (update it after each step)
 ├── Mail Detector.app               double-click → runs dev/open-app.sh
+├── test-mails/                     50 REALISTIC emails for testing by hand: bad1-45 (phishing / scams) + good1-5 (normal);
+│                                   11 in Hebrew, 10 with a small harmless fake file - written like real campaigns, NOT from
+│                                   our code; ABOUT.md = one line per email (what it is). Never open their web addresses
 ├── .gitignore                      keeps secrets, .venv, logs, Terraform state (+ terraform/.build/) and the PDF
 │                                   out of git (the list of known bad sites IS in git)
 ├── Dockerfile                      THE BOX the AWS servers run: Python 3.12 + packages + backend/ + frontend/,
@@ -118,8 +122,20 @@ job/
 │   ├── check-email.sh              grades ONE email in the terminal → backend/check_email.py
 │   ├── update-domain-lists.sh      THE REFRESH of the list of known bad sites (by hand, ~20 s) →
 │   │                               backend/domain_lists/build_domain_list.py (no keys, no secrets)
-│   └── send-traffic.sh             sends real visits to OUR site on AWS (the 22 samples + 2 bad requests) so the
-│                                   dashboard moves; prints each answer code and which server gave it
+│   ├── send-traffic.sh             sends real visits to OUR site on AWS (the 22 samples + 2 bad requests) so the
+│   │                               dashboard moves; prints each answer code and which server gave it
+│   │                               THE TEST TOOLS FOR AWS (README "Test it on AWS") - only ever OUR site:
+│   ├── check-site.sh               after apply: ✓ / ✗ - both servers answer + healthy, a scan → High, saved + History,
+│   │                               the logs from both servers, the alarms, the outside robot (localhost: AWS parts skipped)
+│   ├── load-test.sh                how much can it take? 10 → 25 → 50 → 100 scans a second → load_test.py
+│   ├── load_test.py                the load test's engine: scans ON TIME (a new visitor each), per step: answer time
+│   │                               (normal / slowest 5%), failures, which server; stops at the limit; 70% = traffic-high
+│   ├── break-it.sh                 breaks ONE thing on purpose + watches its alarm: stop-app (Session Manager: docker
+│   │                               stop), flood, bad-requests, busy-cpu - each ends by itself
+│   ├── check-destroyed.sh          after destroy: 29 direct questions to AWS + its tag search - nothing of ours left?
+│   ├── our-aws-site.sh             (sourced) our site's address (terraform output; refuses any other), the region,
+│   │                               "aws login first", the account number hidden
+│   └── checklist-lines.sh          (sourced) the ✓ / ✗ / ! lines and the result at the end
 ├── backend/                        Python server (FastAPI) - serves the page AND the API
 │   ├── main.py                     table of contents: creates the app, adds routes, serves frontend/
 │   ├── check_email.py              THE COMMAND-LINE SCRIPT: an email file → the grade printed (--language he, --json);
@@ -416,8 +432,9 @@ Planned, not built yet:
 - Wording: text inside pictures (OCR, with QR codes later); languages other than English and Hebrew.
 - Sender checks that need the internet (remote service): really proving DKIM signatures (DNS), domain age.
 - `terraform/` (AWS) - steps 3-7 built and tested; step 7b (15 more alarms, the outside robot, the busiest
-  browsers, AWS's database news) written, to be tested. Next: a LOAD TEST (dev/) → the alarm traffic-high
-  (all visitors together, at ~70% of the measured limit), then the demo plan.
+  browsers, AWS's database news) written, to be tested - together with the 4 test tools in dev/ (check-site,
+  load-test, break-it, check-destroyed: written + checked on the Mac, not run on AWS yet). Then: the alarm
+  traffic-high (all visitors together, at ~70% of the limit load-test.sh measures), then the demo plan.
   Maybe later: https through CloudFront (its own https address, no domain needed); email alerts (SNS).
 
 ## Reminders for Ron (say them at the right time)
@@ -436,6 +453,8 @@ Planned, not built yet:
 - **Server errors:** `backend/server.log` (our lines are JSON - one per action). On AWS: CloudWatch →
   Log groups → `/mail-detector/app` (or `cd terraform && terraform output dashboard`).
 - **Traffic for the AWS dashboard:** `./dev/send-traffic.sh "$(cd terraform && terraform output -raw website)"`.
+- **Test the AWS site:** `./dev/check-site.sh` (after apply) · `./dev/load-test.sh` · `./dev/break-it.sh stop-app |
+  flood | bad-requests | busy-cpu` · `./dev/check-destroyed.sh` (after destroy). They find the site by themselves.
 - **The database:** PostgreSQL 16 runs in the background (`./dev/start-database.sh` starts it; stop it with
   `brew services stop postgresql@16`). Look inside: `psql -h localhost mail_detector`.
   The app connects as `mail_detector_app` (only read / add / delete rows); the setup (`start-database.sh`)

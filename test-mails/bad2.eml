@@ -1,0 +1,102 @@
+Delivered-To: noa.friedman.il@gmail.com
+Received: by 2002:a05:6a10:eefe:b0:e9c:40f5:977e with SMTP id ff28csp1729441mdb;
+        Wed, 4 Nov 2026 17:41:09 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IDU5NP3cxmBDrftqski67vQKTuashe4c2J239CJiZ9f7aAEZVNcphl95Wzskoob
+X-Received: by 2002:a17:90b:35c1:b0:fdf:47c8:f026 with SMTP id pjqnenltzmcn.243.1793842869698;
+        Wed, 04 Nov 2026 17:41:09 -0800 (PST)
+Return-Path: <bounce@accounts-google-security.com>
+Received: from mta2.accounts-google-security.com (mta2.accounts-google-security.com. [203.0.113.14])
+        by mx.google.com with ESMTPS id 6f37c6cc4b-mrheej1pnbsi7772904.199.2026.11.04.17.41.09
+        for <noa.friedman.il@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 04 Nov 2026 17:41:09 -0800 (PST)
+Received-SPF: pass (google.com: domain of bounce@accounts-google-security.com designates 203.0.113.14 as permitted sender) client-ip=203.0.113.14;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@accounts-google-security.com header.s=default header.b=85UKYRxj;
+       spf=pass (google.com: domain of bounce@accounts-google-security.com designates 203.0.113.14 as permitted sender) smtp.mailfrom=bounce@accounts-google-security.com;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=accounts-google-security.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=accounts-google-security.com;
+	s=default; t=1793842867;
+	bh=YdiEXlk4e2gLyRenI50Fq2vpPCQLuxe/1NDvLnPpzMj=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
+	b=ThwsqwpKOi5qnojyRLz9Q3qI18DKbQvAiFjEIT3cU9OmWxACbsjtQikj7s3qaCHwsmoUXe
+	 WUErXw537+KpbZnfsug+nq/I6U9FyehmVql9dTwhPslXi7uL6U5Q+8qre6TeUNjlWFzxAj
+	 Jxa36BfsaGe2E/O9XCNBrp0sDkN9y5LlqpGEgsCAOhOh8aGfm5xENKTXCgMg72vKQjGB2k
+	 js3Z9CBQQ9WGJaDqIwccZB1AzSKOT1hERoz54Dohcls/QO9kPLnBf15MGaHW6OmydpRvSn
+	 ib0AFqeVfTMmtI3LI8a1z7oEwShbTYGMKMJQNEyKCp27p8SNOS42AHtcpMtewe==
+From: Google <no-reply@accounts-google-security.com>
+To: noa.friedman.il@gmail.com
+Subject: Security alert: New sign-in on Windows
+Date: Thu, 05 Nov 2026 01:41:07 +0000
+Message-ID: <igdmVgt0mCBOBsIdF6Bfd4-9AOYyg@accounts-google-security.com>
+Content-Type: multipart/alternative; boundary="000000000000f54622e34568"
+MIME-Version: 1.0
+
+--000000000000f54622e34568
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+A new sign-in on Windows
+
+noa.friedman.il@gmail.com
+
+We noticed a new sign-in to your Google Account on a Windows device. If thi=
+s was you, you don't need to do anything. If not, we'll help you secure you=
+r account.
+
+Device: Windows 11, Chrome
+Location: Lagos, Nigeria
+IP address: 203.0.113.41
+
+Check activity:
+https://accounts.google.com.signin-verify.top/ServiceLogin?continue=3Dhttps=
+%3A%2F%2Fmyaccount.google.com%2Fnotifications&id=3D8f3a1c27
+
+You received this email to let you know about important changes to your Goo=
+gle Account and services.
+=C2=A9 2026 Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043,=
+ USA
+
+--000000000000f54622e34568
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"></head>
+<body style=3D"margin:0;padding:0;background:#ffffff;font-family:Roboto,Ari=
+al,sans-serif;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0"><tr><td align=3D"=
+center" style=3D"padding:40px 0;">
+<table width=3D"520" cellpadding=3D"0" cellspacing=3D"0" style=3D"border:1p=
+x solid #dadce0;border-radius:8px;">
+<tr><td align=3D"center" style=3D"padding:32px 40px 16px 40px;border-bottom=
+:1px solid #dadce0;">
+<span style=3D"font-size:24px;color:#4285f4;">G</span><span style=3D"font-s=
+ize:24px;color:#ea4335;">o</span><span style=3D"font-size:24px;color:#fbbc0=
+5;">o</span><span style=3D"font-size:24px;color:#4285f4;">g</span><span sty=
+le=3D"font-size:24px;color:#34a853;">l</span><span style=3D"font-size:24px;=
+color:#ea4335;">e</span>
+<div style=3D"font-size:24px;color:#202124;padding-top:16px;">A new sign-in=
+ on Windows</div>
+<div style=3D"font-size:14px;color:#3c4043;padding-top:8px;">noa.friedman.i=
+l@gmail.com</div></td></tr>
+<tr><td style=3D"padding:20px 40px;font-size:14px;color:#3c4043;line-height=
+:20px;">
+We noticed a new sign-in to your Google Account on a Windows device. If thi=
+s was you, you don't need to do anything. If not, we'll help you secure you=
+r account.
+<table style=3D"padding-top:12px;font-size:13px;color:#5f6368;">
+<tr><td>Device:</td><td>Windows 11, Chrome</td></tr>
+<tr><td>Location:</td><td>Lagos, Nigeria</td></tr>
+<tr><td>IP address:</td><td>203.0.113.41</td></tr></table>
+<div style=3D"padding-top:28px;text-align:center;"><a href=3D"https://accou=
+nts.google.com.signin-verify.top/ServiceLogin?continue=3Dhttps%3A%2F%2Fmyac=
+count.google.com%2Fnotifications&id=3D8f3a1c27" style=3D"background:#1a73e8=
+;color:#ffffff;border-radius:4px;padding:10px 24px;text-decoration:none;fon=
+t-weight:500;">Check activity</a></div>
+</td></tr></table>
+<div style=3D"font-size:12px;color:#5f6368;padding:20px 40px;width:440px;te=
+xt-align:center;">You received this email to let you know about important c=
+hanges to your Google Account and services.<br>=C2=A9 2026 Google LLC, 1600=
+ Amphitheatre Parkway, Mountain View, CA 94043, USA</div>
+</td></tr></table></body></html>
+--000000000000f54622e34568--

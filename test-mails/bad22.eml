@@ -1,0 +1,77 @@
+Delivered-To: moshe.avraham60@gmail.com
+Received: by 2002:a05:6a10:a224:b0:aba:f0f9:9bb9 with SMTP id td80csp5512365mdb;
+        Sun, 8 Nov 2026 00:41:08 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IUjG3XS00Fk8gka1YDi069nfwYTAhBZN9w5/Xe6ShUWCwDCnroYG05gLCToqG3P
+X-Received: by 2002:a17:90b:c0ba:b0:eb6:4fdd:0d00 with SMTP id gnahuapnlbbx.680.1794127268562;
+        Sun, 08 Nov 2026 00:41:08 -0800 (PST)
+Return-Path: <service@leumi-online-verify.com>
+Received: from mail.leumi-online-verify.com (mail.leumi-online-verify.com. [198.51.100.74])
+        by mx.google.com with ESMTPS id 479db7eb95-v4sbkvhs7fsi1898907.072.2026.11.08.00.41.08
+        for <moshe.avraham60@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 08 Nov 2026 00:41:08 -0800 (PST)
+Received-SPF: pass (google.com: domain of service@leumi-online-verify.com designates 198.51.100.74 as permitted sender) client-ip=198.51.100.74;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@leumi-online-verify.com header.s=default header.b=cuZpYnBJ;
+       spf=pass (google.com: domain of service@leumi-online-verify.com designates 198.51.100.74 as permitted sender) smtp.mailfrom=service@leumi-online-verify.com;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=leumi-online-verify.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=leumi-online-verify.com;
+	s=default; t=1794127267;
+	bh=k7bg4bwXKn5/1/lgZ/Q5A/YyKcJsIMB44pXD13R8u3N=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
+	b=ZC5Zsk+FqDlTL30hacIN8xiNXPfzqTmoPP4epF1o9dcy0FN0Woi4XUbKC4sOKlKsgYTdqN
+	 eBdfkgPUTdHjSyqkw/CDLUVCLtuJJ9F1jKErqTBZVnfajECCquH/RLwrKqX/0pKAkp5ITR
+	 9+ssp9jblVgH/hk+a2Zn0P0l13KUSCojoGWpUU863bFkXBfLcKnpu5Lrtz9EveOS4BpjfP
+	 UYNgBd1OzpaegtZdzBTbBBlJV01xfOeZ5AhdvlLbeZUuP8aELEFZ9HXGpB31AoFBd+c8/Z
+	 RtKG1JY4ofqxIs5IYgOTYYFe35goy2umt/KGqaTQ8ioCsRfCSCl8Z8Ns6WM51C==
+From: =?utf-8?b?15HXoNenINec15DXldee15k=?= <service@leumi-online-verify.com>
+To: moshe.avraham60@gmail.com
+Subject: =?utf-8?b?15fXqdeR15XXoNeaINeU15XXkteR15wg15bXnteg15nXqiAtINeg15PXqNepINeQ?=
+ =?utf-8?b?15nXnteV16og16TXqNeY15nXnQ==?=
+Date: Sun, 08 Nov 2026 08:41:07 +0000
+Message-ID: <b1a95a4baab9a06eb7b17c571591a828@leumi-online-verify.com>
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html dir=3D"rtl" lang=3D"he"><head><meta charset=3D"utf-8">=
+</head>
+<body dir=3D"rtl" style=3D"margin:0;background:#f4f4f4;font-family:Arial,'S=
+egoe UI',sans-serif;">
+<div style=3D"max-width:600px;margin:0 auto;background:#ffffff;text-align:r=
+ight;">
+<div style=3D"background:#004c97;color:#ffffff;padding:16px 24px;font-size:=
+20px;font-weight:bold;">=D7=91=D7=A0=D7=A7 =D7=9C=D7=90=D7=95=D7=9E=D7=99</=
+div>
+<div style=3D"padding:24px;font-size:15px;color:#222222;line-height:24px;">
+<p>=D7=9C=D7=A7=D7=95=D7=97/=D7=94 =D7=A0=D7=9B=D7=91=D7=93/=D7=94,</p>
+<p>=D7=91=D7=9E=D7=A1=D7=92=D7=A8=D7=AA =D7=A2=D7=93=D7=9B=D7=95=D7=9F =D7=
+=9E=D7=A2=D7=A8=D7=9B=D7=95=D7=AA =D7=94=D7=90=D7=91=D7=98=D7=97=D7=94 =D7=
+=A9=D7=9C =D7=94=D7=91=D7=A0=D7=A7, =D7=A0=D7=93=D7=A8=D7=A9 =D7=9C=D7=90=
+=D7=9E=D7=AA =D7=90=D7=AA =D7=A4=D7=A8=D7=98=D7=99=D7=9A. =D7=A2=D7=93 =D7=
+=9C=D7=94=D7=A9=D7=9C=D7=9E=D7=AA =D7=94=D7=90=D7=99=D7=9E=D7=95=D7=AA, =D7=
+=94=D7=92=D7=99=D7=A9=D7=94 =D7=9C=D7=97=D7=A9=D7=91=D7=95=D7=A0=D7=9A =D7=
+=91=D7=90=D7=AA=D7=A8 =D7=95=D7=91=D7=90=D7=A4=D7=9C=D7=99=D7=A7=D7=A6=D7=
+=99=D7=94 <b>=D7=AA=D7=95=D7=92=D7=91=D7=9C</b>.</p>
+<p>=D7=9C=D7=A6=D7=95=D7=A8=D7=9A =D7=94=D7=90=D7=99=D7=9E=D7=95=D7=AA =D7=
+=99=D7=A9 =D7=9C=D7=94=D7=96=D7=99=D7=9F:</p>
+<ul><li>=D7=9E=D7=A1=D7=A4=D7=A8 =D7=AA=D7=A2=D7=95=D7=93=D7=AA =D7=96=D7=
+=94=D7=95=D7=AA</li><li>=D7=A7=D7=95=D7=93 =D7=9E=D7=96=D7=94=D7=94</li><li=
+>=D7=A4=D7=A8=D7=98=D7=99 =D7=9B=D7=A8=D7=98=D7=99=D7=A1 =D7=94=D7=90=D7=A9=
+=D7=A8=D7=90=D7=99 (=D7=9C=D7=A6=D7=95=D7=A8=D7=9A =D7=96=D7=99=D7=94=D7=95=
+=D7=99 =D7=91=D7=9C=D7=91=D7=93)</li></ul>
+<p style=3D"padding:10px 0;"><a href=3D"https://leumi-online-verify.com/il/=
+login/verify.php" style=3D"background:#004c97;color:#ffffff;padding:12px 30=
+px;text-decoration:none;font-weight:bold;border-radius:4px;">=D7=9C=D7=90=
+=D7=99=D7=9E=D7=95=D7=AA =D7=94=D7=A4=D7=A8=D7=98=D7=99=D7=9D</a></p>
+<p>=D7=90=D7=9D =D7=94=D7=90=D7=99=D7=9E=D7=95=D7=AA =D7=9C=D7=90 =D7=99=D7=
+=95=D7=A9=D7=9C=D7=9D =D7=AA=D7=95=D7=9A 24 =D7=A9=D7=A2=D7=95=D7=AA, =D7=
+=94=D7=97=D7=A9=D7=91=D7=95=D7=9F =D7=99=D7=99=D7=97=D7=A1=D7=9D =D7=9C=D7=
+=A4=D7=A2=D7=95=D7=9C=D7=95=D7=AA =D7=91=D7=90=D7=99=D7=A0=D7=98=D7=A8=D7=
+=A0=D7=98.</p>
+<p>=D7=91=D7=91=D7=A8=D7=9B=D7=94,<br>=D7=91=D7=A0=D7=A7 =D7=9C=D7=90=D7=95=
+=D7=9E=D7=99 =D7=9C=D7=99=D7=A9=D7=A8=D7=90=D7=9C =D7=91=D7=A2"=D7=9E</p>
+<p style=3D"font-size:12px;color:#888888;">=D7=9C=D7=A9=D7=90=D7=9C=D7=95=
+=D7=AA =D7=A0=D7=99=D7=AA=D7=9F =D7=9C=D7=A4=D7=A0=D7=95=D7=AA =D7=9C=D7=9E=
+=D7=95=D7=A7=D7=93 =D7=94=D7=A9=D7=99=D7=A8=D7=95=D7=AA *2266</p>
+</div></div></body></html>

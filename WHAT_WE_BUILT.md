@@ -72,6 +72,10 @@ The Upwind "Cloud Monitoring Engineer" home assignment (the PDF in this folder) 
 | Server errors | `backend/server.log` |
 | The Docker box (what AWS runs) | from `job/`: `docker build -t mail-detector .` → `docker run --rm -p 8001:8000 -e DATABASE_URL=postgresql://mail_detector_app@host.docker.internal:5432/mail_detector mail-detector` → http://localhost:8001 |
 | AWS (Terraform) | from `terraform/`: `terraform init` (once) → `plan` (shows only) → `apply` (builds) → `destroy` (deletes all). Sign in first with `aws login` |
+| After `apply` | `./dev/check-site.sh` - a ✓ / ✗ checklist: both servers answer and are healthy, a scan works and is saved, the logs arrive from both servers, the alarms, the outside robot (also `http://localhost:8000` - the AWS parts skipped) |
+| How much can it take? | `./dev/load-test.sh` - 10 → 25 → 50 → 100 scans a second, 1 minute each; stops at the limit |
+| Break it on purpose | `./dev/break-it.sh stop-app` / `flood` / `bad-requests` / `busy-cpu` - says which alarm should ring and when, then watches it |
+| After `destroy` | `./dev/check-destroyed.sh` - asks AWS, kind by kind, that nothing of ours is left |
 | Try it | drag any file from `backend/tests/sample_emails/` into the page (22 fake test emails) |
 
 **The API:**
@@ -931,3 +935,23 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
    25 Israeli brands; then switched from SQLite to ONE plain text file in git (no database) + "keep one";
    Phishing.Database only (URLhaus taken out); 748 tests. Not yet: seeing it on AWS (the next apply carries the
    file in the box).
+5. **Written 27 Nov - the test tools for AWS** (Ron chose all four, shown in the README's "Test it on AWS"):
+   one command per test, each says first what should happen, only ever our own site (`dev/our-aws-site.sh`
+   refuses any other address), the account number never printed.
+   - `dev/check-site.sh` - after `apply`: the site, BOTH servers answering (`X-Served-By`), the load balancer's
+     list + the server group, a fake phishing sample → High / Very High, the list of known bad sites inside the
+     box, saved + read back from History (then deleted), the lines in CloudWatch from both servers, the alarms
+     (OK / ringing / waiting), the outside robot's last visit.
+   - `dev/load-test.sh` + `dev/load_test.py` - scans at a steady speed in steps; each scan a new visitor (no
+     cookie); a step "holds" with under 1% failed and the slowest 5% within 3 s; the answer: the limit, and
+     70% of it for a future `traffic-high` alarm.
+   - `dev/break-it.sh` - `stop-app` (Session Manager: `docker stop` on one server → `server-unhealthy`, AWS
+     replaces it), `flood` (one browser, ~15 a second, 5 min → `one-visitor-flooding`), `bad-requests` (404s +
+     empty emails, 11 min → `many-4xx`, `scans-failing`), `busy-cpu` (`nice -n 19 yes` on every CPU of one
+     server, 13 min → `servers-cpu-high`). Every break ends by itself.
+   - `dev/check-destroyed.sh` - after `destroy`: 29 direct questions to AWS (servers, load balancer, NAT +
+     address, VPC, database + snapshots + backups, ECR, both passwords, alarms, dashboard, log books, saved
+     searches, EventBridge, the robot + its program + bucket, IAM) + AWS's tag search. An unanswered question
+     is ✗, never "nothing left".
+   Checked on the Mac: `check-site.sh` and `load-test.sh` against the local app (all ✓); every AWS command and
+   query checked by the AWS CLI itself (it refuses a wrong option or query before asking AWS). Not yet: run on AWS.

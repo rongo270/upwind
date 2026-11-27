@@ -1,0 +1,78 @@
+Received: from DU2PR04CA2982.EURPRD04.PROD.OUTLOOK.COM (2603:10a6:102:711::31)
+ by AM9P195MB2634.EURP195.PROD.OUTLOOK.COM with HTTPS; Fri, 20 Nov 2026 09:03:52 +0000
+Received: from DB1PEPF000D5894.eurprd03.prod.outlook.com
+ (2603:10a6:102:93f::74) by DU2PR04CA2982.eurprd04.prod.outlook.com
+ (2603:10a6:800:23b::96) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend
+ Transport; Fri, 20 Nov 2026 09:03:49 +0000
+Authentication-Results: spf=pass (sender IP is 209.85.218.49)
+ smtp.mailfrom=gmail.com; dkim=pass (signature was verified)
+ header.d=gmail.com;dmarc=pass action=none
+ header.from=gmail.com;compauth=pass reason=109
+Received-SPF: Pass (protection.outlook.com: domain of gmail.com
+ designates 209.85.218.49 as permitted sender)
+ receiver=protection.outlook.com; client-ip=209.85.218.49;
+ helo=mail-ej1-f49.google.com; pr=C
+Received: from mail-ej1-f49.google.com (209.85.218.49) by
+ DB1PEPF000D5894.mail.protection.outlook.com (10.167.119.168) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Fri, 20 Nov 2026 09:03:45 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com;
+	s=20230601; t=1795165424;
+	bh=i46HLw2BIDBZuIkWzUpi8RtotMHxzKGRb2zvGrsEVoB=;
+	h=mime-version:from:date:message-id:subject:to;
+	b=JluvCueWdwsO5ge8dH4I5r8fpgoq5huFJVq5EHAJmEihU2JCYzX7HjhW/tfquOAOpfAbbN
+	 MQPr7TS7kNskIOYqsY89MS3HzeZ/hn6p7tNBUjXdS6i8ni85u5qqNe5BhYP9NfbynsOMfc
+	 CfqfO4Nq9JTN+cSwZlCE2TPVXnSs8m4OOpK6HCvAyqxjVPwSBJRk/76AniJRZHla/LY2nV
+	 qUaTExQqoHLKk+8xDz3+5yukjgYDRjasn52kS9qgoRrT/5VFCy9Doyt+6W7a14UgaTZDYq
+	 T8gGNzquU1pFBLO0TbTR62VYO4OPQXVKJOVx6uL/2pbP2qrX4wGqUvXealPUWY==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20230601; t=1795165424;
+	h=to:subject:message-id:date:from:mime-version;
+	bh=o5zlDAvasW8j+bC+oLQbvdQeYJWtLZ11z67q+qSTQMN=;
+	b=ZuTdS6XPPUkbQ0yVYabKovwF0cQaBwrAz7hteROZwM49WUlY9jk0OR2/6uisU7iRwRtZ2+
+	 qA/jHdctKrAIeBsa6cR3Ly31uzu8CYoydF/VvoRdb4vGQouTIgcPO9TgqT6QQwXrjBjqyE
+	 BKm0Dq2HeI3M/dL2Ssay1RyHx6hJ3hHIskkImWcgyq75qjdUpb==
+X-Gm-Message-State: AOJu0YKxd+7Y39VTJxFJlj+JA2WlHTN0xeqrvCjm013qpIwDPVCs3OLeNAb3aV9U
+From: =?utf-8?b?15nXldeh15kg16TXqNel?= <yossi.peretz.office@gmail.com>
+To: dana.mizrahi@orvanta.co.il
+Subject: =?utf-8?b?15PXl9eV16M=?=
+Date: Fri, 20 Nov 2026 11:03:44 +0200
+Message-ID: <344F5FEA-D8C6-4586-809F-4B4CFB3065C5@gmail.com>
+X-Mailer: iPhone Mail (22B91)
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Return-Path: yossi.peretz.office@gmail.com
+X-MS-Exchange-Organization-ExpirationStartTime: 20 Nov 2026 09:03:45.000 (UTC)
+X-MS-Exchange-Organization-Network-Message-Id: 72bfccff-e341-4bc1-b0c1-4907ea20d612
+X-MS-Exchange-Organization-AuthSource: DB1PEPF000D5894.eurprd03.prod.outlook.com
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+X-MS-Exchange-Transport-EndToEndLatency: 00:00:03.3131490
+
+=D7=94=D7=99=D7=99 =D7=93=D7=A0=D7=94,
+
+=D7=90=D7=AA =D7=96=D7=9E=D7=99=D7=A0=D7=94? =D7=90=D7=A0=D7=99 =D7=91=D7=
+=A4=D7=92=D7=99=D7=A9=D7=94 =D7=A2=D7=9D =D7=A2=D7=95=D7=A8=D7=9A =D7=93=D7=
+=99=D7=9F =D7=95=D7=9C=D7=90 =D7=99=D7=9B=D7=95=D7=9C =D7=9C=D7=93=D7=91=D7=
+=A8 =D7=91=D7=98=D7=9C=D7=A4=D7=95=D7=9F.
+
+=D7=90=D7=A0=D7=99 =D7=A6=D7=A8=D7=99=D7=9A =D7=A9=D7=AA=D7=91=D7=A6=D7=A2=
+=D7=99 =D7=94=D7=99=D7=95=D7=9D =D7=94=D7=A2=D7=91=D7=A8=D7=94 =D7=91=D7=A0=
+=D7=A7=D7=90=D7=99=D7=AA =D7=93=D7=97=D7=95=D7=A4=D7=94 =D7=9C=D7=A1=D7=A4=
+=D7=A7 =D7=97=D7=93=D7=A9 =D7=A2=D7=91=D7=95=D7=A8 =D7=A2=D7=A1=D7=A7=D7=94=
+ =D7=A9=D7=90=D7=A0=D7=97=D7=A0=D7=95 =D7=A1=D7=95=D7=92=D7=A8=D7=99=D7=9D.=
+ =D7=94=D7=A1=D7=9B=D7=95=D7=9D =D7=94=D7=95=D7=90 86,500 =E2=82=AA.
+=D7=90=D7=9C =D7=AA=D7=93=D7=91=D7=A8=D7=99 =D7=A2=D7=9C =D7=96=D7=94 =D7=
+=A2=D7=9D =D7=90=D7=A3 =D7=90=D7=97=D7=93 =D7=91=D7=9E=D7=A9=D7=A8=D7=93 =
+=D7=91=D7=99=D7=A0=D7=AA=D7=99=D7=99=D7=9D, =D7=96=D7=94 =D7=A8=D7=92=D7=99=
+=D7=A9.
+
+=D7=AA=D7=A2=D7=A0=D7=99 =D7=9C=D7=99 =D7=9B=D7=90=D7=9F =D7=95=D7=90=D7=A9=
+=D7=9C=D7=97 =D7=9C=D7=9A =D7=90=D7=AA =D7=A4=D7=A8=D7=98=D7=99 =D7=94=D7=
+=97=D7=A9=D7=91=D7=95=D7=9F.
+
+=D7=99=D7=95=D7=A1=D7=99
+
+=D7=A0=D7=A9=D7=9C=D7=97 =D7=9E=D7=94-iPhone =D7=A9=D7=9C=D7=99
