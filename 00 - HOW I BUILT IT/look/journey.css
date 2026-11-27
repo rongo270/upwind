@@ -515,6 +515,7 @@ th, td { text-align: right; padding: 10px 14px; border-bottom: 1px solid var(--l
 th { background: var(--surface-2); font-weight: 650; }
 tr:last-child td { border-bottom: 0; }
 td:first-child { white-space: nowrap; }
+table.wrap-first td:first-child { white-space: normal; }   /* side-by-side tables: long descriptions wrap */
 
 /* step arrows: a row of boxes (RTL: read right to left) */
 .flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 14px 0 20px; }
