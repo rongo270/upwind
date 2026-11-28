@@ -14,7 +14,8 @@ among 400,000 (~6 µs a link). Nothing is ever changed, so all the threads of an
 A missing or broken file is logged once - then every lookup says "not on the list" and the grade says the
 list wasn't checked. DOMAIN_LIST_FILE (the tests' tiny fake list) picks another file.
 
-Called by:  bad_list_findings.py, ../verdict/coverage.py (list_date), build_domain_list.py (LIST_FILE)
+Called by:  bad_list_findings.py, ../verdict/coverage.py (list_date), build_domain_list.py (LIST_FILE),
+            known_sites.py (LoadedList - the list of known sites is searched the same way)
 Uses:       ../risk_common/owner_domain.py
 """
 

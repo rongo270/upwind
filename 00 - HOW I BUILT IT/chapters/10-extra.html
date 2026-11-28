@@ -1,7 +1,11 @@
 <!doctype html>
 <!-- CHAPTER 10 - תוספות. Sub-tabs: improving the monitoring (the holes, the 4 groups, more ideas), expanding the
-     links (the big domain list, how it is kept, what was really built), and Ron's 5 terms. Each: a brief, what Ron did,
-     "how I thought" with his choice. Only Ron's words.
+     links (the big domain list, how it is kept, what was really built), https (CloudFront, the locked door, what
+     changed, what I learned - HIDDEN for now: AWS refused CloudFront until the account is verified, so the site
+     runs on http; to show it, remove "hidden" from its button + section), this page on the site
+     (/how-i-built-it/ + the app's button), and Ron's 5 terms.
+     Each: a brief, what Ron did, "how I thought" with his choice. Ron's words (https + this page: written by Claude
+     in Ron's voice, from his choices, at his request).
      Called by: OPEN ME.html (tab + card 10), look/tab-bar.js (tabs, back / next)
      Uses:      ../look/journey.css, theme-switch.js, tab-bar.js, sub-tabs.js, terms.js, term-tips.js -->
 <html lang="he" dir="rtl">
@@ -24,13 +28,15 @@
 
 <main class="page">
   <header class="chapter-head">
-    <span class="eyebrow">פרק 10 · 27/11</span>
+    <span class="eyebrow">פרק 10 · 27-28/11</span>
     <h1>תוספות</h1>
   </header>
 
   <div class="subtabs" role="tablist">
     <button data-sub="monitoring">שיפור המוניטורים</button>
     <button data-sub="links">הרחבת הלינקים</button>
+    <button data-sub="https" hidden>https</button>
+    <button data-sub="site-page">הדף הזה באתר</button>
     <button data-sub="terms">מושגים</button>
   </div>
 
@@ -139,6 +145,96 @@
     </div>
     <div class="commits"><span class="commits-label">קומיט:</span><span class="commit"><span class="hash">7cf0188</span>How I Build and phishing urls</span></div>
 
+  </section>
+
+  <!-- ===== https (CloudFront) ===== -->
+  <section class="subpanel" data-sub="https" hidden>
+    <p class="brief">עכשיו נעביר את האתר ל-https. גם כי הדפדפנים כבר מזהירים לפני שנכנסים לאתר ב-http, וגם כי אם ארצה לעשות תוסף ל-Gmail,
+      הוא חייב לדבר עם השרת ב-https.</p>
+
+    <div class="did-title">מה עשיתי</div>
+    <p>עד עכשיו האתר עבד ב-http רגיל, ישר מול ה-Load Balancer בפורט 80. בשביל https צריך תעודה, ובשביל תעודה צריך דומיין משלנו - שאותו צריך לקנות.
+      אז במקום זה שמנו CloudFront לפני ה-Load Balancer: הוא נותן לאתר כתובת משלו (משהו כמו <code>https://d1234abcd.cloudfront.net</code>) עם תעודה בחינם,
+      ומי שנכנס ב-http מועבר לבד ל-https.</p>
+    <div class="flow">
+      <div><b>הדפדפן</b>המשתמש</div>
+      <div class="arrow">←</div>
+      <div><b>CloudFront</b><span class="port">https</span> · תעודה בחינם</div>
+      <div class="arrow">←</div>
+      <div><b>Load Balancer</b><span class="port">פורט 80</span> + מפתח סודי</div>
+      <div class="arrow">←</div>
+      <div><b>השרתים</b><span class="port">פורט 8000</span></div>
+    </div>
+    <p>CloudFront לא שומר כלום אצלו (בלי cache) - כל בקשה עוברת לשרתים שלנו, כי כל משתמש רואה את ההיסטוריה שלו, והסריקות הן POST.
+      וזה בחינם: ל-CloudFront יש חלק חינמי של 1TB ו-10 מיליון בקשות בחודש.</p>
+
+    <details class="thinking">
+      <summary><span class="tag">איך חשבתי</span> הדרך בין CloudFront ל-Load Balancer</summary>
+      <div>
+        <p>הבעיה היא שבין CloudFront ל-Load Balancer זה עדיין http, וה-Load Balancer עדיין ציבורי - כלומר כל אחד יכול לעקוף את CloudFront
+          ולהיכנס אליו ישר. היו לי 2 אפשרויות:</p>
+        <div class="grid-2">
+          <div class="mini"><b class="mini-title">דלת ציבורית נעולה</b>ה-Load Balancer נשאר ציבורי, אבל השומר שלו (Security Group) מכניס רק את
+            הכתובות של CloudFront - רשימה ש-AWS מעדכנים בעצמם. ובנוסף, CloudFront שלנו שולח עם כל בקשה header סודי (״מפתח״), וה-Load Balancer
+            מעביר לשרתים רק בקשות עם המפתח. כל השאר מקבלים 403.</div>
+          <div class="mini"><b class="mini-title">Load Balancer פרטי לגמרי</b>בלי כתובת באינטרנט בכלל - CloudFront מגיע אליו מבפנים של AWS
+            (VPC Origin). הכי בטוח, וגם חוסך קצת כסף. אבל AWS מנקים אחריו לאט, ו-terraform destroy יכול להיכשל ולדרוש להריץ אותו שוב.</div>
+        </div>
+        <p>ולמה צריך גם מפתח וגם רשימת כתובות? כי הכתובות של CloudFront משותפות לכל הלקוחות של AWS - כל אחד יכול לפתוח CloudFront משלו ולכוון
+          אותו ל-Load Balancer שלנו. את המפתח יודע רק ה-CloudFront שלנו.</p>
+        <div class="choice"><b>מה בחרתי:</b> את הדלת הציבורית הנעולה. בדמו אני מקים ומוחק את הכל בשידור חי, ואני לא רוצה ש-destroy ייתקע לי
+          מול הבודקים. וזאת גם הדרך הרגילה ש-AWS ממליצים עליה.</div>
+      </div>
+    </details>
+
+    <h3>מה השתנה באפליקציה</h3>
+    <p>כמעט כלום. הדף פונה לשרת בכתובות קצרות (<code>/api/...</code>), אז הוא עובד אותו דבר גם ב-https. היו רק 2 תיקונים קטנים בשרת:</p>
+    <ul>
+      <li>הכתובת של המשתמש בלוגים - אחרת היינו רואים בלוג את הכתובת של CloudFront ולא של המשתמש. עכשיו השרתים מאמינים גם ל-CloudFront
+        (רק לכתובות שלו), ככה שעדיין אי אפשר לזייף את הכתובת.</li>
+      <li>המנעול של העוגייה (Secure) - ה-Load Balancer רואה רק http שמגיע מ-CloudFront, אז השרת קורא את ההערה של CloudFront שאומרת שהמשתמש
+        נכנס ב-https.</li>
+    </ul>
+    <p>והוספתי ל-<code>check-site.sh</code> עוד 3 בדיקות: שהכתובת ב-https, ש-http מעביר ל-https, ושאי אפשר להיכנס ישר ל-Load Balancer.
+      ו-<code>check-destroyed.sh</code> בודק עכשיו גם ש-CloudFront נמחק.</p>
+
+    <section class="learned">
+      <h2>מה למדתי</h2>
+      <details>
+        <summary>יש דברים ש-AWS לא יודע לשנות - רק למחוק ולבנות מחדש</summary>
+        <div>
+          <p>שיניתי את התיאור של השומר של ה-Load Balancer (במקום ״http מכולם״ - ״http רק מ-CloudFront״), ו-AWS לא יודע לשנות תיאור של שומר.
+            הוא חייב למחוק אותו ולבנות חדש. אבל אי אפשר למחוק שומר שה-Load Balancer עדיין משתמש בו, אז Terraform היה נתקע.</p>
+          <p>לכן בפעם הראשונה צריך לעשות destroy ואז apply. מהפעם הבאה apply רגיל מספיק.</p>
+        </div>
+      </details>
+    </section>
+    <div class="commits"><span class="commits-label">קומיט:</span><span class="commit"><span class="hash">778a27e</span>https</span></div>
+  </section>
+
+  <!-- ===== this page on the site ===== -->
+  <section class="subpanel" data-sub="site-page">
+    <p class="brief">חששתי שהבודקים לא יורידו את הפרויקט, יסתכלו רק על ה-repo ב-GitHub, ולא יראו את הדף הזה בכלל.</p>
+
+    <div class="did-title">מה עשיתי</div>
+    <p>הדף הזה נמצא עכשיו גם באתר עצמו, בכתובת <code>/how-i-built-it/</code>, ובאפליקציה יש כפתור ״📖 איך בניתי את זה״ ליד ההיסטוריה,
+      שפותח אותו בלשונית חדשה.</p>
+    <details class="thinking">
+      <summary><span class="tag">איך חשבתי</span> איך הבודקים יגיעו לדף</summary>
+      <div>
+        <p>היו לי 3 אפשרויות:</p>
+        <ul>
+          <li><b>להוריד מ-GitHub</b> (Download ZIP) - עובד תמיד, אבל צריך להוריד, לפתוח את ה-ZIP וללחוץ פעמיים. הרבה לא יטרחו.</li>
+          <li><b>לשלוח במייל</b> - התיקייה שוקלת בערך 11MB ב-ZIP, אז זה עובר. אבל ZIP מלא בקבצי HTML ו-JavaScript מכתובת שהם לא מכירים,
+            זה בדיוק מה שמסנני דואר חוסמים. בדקתי את זה גם בגלאי שלנו: הוא נתן לקובץ סיכון גבוה - ״תוכנה בתוך הארכיון״ (קבצי ה-JavaScript של הדף).</li>
+          <li><b>להעלות לשרתים</b> - 12MB זה כלום בשביל שרת, וזה לינק אחד ביחד עם האפליקציה.</li>
+        </ul>
+        <div class="choice"><b>מה בחרתי:</b> להעלות לשרתים, עם כפתור באפליקציה. ההורדה מ-GitHub נשארת ב-README כגיבוי, כי אחרי destroy האתר
+          כבר לא קיים.</div>
+      </div>
+    </details>
+    <p>הדף נכנס לקופסה (Docker) ביחד עם האפליקציה. ובגלל שהשם של הקופסה הוא טביעת אצבע של כל הקבצים שבתוכה, כל שינוי בדף הזה יוצר קופסה חדשה
+      ב-apply הבא - בלי לעשות כלום מיוחד.</p>
   </section>
 
   <!-- ===== terms ===== -->

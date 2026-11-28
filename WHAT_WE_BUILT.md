@@ -731,9 +731,9 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
 | The script | saves nothing (page only) |
 | Git | Ron commits and pushes himself |
 | AWS network | option B: the servers in PRIVATE subnets (no public address), one NAT for their trips out (~$1.20/day) |
-| AWS guards | all in one file (`security-groups.tf`): CloudFront's addresses ONLY → 80 → load balancer → 8000 → servers → 5432 → database |
+| AWS guards | all in one file (`security-groups.tf`): anyone → 80 → load balancer → 8000 → servers → 5432 → database (with https on: CloudFront's addresses ONLY → 80) |
 | Getting into a server | no SSH (port 22 closed) - Session Manager in the AWS website |
-| https | CloudFront in front (`terraform/https.tf`, 28 Nov): its own `https://…cloudfront.net` address with a free certificate - no domain to buy. Ron's choice: "the locked public door" - the load balancer stays public, but only CloudFront's addresses get in AND only with our secret header (the door key); not the fully private load balancer (a "VPC origin": safest, but AWS cleans up after it slowly, so `destroy` could fail in the live demo). Why now: Chrome warns before plain-http sites, and a Gmail add-on needs https |
+| https | OFF for now - AWS refused CloudFront ("your account must be verified" - a support case), so it's behind a switch (`setup.tf`: `https_through_cloudfront`, default false) and the site runs on plain http. When on: CloudFront in front (`terraform/https.tf`, 28 Nov): its own `https://…cloudfront.net` address with a free certificate - no domain to buy. Ron's choice: "the locked public door" - the load balancer stays public, but only CloudFront's addresses get in AND only with our secret header (the door key); not the fully private load balancer (a "VPC origin": safest, but AWS cleans up after it slowly, so `destroy` could fail in the live demo). Why now: Chrome warns before plain-http sites, and a Gmail add-on needs https |
 | Terraform state | the local `terraform.tfstate` (gitignored - holds secrets); no shared S3 state |
 | AWS database | RDS PostgreSQL 16, `db.t4g.micro`, 20 GB encrypted, private, SSL required, 1 day of backups (the Free plan refused 7) |
 | Database zones | ONE (zone a) - two zones (Multi-AZ) isn't in the Free plan |
@@ -798,10 +798,12 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
   down until it's back (scans still work). The fix on a Paid plan: `multi_az = true` in `terraform/database.tf`.
 - **AWS: backups only 1 day back** - the Free plan refuses more (`FreeTierRestrictionError`); a Paid plan allows
   up to 35 days (`backup_retention_period` in `terraform/database.tf`).
-- **AWS: CloudFront → the load balancer is plain http** - the visitor ↔ CloudFront part is https, but the load
-  balancer has no certificate (that needs our own domain). Only our CloudFront can reach it (its guard + the door
-  key). Fully private would be a "VPC origin" (no public load balancer at all) - not chosen: AWS cleans up after
-  it slowly, so `terraform destroy` could fail in the live demo.
+- **AWS: plain http for now** - https (CloudFront) is built but switched OFF: AWS refuses CloudFront on this
+  account until it is verified (a support case). So the visitor cookie isn't `Secure` on AWS, and browsers may
+  warn before opening the site. With the switch on, CloudFront → the load balancer is still plain http (the
+  visitor ↔ CloudFront part is https; the load balancer has no certificate - that needs our own domain), but only
+  our CloudFront can reach it (its guard + the door key). Fully private would be a "VPC origin" - not chosen: AWS
+  cleans up after it slowly, so `terraform destroy` could fail in the live demo.
 - **AWS: no alert emails** - an alarm only turns red on the dashboard; someone has to look. Adding email is one
   SNS topic + a subscription (the address in the gitignored `terraform.tfvars`).
 - **AWS: app log lines can be lost** if CloudWatch can't take them for a while (non-blocking on purpose: the app
@@ -1008,7 +1010,9 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
    - **The fixes** (each with tests):
      1. trust only a WELL-KNOWN sender (a brand's own domain or Tranco's top 100,000 - `domain_lists/known_sites.py`,
         `known-sites.txt`, made by the refresh) and never free mail: a confirmed Gmail "CEO" and an attacker's
-        own new domain with a real DMARC got the discount (0/100)
+        own new domain with a real DMARC got the discount (0/100). From a trusted sender "call us" is normal
+        (a real bank's fraud alert) - `grade_rules.NORMAL_FROM_TRUSTED` - so bad41 (PayPal abused) stays a miss.
+        The list is searched like the bad list, as it is in memory: +1.8 MB per app copy (a Python set was 14 MB)
      2. `risk_common/fake_government.py`: a name with gov.il / gov-il that isn't under gov.il → strong
      3. brands.json: Hebrew sender names ("names": משטרת ישראל, בנק לאומי …) + Maccabi, Clalit, Leumit, Clal,
         Hilan, Salesforce, Okta, AliExpress (tried on Tranco's 1M); one brand's own domain never imitates another
@@ -1072,3 +1076,25 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
    Checked: 3 new tests (served, the page's link, in the box), all 802 tests pass; a real server on the Mac:
    the home page, a chapter, the look, a screenshot, and all 97 links in the pages answer 200. Not yet: on AWS
    (the next `destroy` → `apply`).
+10. **28 Nov - AWS refused CloudFront → an https switch, OFF.** The apply stopped at CloudFront: *"Your account
+   must be verified before you can add new CloudFront resources. To verify your account, please contact AWS
+   Support"* (403) - new accounts must ask first. Everything else was built, so the load balancer let in only
+   CloudFront, which didn't exist: the site was unreachable. Ron's choice: a switch, plain http for now (no time
+   for the support case yet), and the story's https parts kept but hidden.
+   - **The switch:** `https_through_cloudfront` in `setup.tf` (default false). Off: no CloudFront, no door key,
+     the guard lets in anyone on 80, the door forwards every visit, `website` = the load balancer's http
+     address. On: everything from step 8. Switching either way is a normal `apply` - no destroy: the guard's
+     description now fits both modes, and Terraform ignores a change to it (AWS can only rebuild a guard to
+     change it, which gets stuck). The servers' setup is the same in both modes (they always trust CloudFront's
+     addresses for `X-Forwarded-For`), so the switch doesn't replace them.
+   - **The tools:** `our-aws-site.sh` accepts either address (exactly what terraform printed); `check-site.sh`
+     shows one yellow line "plain http - https is switched off" instead of the 3 https checks.
+   - **The story:** the https tab of chapter 10 and the CloudFront picture on the home page are still in the
+     files, marked `hidden` (`sub-tabs.js` skips a hidden tab - also from the address; `journey.css`: hidden
+     never shows). The README's picture is back to http.
+   - **To turn https on later:** AWS Support → Create case → Account and billing, paste the error; after AWS
+     verifies: the switch → true, `terraform apply`, and remove `hidden` from the 2 story parts (+ hide the http
+     picture).
+   Checked: `terraform validate` + `plan` (2 to add, 3 to change, 4 to destroy - no guard rebuild), the tools'
+   site detection (the load balancer's http address, CloudFront, localhost), the story rendered (one picture,
+   no https tab even with `#https`).

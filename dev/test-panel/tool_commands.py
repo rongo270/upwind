@@ -128,7 +128,7 @@ def read_steps(value):
 
 
 def find_our_aws_site():
-    """Our AWS site's address (https, CloudFront), by the SAME rules the other tools use (dev/our-aws-site.sh
+    """Our AWS site's address (whatever terraform printed), by the SAME rules the other tools use (dev/our-aws-site.sh
     refuses any other site). send-traffic.sh needs it written out - the other tools find it by themselves."""
     try:
         answer = subprocess.run(

@@ -22,12 +22,17 @@
 #   (servers.tf: believed_forwarders), and the cookie's "Secure" lock reads its "CloudFront-Forwarded-Proto"
 #   (backend/visitor/visitor_cookie.py).
 #
+# THE SWITCH: var.https_through_cloudfront (setup.tf). Off = no CloudFront, no door key: the load balancer
+# takes plain http from anyone (security-groups.tf, load-balancer.tf), and the website is its own address.
+# It is OFF for now: AWS refuses CloudFront on this account until it is verified (a support case).
+#
 # Takes ~3-5 minutes to create and ~5-15 to delete (it is switched off everywhere first) - terraform waits.
 # Cost: $0 - CloudFront's always-free part covers 1 TB and 10 million visits a month.
 #
 # Used by:  outputs.tf (the website), load-balancer.tf (the door key), security-groups.tf + servers.tf
 #           (CloudFront's addresses), ../dev/check-site.sh + ../dev/check-destroyed.sh (look for it)
-# Uses:     load-balancer.tf (our load balancer = where CloudFront sends the visits), setup.tf (var.project)
+# Uses:     load-balancer.tf (our load balancer = where CloudFront sends the visits), setup.tf (var.project,
+#           var.https_through_cloudfront)
 
 # CloudFront's official list of the addresses it uses to reach websites (AWS keeps it up to date).
 data "aws_ec2_managed_prefix_list" "cloudfront" {
@@ -45,6 +50,7 @@ data "aws_cloudfront_origin_request_policy" "pass_everything_on" {
 
 # The door key: 40 random letters and digits, made once (the same on every apply until destroy).
 resource "random_password" "door_key" {
+  count   = var.https_through_cloudfront ? 1 : 0
   length  = 40
   special = false # letters and digits only: the load balancer's rule reads * and ? as wildcards
 }
@@ -57,6 +63,7 @@ locals {
 }
 
 resource "aws_cloudfront_distribution" "main" {
+  count           = var.https_through_cloudfront ? 1 : 0
   comment         = var.project # its name in the AWS website (check-destroyed.sh looks for it)
   enabled         = true
   is_ipv6_enabled = true
@@ -76,7 +83,7 @@ resource "aws_cloudfront_distribution" "main" {
 
     custom_header {
       name  = local.door_key_header
-      value = random_password.door_key.result
+      value = random_password.door_key[0].result
     }
   }
 

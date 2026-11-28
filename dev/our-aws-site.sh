@@ -3,11 +3,11 @@
 #
 #   find_our_website [address]   the address given, or the one `terraform apply` printed (terraform output
 #                                website). Refuses any other site: the tools only ever test OUR site - exactly
-#                                the https address Terraform printed (https://….cloudfront.net) - or this Mac
-#                                (localhost)
+#                                the address Terraform printed (https://….cloudfront.net with https on, else
+#                                http://mail-detector-….elb.amazonaws.com) - or this Mac (localhost)
 #   is_aws_site <address>        yes (exit 0) for our AWS site, no for this Mac - the AWS checks are skipped
-#   our_load_balancer            the load balancer's own address (terraform output load_balancer) - closed to
-#                                everyone but our CloudFront; check-site.sh tries it
+#   our_load_balancer            the load balancer's own address (terraform output load_balancer) - with https
+#                                on, closed to everyone but our CloudFront; check-site.sh tries it
 #   require_aws_login            stops with "run aws login first" when the AWS command line isn't signed in
 #   hide_account_number          (a filter) any 12-digit number → <account>, so the account ID never shows on
 #                                screen or in a screenshot (it hides inside AWS's ARNs and error messages)
@@ -37,14 +37,14 @@ find_our_website() {
   if [ -n "$ours" ] && [ "$site" = "$ours" ]; then
     echo "$site"
   else
-    echo "Refusing $site - these tools only test OUR site (the https address terraform printed, or localhost)." >&2
+    echo "Refusing $site - these tools only test OUR site (the address terraform printed, or localhost)." >&2
     return 1
   fi
 }
 
 is_aws_site() {
   case "$1" in
-    https://*.cloudfront.net) return 0 ;;
+    https://*.cloudfront.net | http://*.elb.amazonaws.com) return 0 ;;   # https on / https off
     *) return 1 ;;
   esac
 }

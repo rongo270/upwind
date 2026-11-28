@@ -5,9 +5,10 @@
 #   ./dev/check-site.sh                          our AWS site (the address `terraform apply` printed)
 #   ./dev/check-site.sh http://localhost:8000    the app on this Mac (the AWS parts are skipped)
 #
-#   1. The site       https (the lock - CloudFront), http:// is sent on to https://, the load balancer's own
-#                     address is closed to everyone else; it answers, the page opens, BOTH servers answer
-#                     (the load balancer takes turns - the X-Served-By header says which server answered)
+#   1. The site       with https on (terraform/setup.tf): https (the lock - CloudFront), http:// is sent on to
+#                     https://, the load balancer's own address is closed to everyone else (https off: one
+#                     yellow line); it answers, the page opens, BOTH servers answer (the load balancer takes
+#                     turns - the X-Served-By header says which server answered)
 #   2. The servers    both "healthy" on the load balancer's list, 2 of 2 running in the server group
 #   3. A scan         a fake phishing sample → High / Very High; the list of known bad sites is inside the box
 #   4. The database   the scan was saved, and History shows it
@@ -35,12 +36,11 @@ echo "Checking $SITE"
 
 heading "1. The site"
 
-if is_aws_site "$SITE"; then
+if is_aws_site "$SITE" && [ "${SITE#http://}" != "$SITE" ]; then
+  warned "plain http - https (CloudFront) is switched off (terraform/setup.tf: https_through_cloudfront)"
+elif is_aws_site "$SITE"; then
   # The https door (terraform/https.tf): the lock, http:// → https://, and nobody gets past CloudFront.
-  case "$SITE" in
-    https://*) passed "https - the address has the lock (CloudFront)" ;;
-    *)         failed "not https: $SITE" ;;
-  esac
+  passed "https - the address has the lock (CloudFront)"
   redirect="$(curl -s -o /dev/null --max-time 10 -w '%{http_code} %{redirect_url}' "http://${SITE#https://}/")"
   if [ "${redirect%% *}" = 301 ] && [ "${redirect#* }" = "$SITE/" ]; then
     passed "http:// is sent on to https://"

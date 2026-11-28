@@ -2,7 +2,7 @@
 
 An email phishing detector: upload an email and get one grade (Low / Medium / High / Very High) with the reasons -
 suspicious links, a spoofed sender, phishing wording, dangerous attachments - and a history of every scan.
-It runs on AWS (https through CloudFront, 2 EC2 servers behind a load balancer, RDS, CloudWatch), built with Terraform.
+It runs on AWS (2 EC2 servers behind a load balancer, RDS, CloudWatch), built with Terraform.
 Built for the Upwind *Cloud Monitoring Engineer* home assignment.
 
 ## Recommended: open "How I built it"
@@ -44,10 +44,9 @@ Then open **http://localhost:8000**. Every scan works; only the History needs a 
 ```mermaid
 flowchart LR
     user(["Browser"])
-    cf["CloudFront<br/>https - a free certificate"]
     subgraph vpc["VPC 10.0.0.0/16 - 2 availability zones"]
         subgraph public["Public subnets"]
-            alb["Application Load Balancer<br/>port 80 - only from our CloudFront"]
+            alb["Application Load Balancer<br/>port 80"]
             nat["NAT gateway<br/>(the servers' way out)"]
         end
         subgraph private["Private subnets - no public addresses"]
@@ -60,8 +59,7 @@ flowchart LR
     sm["Secrets Manager<br/>2 database passwords"]
     cw["CloudWatch<br/>dashboard, 24 alarms, logs"]
 
-    user -->|"https"| cf
-    cf -->|"http :80 + a secret header"| alb
+    user -->|"http :80"| alb
     alb -->|":8000 + health check"| s1
     alb -->|":8000 + health check"| s2
     s1 -->|"5432, SSL"| rds

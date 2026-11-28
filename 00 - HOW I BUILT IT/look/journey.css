@@ -367,6 +367,7 @@ a.brief-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .subtabs button:hover { color: var(--text); }
 .subtabs button[aria-selected="true"] { background: var(--surface); color: var(--text); font-weight: 650; box-shadow: var(--shadow); }
 .subpanel[hidden] { display: none; }
+[hidden] { display: none !important; } /* a part kept for later (e.g. the https picture + tab) never shows */
 .pdf-question { margin: 22px 0 16px; }   /* aws-monitoring.html: the PDF's English question at the top of a sub-tab */
 .subpanel > .brief { font-size: 1.02rem; box-shadow: none; background: var(--surface-2); margin-top: 14px; }
 

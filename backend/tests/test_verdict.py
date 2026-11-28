@@ -460,3 +460,18 @@ def test_a_picture_newsletter_from_a_well_known_sender_linking_home_stays_low():
                        PICTURE.format(link="https://www.eventbrite.com/e/1", host="eventbrite.com"))
     assert "textOnlyInPicture" not in {r["code"] for r in result["wording"]["reasons"]}
     assert result["verdict"]["level"] == "low", result["verdict"]
+
+
+def test_a_real_banks_fraud_alert_with_a_phone_number_is_low():
+    """A real fraud alert from the bank's own confirmed domain: "if this wasn't you, call us" is normal there."""
+    verdict = scan(your_server_says_pass("isracard.co.il") + "From: alerts@isracard.co.il",
+                   "We noticed a charge of 2,340 ILS at ALIEXPRESS.COM on your card ending 4417. If you did not "
+                   "make this transaction, call us at 03-636-4400. Details: https://www.isracard.co.il/alerts")["verdict"]
+    assert verdict["level"] == "low", verdict
+
+
+def test_the_same_call_us_text_from_an_unknown_sender_is_high():
+    verdict = scan(your_server_says_pass("card-alerts.example") + "From: alerts@card-alerts.example",
+                   "We noticed a charge of 2,340 ILS on your card. If you did not make this transaction, call us "
+                   "at 03-636-4400.")["verdict"]
+    assert verdict["level"] == "high" and "callbackScam" in {r["code"] for r in verdict["topReasons"]}, verdict

@@ -49,6 +49,15 @@ variable "region" {
   default     = "eu-north-1"
 }
 
+variable "https_through_cloudfront" {
+  description = "true = the site on https through CloudFront (https.tf); false = plain http straight to the load balancer."
+  type        = bool
+  # OFF for now: AWS refuses CloudFront on this account until it is verified ("Your account must be verified
+  # before you can add new CloudFront resources" - a support case). After that: true here, then terraform apply
+  # (no destroy needed). Or for one apply only: terraform apply -var https_through_cloudfront=true
+  default = false
+}
+
 variable "project" {
   description = "The name on everything we build (every Name tag starts with it)."
   type        = string

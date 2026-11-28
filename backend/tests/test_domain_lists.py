@@ -310,8 +310,10 @@ def test_the_known_sites_file_is_written_whole_and_read_back(tmp_path):
     path = tmp_path / "known-sites.txt"
     write_known_sites(["a.example", "b.example"], "2026-11-28", "TEST", path)
     assert path.read_text().splitlines()[-2:] == ["a.example", "b.example"]
-    assert read_known_sites(path) == {"a.example", "b.example"}
-    assert read_known_sites(tmp_path / "missing.txt") == frozenset()     # no file: nothing is known, no crash
+    known = read_known_sites(path)
+    assert known.find("a.example") is not None and known.find("b.example") is not None
+    assert known.find("c.example") is None
+    assert read_known_sites(tmp_path / "missing.txt") is None             # no file: nothing is known, no crash
 
 
 @pytest.mark.parametrize("host, known", [

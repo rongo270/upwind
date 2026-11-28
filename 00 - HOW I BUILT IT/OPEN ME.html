@@ -137,6 +137,92 @@
         <path class="edge-soft" d="M205 286 H192" marker-end="url(#arrow-soft)"/>
       </svg>
     </div>
+    <!-- The same picture WITH CloudFront (https) - hidden for now: AWS refused CloudFront until the account is
+         verified, so the site runs on http. To show it: remove "hidden" here and add it to the picture above. -->
+    <div class="diagram-wrap" hidden>
+      <svg class="diagram" viewBox="0 0 1160 480" role="img" aria-label="מבנה AWS: הדפדפן נכנס ב-https ל-CloudFront, שמעביר ל-Load Balancer (רק עם מפתח סודי), שמחלק בין שני שרתים ברשת פרטית, שמדברים עם מסד נתונים RDS; השרתים יוצאים דרך NAT ל-ECR, Secrets Manager ו-CloudWatch">
+        <defs>
+          <marker id="arrow-https" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" class="arrow-head"/>
+          </marker>
+          <marker id="arrow-soft-https" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" class="arrow-head-soft"/>
+          </marker>
+        </defs>
+
+        <!-- the VPC and its two rows -->
+        <rect class="b-vpc" x="210" y="16" width="600" height="448" rx="16"/>
+        <text class="t-zone" x="510" y="38" text-anchor="middle">VPC · 10.0.0.0/16 · Stockholm (eu-north-1)</text>
+        <rect class="b-public" x="230" y="56" width="560" height="110" rx="12"/>
+        <text class="t-zone" x="500" y="77" text-anchor="middle" direction="rtl">רשתות ציבוריות</text>
+        <rect class="b-private" x="230" y="190" width="560" height="258" rx="12"/>
+        <text class="t-zone" x="345" y="213" text-anchor="middle" direction="rtl">רשתות פרטיות · אין כניסה מהאינטרנט</text>
+
+        <!-- public row -->
+        <rect class="b-key" x="560" y="88" width="210" height="62" rx="10"/>
+        <text class="t-name" x="665" y="115" text-anchor="middle">Application Load Balancer</text>
+        <text class="t-sub" x="665" y="135" text-anchor="middle" direction="rtl">פורט 80 · בודק כל 15 שנ׳</text>
+        <rect class="b-node" x="250" y="88" width="190" height="62" rx="10"/>
+        <text class="t-name" x="345" y="115" text-anchor="middle">NAT Gateway</text>
+        <text class="t-sub" x="345" y="135" text-anchor="middle" direction="rtl">הדרך של השרתים החוצה</text>
+
+        <!-- private row -->
+        <rect class="edge-soft" x="558" y="218" width="214" height="188" rx="12"/>
+        <rect class="b-ok" x="570" y="228" width="190" height="70" rx="10"/>
+        <text class="t-name" x="665" y="258" text-anchor="middle" direction="rtl">שרת 1 · EC2</text>
+        <text class="t-sub" x="665" y="278" text-anchor="middle" direction="rtl">אזור a · Docker</text>
+        <rect class="b-ok" x="570" y="326" width="190" height="70" rx="10"/>
+        <text class="t-name" x="665" y="356" text-anchor="middle" direction="rtl">שרת 2 · EC2</text>
+        <text class="t-sub" x="665" y="376" text-anchor="middle" direction="rtl">אזור b · Docker</text>
+        <text class="t-sub" x="665" y="426" text-anchor="middle" direction="rtl">Auto Scaling · תמיד 2</text>
+        <rect class="b-node" x="250" y="280" width="190" height="74" rx="10"/>
+        <text class="t-name" x="345" y="310" text-anchor="middle">RDS · PostgreSQL 16</text>
+        <text class="t-sub" x="345" y="331" text-anchor="middle" direction="rtl">רק השרתים מגיעים אליו</text>
+
+        <!-- the user -->
+        <rect class="b-node" x="1030" y="88" width="120" height="62" rx="10"/>
+        <text class="t-name" x="1090" y="115" text-anchor="middle" direction="rtl">דפדפן</text>
+        <text class="t-sub" x="1090" y="135" text-anchor="middle" direction="rtl">המשתמש</text>
+
+        <!-- the https door (outside our network) -->
+        <rect class="b-node" x="850" y="88" width="140" height="62" rx="10"/>
+        <text class="t-name" x="920" y="115" text-anchor="middle">CloudFront</text>
+        <text class="t-sub" x="920" y="135" text-anchor="middle" direction="rtl">https · תעודה בחינם</text>
+
+        <!-- AWS services -->
+        <text class="t-zone" x="105" y="40" text-anchor="middle" direction="rtl">שירותי AWS</text>
+        <rect class="b-node" x="20" y="56" width="170" height="58" rx="10"/>
+        <text class="t-name" x="105" y="81" text-anchor="middle">ECR</text>
+        <text class="t-sub" x="105" y="100" text-anchor="middle" direction="rtl">הקופסה של האפליקציה</text>
+        <rect class="b-node" x="20" y="128" width="170" height="58" rx="10"/>
+        <text class="t-name" x="105" y="153" text-anchor="middle">Secrets Manager</text>
+        <text class="t-sub" x="105" y="172" text-anchor="middle" direction="rtl">סיסמת מסד הנתונים</text>
+        <rect class="b-watch" x="20" y="230" width="170" height="112" rx="10"/>
+        <text class="t-name" x="105" y="260" text-anchor="middle">CloudWatch</text>
+        <text class="t-sub" x="105" y="283" text-anchor="middle" direction="rtl">דשבורד · 25 התראות</text>
+        <text class="t-sub" x="105" y="303" text-anchor="middle" direction="rtl">לוגים מכל שרת</text>
+        <text class="t-sub" x="105" y="323" text-anchor="middle" direction="rtl">שאילתות מוכנות</text>
+
+        <!-- edges -->
+        <path class="edge" d="M1030 119 H992" marker-end="url(#arrow-https)"/>
+        <text class="t-edge" x="1010" y="110" text-anchor="middle">https</text>
+        <path class="edge" d="M850 119 H772" marker-end="url(#arrow-https)"/>
+        <text class="t-edge" x="811" y="110" text-anchor="middle">http :80</text>
+        <text class="t-edge" x="811" y="140" text-anchor="middle" direction="rtl">+ מפתח סודי</text>
+        <path class="edge" d="M640 150 V226" marker-end="url(#arrow-https)"/>
+        <path class="edge" d="M750 150 V172 H778 V361 H762" marker-end="url(#arrow-https)"/>
+        <text class="t-edge" x="695" y="183" text-anchor="middle" direction="rtl">פורט 8000</text>
+        <path class="edge" d="M570 263 H505 V305 H442" marker-end="url(#arrow-https)"/>
+        <path class="edge" d="M570 361 H505 V330 H442" marker-end="url(#arrow-https)"/>
+        <text class="t-edge" x="473" y="322" text-anchor="middle">5432 · SSL</text>
+        <path class="edge-soft" d="M570 240 H520 V119 H442" marker-end="url(#arrow-soft-https)"/>
+        <text class="t-edge" x="478" y="180" text-anchor="middle" direction="rtl">רק החוצה</text>
+        <path class="edge-soft" d="M250 119 H205 M205 85 V286"/>
+        <path class="edge-soft" d="M205 85 H192" marker-end="url(#arrow-soft-https)"/>
+        <path class="edge-soft" d="M205 157 H192" marker-end="url(#arrow-soft-https)"/>
+        <path class="edge-soft" d="M205 286 H192" marker-end="url(#arrow-soft-https)"/>
+      </svg>
+    </div>
   </section>
 
   <!-- ===== phishing calculator ===== -->

@@ -62,35 +62,43 @@ resource "aws_lb_target_group" "servers" {
   tags = { Name = "${var.project}-servers" }
 }
 
-# The door on port 80. Plain http: CloudFront ↔ load balancer (the visitor ↔ CloudFront part is https -
-# https here would need our own domain name + a certificate). With no door key → 403.
+# The door on port 80, plain http (https here would need our own domain name + a certificate).
+#   https on  (setup.tf: https_through_cloudfront): CloudFront ↔ load balancer is http, the visitor ↔ CloudFront
+#             part is https; a visit WITHOUT our CloudFront's door key → 403 (the rule below lets the rest in)
+#   https off: every visit → the list of servers
 resource "aws_lb_listener" "http" {
   load_balancer_arn = aws_lb.main.arn
   port              = 80
   protocol          = "HTTP"
 
   default_action {
-    type = "fixed-response"
-    fixed_response {
-      content_type = "text/plain"
-      message_body = "Forbidden - use the site's https address."
-      status_code  = "403"
+    type             = var.https_through_cloudfront ? "fixed-response" : "forward"
+    target_group_arn = var.https_through_cloudfront ? null : aws_lb_target_group.servers.arn
+
+    dynamic "fixed_response" {
+      for_each = var.https_through_cloudfront ? [1] : []
+      content {
+        content_type = "text/plain"
+        message_body = "Forbidden - use the site's https address."
+        status_code  = "403"
+      }
     }
   }
 
   tags = { Name = "${var.project}-http" }
 }
 
-# The rule at the door: a visit carrying OUR CloudFront's door key (https.tf) → the list of servers.
-# Only CloudFront can reach this door at all (its guard, security-groups.tf); only ours knows the key.
+# The rule at the door (only with https on): a visit carrying OUR CloudFront's door key (https.tf) → the list
+# of servers. Only CloudFront can reach this door at all (its guard, security-groups.tf); only ours knows the key.
 resource "aws_lb_listener_rule" "from_our_cloudfront" {
+  count        = var.https_through_cloudfront ? 1 : 0
   listener_arn = aws_lb_listener.http.arn
   priority     = 1
 
   condition {
     http_header {
       http_header_name = local.door_key_header
-      values           = [random_password.door_key.result]
+      values           = [random_password.door_key[0].result]
     }
   }
 

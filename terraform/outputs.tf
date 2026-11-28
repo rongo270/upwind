@@ -5,12 +5,13 @@
 # Uses:     https.tf, load-balancer.tf, monitoring-dashboard.tf, monitoring-logs.tf
 
 output "website" {
-  description = "The site's address: open it in the browser (https, through CloudFront)"
-  value       = "https://${aws_cloudfront_distribution.main.domain_name}"
+  description = "The site's address: open it in the browser (https through CloudFront when it's on, else plain http)"
+  value = (var.https_through_cloudfront ? "https://${aws_cloudfront_distribution.main[0].domain_name}"
+  : "http://${aws_lb.main.dns_name}")
 }
 
 output "load_balancer" {
-  description = "The load balancer's own address - closed to everyone but our CloudFront (check-site.sh tries it)"
+  description = "The load balancer's own address (with https on: closed to everyone but our CloudFront - check-site.sh tries it)"
   value       = "http://${aws_lb.main.dns_name}"
 }
 

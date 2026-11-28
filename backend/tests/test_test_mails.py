@@ -24,6 +24,8 @@ KNOWN_MISSES = {
     "bad48": "a calendar invite whose link goes to a brand-new neutral domain - needs the domain's age",
     "bad54": "a hijacked reply chain from a look-alike of a partner the app can't know - needs the domain's age",
     "bad60": "a recruiter on Outlook.com, the link inside a PDF to a neutral domain - needs the domain's age",
+    "bad41": "a scammer's \"call to cancel\" note inside a REAL PayPal invoice (paypal.com, everything passes) - looks\n"
+             "exactly like a real bank's fraud alert, which must stay LOW (grade_rules.NORMAL_FROM_TRUSTED)",
     # The second fresh set (bad63-74), written after the fixes and graded once - its misses, left as they were:
     "bad63": '"Microsoft Teams" as the name - a brand + a PRODUCT word (Teams) isn\'t seen as the brand yet',
     "bad64": '"המוסד לביטוח לאומי" - the Hebrew prefix (לביטוח) hides the brand name "ביטוח לאומי"',
