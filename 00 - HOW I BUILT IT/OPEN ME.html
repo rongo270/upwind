@@ -1,6 +1,7 @@
 <!doctype html>
 <!-- THE HOME PAGE - the page to double-click. In this order: the title, Ron's intro + how the page was made,
-     the numbers, the AWS Monitoring button (→ chapters/aws-monitoring.html), the AWS structure, the phishing calculator (+ a button to chapter 5), and the brief - one card per
+     the numbers, the Phishing Detection + AWS Monitoring buttons (→ chapters/phishing-detection.html,
+     chapters/aws-monitoring.html), the AWS structure, the phishing calculator (+ a button to chapter 5), and the brief - one card per
      chapter. The chapter tabs at the top come from look/tab-bar.js. Hebrew, right to left.
      Called by: the reader (double-click), README.md's first line
      Uses:      look/journey.css, look/theme-switch.js, look/tab-bar.js, look/score-calculator.js, chapters/*.html -->
@@ -40,12 +41,22 @@
     <div class="stat"><b>25</b><span>התראות ב-CloudWatch</span></div>
   </div>
 
-  <!-- ===== AWS monitoring: the assignment's monitoring demo (its own page, not one of the 10 chapters) ===== -->
+  <!-- ===== the two demos, side by side (each its own page, not one of the 10 chapters) ===== -->
+  <div class="demo-pair">
+  <!-- Phishing detection: the assignment's detection demo -->
+  <section class="home-section" id="phishing-detection">
+    <h2><span class="icon">⚑</span> Phishing Detection</h2>
+    <p>תשובות ממוקדות למטלה, לחלק של זיהוי הפישינג (בנוסף לכל הדברים שכבר הסברתי בפרקים).</p>
+    <a class="button big" href="chapters/phishing-detection.html">מימוש הזיהוי וצילומי מסך ←</a>
+  </section>
+
+  <!-- AWS monitoring: the assignment's monitoring demo -->
   <section class="home-section" id="aws-monitoring">
     <h2><span class="icon">◉</span> AWS Monitoring</h2>
     <p>תשובות ממוקדות למטלה (בנוסף לכל הדברים שכבר הדגמנו).</p>
     <a class="button big" href="chapters/aws-monitoring.html">מימוש הניטור ב-AWS וצילומי מסך ←</a>
   </section>
+  </div>
 
   <!-- ===== AWS structure ===== -->
   <section class="home-section" id="aws-structure">

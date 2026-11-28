@@ -1,0 +1,243 @@
+<!doctype html>
+<!-- PHISHING DETECTION - the demo of the assignment's detection part ("Detect indicators such as"), the same
+     concept as aws-monitoring.html: not one of the 10 chapters (no tab of its own), reached from a home button.
+     Sub-tabs: before we start + one per line of the PDF (links, sender, wording, risk score, attachments,
+     history). Each: the PDF's line, a walkthrough with a test-mails example (the real output of
+     ./dev/check-email.sh, trimmed), the screenshots we have (02-07), and a short "לסיכום" in simple words.
+     Drafted by Claude in Ron's voice (Ron's choice, 28/11) - Ron reads and changes what doesn't sound like him.
+     Called by: OPEN ME.html (the Phishing Detection button)
+     Uses:      ../look/journey.css, theme-switch.js, tab-bar.js, sub-tabs.js, screenshots.js, ../screenshots/02-07.png -->
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phishing Detection · בניית Mail Detector</title>
+  <script src="../look/theme-switch.js"></script>
+  <link rel="stylesheet" href="../look/journey.css">
+</head>
+<body data-tab="phishing-detection" data-root="../">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../OPEN%20ME.html"><span class="brand-mark">✉</span> Mail Detector</a>
+    <button class="theme-switch" type="button">☾ כהה</button>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+
+<main class="page">
+  <header class="chapter-head">
+    <span class="eyebrow">האפליקציה · מימוש הזיהוי וצילומי מסך</span>
+    <h1>Phishing Detection</h1>
+  </header>
+
+  <p class="brief">תשובות ממוקדות למטלה, לחלק של זיהוי הפישינג (בנוסף לכל הדברים שכבר הסברתי בפרקים).
+    לכל דבר שהמטלה מבקשת לזהות יש טאב משלו, עם מייל לדוגמה.</p>
+
+  <div class="subtabs" role="tablist">
+    <button data-sub="start">לפני שמתחילים</button>
+    <button data-sub="links">לינקים חשודים</button>
+    <button data-sub="sender">שולח מזויף</button>
+    <button data-sub="wording">ניסוח חשוד</button>
+    <button data-sub="score">ציון סיכון</button>
+    <button data-sub="files">קבצים מצורפים</button>
+    <button data-sub="history">היסטוריית פעולות</button>
+  </div>
+
+  <!-- ===== before we start ===== -->
+  <section class="subpanel" data-sub="start">
+    <h2 class="pdf-question"><bdi>Detect indicators such as:</bdi></h2>
+
+    <p>נפתח את האפליקציה: לחיצה כפולה על <code>Mail Detector.app</code> (נפתח ב-<code>http://localhost:8000</code>),
+      או הכתובת של האתר ב-AWS. נגרור לתוך הדף קובץ של מייל (<code>.eml</code> או <code>.txt</code>), או נדביק את הטקסט שלו,
+      ונלחץ Scan.</p>
+    <p>מעל הטאבים מופיע כרטיס הציון: רמת הסיכון, הציון מ-0 עד 100, והחלקים של המייל - שולח, ניסוח, לינקים וקבצים.
+      מתחתיו יש 5 טאבים: Headers, Content, Links, Files ו-Raw.</p>
+    <p>את אותו ציון ניתן לקבל גם בטרמינל, בלי הדף:</p>
+    <pre><code>./dev/check-email.sh test-mails/bad10.eml</code></pre>
+    <p>בכל הטאבים כאן השתמשתי במיילים מתוך <code>test-mails</code>: 50 מיילים מציאותיים לבדיקות (45 פישינג ו-5 רגילים).
+      הכתובות בהם מזויפות, ולא נכנסים אליהן.</p>
+
+    <div class="highlight"><p><b>לסיכום:</b> מעלים מייל, לוחצים Scan, ומקבלים ציון אחד לכל המייל, ופירוט לכל חלק שלו.
+      ניתן לעשות את זה גם מהטרמינל.</p></div>
+  </section>
+
+  <!-- ===== links ===== -->
+  <section class="subpanel" data-sub="links">
+    <h2 class="pdf-question"><bdi>Suspicious links, for example URLs with uncommon domains or IP addresses.</bdi></h2>
+
+    <p>קודם כל מוצאים את כל הלינקים במייל: בטקסט, ב-HTML, בכותרות, בתוך קבצים מצורפים ובתוך מיילים מצורפים.
+      אף לינק לא נפתח, ולא מבקרים באף אתר - הכל נבדק מקומית.</p>
+    <p>לכל לינק בודקים לאן הוא באמת הולך, כמו שדפדפן היה קורא אותו, ואז מחפשים סימנים: כתובת IP במקום שם (גם כשהיא מוסווית
+      כמספר אחד גדול), לינק שמראה אתר אחד והולך לאתר אחר, שם שמחקה מותג (paypa1, micros0ft), אותיות מאלפבית אחר,
+      קיצורי לינקים, אחסון חינמי, סיומות מסוכנות (.top, .xyz), התחברות על http בלי הצפנה,
+      ואתרים שנמצאים ברשימה של אתרים זדוניים מוכרים.</p>
+
+    <p>נבדוק את bad16, Coinbase מזויף, שהלינק שלו הוא כתובת IP שכתובה כמספר אחד גדול:</p>
+    <pre><code>$ ./dev/check-email.sh test-mails/bad16.eml
+VERY HIGH RISK · 88/100 - Phishing - dangerous: don't click, don't reply, don't open its files
+  Links      High risk        3 of 3 links have warning signs
+  ...
+  [Links · link #1] an IP address written in a disguised form - it is really 203.0.113.62</code></pre>
+    <p>ניתן לראות שהמערכת הבינה שהמספר הזה הוא בעצם כתובת IP.</p>
+
+    <p>ו-bad10, Apple מזויף: הלינק מראה appleid.apple.com, אבל באמת הולך למקום אחר:</p>
+    <pre><code>$ ./dev/check-email.sh test-mails/bad10.eml
+VERY HIGH RISK · 100/100 - Phishing - dangerous: don't click, don't reply, don't open its files
+  ...
+  [Links · link #1] the link shows appleid.apple.com but really goes to appleid.apple.com-unlock-account.click</code></pre>
+
+    <p>באפליקציה, בטאב Links, כל לינק מופיע עם רמת הסיכון והסיבות, לאן הוא באמת הולך, ואיפה הוא נמצא במייל.
+      הלינקים אף פעם לא לחיצים, וההעתקה שלהם היא בצורה בטוחה (<code>hxxps://evil[.]com</code>).
+      המערכת מוצאת גם tracking pixel - תמונה קטנה ונסתרת שמדווחת לשולח שפתחת את המייל:</p>
+    <figure class="shot" data-shot="3"></figure>
+    <p>וגם בתצוגה כמו שהקורא רואה את המייל, התמונות מהאינטרנט חסומות, ויש סימון לכל tracking pixel:</p>
+    <figure class="shot" data-shot="5"></figure>
+
+    <div class="highlight"><p><b>לסיכום:</b> לכל לינק בודקים לאן הוא באמת הולך, בלי לפתוח אותו: כתובת IP, אתר שמתחפש למותג,
+      לינק שמראה אתר אחד והולך לאחר, ואתרים מהרשימה של האתרים הזדוניים. כל לינק מקבל רמת סיכון וסיבות.</p></div>
+  </section>
+
+  <!-- ===== sender ===== -->
+  <section class="subpanel" data-sub="sender">
+    <h2 class="pdf-question"><bdi>Spoofed sender addresses that look similar to legitimate ones.</bdi></h2>
+
+    <p>השולח הוא החלק הכי קל לזייף במייל, אז בודקים כמה דברים:</p>
+    <p>השם מול הכתובת: השם אומר Apple, אבל הכתובת לא של Apple. הדומיין של השולח: האם הוא מחקה מותג עם אות אחת שונה
+      (0 במקום o, rn במקום m), או עם אותיות מאלפבית אחר - באותם כללים כמו בלינקים. לאן הולכות התשובות (Reply-To): ל-Gmail,
+      ל-Outlook, או לדומיין אחר. וגם SPF, DKIM ו-DMARC - מאמינים ל-pass רק כשהשרת שקיבל את המייל כתב אותו.</p>
+
+    <p>נבדוק את bad1, Microsoft מזויף עם 0 במקום o:</p>
+    <pre><code>$ ./dev/check-email.sh test-mails/bad1.eml
+VERY HIGH RISK · 100/100 - Phishing - dangerous: don't click, don't reply, don't open its files
+  Sender     High risk        Sender's domain: looks like Microsoft ("micros0ft") but isn't Microsoft's</code></pre>
+
+    <p>ו-bad7, ספק ש"החליף חשבון בנק", והתשובות שלו הולכות ל-Outlook:</p>
+    <pre><code>$ ./dev/check-email.sh test-mails/bad7.eml
+HIGH RISK · 60/100 - Likely phishing
+  Sender     High risk        Replies go to free mail: mark.ellison.accounts@outlook.com</code></pre>
+
+    <p>באפליקציה זה נמצא בטאב Headers: התגים של SPF / DKIM / DMARC, והקופסה של השולח עם הרמה והסיבות:</p>
+    <figure class="shot" data-shot="2"></figure>
+
+    <div class="highlight"><p><b>לסיכום:</b> בודקים אם השולח הוא באמת מי שהוא אומר: השם מול הכתובת, דומיין שמחקה מותג,
+      תשובות שהולכות למקום אחר, ותוצאות SPF / DKIM / DMARC.</p></div>
+  </section>
+
+  <!-- ===== wording ===== -->
+  <section class="subpanel" data-sub="wording">
+    <h2 class="pdf-question"><bdi>Suspicious Wording</bdi></h2>
+
+    <p>בודקים אם הטקסט נשמע כמו פישינג, באנגלית ובעברית. יש רשימות של ביטויים לפי סוג: בקשה להתחבר או לאמת פרטים,
+      בקשה למידע פרטי (כרטיס אשראי, תעודת זהות, קוד), איום (החשבון ייחסם), כסף, בוס שמבקש משהו בסוד, פרסים, משלוחים,
+      לחץ של זמן, ו"לחץ כאן".</p>
+    <p>לפני הבדיקה מביאים את הטקסט לצורה פשוטה, כדי שטריקים לא יעבדו: אותיות קטנות, בלי תווים נסתרים, אותיות דומות (acc0unt),
+      מילים מפורקות (v e r i f y), ותחיליות בעברית (בחשבון). ומשפט כמו "לעולם לא נבקש את הסיסמה שלך" לא נחשב לבקשה.</p>
+
+    <p>נבדוק את bad22, בנק לאומי מזויף, בעברית:</p>
+    <pre><code>$ ./dev/check-email.sh test-mails/bad22.eml
+VERY HIGH RISK · 100/100 - Phishing - dangerous: don't click, don't reply, don't open its files
+  Wording    High risk        Asks for private data (card, ID, bank or a code you received): "להזין: מספר תעודת זהות"
+  ...
+  [Wording] Asks you to log in or confirm your details: "לאמת את פרטיך"
+  [Wording] Threatens you: "חשבונך הוגבל", "החשבון ייחסם"</code></pre>
+
+    <p>באפליקציה, בטאב Content, המילים האלה מסומנות בתוך הטקסט, וליד יש קופסה עם הרמה והסיבות.</p>
+
+    <div class="highlight"><p><b>לסיכום:</b> מחפשים בטקסט, באנגלית ובעברית, את מה שפישינג עושה: לחץ, איום, בקשה לפרטים או לכסף -
+      גם כשמנסים להסתיר את המילים.</p></div>
+  </section>
+
+  <!-- ===== risk score ===== -->
+  <section class="subpanel" data-sub="score">
+    <h2 class="pdf-question"><bdi>Risk Scoring</bdi></h2>
+
+    <p>כל המייל מקבל ציון אחד מ-0 עד 100, ורמה: Low, Medium, High או Very High.</p>
+    <p>יש 4 חלקים: שולח, ניסוח, לינקים וקבצים (בלינקים ובקבצים נחשב הכי גרוע מביניהם). כל חלק לוקח חלק ממה שנשאר עד 100:
+      Medium לוקח 30%, High לוקח 60%, ו-High עם 2 סימנים חזקים לוקח 70%. יש גם smoking gun - דבר שכמעט אף מייל אמיתי לא עושה,
+      כמו תוכנה שמתחפשת ל-PDF, או אתר מהרשימה של האתרים הזדוניים - והוא לוקח 90%.</p>
+    <p>כשכמה חלקים עובדים ביחד, וזה סיפור שלם של פישינג, מוסיפים 10 נקודות (עד 20): ניסוח שלוחץ + לינק מסוכן,
+      קובץ מסוכן + סיבה לפתוח אותו, או שולח מזויף + ניסוח שלוחץ. ויש דרך אחת למטה: כשהשולח מאומת ועקבי, הניסוח יורד ברמה אחת.</p>
+    <p>ובסוף הרמה: 80 ומעלה Very High, 50 ומעלה High, 25 ומעלה Medium, ומתחת Low. Low אומר "לא נמצאו סימני אזהרה",
+      ואף פעם לא "בטוח".</p>
+
+    <p>ככה זה נראה במייל מסוכן ובמייל רגיל:</p>
+    <pre><code>$ ./dev/check-email.sh test-mails/bad10.eml
+VERY HIGH RISK · 100/100 - Phishing - dangerous: don't click, don't reply, don't open its files
+Why: it pushes you to act and gives you a risky link; a fake sender with wording that pushes you
+
+  Sender     High risk        The name says Apple, but the address noreply@id.apple.com.support-case.ru isn't Apple's
+  Wording    High risk        Asks you to log in or confirm your details: ...
+  Links      High risk        1 of 5 links have warning signs
+  Files      -                nothing to check
+
+$ ./dev/check-email.sh test-mails/good2.eml
+LOW RISK · 0/100 - No warning signs found - that doesn't prove it's safe
+
+  Sender     Low risk         no warning signs
+  Wording    Low risk         no warning signs
+  Links      Low risk         0 of 7 links have warning signs
+  Files      -                nothing to check</code></pre>
+
+    <p>בדף הבית יש <a href="../OPEN%20ME.html#calculator">מחשבון</a> שבו ניתן לבחור רמה לכל חלק ולראות את הציון,
+      וב<a href="05-file-score.html">פרק 5</a> יש את כל ההסבר.</p>
+
+    <div class="highlight"><p><b>לסיכום:</b> 4 חלקים, כל אחד מוסיף לציון לפי כמה הוא מסוכן, סיפור שלם של פישינג מוסיף עוד,
+      ובסוף יש ציון אחד מ-0 עד 100 ורמה אחת.</p></div>
+  </section>
+
+  <!-- ===== attachments ===== -->
+  <section class="subpanel" data-sub="files">
+    <h2 class="pdf-question"><bdi>Attachment Analysis</bdi></h2>
+
+    <p>כל קובץ מצורף נקרא רק בזיכרון: הוא אף פעם לא נשמר, לא נפתח ולא רץ.</p>
+    <p>בודקים מה הקובץ באמת לפי הבייטים הראשונים שלו, ולא לפי השם (תוכנה שמתחפשת ל-PDF). בודקים את השם: סיומת כפולה
+      (invoice.pdf.exe), תוכנות, קבצי דיסק וארכיונים. ובודקים מה יש בפנים: ZIP (מה בתוכו, אם הוא נעול, ZIP בתוך ZIP),
+      Word / Excel עם מאקרו, PDF עם JavaScript או פעולות, ודף HTML או SVG שמתחפש לדף התחברות.</p>
+
+    <p>נבדוק את bad5, חשבונית עם ZIP שבתוכו תוכנה שמתחפשת ל-PDF:</p>
+    <pre><code>$ ./dev/check-email.sh test-mails/bad5.eml
+VERY HIGH RISK · 82/100 - Phishing - dangerous: don't click, don't reply, don't open its files
+Why: it brings a risky file and gives you a reason to open it
+  Files      High risk        1 of 1 files have warning signs
+  ...
+  [Files · INV-88412.zip] a program inside the archive: INV-88412.pdf.exe</code></pre>
+
+    <p>ו-bad33, מסמך Word עם מאקרו:</p>
+    <pre><code>$ ./dev/check-email.sh test-mails/bad33.eml
+HIGH RISK · 60/100 - Likely phishing
+  [Files · MAEU248731902_Shipping_Docs.docm] contains macros - code that runs inside the document</code></pre>
+    <p>(הקבצים ב-test-mails הם חיקויים לא מזיקים, ואין בהם קוד אמיתי.)</p>
+
+    <p>באפליקציה זה בטאב Files: כל קובץ עם השם, הסוג, הגודל, רמת הסיכון והסיבות. כאן קובץ רגיל - ה-PDF של המטלה:</p>
+    <figure class="shot" data-shot="4"></figure>
+
+    <div class="highlight"><p><b>לסיכום:</b> כל קובץ נבדק בזיכרון בלבד, לפי מה שהוא באמת ולא לפי השם: תוכנות מוסתרות, מאקרו,
+      סקריפטים ו-ZIP-ים. כל קובץ מקבל רמת סיכון וסיבות.</p></div>
+  </section>
+
+  <!-- ===== history ===== -->
+  <section class="subpanel" data-sub="history">
+    <h2 class="pdf-question"><bdi>History Of Actions</bdi></h2>
+
+    <p>כל דפדפן מקבל מזהה אקראי (cookie), וכל מייל שנסרק נשמר במסד הנתונים עם התוצאה שלו. בכפתור History יש שני טאבים:</p>
+    <p>My emails - כל המיילים שנסרקו: הרמה, הציון, התאריך, הנושא והשולח. ניתן לפתוח כל אחד ולראות שוב את כל התוצאה,
+      או למחוק אחד או את כולם:</p>
+    <figure class="shot" data-shot="6"></figure>
+    <p>Activity - כל פעולה שנעשתה: העלאת מייל, סריקה, פתיחה מההיסטוריה, מחיקה, והעתקה של לינק מסוכן:</p>
+    <figure class="shot" data-shot="7"></figure>
+    <p>כל אחד רואה רק את ההיסטוריה שלו - דפדפן אחר לא רואה כלום. ביומן הפעולות אין אף פעם תוכן של מיילים, רק קודים,
+      מספרים ומזהים. והכל נמחק אחרי 60 יום.</p>
+
+    <div class="highlight"><p><b>לסיכום:</b> כל סריקה וכל פעולה נשמרות, וכל משתמש רואה רק את שלו: את רשימת המיילים שסרק,
+      ויומן של מה שעשה.</p></div>
+  </section>
+
+  <a class="button" href="../OPEN%20ME.html">→ חזרה לבית</a>
+</main>
+
+<script src="../look/tab-bar.js"></script>
+<script src="../look/sub-tabs.js"></script>
+<script src="../look/screenshots.js"></script>
+</body>
+</html>

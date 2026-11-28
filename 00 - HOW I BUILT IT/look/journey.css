@@ -241,7 +241,12 @@ pre code { background: none; border: 0; padding: 0; }
   box-shadow: var(--shadow);
 }
 .button:hover { filter: brightness(1.08); }
-.button.big { font-size: 1.15rem; padding: 14px 28px; }   /* the home page's AWS Monitoring button */
+.button.big { font-size: 1.15rem; padding: 14px 28px; }   /* the home page's two demo buttons */
+
+/* the home page's two demos side by side (Phishing Detection | AWS Monitoring); one above the other on a phone */
+.demo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 72px; }
+.demo-pair > .home-section { margin-top: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.demo-pair > .home-section > .button { margin-top: auto; }   /* both buttons on the same line */
 
 /* the brief: one card per chapter */
 .brief-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -707,5 +712,5 @@ footer.site-foot { margin: 80px 0 0; padding: 26px 0 0; border-top: 1px solid va
 }
 @media (max-width: 600px) {
   body { font-size: 16px; }
-  .grid-2, .grid-3, .grid-4, .shots, .calc-parts, .brief-cards, .chapter-nav { grid-template-columns: 1fr; }
+  .grid-2, .grid-3, .grid-4, .shots, .calc-parts, .brief-cards, .chapter-nav, .demo-pair { grid-template-columns: 1fr; }
 }
