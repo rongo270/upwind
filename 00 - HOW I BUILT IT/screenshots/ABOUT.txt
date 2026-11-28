@@ -1,4 +1,5 @@
-THE SCREENSHOTS - [1]-[26] from Ron's draft, shown on the pages by ../look/screenshots.js (NN.png).
+THE SCREENSHOTS - [1]-[26] and [30]-[51] from Ron's draft, shown on the pages by ../look/screenshots.js (NN.png).
+[30]-[51] are on chapters/aws-monitoring.html ("mon" below); made 2000 px wide at most.
 Made from Ron's originals (Desktop/עבודה/N.heic) as PNG, so every browser can show them.
 
 PRIVATE DETAILS ARE COVERED with grey boxes in these copies (the repo will be public; the originals are untouched):
@@ -6,6 +7,8 @@ PRIVATE DETAILS ARE COVERED with grey boxes in these copies (the repo will be pu
   03          - the personal part of the tracking-pixel link
   10-13, 23   - the AWS account number
   19, 20      - Ron's home IP address on every request line
+  39, 40      - the IP addresses in "Busiest browsers and addresses" (Ron's home IP among them)
+  44, 47      - the AWS account number (inside the log group's ARN / under each log group)
 
  #   chapter  what it shows
  01  1  the first page: "Phishing Detector - Hello World"
@@ -34,3 +37,25 @@ PRIVATE DETAILS ARE COVERED with grey boxes in these copies (the repo will be pu
  24  6  Auto Scaling replaces the server after the health-check failure
  25  6  the graph back to green
  26  6  x-served-by: back to 2 servers (one of them new)
+ 30  mon  EC2 → Instances: 2 servers running, 3/3 checks passed, zones a + b
+ 31  mon  Target group: 2 healthy, one in each zone
+ 32  mon  the dashboard, row 1: are the servers healthy?
+ 33  mon  CloudWatch → Alarms: all OK
+ 34  mon  the target group after docker stop: 1 healthy, 1 unhealthy (health checks failed)
+ 35  mon  Auto Scaling activity: the sick server (…20af) terminated, a new one launched
+ 36  mon  the dashboard, row 2: CPU, memory, disk, CPU credits, the database
+ 37  mon  row 2 during the CPU load: a first small rise
+ 38  mon  CPU % per server: one server at 100%
+ 39  mon  the dashboard, row 3 before the traffic
+ 40  mon  row 3 after send-traffic.sh (212 requests in a minute, one browser)
+ 41  mon  EC2 → Load Balancers → Monitoring: response time, requests, 5XX, 4XX
+ 42  mon  the dashboard, row 4: succeeding or failing?
+ 43  mon  row 4 after custom-traffic.sh (404s + 422s)
+ 44  mon  Log Analytics (Logs Insights): requests by status - 200 / 404 / 422
+ 45  mon  the alarm scans-failing ringing
+ 46  mon  answers per minute (a jump of 4xx) and % of scans failed (over 30%)
+ 47  mon  the 4 log groups
+ 48  mon  one server's log lines (JSON)
+ 49  mon  Live Tail
+ 50  mon  the 7 saved searches (mail-detector)
+ 51  mon  the dashboard, row 5: where are the app's logs?

@@ -12,7 +12,7 @@
 #   4. The database   the scan was saved, and History shows it
 #   5. The logs       the visits and the scan reached CloudWatch, from both servers
 #   6. The alarms     how many are OK / ringing / still waiting for their first numbers
-#   7. The robot      the outside robot's last visit
+#   7. The dashboard  it exists (+ its link)
 # Changes nothing: the test scan goes into the History of a new, throwaway "browser" and is deleted at the end.
 # Exit code: 0 = all passed, 1 = something failed.
 #
@@ -176,22 +176,15 @@ else
 fi
 
 
-heading "7. The outside robot"
+heading "7. The dashboard"
 
 if is_aws_site "$SITE"; then
-  if ! last_run="$(aws synthetics get-canary-runs --name "$PROJECT-outside" --max-results 1 \
-      --query 'CanaryRuns[0].[Status.State,Timeline.Completed]' --output text 2>/dev/null)"; then
-    warned "no outside robot (the Free plan may have refused it)"
+  if aws cloudwatch get-dashboard --dashboard-name "$PROJECT" > /dev/null 2>&1; then
+    passed "the dashboard '$PROJECT' exists"
+    detail "$(cd "$TERRAFORM_DIR" && terraform output -raw dashboard 2>/dev/null)"
   else
-    run_time="$(echo "$last_run" | cut -f2)"
-    case "$last_run" in
-      PASSED*) passed "its last visit from the internet passed ($run_time)" ;;
-      FAILED*) failed "its last visit FAILED ($run_time) - CloudWatch → Synthetics → $PROJECT-outside" ;;
-      *)       warned "no visit yet - it visits every 15 minutes" ;;
-    esac
+    failed "no dashboard '$PROJECT' - did terraform apply finish? (run it again)"
   fi
-  dashboard="$(cd "$TERRAFORM_DIR" && terraform output -raw dashboard 2>/dev/null)"
-  [ -n "$dashboard" ] && echo && echo "The dashboard: $dashboard"
 else
   detail "(skipped - not on AWS)"
 fi

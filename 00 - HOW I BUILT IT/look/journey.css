@@ -241,6 +241,7 @@ pre code { background: none; border: 0; padding: 0; }
   box-shadow: var(--shadow);
 }
 .button:hover { filter: brightness(1.08); }
+.button.big { font-size: 1.15rem; padding: 14px 28px; }   /* the home page's AWS Monitoring button */
 
 /* the brief: one card per chapter */
 .brief-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -361,6 +362,7 @@ a.brief-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .subtabs button:hover { color: var(--text); }
 .subtabs button[aria-selected="true"] { background: var(--surface); color: var(--text); font-weight: 650; box-shadow: var(--shadow); }
 .subpanel[hidden] { display: none; }
+.pdf-question { margin: 22px 0 16px; }   /* aws-monitoring.html: the PDF's English question at the top of a sub-tab */
 .subpanel > .brief { font-size: 1.02rem; box-shadow: none; background: var(--surface-2); margin-top: 14px; }
 
 /* "how I thought" - closed until clicked */

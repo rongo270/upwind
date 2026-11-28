@@ -1,0 +1,200 @@
+<!doctype html>
+<!-- AWS MONITORING - the demo of the assignment's monitoring part (not one of the 10 chapters, so it has no tab
+     of its own): before we start (plan / apply / the address) + one sub-tab per question of the PDF (healthy,
+     CPU, requests, success or failure, logs). Ron's walkthrough in order, each screenshot where he wrote [N].
+     Ron's words, + at the end of each tab a short "לסיכום" in simple words (Ron asked for them, 28/11).
+     Called by: OPEN ME.html (the AWS Monitoring button)
+     Uses:      ../look/journey.css, theme-switch.js, tab-bar.js, sub-tabs.js, screenshots.js, ../screenshots/30-51.png -->
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AWS Monitoring · בניית Mail Detector</title>
+  <script src="../look/theme-switch.js"></script>
+  <link rel="stylesheet" href="../look/journey.css">
+</head>
+<body data-tab="aws-monitoring" data-root="../">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../OPEN%20ME.html"><span class="brand-mark">✉</span> Mail Detector</a>
+    <button class="theme-switch" type="button">☾ כהה</button>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+
+<main class="page">
+  <header class="chapter-head">
+    <span class="eyebrow">AWS · מימוש הניטור וצילומי מסך</span>
+    <h1>AWS Monitoring</h1>
+  </header>
+
+  <p class="brief">תשובות ממוקדות למטלה (בנוסף לכל הדברים שכבר הדגמנו).</p>
+
+  <div class="subtabs" role="tablist">
+    <button data-sub="start">לפני שמתחילים</button>
+    <button data-sub="healthy">שרתים תקינים</button>
+    <button data-sub="resources">CPU ומשאבים</button>
+    <button data-sub="requests">בקשות</button>
+    <button data-sub="success">הצלחה וכישלון</button>
+    <button data-sub="logs">לוגים</button>
+  </div>
+
+  <!-- ===== before we start ===== -->
+  <section class="subpanel" data-sub="start">
+    <p>דבר ראשון, נעשה <code>terraform plan</code> ו-<code>apply</code>.</p>
+    <p>נקבל את הכתובת:</p>
+    <pre><code>website = "http://mail-detector-1534825733.eu-north-1.elb.amazonaws.com"</code></pre>
+    <p>אחרי שהכל נוצר, כולל ה-DB, נתחיל בבדיקות.</p>
+    <div class="highlight"><p><b>לסיכום:</b> עם שתי פקודות של Terraform כל הסביבה עולה ב-AWS: השרתים, ה-Load Balancer, מסד הנתונים והניטור. בסוף מקבלים כתובת אחת לאתר.</p></div>
+  </section>
+
+  <!-- ===== 1. healthy ===== -->
+  <section class="subpanel" data-sub="healthy">
+    <h2 class="pdf-question"><bdi>Whether the EC2 instances are healthy.</bdi></h2>
+
+    <p>נלך באתר AWS ל-EC2 → Instances, ונראה ש-2 השרתים פועלים, ובסטטוס 3 הבדיקות עברו (3 בדיקות אוטומטיות של AWS).</p>
+    <figure class="shot" data-shot="30"></figure>
+
+    <p>ב-Target Groups נראה ש-2 השרתים בריאים (וכל אחד באזור שונה).</p>
+    <figure class="shot" data-shot="31"></figure>
+
+    <p>בדשבורד (נפעיל אותו עם <code>terraform output dashboard</code>) ניתן לראות ש-2 השרתים פועלים, אין שרתים נכשלים,
+      ו-2 השרתים עובדים ב-Load Balancer.</p>
+    <figure class="shot" data-shot="32"></figure>
+
+    <p>ב-alarms שלי בדקתי שכולם תקינים (אין alarm פעיל). אלה הדברים שה-alarms בודקים, וכרגע אף אחד מהם לא קורה:
+      האם האתר אינו זמין, האם אחד השרתים לא תקין, האם יש פחות שרתים מהכמות הנדרשת, האם האפליקציה נכשלה בתהליך העלייה,
+      והאם האפליקציה מבצעת הפעלות מחדש באופן חריג. כל זה נמצא ב-CloudWatch Alarms.</p>
+    <figure class="shot" data-shot="33"></figure>
+
+    <p>עכשיו גם נעצור בכוונה את האפליקציה באחד השרתים, ונראה שה-Auto Scaling באמת מראה שהרס את השרת הלא פעיל.
+      נפעיל בשרת מסוים את הפקודה:</p>
+    <pre><code>sudo docker stop mail-detector</code></pre>
+    <p>ניתן לראות ששרת אחד נפגע (מסתיים ב-20af).</p>
+    <figure class="shot" data-shot="34"></figure>
+
+    <p>נחכה כמה דקות, ונראה שזה נתפס ב-Auto Scaling, והוא הפעיל שרת חדש.</p>
+    <figure class="shot" data-shot="35"></figure>
+
+    <p>דרך אגב, עשינו בצורה קלה יותר סקריפט שמפסיק את הפעילות, במקום ללכת לטרמינל:</p>
+    <pre><code>cd ~/job &amp;&amp; ./dev/break-it.sh stop-app</code></pre>
+    <div class="highlight"><p><b>לסיכום:</b> בודקים שהשרתים תקינים בשלוש דרכים: הבדיקות של AWS על המכונה, ה-Load Balancer ששואל את האפליקציה כל 15 שניות אם היא עונה, וה-alarms. כשהאפליקציה נעצרה בשרת אחד, האתר המשיך לעבוד על השרת השני, ו-AWS החליף לבד את השרת הלא תקין בשרת חדש.</p></div>
+  </section>
+
+  <!-- ===== 2. CPU and resources ===== -->
+  <section class="subpanel" data-sub="resources">
+    <h2 class="pdf-question"><bdi>How much CPU or system resources they are consuming.</bdi></h2>
+
+    <p>נפתח את הדשבורד, ונלך לגרפים של CPU, Memory ו-Disk. ניתן לראות שהכל תקין.</p>
+    <figure class="shot" data-shot="36"></figure>
+
+    <p>משהו אחד מבלבל זה הקרדיטים, אבל קראתי והבנתי שזה תקין, וזה קשור לצבירת קרדיטים.
+      גם פה ניתן ללכת ל-alarm ולראות בגרפים את מה שקבענו: לדוגמה, ב-CPU, אם זה מגיע ל-80% זה מתריע, וככה בדומה גם בדיסק ובזיכרון.</p>
+
+    <p>נעשה בדיקה קטנה: ניצור עומס מלאכותי באחד מהשרתים על ידי הפקודה:</p>
+    <pre><code>for cpu in $(seq $(nproc)); do nice -n 19 timeout 780 yes &gt; /dev/null &amp; done; wait</code></pre>
+    <p>הפקודה מעמיסה על המעבד למשך 13 דקות, בעדיפות נמוכה, כדי לצמצם את ההשפעה על האפליקציה.
+      אם זה באמת יעבוד, אני אמור לראות שרת אחד עולה על גדותיו.</p>
+
+    <p>אחרי דקה וחצי ניתן לראות עלייה קטנה,</p>
+    <figure class="shot" data-shot="37"></figure>
+    <p>ואז עוד עלייה חדה.</p>
+    <figure class="shot" data-shot="38"></figure>
+    <div class="highlight"><p><b>לסיכום:</b> לכל שרת ניתן לראות, כל דקה, כמה CPU, זיכרון ודיסק הוא משתמש. כשהעמסנו את המעבד באחד השרתים, הגרף של אותו שרת קפץ ל-100%, והשרת השני נשאר רגוע. אם עומס כזה נמשך 10 דקות, ה-alarm מתריע.</p></div>
+  </section>
+
+  <!-- ===== 3. requests ===== -->
+  <section class="subpanel" data-sub="requests">
+    <h2 class="pdf-question"><bdi>How many requests are reaching the Load Balancer.</bdi></h2>
+
+    <p>נראה מה קורה כשיש עומס. יש לנו אפשרות להשתמש בסקריפט, ונעשה את זה במקום ליצור תעבורה ידנית.
+      זה ייצור לנו 260 ביקורים ב-10 סבבים:</p>
+    <pre><code>./dev/send-traffic.sh "$(cd terraform &amp;&amp; terraform output -raw website)" 10</code></pre>
+
+    <p>ניתן לראות בתמונה הראשונה, לעומת השנייה, שאחרי שהפעלנו את הסקריפט הגיעו הרבה מאוד בקשות.</p>
+    <figure class="shot" data-shot="39"></figure>
+    <figure class="shot" data-shot="40"></figure>
+    <p>הגרף העליון הוא מספר הבקשות בדקה, והשני למטה מראה כמה בקשות מגיעות ממשתמש אחד, וניתן לראות שזה כמעט אותו מספר (212).
+      גם זה נמצא בדשבורד.</p>
+
+    <p>ניתן לראות את זה גם במקומות נוספים, כמו ב-EC2, ב-Load Balancer.</p>
+    <figure class="shot" data-shot="41"></figure>
+    <div class="highlight"><p><b>לסיכום:</b> ה-Load Balancer סופר כל בקשה שמגיעה אליו. בדשבורד ניתן לראות כמה בקשות הגיעו בכל דקה, ומאיזה דפדפן הגיעו הכי הרבה, וכך אפשר לזהות גם משתמש אחד ששולח יותר מדי בקשות.</p></div>
+  </section>
+
+  <!-- ===== 4. success or failure ===== -->
+  <section class="subpanel" data-sub="success">
+    <h2 class="pdf-question"><bdi>Whether requests are succeeding or failing.</bdi></h2>
+
+    <figure class="shot" data-shot="42"></figure>
+    <p>נתרגם טיפה ונבין: הגרף הכי שמאלי אומר כמה בקשות הצליחו. ירוק זה 200, וניתן לראות שרובן הצליחו, עם קצת 400 של בקשות לא טובות.</p>
+    <p>במהירות התגובה ניתן לראות שהסף שלנו ל-p95 הוא 3 שניות, ואצלנו המקסימום הוא 2 שניות, שזה סבבה לגמרי.</p>
+    <p>סריקות בדקה (את זה אנחנו הוספנו): סריקת מיילים בדקה. ירוק - בהצלחה, כתום - מייל לא תקין, אדום - שגיאה באפליקציה.
+      ניתן לראות ש-180 הסתיימו ו-7 עם שגיאה במייל.</p>
+    <p>ועוד משהו שהוספנו, זה אחוז הסריקות שנכשלו. ניתן לראות שזה בערך 5 אחוז, ואנחנו הגדרנו שהמקסימום הוא 30%, שזה גם סבבה לגמרי.</p>
+    <p>ביצועי מסד הנתונים: בודק שאילתות שלוקחות הרבה זמן (מעל שנייה), וניסיונות התחברות כושלים (בעיקר של אנשים לא מורשים).</p>
+
+    <p>נעשה כמה ניסויים: נשלח 20 בקשות שלא יעבדו (404), ועוד 10 בקשות עם מיילים ריקים (422), ונראה שבאמת נקבל שינוי.
+      הפקודות הן: פשוט עשיתי סקריפט חדש, שבו אני אוכל לשלוח בדיוק את מה שאני רוצה, במקום להסתמך על הסקריפט האחר שעשיתי. נריץ את זה:</p>
+    <pre><code>./dev/custom-traffic.sh --pages 100 --scans 50 --missing 20 --empty 10 --minutes 1</code></pre>
+    <p>זה עושה 180 בקשות בדקה אחת, עם 20 בקשות חסרות שייתנו 404, ו-10 מיילים ריקים שייתנו 422.</p>
+    <div class="shots">
+      <figure class="shot" data-shot="42"></figure>
+      <figure class="shot" data-shot="43"></figure>
+    </div>
+    <p>ניתן לראות שיש שינוי (בעיקר בגרף השמאלי למטה, שיש בו נקודה שמראה שב-10 דקות הייתה כמות גדולה של שגיאות).</p>
+
+    <p>בנוסף, ב-CloudWatch → Log Analytics (Logs Insights), בקבוצה <code>/mail-detector/app</code>, ניתן לראות את התנועה.</p>
+    <figure class="shot" data-shot="44"></figure>
+
+    <p>אגב, לא נראה בעיה ב-alarm, כי לא הגענו לסף שדרשנו (כמו שניתן לראות בדשבורד).
+      אז בואו נעשה שכן יראו, על ידי הרצת הפקודה הזאת:</p>
+    <pre><code>./dev/custom-traffic.sh --scans 20 --empty 30 --missing 250 --minutes 1</code></pre>
+    <p>עכשיו ניתן לראות בעיות בסריקות שנכשלו ב-10 דקות (וגם עלייה חדה של 400 לעומת 200 בגרף הראשון משמאל).</p>
+    <figure class="shot" data-shot="46"></figure>
+    <figure class="shot" data-shot="45"></figure>
+    <div class="highlight"><p><b>לסיכום:</b> כל תשובה מקבלת קוד: 200 = הצליח, 4xx = טעות של המשתמש (דף שלא קיים, מייל ריק), 5xx = תקלה אצלנו. בדשבורד ניתן לראות כמה יש מכל סוג, כמה מהר האתר עונה, וכמה סריקות נכשלו ולמה. כששלחנו בכוונה הרבה בקשות שגויות, ה-alarm התריע.</p></div>
+  </section>
+
+  <!-- ===== 5. logs ===== -->
+  <section class="subpanel" data-sub="logs">
+    <h2 class="pdf-question"><bdi>Where application logs can be viewed.</bdi></h2>
+
+    <p>בעיקרון, מה שקורה: האפליקציה רצה ב-Docker בכל שרת, וה-Docker שולח ישר ל-CloudWatch Logs את כל הלוגים.
+      לכל שרת יש id משלו ולוגים משלו, ואנחנו שומרים את הלוגים כרגע רק ל-7 ימים.</p>
+    <p>יש לנו 4 קבוצות:</p>
+    <div class="table-wrap">
+      <table>
+        <tr><td>לוג אפליקציה <code>/mail-detector/app</code></td><td>שולח את כל הלוגים של האפליקציה, כמו סריקות, היסטוריה וכו׳</td></tr>
+        <tr><td>לוג הפעלה <code>/mail-detector/startup</code></td><td>לוג שאומר לנו על הפעלות</td></tr>
+        <tr><td>לוגים של ה-DB <code>/aws/rds/…/postgresql</code></td><td>כמו שאילתות והתחברויות</td></tr>
+        <tr><td>לוגים לגבי ה-DB <code>/aws/events/…</code></td><td>כמו יצירת דברים וגיבויים</td></tr>
+      </table>
+    </div>
+
+    <p>ניתן לראות את כולן ב-CloudWatch Log groups:</p>
+    <figure class="shot" data-shot="47"></figure>
+
+    <p>ניכנס, לדוגמה, ללוגים של שרת מסוים:</p>
+    <figure class="shot" data-shot="48"></figure>
+
+    <p>נראה גם בלייב (Live Tail):</p>
+    <figure class="shot" data-shot="49"></figure>
+
+    <p>הכנו לנו גם מראש שאילתות מוכנות, כמו תקלות ואזהרות, סריקות לפי שרת, סריקות איטיות וכו׳:</p>
+    <figure class="shot" data-shot="50"></figure>
+
+    <p>ועוד חלק מהלוגים ניתן לראות בדשבורד:</p>
+    <figure class="shot" data-shot="51"></figure>
+    <div class="highlight"><p><b>לסיכום:</b> כל הלוגים של כל השרתים נשלחים למקום אחד, CloudWatch Logs, עם לוג נפרד לכל שרת. לא צריך להתחבר לשרת כדי לקרוא אותם: ניתן לחפש בהם, לראות אותם בזמן אמת, ולהריץ שאילתות מוכנות. ואין בהם אף פעם תוכן של מיילים.</p></div>
+  </section>
+
+  <a class="button" href="../OPEN%20ME.html">→ חזרה לבית</a>
+</main>
+
+<script src="../look/tab-bar.js"></script>
+<script src="../look/sub-tabs.js"></script>
+<script src="../look/screenshots.js"></script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<!-- index.html - the test panel's page layout: the AWS / This Mac switch, one card per test tool, the live output.
+     Served by: ../panel_server.py · Uses: main.js (turns on the parts), panel.css -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mail Detector - Test Panel</title>
+  <link rel="stylesheet" href="/panel.css">
+  <script type="module" src="/main.js"></script>
+</head>
+<body>
+  <header class="panel-header">
+    <h1>Mail Detector - Test Panel</h1>
+    <p>Runs our test tools in <code>dev/</code> for you, one at a time - and only ever on our own site.
+      The output's first line is the exact command, the same you would type in a terminal.</p>
+
+    <div class="target-switch" role="radiogroup" aria-label="Where to test">
+      <span>Test:</span>
+      <label><input type="radio" name="target" value="aws" checked> Our AWS site</label>
+      <label><input type="radio" name="target" value="mac"> This Mac (localhost:8000)</label>
+    </div>
+    <p class="target-note" data-shown-for="aws">The tools find our site by themselves (the address
+      <code>terraform apply</code> printed). They need the AWS command line signed in: run <code>aws login</code>
+      in a terminal first.</p>
+    <p class="target-note" data-shown-for="mac" hidden>The app must be running on this Mac - double-click
+      <b>Mail Detector.app</b> first. The AWS-only tools are switched off.</p>
+  </header>
+
+  <main class="panel-main">
+    <section class="tool-cards" aria-label="The test tools">
+
+      <article class="tool-card" data-tool="check-site">
+        <h2>Check site</h2>
+        <p>Does everything really work? A ✓ / ✗ checklist: both servers answer and are healthy, a scan works and
+          is saved, the logs arrive, the alarms, the dashboard. On this Mac the AWS parts are skipped.</p>
+        <p class="tool-facts">About 1 minute · changes nothing (its test scan is deleted at the end)</p>
+        <div class="tool-run"><button type="button" class="run-button">Run</button>
+          <code>./dev/check-site.sh</code></div>
+      </article>
+
+      <article class="tool-card" data-tool="send-traffic" data-aws-only>
+        <h2>Send traffic</h2>
+        <p>Real visits so the dashboard's graphs move. Each round, like one browser: the page, the 22 sample
+          emails scanned, the History, and 2 bad requests on purpose (so you see 2xx AND 4xx).</p>
+        <label class="tool-option">Rounds
+          <input type="number" name="rounds" value="3" min="1" max="20" step="1"></label>
+        <p class="tool-facts">About 10 s a round · the graphs show it after 1-2 minutes</p>
+        <div class="tool-run"><button type="button" class="run-button">Run</button>
+          <code>./dev/send-traffic.sh</code></div>
+        <p class="aws-only-note">AWS only</p>
+      </article>
+
+      <article class="tool-card" data-tool="custom-traffic">
+        <h2>Custom traffic</h2>
+        <p>Exactly the traffic you choose, as ONE browser: page visits, scans, pages that don't exist (404) and
+          empty emails (422 = a failed scan), mixed in a random order. As fast as it can (one spike), or spread
+          over some minutes (a steady line on the graphs).</p>
+        <div class="tool-option-grid">
+          <label class="tool-option">Page visits
+            <input type="number" name="pages" value="100" min="0" max="2000" step="1"></label>
+          <label class="tool-option">Scans
+            <input type="number" name="scans" value="50" min="0" max="2000" step="1"></label>
+          <label class="tool-option">Missing pages (404)
+            <input type="number" name="missing" value="10" min="0" max="2000" step="1"></label>
+          <label class="tool-option">Empty emails (422)
+            <input type="number" name="empty" value="5" min="0" max="2000" step="1"></label>
+        </div>
+        <label class="tool-option">Emails for the scans
+          <select name="emails">
+            <option value="samples" selected>sample_emails (22 fake)</option>
+            <option value="test-mails">test-mails (50 realistic)</option>
+          </select></label>
+        <label class="tool-option">Spread over (minutes, 0 = as fast as it can)
+          <input type="number" name="minutes" value="0" min="0" max="60" step="1"></label>
+        <p class="tool-facts">Each number 0-2000 · over 300 a minute, <i>one-visitor-flooding</i> rings · Stop still
+          prints the answers so far · the graphs show it after 1-2 minutes</p>
+        <div class="tool-run"><button type="button" class="run-button">Run</button>
+          <code>./dev/custom-traffic.sh</code></div>
+      </article>
+
+      <article class="tool-card" data-tool="load-test">
+        <h2>Load test</h2>
+        <p>How much can it take? Scans at a steady speed, in steps; for each step: how fast the answers came,
+          how many failed, which server answered. It stops at the first step the site can't keep up with.</p>
+        <label class="tool-option">Steps (scans a second)
+          <input type="text" name="steps" value="10 25 50 100" data-aws-value="10 25 50 100"
+                 data-mac-value="2 5" spellcheck="false"></label>
+        <label class="tool-option">Seconds per step
+          <select name="seconds">
+            <option value="15" data-mac-choice>15</option>
+            <option value="30">30</option>
+            <option value="60" selected data-aws-choice>60</option>
+          </select></label>
+        <p class="tool-facts">The default steps take ~5 minutes · costs a few cents · every scan is saved like a
+          real visitor's (the 60-day cleanup or <code>terraform destroy</code> removes them)</p>
+        <div class="tool-run"><button type="button" class="run-button">Run</button>
+          <code>./dev/load-test.sh</code></div>
+      </article>
+
+      <article class="tool-card" data-tool="break-it" data-aws-only>
+        <h2>Break it on purpose</h2>
+        <p>Breaks ONE thing, then watches its alarm ring. It first says what will happen and waits for you to
+          press <b>Start the break</b>. Every break ends by itself - nothing to undo.</p>
+        <fieldset class="break-kinds">
+          <legend>What to break</legend>
+          <label><input type="radio" name="kind" value="stop-app" checked> <b>stop-app</b> - stops the app on ONE
+            server. The site keeps working on the other; <i>server-unhealthy</i> rings (~2 min); AWS replaces the
+            server by itself (~5-10 min).</label>
+          <label><input type="radio" name="kind" value="flood"> <b>flood</b> - ONE browser asks for our page ~15
+            times a second for 5 minutes; <i>one-visitor-flooding</i> rings (~3-4 min).</label>
+          <label><input type="radio" name="kind" value="bad-requests"> <b>bad-requests</b> - 11 minutes of pages
+            that don't exist (404) and empty emails; <i>many-4xx</i> and <i>scans-failing</i> ring (~10 min).</label>
+          <label><input type="radio" name="kind" value="busy-cpu"> <b>busy-cpu</b> - ONE server's CPU at 100% for
+            13 minutes (lowest priority - the site stays fast); <i>servers-cpu-high</i> rings (~11 min). About
+            2 cents.</label>
+        </fieldset>
+        <p class="tool-facts">Stop ends the watching (and a flood / the bad requests). stop-app and busy-cpu
+          still end by themselves on the server.</p>
+        <div class="tool-run"><button type="button" class="run-button">Run</button>
+          <code>./dev/break-it.sh</code></div>
+        <p class="aws-only-note">AWS only</p>
+      </article>
+
+      <article class="tool-card" data-tool="check-destroyed" data-aws-only>
+        <h2>Check destroyed</h2>
+        <p>After <code>terraform destroy</code>: is REALLY nothing of ours left? Asks AWS itself, kind by kind
+          (servers, network, database, box + secrets, monitoring, badges) + a search for our tag.</p>
+        <p class="tool-facts">About 1 minute · only looks, changes nothing · the account number is hidden</p>
+        <div class="tool-run"><button type="button" class="run-button">Run</button>
+          <code>./dev/check-destroyed.sh</code></div>
+        <p class="aws-only-note">AWS only</p>
+      </article>
+
+    </section>
+
+    <section class="output-area" aria-label="The output">
+      <div class="output-bar">
+        <span class="run-status" aria-live="polite"></span>
+        <span class="output-buttons">
+          <button type="button" class="enter-button" hidden>Start the break</button>
+          <button type="button" class="stop-button" disabled>Stop</button>
+        </span>
+      </div>
+      <pre class="output-box" tabindex="0"></pre>
+    </section>
+  </main>
+</body>
+</html>

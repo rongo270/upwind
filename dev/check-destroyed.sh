@@ -12,7 +12,8 @@
 #   Box + secrets            the Docker shelf (ECR), the app's password, the database's main password
 #   Monitoring               alarms, dashboard, busiest-browsers rule, every log book with our name (also the
 #                            robot's own), saved searches, the database-news rule + its permission, the outside
-#                            robot + its program, layers and report bucket
+#                            robot + its program, layers and report bucket (the robot was dropped - the Free plan
+#                            refused it - but a leftover from that try is still looked for)
 #   Worldwide                the badges (IAM roles + the servers' instance profile)
 #   Our tag                  anything else in Stockholm still carrying Project=mail-detector
 # Only LOOKS - changes nothing. A question AWS couldn't answer counts as ✗, never as "nothing left".

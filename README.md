@@ -37,7 +37,7 @@ docker run --rm -p 8000:8000 mail-detector
 Then open **http://localhost:8000**. Every scan works; only the History needs a database
 (`-e DATABASE_URL=postgresql://...`).
 
-## Run it on AWS
+## On AWS
 
 ```mermaid
 flowchart LR
@@ -55,7 +55,7 @@ flowchart LR
     end
     ecr["ECR<br/>the Docker image"]
     sm["Secrets Manager<br/>2 database passwords"]
-    cw["CloudWatch<br/>dashboard, 25 alarms, logs,<br/>an outside robot"]
+    cw["CloudWatch<br/>dashboard, 24 alarms, logs"]
 
     user -->|"http :80"| alb
     alb -->|":8000 + health check"| s1
@@ -68,7 +68,8 @@ flowchart LR
     s1 & s2 & alb & rds -.->|"metrics + logs"| cw
 ```
 
-Needs the AWS CLI signed in (`aws login`), Terraform 1.11+ and Docker Desktop running.
+In the interview I deploy it live with Terraform. These are the commands, in order
+(they need the AWS CLI signed in with `aws login`, Terraform 1.11+ and Docker Desktop running):
 
 ```bash
 cd terraform
@@ -81,3 +82,5 @@ cd ..
 cd terraform && terraform destroy    # delete everything
 cd .. && ./dev/check-destroyed.sh    # ask AWS that nothing of ours is left
 ```
+
+Or double-click **`Test Panel.app`**: the same test tools as buttons, with the output live.

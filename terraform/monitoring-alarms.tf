@@ -1,4 +1,4 @@
-# monitoring-alarms.tf - THE ALARM BELLS: 25 alarms, each watching one number.
+# monitoring-alarms.tf - THE ALARM BELLS: 24 alarms, each watching one number.
 #
 #   OK (green) · ALARM (red, ringing) · INSUFFICIENT_DATA (grey: no numbers yet - normal right after apply).
 #   No email (Ron's choice): you see them on the dashboard's top row and in CloudWatch → Alarms.
@@ -6,7 +6,9 @@
 #   "Balanced" (Ron's choice): each rings after a few minutes of CLEAR trouble, not at the first odd number.
 #
 #   1. Are the servers healthy?   server-unhealthy, site-down, servers-missing (15 min), startup-failed,
-#                                 app-restarting (crash loop), outside-check-failed (the outside robot)
+#                                 app-restarting (crash loop)
+#                                 (An outside robot - CloudWatch Synthetics - was tried and dropped: the Free plan
+#                                 allows AWS Lambda at most 512 MB, a robot needs at least 960 MB.)
 #   2. CPU / memory / disk?       servers-cpu-high, servers-memory-high, servers-disk-full, cpu-extra-cost,
 #                                 database-cpu-high, database-storage-low, database-connections-high,
 #                                 database-memory-low
@@ -17,11 +19,11 @@
 #   (Still to come: traffic-high for ALL visitors together - its number comes from a load test.)
 #
 # Cost: the first 10 alarms are free, then $0.10 a month each ($0.20 for one that adds 2 numbers) - about
-# $1.70 a month for the other 15, only while they exist.
+# $1.60 a month for the other 14, only while they exist.
 #
 # Used by:  monitoring-dashboard.tf (the alarms row)
 # Uses:     load-balancer.tf, servers.tf, database.tf, monitoring-logs.tf (the counters, the namespace, the
-#           busiest-browsers rule), monitoring-outside-check.tf (the robot), setup.tf
+#           busiest-browsers rule), setup.tf
 
 locals {
   load_balancer_dimensions = { LoadBalancer = aws_lb.main.arn_suffix }
@@ -105,22 +107,6 @@ resource "aws_cloudwatch_metric_alarm" "app_restarting" {
   treat_missing_data  = "notBreaching"
 
   depends_on = [aws_cloudwatch_log_metric_filter.counters]
-}
-
-resource "aws_cloudwatch_metric_alarm" "outside_check_failed" {
-  alarm_name        = "${var.project}-outside-check-failed"
-  alarm_description = "The outside robot (every 15 minutes, over the internet, like a real visitor) failed 2 runs in a row: the page or the health check didn't answer properly from OUTSIDE. If the other alarms are green, the problem is on the way in (the public address, the load balancer's door). Look: CloudWatch > Synthetics > ${local.outside_check_name} > the failed run (its steps and the reason), then the load balancer."
-
-  namespace           = "CloudWatchSynthetics"
-  metric_name         = "SuccessPercent"
-  dimensions          = { CanaryName = aws_synthetics_canary.outside.name }
-  statistic           = "Average"
-  period              = 900 # one run every 15 minutes
-  evaluation_periods  = 2
-  datapoints_to_alarm = 2
-  comparison_operator = "LessThanThreshold"
-  threshold           = 100
-  treat_missing_data  = "missing" # no run yet = grey, not red
 }
 
 # ── 2. CPU, memory, storage ────────────────────────────────────────────────────────────────────────────
@@ -473,7 +459,7 @@ locals {
     # 1. Are the servers healthy?
     aws_cloudwatch_metric_alarm.site_down, aws_cloudwatch_metric_alarm.server_unhealthy,
     aws_cloudwatch_metric_alarm.servers_missing, aws_cloudwatch_metric_alarm.startup_failed,
-    aws_cloudwatch_metric_alarm.app_restarting, aws_cloudwatch_metric_alarm.outside_check_failed,
+    aws_cloudwatch_metric_alarm.app_restarting,
     # 4. Succeeding or failing?
     aws_cloudwatch_metric_alarm.app_5xx, aws_cloudwatch_metric_alarm.load_balancer_5xx,
     aws_cloudwatch_metric_alarm.slow_answers, aws_cloudwatch_metric_alarm.app_errors,

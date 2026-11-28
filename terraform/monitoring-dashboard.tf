@@ -2,7 +2,7 @@
 #
 #   top      a title with links + every alarm (green / red / grey)
 #   row 1    Are the servers healthy?          the load balancer's list, servers running, EC2's machine check,
-#                                              the outside robot, app starts (crash loop?), start-up failures
+#                                              app starts (crash loop?), start-up failures
 #   row 2    How much CPU, memory, disk?       per server (the CloudWatch agent, every minute), CPU credits
 #                                              (saved / borrowed), the database
 #   row 3    How many requests?                the load balancer's request count + the busiest browsers
@@ -17,7 +17,7 @@
 #
 # Used by:  outputs.tf (the link)
 # Uses:     load-balancer.tf, servers.tf, database.tf, monitoring-logs.tf, monitoring-alarms.tf,
-#           monitoring-outside-check.tf, monitoring-database-events.tf, setup.tf
+#           monitoring-database-events.tf, setup.tf
 
 locals {
   cloudwatch_console = "https://${var.region}.console.aws.amazon.com/cloudwatch/home?region=${var.region}"
@@ -52,7 +52,6 @@ resource "aws_cloudwatch_dashboard" "main" {
             "[App logs](${local.cloudwatch_console}#logsV2:log-groups/log-group/$252F${var.project}$252Fapp) · ",
             "[Live Tail](${local.cloudwatch_console}#logsV2:live-tail) · ",
             "[Logs Insights (saved searches: mail-detector)](${local.cloudwatch_console}#logsV2:logs-insights) · ",
-            "[The outside robot](${local.cloudwatch_console}#synthetics:canary/list) · ",
             "[Target group health](https://${var.region}.console.aws.amazon.com/ec2/home?region=${var.region}#TargetGroups:)",
           ])
         }
@@ -98,15 +97,7 @@ resource "aws_cloudwatch_dashboard" "main" {
         }
       }),
       merge(local.graph, {
-        x = 0, y = 13
-        properties = {
-          title   = "The outside robot: % of checks OK (every 15 minutes, over the internet)", region = var.region, view = "timeSeries", period = 900
-          metrics = [["CloudWatchSynthetics", "SuccessPercent", "CanaryName", aws_synthetics_canary.outside.name, { label = "% OK", stat = "Average", color = "#2ca02c" }]]
-          yAxis   = { left = { min = 0, max = 100 } }
-        }
-      }),
-      merge(local.graph, {
-        x = 8, y = 13
+        x = 0, y = 13, width = 12
         properties = {
           title = "App starts per 10 minutes (many = a crash loop) and 60-day cleanups", region = var.region, view = "timeSeries", period = 600, stat = "Sum"
           metrics = [
@@ -118,7 +109,7 @@ resource "aws_cloudwatch_dashboard" "main" {
         }
       }),
       merge(local.graph, {
-        x = 16, y = 13
+        x = 12, y = 13, width = 12
         properties = {
           title   = "Servers whose start-up FAILED", region = var.region, view = "timeSeries", period = 300, stat = "Sum"
           metrics = [[local.metrics_namespace, "StartupFailed", { label = "START-UP FAILED lines", color = "#d62728" }]]

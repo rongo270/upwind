@@ -1,6 +1,6 @@
 /* SUB-TABS inside a chapter: <div class="subtabs"> with <button data-sub="x"> and <section class="subpanel"
    data-sub="x">. Shows one panel at a time; the address remembers it (#x), so a link can open a sub-tab directly.
-   Called by: chapters/01-first-steps.html, chapters/03-file-structure.html (<script> at the end of <body>)
+   Called by: chapters/01-first-steps.html, chapters/03-file-structure.html, chapters/aws-monitoring.html (<script> at the end of <body>)
    Uses:      journey.css (.subtabs, .subpanel) */
 
 (function () {

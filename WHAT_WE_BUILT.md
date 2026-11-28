@@ -72,10 +72,12 @@ The Upwind "Cloud Monitoring Engineer" home assignment (the PDF in this folder) 
 | Server errors | `backend/server.log` |
 | The Docker box (what AWS runs) | from `job/`: `docker build -t mail-detector .` → `docker run --rm -p 8001:8000 -e DATABASE_URL=postgresql://mail_detector_app@host.docker.internal:5432/mail_detector mail-detector` → http://localhost:8001 |
 | AWS (Terraform) | from `terraform/`: `terraform init` (once) → `plan` (shows only) → `apply` (builds) → `destroy` (deletes all). Sign in first with `aws login` |
-| After `apply` | `./dev/check-site.sh` - a ✓ / ✗ checklist: both servers answer and are healthy, a scan works and is saved, the logs arrive from both servers, the alarms, the outside robot (also `http://localhost:8000` - the AWS parts skipped) |
+| After `apply` | `./dev/check-site.sh` - a ✓ / ✗ checklist: both servers answer and are healthy, a scan works and is saved, the logs arrive from both servers, the alarms, the dashboard (also `http://localhost:8000` - the AWS parts skipped) |
 | How much can it take? | `./dev/load-test.sh` - 10 → 25 → 50 → 100 scans a second, 1 minute each; stops at the limit |
 | Break it on purpose | `./dev/break-it.sh stop-app` / `flood` / `bad-requests` / `busy-cpu` - says which alarm should ring and when, then watches it |
 | After `destroy` | `./dev/check-destroyed.sh` - asks AWS, kind by kind, that nothing of ours is left |
+| The traffic you choose | `./dev/custom-traffic.sh --pages 100 --scans 50 --missing 20 --empty 10 --minutes 5` - page visits, scans, missing pages (404), empty emails (422), spread over N minutes; `--emails test-mails` for the realistic ones (also `http://localhost:8000`) |
+| The test panel | double-click **Test Panel.app** → http://localhost:8002 - the 5 test tools above (+ `send-traffic.sh` and `custom-traffic.sh`) as buttons, with the output live; stop it: `pkill -f panel_server.py` |
 | Try it | drag any file from `backend/tests/sample_emails/` into the page (22 fake test emails) |
 
 **The API:**
@@ -741,11 +743,11 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
 | Shipping the app | a **Docker box** on AWS's private shelf (ECR), not a zip or `git clone` (the repo must be private): the same tested box on every server, no package website needed when a server starts, ECR scans it for known security holes |
 | The load balancer | an ALB in both public subnets, port 80 → the 2 servers on 8000; health check `/api/health` every 15 s (2 fails → off the list, 2 OKs → back); not sticky (the History is in the shared database); 30 s goodbye time; broken headers dropped; the Auto Scaling group uses ITS check, so a server whose app stops answering is replaced |
 | Which server answered | `X-Served-By: <the EC2's ID>` on every answer - to watch the 2 servers take turns (not a secret, opens nothing) |
-| Monitoring | CloudWatch only (AWS's own tools, as the PDF asks): ONE dashboard with a row per PDF question, 25 alarms (step 7: 10, step 7b: 15 more - Ron: "think on more things that will alert us"), logs kept 7 days, 7 saved searches |
+| Monitoring | CloudWatch only (AWS's own tools, as the PDF asks): ONE dashboard with a row per PDF question, 24 alarms (step 7: 10, step 7b: 14 more - Ron: "think on more things that will alert us"), logs kept 7 days, 7 saved searches |
 | Alarm sensitivity | "balanced": each rings after a few minutes of CLEAR trouble (e.g. failed scans over 30% for 10 minutes, only with 20+ scans) - few false alarms |
 | "One user sends too many" | counted per BROWSER (its cookie's fingerprint), with CloudWatch Contributor Insights: more than 300 requests a minute, 2 minutes in a row. Ron's choice over "per address" (robots without cookies aren't counted - the saved search shows addresses too) |
 | The visitor's address | the app believes `X-Forwarded-For` only from our own network (the load balancer) - it used to trust `*`, so anyone could fake their address |
-| The outside check | a CloudWatch Synthetics robot every 15 minutes (~$0.12 a day), over the internet: the page + `/api/health`; rings after 2 failed runs |
+| The outside check | planned as a CloudWatch Synthetics robot every 15 minutes; DROPPED on 28 Nov (Ron's choice) - the Free plan allows AWS Lambda at most 512 MB, a robot needs at least 960 MB. A small Lambda check (fits in 512 MB) could replace it later |
 | CPU above the free 10% | "unlimited" (never slowed down - better for availability) + an alarm when a server borrows more than 30 CPU credits (the extra would be charged) |
 | All visitors together (a flood) | waits for a load test: its alarm (`traffic-high`) is set at ~70% of the measured limit |
 | Alerts | NO email (Ron's choice): the alarms show red / green on the dashboard and in CloudWatch → Alarms |
@@ -788,8 +790,9 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
 - **The busiest-browser count uses the cookie:** a robot that keeps no cookies (or sends a new one each time)
   isn't counted as one browser. Its address is in every request line (saved search 6), and `many-4xx` /
   `slow-answers` / `servers-cpu-high` still notice the effect. Counting per address is a one-line change.
-- **The outside robot runs inside AWS** (its own network, same region) - "outside" OUR network and over the
-  public internet, but not from another country.
+- **No outside check:** the Synthetics robot was refused by the Free plan (Lambda at most 512 MB). The site is
+  checked from inside (the load balancer, every 15 s) and by `dev/check-site.sh` from the Mac, not by AWS
+  from the internet.
 - **`cleanup-stopped` needs 25 hours** to have meaning - in our 1-hour tests it stays grey or green.
 - **AWS: the database is in ONE zone** (the Free plan has no Multi-AZ): if that zone fails, the History is
   down until it's back (scans still work). The fix on a Paid plan: `multi_az = true` in `terraform/database.tf`.
@@ -917,12 +920,20 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
    `apply` (31 boxes, none overlapping, 25 alarms, 10 counters, 7 searches, the robot's zip, the network setting);
    the checklist's failure line tested 4 ways. Expected `Plan: 99 to add` (65 + 34). About $0.25 a day more
    (the robot ~$0.12, the extra alarms and counters).
+   **Applied by Ron on 28 Nov:** the first apply stopped at the box (Docker Desktop was closed - opened, apply
+   again); the second built everything but the OUTSIDE ROBOT: AWS refused it - the Free plan allows AWS Lambda
+   at most 512 MB, and a Synthetics robot needs at least 960 MB. Ron chose to DROP it (its 2 files, its alarm,
+   its dashboard box and the "archive" add-on): 24 alarms. The dashboard had waited for the robot, so it came
+   with the next apply. `dev/check-site.sh` on AWS: everything ✓ - both servers answer and are healthy (zones
+   a + b), a phishing sample → Very High, the bad-sites list inside the box, saved + read back from RDS, the
+   lines in CloudWatch from both servers. `site-down` + `servers-missing` rang for the first ~2 minutes (they
+   were made before the first numbers came, and "no numbers" counts as trouble for them, on purpose), then OK.
 
    **The PDF's 5 monitoring questions - where the answer is:**
 
    | Question | Answer |
    |---|---|
-   | Are the EC2 instances healthy? | dashboard row 1: the load balancer's list (healthy / unhealthy), servers running vs wanted, EC2's machine check, the outside robot, app starts, start-up failures; alarms `server-unhealthy`, `site-down`, `servers-missing`, `startup-failed`, `app-restarting`, `outside-check-failed`; EC2 → Target Groups → Targets |
+   | Are the EC2 instances healthy? | dashboard row 1: the load balancer's list (healthy / unhealthy), servers running vs wanted, EC2's machine check, app starts, start-up failures; alarms `server-unhealthy`, `site-down`, `servers-missing`, `startup-failed`, `app-restarting`; EC2 → Target Groups → Targets |
    | How much CPU / system resources? | row 2: CPU, memory, disk per server (the agent), CPU credits saved / borrowed, the database's CPU / connections / memory / storage; 8 alarms |
    | How many requests reach the load balancer? | row 3: requests per minute + the total for the time range + the 10 busiest browsers; alarm `one-visitor-flooding` |
    | Are requests succeeding or failing? | row 4: 2xx / 4xx / 5xx (ours and the load balancer's), answer time p50 / p95 / p99, scans finished / failed / % failed, the database's slow queries / failed logins / AWS's news; alarms `app-5xx`, `load-balancer-5xx`, `slow-answers`, `app-errors`, `scans-failing`, `many-4xx` + 4 for the database |
@@ -940,7 +951,7 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
    - `dev/check-site.sh` - after `apply`: the site, BOTH servers answering (`X-Served-By`), the load balancer's
      list + the server group, a fake phishing sample → High / Very High, the list of known bad sites inside the
      box, saved + read back from History (then deleted), the lines in CloudWatch from both servers, the alarms
-     (OK / ringing / waiting), the outside robot's last visit.
+     (OK / ringing / waiting), the dashboard exists.
    - `dev/load-test.sh` + `dev/load_test.py` - scans at a steady speed in steps; each scan a new visitor (no
      cookie); a step "holds" with under 1% failed and the slowest 5% within 3 s; the answer: the limit, and
      70% of it for a future `traffic-high` alarm.
@@ -954,3 +965,36 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
      is ✗, never "nothing left".
    Checked on the Mac: `check-site.sh` and `load-test.sh` against the local app (all ✓); every AWS command and
    query checked by the AWS CLI itself (it refuses a wrong option or query before asking AWS). Not yet: run on AWS.
+6. **Done 28 Nov - the test panel** (`dev/test-panel/` + `Test Panel.app`): the AWS test tools as buttons, so
+   nothing has to be remembered or typed. Ron chose: a web page on the Mac, only the AWS test tools, in git,
+   opened with a double-click, English only, an AWS / This Mac switch, and a Stop button.
+   - A page at http://localhost:8002 with one card per tool: check-site, send-traffic (rounds), load-test
+     (steps + seconds per step), break-it (which of the 4 breaks), check-destroyed. The output shows live,
+     coloured like the terminal (✓ green, ✗ red, RINGING red), and its first line is the exact command - the
+     same you would type.
+   - **This Mac** runs check-site and load-test on http://localhost:8000; the AWS-only cards are switched off.
+   - **One tool at a time.** **Stop** = Ctrl+C for the tool and everything it started (still running after
+     5 s → terminate, 10 s → kill). break-it still waits for Enter - the panel shows **Start the break**.
+   - **Safety:** the page sends only a tool's name + its options; `tool_commands.py` checks them and builds the
+     command itself (no shell), so nothing else can run. The server listens only on 127.0.0.1, answers only
+     to its own address (Host), and takes button presses only from its own page (Origin + JSON) - another
+     website open in the browser can't press them. send-traffic gets our site from `dev/our-aws-site.sh` (the
+     same "only our site" rule as the other tools).
+   - Built-in Python only (no packages). Started in the background, the panel turns Ctrl+C back on for its
+     tools (a background start makes every child ignore it - Stop would only work the hard way).
+   Checked on the Mac: the safety refusals (wrong address / origin / form post / unknown tool / bad options),
+   check-site on This Mac (all ✓), a load test stopped halfway ("Stopped.", exit 130), break-it's Enter + Stop
+   with a stand-in script, the switch, and the double-click app. Not yet: run on AWS.
+7. **Done 28 Nov - custom traffic** (`dev/custom-traffic.sh` + its card on the test panel): send-traffic.sh always
+   sends the same "rounds"; for the monitoring demo Ron wanted to choose the traffic himself. Ron chose: a NEW
+   script (send-traffic.sh stays), named options, both email folders, and a speed choice.
+   - `--pages N` (200) · `--scans N` (200, saved to that browser's History) · `--missing N` (404) · `--empty N`
+     (422 = a failed scan, errorEmptyFile) · `--minutes N` (spread evenly - a steady line on the graphs; 0 = as
+     fast as one browser can, one at a time) · `--emails samples | test-mails` (22 fake / Ron's 50 realistic).
+   - Mixed in a random order, as ONE browser (one cookie). Over 300 a minute → `one-visitor-flooding` may ring;
+     it says so before it starts. Each number at most 2000, minutes at most 60 (more = the load test's job).
+   - At the end: how many answers of each kind, code and server (000 = no answer → ✗, exit 1). Ctrl+C / Stop
+     still prints the answers so far. Only our own site (`dev/our-aws-site.sh`) - AWS, or the Mac.
+   Checked on the Mac: every wrong option refused with a clear sentence, a mixed run (200 / 404 / 422 as asked),
+   test-mails, 6 requests spread over 1 minute (one every 10 s), no site (000 → ✗), Ctrl+C (the answers so far,
+   exit 130), and the panel's card through its server (the command built, wrong boxes refused). Not yet: on AWS.
