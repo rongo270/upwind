@@ -1,0 +1,70 @@
+Received: from DU2PR04CA8961.EURPRD04.PROD.OUTLOOK.COM (2603:10a6:10:713::97)
+ by AM9P195MB3379.EURP195.PROD.OUTLOOK.COM with HTTPS; Sat, 21 Nov 2026 13:02:35 +0000
+Received: from DB1PEPF00012FF7.eurprd03.prod.outlook.com
+ (2603:10a6:102:316::42) by DU2PR04CA8961.eurprd04.prod.outlook.com
+ (2603:10a6:10:be5::64) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend
+ Transport; Sat, 21 Nov 2026 13:02:33 +0000
+Authentication-Results: spf=pass (sender IP is 198.51.100.45)
+ smtp.mailfrom=okta-verify-login.com; dkim=pass (signature was verified)
+ header.d=okta-verify-login.com;dmarc=pass action=none
+ header.from=okta-verify-login.com;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of okta-verify-login.com
+ designates 198.51.100.45 as permitted sender)
+ receiver=protection.outlook.com; client-ip=198.51.100.45;
+ helo=mail.okta-verify-login.com; pr=C
+Received: from mail.okta-verify-login.com (198.51.100.45) by
+ DB1PEPF00012FF7.mail.protection.outlook.com (10.167.133.119) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Sat, 21 Nov 2026 13:02:30 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=okta-verify-login.com;
+	s=s1; t=1795266148;
+	bh=ktujr4IAqwmfyOvo5zDNXcUE5BRt26UZSqm1L9qDP4Z=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
+	b=vEKmEXizXHZ0EbHTDNkSgqYmSSTn4Xusl7rbCEs1kVczkFkNiiwV5GGfdu2lxcuVQ6cbcb
+	 fA8unbAusfN0aV7V0M94tD6X0v+q4DDdrnj+vvP96TAJ0nfdbtbWrO9kryE5KOV2vKd6Vf
+	 m9flkXJdgvO8WTg6hybaKoDbWPtCCAVCeYogaJ/SZzdV0UmQq4EfNXhyxgBoIQOW3cxaWj
+	 22KvJKS7aUgKOCeQ5cDfmg8GQdDbDKDLR4SFZu6Lb66BYKjfnuJcLM/qmBiEoyQaq60Pjo
+	 Y8cVoLrKE2G9sUT6pUZDzeEeJY26aXLaUDqB4vNMutMARvkXJkIkSZsn5B+rc8==
+From: Okta <noreply@okta-verify-login.com>
+To: Avi Cohen <avi.cohen@orvanta.co.il>
+Subject: Action required: re-enroll your Okta Verify device
+Date: Sat, 21 Nov 2026 13:02:28 +0000
+Message-ID: <fcedf7e1b67d6624139bfa81d6651734@okta-verify-login.com>
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Return-Path: noreply@okta-verify-login.com
+X-MS-Exchange-Organization-ExpirationStartTime: 21 Nov 2026 13:02:30.000 (UTC)
+X-MS-Exchange-Organization-Network-Message-Id: 5ac864b2-4d5d-4804-aaf8-97eee337cff7
+X-MS-Exchange-Organization-AuthSource: DB1PEPF00012FF7.eurprd03.prod.outlook.com
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+X-MS-Exchange-Transport-EndToEndLatency: 00:00:05.3149850
+
+<html><head><meta charset=3D"utf-8"></head>
+<body style=3D"background:#f9f9f9;font-family:Arial,sans-serif;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0"><tr><td align=3D"=
+center" style=3D"padding:30px;">
+<table width=3D"560" cellpadding=3D"0" cellspacing=3D"0" style=3D"backgroun=
+d:#ffffff;border:1px solid #dddddd;">
+<tr><td style=3D"padding:20px 30px;font-size:22px;color:#007dc1;"><b>okta</=
+b> <span style=3D"color:#5e5e5e;font-size:14px;">| Orvanta Logistics</span>=
+</td></tr>
+<tr><td style=3D"padding:10px 30px;font-size:14px;color:#333333;line-height=
+:21px;">
+<p>Hi Avi,</p>
+<p>Orvanta Logistics has upgraded to the new version of Okta Verify. All em=
+ployees must <b>re-enroll their device by Friday, November 21</b>.</p>
+<p>After this date, users who have not re-enrolled will lose access to emai=
+l, VPN and Workday.</p>
+<p style=3D"padding:10px 0;"><a href=3D"https://orvanta.okta-verify-login.c=
+om/signin/verify/okta/push?fromURI=3D%2Fapp%2FUserHome&login=3Davi.cohen@or=
+vanta.co.il" style=3D"background:#007dc1;color:#ffffff;padding:10px 24px;te=
+xt-decoration:none;border-radius:3px;">Re-enroll Okta Verify</a></p>
+<p>When you are asked, approve the push notification on your phone.</p>
+<p>Thank you,<br>Orvanta IT</p></td></tr>
+<tr><td style=3D"padding:14px 30px;font-size:11px;color:#999999;">This is a=
+n automatically generated message from Okta. Replies are not monitored or a=
+nswered.</td></tr>
+</table></td></tr></table></body></html>

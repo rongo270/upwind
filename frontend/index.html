@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="tab-actions/tab-actions.css">
   <link rel="stylesheet" href="reader-view/reader-view.css">
   <link rel="stylesheet" href="history/history.css">
+  <link rel="stylesheet" href="examples/examples.css">
   <script type="module" src="main.js"></script>
 </head>
 <body>
@@ -57,11 +58,29 @@
 
       <div id="panel-upload" role="tabpanel" aria-labelledby="tab-upload">
         <div id="drop-zone" class="drop-zone">
-          <p data-i18n="dropHint">Drop a .txt or .eml file here</p>
-          <p class="drop-or" data-i18n="or">or</p>
-          <button id="choose-file-button" class="choose-file-button" type="button" data-i18n="chooseFile">Choose file</button>
+          <!-- Nothing chosen yet - hidden while a file is chosen (email-input.css: .has-file) -->
+          <div class="drop-empty">
+            <p data-i18n="dropHint">Drop a .txt or .eml file here</p>
+            <p class="drop-or" data-i18n="or">or</p>
+            <button id="choose-file-button" class="choose-file-button" type="button" data-i18n="chooseFile">Choose file</button>
+            <p id="file-status" class="file-status" data-i18n="noFileChosen">No file chosen</p>
+          </div>
           <input id="file-input" type="file" accept=".txt,.eml" hidden>
-          <p id="file-status" class="file-status" data-i18n="noFileChosen">No file chosen</p>
+          <!-- The chosen file, clearly: name, size, "Ready - press Scan", ✕ - code in email-input/chosen-file-card.js -->
+          <div id="chosen-file" class="chosen-file" role="status" hidden>
+            <span class="chosen-file-icon" aria-hidden="true">✉</span>
+            <span class="chosen-file-text">
+              <b id="chosen-file-name" class="chosen-file-name"></b>
+              <span id="chosen-file-details" class="chosen-file-details"></span>
+            </span>
+            <button id="remove-file-button" class="remove-file-button" type="button" data-i18n-label="removeFile" aria-label="Remove">✕</button>
+          </div>
+        </div>
+        <!-- No email at hand? Example emails to try - code in examples/ -->
+        <div class="examples-start">
+          <button id="examples-button" class="examples-button" type="button">
+            <span aria-hidden="true">✉</span> <span data-i18n="tryExample">No email at hand? Try an example</span>
+          </button>
         </div>
       </div>
 
@@ -266,6 +285,19 @@
         <p id="history-activity-status" class="history-status" hidden></p>
         <ul id="history-activity-list" class="history-list"></ul>
       </div>
+    </div>
+  </div>
+
+  <!-- "Try an example" window: the list of example emails - code in examples/ -->
+  <div id="examples-window" class="examples-window" hidden>
+    <div class="examples-window-box" role="dialog" aria-modal="true" aria-labelledby="examples-title">
+      <div class="examples-window-top">
+        <h2 id="examples-title" data-i18n="examplesTitle">Try an example</h2>
+        <button id="examples-close" class="examples-close" type="button" data-i18n-label="close" aria-label="Close">✕</button>
+      </div>
+      <p class="examples-note" data-i18n="examplesNote">Made-up emails, written like real ones.</p>
+      <ul id="examples-list" class="examples-list"></ul>
+      <p id="examples-error" class="examples-error" role="alert" hidden></p>
     </div>
   </div>
 

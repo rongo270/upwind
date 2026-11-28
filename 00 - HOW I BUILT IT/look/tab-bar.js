@@ -1,8 +1,11 @@
-/* THE CHAPTER TABS: the list of the 10 chapters (ONE place), and from it, on every page (home + 10):
-   - the tab bar under the top bar: big buttons, all visible, in 2 groups (the app 1-6, AWS 7-10)
+/* THE CHAPTER TABS: the list of the 10 chapters (ONE place), and from it, inside the chapters:
+   - the tab bar under the top bar: ONE compact row (the app 1-6, AWS 7-10); a narrow window scrolls it
+     sideways, with the current chapter brought into view
    - on a phone instead: one "chapter" menu (a dropdown) - easier to tap than 11 small buttons
    - back / next at the bottom of a chapter.
-   Called by: OPEN ME.html (<body data-tab="home">) and every page in chapters/ (<body data-tab="N" data-root="../">)
+   The home page has NO tab bar (Ron: it looked crowded) - its בקצרה cards lead into the chapters.
+   Called by: OPEN ME.html (<body data-tab="home">: it has no #tabs, so nothing is built there) and every page in chapters/
+              (<body data-tab="N" data-root="../">)
    Uses:      journey.css (.tabs, .tab-group, .tab-menu, .chapter-nav) */
 
 (function () {
@@ -121,6 +124,8 @@
       bar.setAttribute("aria-label", "הפרקים");
       buildButtons(bar, root, current);
       buildPhoneMenu(bar, root, current);
+      var currentTab = bar.querySelector("a.current");
+      if (currentTab) currentTab.scrollIntoView({ block: "nearest", inline: "center" });  // a narrow window: still seen
     }
     if (current !== "home") buildBackAndNext(root, current);
   });

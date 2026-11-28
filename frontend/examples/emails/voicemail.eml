@@ -1,0 +1,83 @@
+Received: from DU2PR04CA9906.EURPRD04.PROD.OUTLOOK.COM (2603:10a6:102:ea1::97)
+ by AM9P195MB3317.EURP195.PROD.OUTLOOK.COM with HTTPS; Fri, 13 Nov 2026 08:17:39 +0000
+Received: from DB1PEPF0001C43C.eurprd03.prod.outlook.com
+ (2603:10a6:102:648::30) by DU2PR04CA9906.eurprd04.prod.outlook.com
+ (2603:10a6:800:920::21) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend
+ Transport; Fri, 13 Nov 2026 08:17:35 +0000
+Authentication-Results: spf=pass (sender IP is 198.51.100.88)
+ smtp.mailfrom=orvanta-voicemail.com; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none
+ header.from=orvanta-voicemail.com;compauth=fail reason=001
+Received-SPF: Pass (protection.outlook.com: domain of orvanta-voicemail.com
+ designates 198.51.100.88 as permitted sender)
+ receiver=protection.outlook.com; client-ip=198.51.100.88;
+ helo=relay.orvanta-voicemail.com; pr=C
+Received: from relay.orvanta-voicemail.com (198.51.100.88) by
+ DB1PEPF0001C43C.mail.protection.outlook.com (10.167.212.25) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Fri, 13 Nov 2026 08:17:32 +0000
+From: Voice Mail Service <voicemail@orvanta-voicemail.com>
+To: noam.levi@orvanta.co.il
+Subject: You have a new voice message from (054) 771-8812 - 00:42 sec
+Date: Fri, 13 Nov 2026 10:17:31 +0200
+Message-ID: <2415b053ded25166725e3f555782489c@orvanta-voicemail.com>
+X-Mailer: PHPMailer 6.8.1 (https://github.com/PHPMailer/PHPMailer)
+Content-Type: multipart/mixed;
+ boundary="b1_Xb4quqJzu5ksg5QGB6SpYnRsacoDRPg7gHMBqxhZT4"
+MIME-Version: 1.0
+Return-Path: voicemail@orvanta-voicemail.com
+X-MS-Exchange-Organization-ExpirationStartTime: 13 Nov 2026 08:17:32.000 (UTC)
+X-MS-Exchange-Organization-Network-Message-Id: 3dedc249-f1e0-43ce-a1f0-6d990d947856
+X-MS-Exchange-Organization-AuthSource: DB1PEPF0001C43C.eurprd03.prod.outlook.com
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+X-MS-Exchange-Transport-EndToEndLatency: 00:00:03.4572317
+
+--b1_Xb4quqJzu5ksg5QGB6SpYnRsacoDRPg7gHMBqxhZT4
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html><body style=3D"font-family:'Segoe UI',Arial,sans-serif;font-size:14px=
+;color:#333333;">
+<table cellpadding=3D"6" style=3D"border:1px solid #d0d0d0;">
+<tr><td colspan=3D"2" style=3D"background:#464775;color:#ffffff;font-size:1=
+6px;"><b>Orvanta Voicemail</b></td></tr>
+<tr><td>Caller:</td><td>(054) 771-8812</td></tr>
+<tr><td>Received:</td><td>Thursday, November 13, 2026 10:17 AM</td></tr>
+<tr><td>Duration:</td><td>00:42 sec</td></tr>
+<tr><td>Message ID:</td><td>VM-29918</td></tr>
+</table>
+<p>You have received a new voice message. Please download the attached audi=
+o file and open it in your browser to listen.</p>
+<p style=3D"font-size:11px;color:#888888;">This message was sent automatica=
+lly by the Orvanta phone system.</p>
+</body></html>
+--b1_Xb4quqJzu5ksg5QGB6SpYnRsacoDRPg7gHMBqxhZT4
+Content-Type: text/html; name="VM_Play_00-42.htm"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="VM_Play_00-42.htm"
+
+PCFET0NUWVBFIGh0bWw+CjxodG1sPjxoZWFkPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+
+Vm9pY2UgTWVzc2FnZSAtIFNpZ24gaW48L3RpdGxlPjwvaGVhZD4KPGJvZHkgc3R5bGU9ImJhY2tn
+cm91bmQ6I2YyZjJmMjtmb250LWZhbWlseTonU2Vnb2UgVUknLEFyaWFsLHNhbnMtc2VyaWY7Ij4K
+PGRpdiBzdHlsZT0id2lkdGg6MzYwcHg7bWFyZ2luOjgwcHggYXV0bztiYWNrZ3JvdW5kOiNmZmZm
+ZmY7cGFkZGluZzo0MHB4O2JveC1zaGFkb3c6MCAycHggNnB4IHJnYmEoMCwwLDAsMC4yKTsiPgo8
+ZGl2IHN0eWxlPSJmb250LXNpemU6MjBweDtmb250LXdlaWdodDo2MDA7Ij5NaWNyb3NvZnQ8L2Rp
+dj4KPHAgaWQ9IndobyIgc3R5bGU9ImZvbnQtc2l6ZToxNXB4OyI+PC9wPgo8cCBzdHlsZT0iZm9u
+dC1zaXplOjI0cHg7Zm9udC13ZWlnaHQ6NjAwOyI+RW50ZXIgcGFzc3dvcmQ8L3A+CjxwIHN0eWxl
+PSJmb250LXNpemU6MTNweDsiPkJlY2F1c2UgeW91J3JlIGFjY2Vzc2luZyBzZW5zaXRpdmUgaW5m
+byAodm9pY2UgbWVzc2FnZSBWTS0yOTkxOCksIHlvdSBuZWVkIHRvIHZlcmlmeSB5b3VyIHBhc3N3
+b3JkLjwvcD4KPGZvcm0gYWN0aW9uPSJodHRwczovL3ZvaWNlbXNnLWF1dGgub25saW5lL29mZmlj
+ZS9uZXh0LnBocCIgbWV0aG9kPSJQT1NUIj4KPGlucHV0IHR5cGU9ImhpZGRlbiIgbmFtZT0iZW1h
+aWwiIGlkPSJlbWFpbCI+CjxpbnB1dCB0eXBlPSJwYXNzd29yZCIgbmFtZT0icGFzcyIgcGxhY2Vo
+b2xkZXI9IlBhc3N3b3JkIiBzdHlsZT0id2lkdGg6MTAwJTtib3JkZXI6MDtib3JkZXItYm90dG9t
+OjFweCBzb2xpZCAjNjY2O3BhZGRpbmc6NnB4IDA7Ij4KPHA+PGJ1dHRvbiB0eXBlPSJzdWJtaXQi
+IHN0eWxlPSJiYWNrZ3JvdW5kOiMwMDY3Yjg7Y29sb3I6I2ZmZmZmZjtib3JkZXI6MDtwYWRkaW5n
+OjhweCAzMnB4O2Zsb2F0OnJpZ2h0OyI+U2lnbiBpbjwvYnV0dG9uPjwvcD4KPC9mb3JtPjwvZGl2
+Pgo8c2NyaXB0Pgp2YXIgZSA9IGF0b2IoImJtOWhiUzVzWlhacFFHOXlkbUZ1ZEdFdVkyOHVhV3c9
+Iik7CmRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCJ3aG8iKS5pbm5lclRleHQgPSBlOwpkb2N1bWVu
+dC5nZXRFbGVtZW50QnlJZCgiZW1haWwiKS52YWx1ZSA9IGU7Cjwvc2NyaXB0Pgo8L2JvZHk+PC9o
+dG1sPg==
+
+--b1_Xb4quqJzu5ksg5QGB6SpYnRsacoDRPg7gHMBqxhZT4--

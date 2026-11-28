@@ -11,6 +11,7 @@ import { setupHeadersTab } from "./result/headers-tab.js";
 import { setupTabActions } from "./tab-actions/tab-actions.js";
 import { setupReaderView } from "./reader-view/reader-view.js";
 import { setupHistoryWindow } from "./history/history-window.js";
+import { setupExamplesWindow } from "./examples/examples-window.js";
 
 setupLanguageSwitch();
 setupTabs("input-tabs");   // Upload file / Paste text
@@ -22,3 +23,4 @@ setupHeadersTab();
 setupTabActions();         // Copy / Download on every result tab
 setupReaderView();         // "Show as the reader sees it" window
 setupHistoryWindow();      // the History button + window: saved emails and the activity log
+setupExamplesWindow();     // "Try an example" under the upload box: example emails to load

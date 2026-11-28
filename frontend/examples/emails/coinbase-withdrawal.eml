@@ -1,0 +1,47 @@
+Delivered-To: daniel.katz.home@gmail.com
+Received: by 2002:a05:6a10:38e2:b0:9a5:148c:96c1 with SMTP id gp61csp8967010mdb;
+        Sat, 14 Nov 2026 18:14:05 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IJSP12ksq1TJG+1HqZnezMVD4DSp7y3HCKCSgVRj3caVSxmIV5I8kVDFpYL579S
+X-Received: by 2002:a17:90b:9df3:b0:fd9:8003:1a5d with SMTP id 8twz4u7cepmg.572.1794708845935;
+        Sat, 14 Nov 2026 18:14:05 -0800 (PST)
+Return-Path: <no-reply@coinbase-secure-wallet.com>
+Received: from out.coinbase-secure-wallet.com (out.coinbase-secure-wallet.com. [198.51.100.177])
+        by mx.google.com with ESMTPS id f0297b4592-d74ckjeltwsi1277608.596.2026.11.14.18.14.05
+        for <daniel.katz.home@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 14 Nov 2026 18:14:05 -0800 (PST)
+Received-SPF: pass (google.com: domain of no-reply@coinbase-secure-wallet.com designates 198.51.100.177 as permitted sender) client-ip=198.51.100.177;
+Authentication-Results: mx.google.com;
+       spf=pass (google.com: domain of no-reply@coinbase-secure-wallet.com designates 198.51.100.177 as permitted sender) smtp.mailfrom=no-reply@coinbase-secure-wallet.com
+From: Coinbase <no-reply@coinbase-secure-wallet.com>
+To: daniel.katz.home@gmail.com
+Subject: Withdrawal request: 0.8412 BTC - confirm or cancel
+Date: Sun, 15 Nov 2026 02:14:03 +0000
+Message-ID: <a5cf8ee9315c9a7bf68752f8f9f8e9d1@coinbase-secure-wallet.com>
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<html><head><meta charset=3D"utf-8"></head>
+<body style=3D"background:#ffffff;font-family:Arial,sans-serif;color:#0a0b0=
+d;">
+<div style=3D"max-width:560px;margin:0 auto;padding:30px;">
+<div style=3D"font-size:26px;font-weight:bold;color:#0052ff;">coinbase</div>
+<p style=3D"font-size:20px;font-weight:bold;">Withdrawal request</p>
+<p style=3D"font-size:14px;">A withdrawal of <b>0.8412 BTC</b> (about $71,3=
+40.22 USD) to the address <b>bc1q9x4h7k2m8n3p5r6t0w2y4z8v6c3s5d7f9g2j4</b> =
+was requested from your account.</p>
+<p style=3D"font-size:14px;">Request time: 2026-11-15 02:14 UTC<br>IP addre=
+ss: 203.0.113.62 (Kyiv, Ukraine)</p>
+<p style=3D"font-size:14px;">If you made this request, you can ignore this =
+email. It will be processed in 30 minutes.</p>
+<p style=3D"font-size:14px;"><b>If you did NOT make this request, cancel it=
+ immediately:</b></p>
+<p><a href=3D"http://3405803838/coinbase/cancel?req=3DW-7720193" style=3D"b=
+ackground:#0052ff;color:#ffffff;padding:12px 28px;border-radius:6px;text-de=
+coration:none;font-weight:bold;">Cancel Withdrawal</a></p>
+<p style=3D"font-size:13px;">Or confirm it here: <a href=3D"http://203.0.11=
+3.62/coinbase/confirm?req=3DW-7720193">confirm withdrawal</a></p>
+<p style=3D"font-size:11px;color:#5b616e;">Coinbase, Inc. 248 3rd St #434, =
+Oakland, CA 94607</p>
+</div></body></html>

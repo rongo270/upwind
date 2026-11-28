@@ -1,0 +1,92 @@
+Received: from DU2PR04CA8307.EURPRD04.PROD.OUTLOOK.COM (2603:10a6:102:8c7::98)
+ by AM9P195MB3382.EURP195.PROD.OUTLOOK.COM with HTTPS; Fri, 20 Nov 2026 05:51:09 +0000
+Received: from DB1PEPF000EB8C9.eurprd03.prod.outlook.com
+ (2603:10a6:20b:34b::71) by DU2PR04CA8307.eurprd04.prod.outlook.com
+ (2603:10a6:800:95f::84) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend
+ Transport; Fri, 20 Nov 2026 05:51:08 +0000
+Authentication-Results: spf=pass (sender IP is 192.0.2.66)
+ smtp.mailfrom=maersk-bl-docs.com; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none
+ header.from=maersk-bl-docs.com;compauth=fail reason=001
+Received-SPF: Pass (protection.outlook.com: domain of maersk-bl-docs.com
+ designates 192.0.2.66 as permitted sender)
+ receiver=protection.outlook.com; client-ip=192.0.2.66;
+ helo=mail.maersk-bl-docs.com; pr=C
+Received: from mail.maersk-bl-docs.com (192.0.2.66) by
+ DB1PEPF000EB8C9.mail.protection.outlook.com (10.167.13.77) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Fri, 20 Nov 2026 05:51:04 +0000
+From: Maersk Line <documentation@maersk-bl-docs.com>
+To: tamar.shapiro@orvanta.co.il
+Subject: Maersk Bill of Lading MAEU 248731902 - Shipping Documents
+Date: Fri, 20 Nov 2026 13:51:03 +0800
+Message-ID: <021871.4396979.6664791217951.JavaMail.root@maersk-bl-docs.com>
+Content-Type: multipart/mixed;
+ boundary="----=_Part_5497927_528292596.1795153863793"
+MIME-Version: 1.0
+Return-Path: documentation@maersk-bl-docs.com
+X-MS-Exchange-Organization-ExpirationStartTime: 20 Nov 2026 05:51:04.000 (UTC)
+X-MS-Exchange-Organization-Network-Message-Id: fec2c1c9-ec22-43e8-b620-ee9414a6c663
+X-MS-Exchange-Organization-AuthSource: DB1PEPF000EB8C9.eurprd03.prod.outlook.com
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+X-MS-Exchange-Transport-EndToEndLatency: 00:00:03.2371045
+
+------=_Part_5497927_528292596.1795153863793
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+
+Dear Sir/Madam,
+
+Please find attached the shipping documents (Bill of Lading, Commercial Invoice, Packing List) for your shipment MAEU 248731902.
+
+Vessel: MAERSK KINLOSS
+Port of loading: Ningbo, China
+ETA Haifa: 02 Dec 2026
+
+Kindly check the documents and confirm the details by return.
+If the document does not display correctly, please click "Enable Editing" and then "Enable Content".
+
+Best regards,
+Maersk Documentation Team
+A.P. Moller - Maersk
+
+------=_Part_5497927_528292596.1795153863793
+Content-Type: application/vnd.ms-word.document.macroEnabled.12;
+ name="MAEU248731902_Shipping_Docs.docm"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="MAEU248731902_Shipping_Docs.docm"
+
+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
+BQAFAEQBAAApBQAAAAA=
+
+------=_Part_5497927_528292596.1795153863793--

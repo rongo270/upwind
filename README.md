@@ -5,14 +5,23 @@ suspicious links, a spoofed sender, phishing wording, dangerous attachments - an
 It runs on AWS (2 EC2 servers behind a load balancer, RDS, CloudWatch), built with Terraform.
 Built for the Upwind *Cloud Monitoring Engineer* home assignment.
 
-## Recommended: open "How I built it"
+## Start here - the live site
 
-The whole story, step by step, with screenshots.
-- **On the live site** (while it runs on AWS): the **📖 How I built it** button at the top of the app,
-  or `https://<the site>/how-i-built-it/`.
-- **On your computer** (always works): download the repo (**Code → Download ZIP**, then unzip it) and double-click
-  **`00 - HOW I BUILT IT/OPEN ME.html`**. It opens in your browser - no install, no internet.
-  (GitHub shows `.html` files as code, so open it on your computer.)
+Everything is on one page, live on AWS during the review:
+
+**[http://mail-detector-1005514028.eu-north-1.elb.amazonaws.com](http://mail-detector-1005514028.eu-north-1.elb.amazonaws.com)**
+
+- ### Your browser may warn you first ("Connection is not secure"): the site is plain http, so click Continue to site. https (CloudFront) is built in, but it needs an approval from AWS that I don't have.
+- ### Read how I built it: press 📖 How I built it at the top of the app - every step, what I chose and why, with screenshots (also at the address above + `/how-i-built-it/`).
+- **Try the app:** press **Try an example** under the upload box (20 realistic made-up emails - some phishing,
+  some normal), then **Scan**. Or drop in your own `.eml` / `.txt` email.
+
+After the review the site is taken down (`terraform destroy`) - then use the copy on your computer:
+
+## "How I built it" on your computer (always works)
+
+Download the repo (**Code → Download ZIP**, then unzip it) and double-click **`00 - HOW I BUILT IT/OPEN ME.html`**.
+It opens in your browser - no install, no internet. (GitHub shows `.html` files as code, so open it on your computer.)
 
 ## Run it
 
@@ -24,7 +33,8 @@ cd upwind
 ./dev/open-app.sh      # installs what's missing, starts the database + the app, opens http://localhost:8000
 ```
 
-Or double-click **`Mail Detector.app`**. Then drag a sample email from `backend/tests/sample_emails/` into the page.
+Or double-click **`Mail Detector.app`**. Then press **Try an example** under the upload box (20 realistic made-up
+emails), or drag a sample email from `backend/tests/sample_emails/` into the page.
 To stop it: `pkill -f "uvicorn main:app"`.
 
 **On any computer, Windows too** - needs [Docker Desktop](https://www.docker.com/products/docker-desktop/):

@@ -1,5 +1,5 @@
-/* Look of the email input: the drop box and the paste box.
-   (The Upload / Paste tab row itself is styled in tabs/tabs.css.) */
+/* Look of the email input: the drop box (+ the chosen-file card inside it) and the paste box.
+   (The Upload / Paste tab row itself is styled in tabs/tabs.css; the "Try an example" button: examples/examples.css.) */
 
 /* Drop box (Upload tab) */
 .drop-zone {
@@ -48,6 +48,79 @@
 }
 
 .drop-zone .file-status.is-error {
+  color: #b42318;
+}
+
+/* A file is chosen: the box turns green and shows only the chosen-file card (chosen-file-card.js) */
+.drop-zone.has-file {
+  padding: 18px 16px;
+  border-style: solid;
+  border-color: #3fa66b;
+  background: #effaf3;
+}
+
+.drop-zone.has-file .drop-empty {
+  display: none;
+}
+
+.chosen-file {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: start;
+}
+
+.chosen-file[hidden] {
+  display: none;
+}
+
+.chosen-file-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  font-size: 24px;
+}
+
+.chosen-file-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.chosen-file-name {
+  font-size: 17px;
+  color: #1f2933;
+  overflow-wrap: anywhere;
+  unicode-bidi: plaintext; /* an English file name stays readable on the Hebrew page, and the other way round */
+}
+
+.chosen-file-details {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2f7d4f;
+}
+
+.remove-file-button {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #cbd2d9;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #52606d;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.remove-file-button:hover {
+  background: #fdecea;
   color: #b42318;
 }
 

@@ -1,0 +1,121 @@
+Received: from DU2PR04CA7305.EURPRD04.PROD.OUTLOOK.COM (2603:10a6:10:d5b::83)
+ by AM9P195MB1090.EURP195.PROD.OUTLOOK.COM with HTTPS; Tue, 10 Nov 2026 08:48:26 +0000
+Received: from DB1PEPF000804A5.eurprd03.prod.outlook.com
+ (2603:10a6:20b:bda::29) by DU2PR04CA7305.eurprd04.prod.outlook.com
+ (2603:10a6:102:00c::42) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend
+ Transport; Tue, 10 Nov 2026 08:48:24 +0000
+Authentication-Results: spf=pass (sender IP is 40.107.22.115)
+ smtp.mailfrom=brightwave-suppiy.com; dkim=pass (signature was verified)
+ header.d=brightwave-suppiy.com;dmarc=pass action=none
+ header.from=brightwave-suppiy.com;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of brightwave-suppiy.com
+ designates 40.107.22.115 as permitted sender)
+ receiver=protection.outlook.com; client-ip=40.107.22.115;
+ helo=EUR05-AM6-obe.outbound.protection.outlook.com; pr=C
+Received: from EUR05-AM6-obe.outbound.protection.outlook.com (40.107.22.115) by
+ DB1PEPF000804A5.mail.protection.outlook.com (10.167.84.145) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Tue, 10 Nov 2026 08:48:21 +0000
+From: Mark Ellison <mark.ellison@brightwave-suppiy.com>
+Reply-To: Mark Ellison <mark.ellison.accounts@outlook.com>
+To: Dana Mizrahi <dana.mizrahi@orvanta.co.il>
+Subject: Updated banking details - Brightwave Supply
+Thread-Topic: Updated banking details - Brightwave Supply
+Thread-Index: Adt7xzO++FKAlm29U/dosG3xgZQI==
+Date: Tue, 10 Nov 2026 08:48:19 +0000
+Message-ID: <AM9P195MB2512APW2AA0FZTZE7SEY@AM9P195MB2512.EURP195.PROD.OUTLOOK.COM>
+Accept-Language: en-GB, en-US
+Content-Language: en-GB
+Content-Type: multipart/alternative;
+ boundary="_000_AM9P195MB32646F47TSQZT2WY_"
+MIME-Version: 1.0
+Return-Path: mark.ellison@brightwave-suppiy.com
+X-MS-Exchange-Organization-ExpirationStartTime: 10 Nov 2026 08:48:21.000 (UTC)
+X-MS-Exchange-Organization-Network-Message-Id: 854af4cf-66bd-4299-ac8a-51ba1b34e7d4
+X-MS-Exchange-Organization-AuthSource: DB1PEPF000804A5.eurprd03.prod.outlook.com
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+X-MS-Exchange-Transport-EndToEndLatency: 00:00:05.6860600
+
+--_000_AM9P195MB32646F47TSQZT2WY_
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi Dana,
+
+Hope you are well.
+
+Please note that we have changed our banking provider due to an ongoing aud=
+it. All future payments, including the open invoices BW-2026-1187 and BW-20=
+26-1192 (total USD 38,420.00), should be made to our new account below:
+
+Bank: Metro Commercial Bank
+Account name: Brightwave Supply Ltd
+Account number: 40912287
+SWIFT: MCBKGB2L
+IBAN: GB29 MCBK 6016 1331 9268 19
+
+Kindly confirm once the details are updated in your system. Please do not u=
+se the old account as it is no longer active.
+
+As we are in the middle of the audit, please reply to this email only and d=
+o not call the office line.
+
+Kind regards,
+Mark Ellison
+Accounts Manager | Brightwave Supply Ltd
+T: +44 20 7946 0958
+
+--_000_AM9P195MB32646F47TSQZT2WY_
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html><head><meta http-equiv=3D"Content-Type" content=3D"text/html; charset=
+=3Dutf-8"></head><body><p class=3D"MsoNormal" style=3D"margin:0;font-family=
+:Calibri,sans-serif;font-size:11pt;">Hi Dana,</p>
+<p class=3D"MsoNormal" style=3D"margin:0;font-family:Calibri,sans-serif;fon=
+t-size:11pt;">&nbsp;</p>
+<p class=3D"MsoNormal" style=3D"margin:0;font-family:Calibri,sans-serif;fon=
+t-size:11pt;">Hope you are well.</p>
+<p class=3D"MsoNormal" style=3D"margin:0;font-family:Calibri,sans-serif;fon=
+t-size:11pt;">&nbsp;</p>
+<p class=3D"MsoNormal" style=3D"margin:0;font-family:Calibri,sans-serif;fon=
+t-size:11pt;">Please note that we have changed our banking provider due to =
+an ongoing audit. All future payments, including the open invoices BW-2026-=
+1187 and BW-2026-1192 (total USD 38,420.00), should be made to our new acco=
+unt below:</p>
+<p class=3D"MsoNormal" style=3D"margin:0;font-family:Calibri,sans-serif;fon=
+t-size:11pt;">&nbsp;</p>
+<p class=3D"MsoNormal" style=3D"margin:0;font-family:Calibri,sans-serif;fon=
+t-size:11pt;">Bank: Metro Commercial Bank</p>
+<p class=3D"MsoNormal" style=3D"margin:0;font-family:Calibri,sans-serif;fon=
+t-size:11pt;">Account name: Brightwave Supply Ltd</p>
+<p class=3D"MsoNormal" style=3D"margin:0;font-family:Calibri,sans-serif;fon=
+t-size:11pt;">Account number: 40912287</p>
+<p class=3D"MsoNormal" style=3D"margin:0;font-family:Calibri,sans-serif;fon=
+t-size:11pt;">SWIFT: MCBKGB2L</p>
+<p class=3D"MsoNormal" style=3D"margin:0;font-family:Calibri,sans-serif;fon=
+t-size:11pt;">IBAN: GB29 MCBK 6016 1331 9268 19</p>
+<p class=3D"MsoNormal" style=3D"margin:0;font-family:Calibri,sans-serif;fon=
+t-size:11pt;">&nbsp;</p>
+<p class=3D"MsoNormal" style=3D"margin:0;font-family:Calibri,sans-serif;fon=
+t-size:11pt;">Kindly confirm once the details are updated in your system. P=
+lease do not use the old account as it is no longer active.</p>
+<p class=3D"MsoNormal" style=3D"margin:0;font-family:Calibri,sans-serif;fon=
+t-size:11pt;">&nbsp;</p>
+<p class=3D"MsoNormal" style=3D"margin:0;font-family:Calibri,sans-serif;fon=
+t-size:11pt;">As we are in the middle of the audit, please reply to this em=
+ail only and do not call the office line.</p>
+<p class=3D"MsoNormal" style=3D"margin:0;font-family:Calibri,sans-serif;fon=
+t-size:11pt;">&nbsp;</p>
+<p class=3D"MsoNormal" style=3D"margin:0;font-family:Calibri,sans-serif;fon=
+t-size:11pt;">Kind regards,</p>
+<p class=3D"MsoNormal" style=3D"margin:0;font-family:Calibri,sans-serif;fon=
+t-size:11pt;">Mark Ellison</p>
+<p class=3D"MsoNormal" style=3D"margin:0;font-family:Calibri,sans-serif;fon=
+t-size:11pt;">Accounts Manager | Brightwave Supply Ltd</p>
+<p class=3D"MsoNormal" style=3D"margin:0;font-family:Calibri,sans-serif;fon=
+t-size:11pt;">T: +44 20 7946 0958</p>
+</body></html>
+--_000_AM9P195MB32646F47TSQZT2WY_--

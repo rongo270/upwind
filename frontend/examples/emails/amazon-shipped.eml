@@ -1,0 +1,123 @@
+Delivered-To: daniel.katz.home@gmail.com
+Received: by 2002:a05:6a10:624d:b0:e91:fef2:7220 with SMTP id xv80csp8868382mdb;
+        Sat, 21 Nov 2026 06:22:35 -0800 (PST)
+X-Google-Smtp-Source: AGHT+Iz+oqGrG1NKHBAPOtnee9dkYguQYGLLO7YpGdzmDizjJ6v1COVj1NrXzAVn/l8w
+X-Received: by 2002:a17:90b:58d9:b0:981:6e12:0d41 with SMTP id g6dypxsl78io.234.1795270955225;
+        Sat, 21 Nov 2026 06:22:35 -0800 (PST)
+Return-Path: <202611211422380df016cb30-c50dec0a@bounces.amazon.com>
+Received: from a8-31.smtp-out.amazonses.com (a8-31.smtp-out.amazonses.com. [54.240.8.31])
+        by mx.google.com with ESMTPS id fbfbd26909-oh5wu2koolsi1241885.425.2026.11.21.06.22.35
+        for <daniel.katz.home@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 21 Nov 2026 06:22:35 -0800 (PST)
+Received-SPF: pass (google.com: domain of 202611211422380df016cb30-c50dec0a@bounces.amazon.com designates 54.240.8.31 as permitted sender) client-ip=54.240.8.31;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@amazon.com header.s=yg4mwqurec7fkhzutopddd3ytuaqrvuz header.b=JdirJ1VJ;
+       dkim=pass header.i=@amazonses.com header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=ew1tA7MX;
+       spf=pass (google.com: domain of 202611211422380df016cb30-c50dec0a@bounces.amazon.com designates 54.240.8.31 as permitted sender) smtp.mailfrom=202611211422380df016cb30-c50dec0a@bounces.amazon.com;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=amazon.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amazon.com;
+	s=yg4mwqurec7fkhzutopddd3ytuaqrvuz; t=1795270951;
+	bh=Yto/yF+TSbfQbdPpF3AiymNnMyZboM4lC7OQac8BTrM=;
+	h=Date:From:To:Message-ID:Subject:MIME-Version:Content-Type;
+	b=BT3BcQJkxtRVu3PnOioQ8MNbg6zG2gWMr1eWyFc/us23Kn11APGjsP8rb5bDwOYVbQaxxJ
+	 jUyno1N/i65qyXtVdNTpXfrfEoF59fkS2t36SlF3YQOLY97U6fNn16E0ygZQgzrwGvZGtL
+	 lBVDtHB7kg/YPdB3Qti0FhUCzA6JrKkIH2SW+/m3ZReBiZfNhUv8IP9qKQQ8GESRmTMY1q
+	 wP85UcWHbYzLV0jkAPiQW47VLAZ97TrC2LFlS4stEYz5L9prclJ7/D8h3/e3mihZ+5Ivle
+	 3x0/0FWFHV4M/bAFQZHBvPDOYIqOt0Y/KY1/o530R3n49LD6qJs7mi7P6brHZ/==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amazonses.com;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; t=1795270951;
+	bh=6MZ3NjMLlSqM4sTB82hnjh5s5C9SJ1FIgfxdQ6951LW=;
+	h=Date:From:To:Message-ID:Subject:MIME-Version:Content-Type:Feedback-ID;
+	b=VhBV60o3ydM77D7HKiH8vVrr967UIKHexAoO7dmpw2r3V/cUeGXyoqyRsRxYxriCWSVd+D
+	 Zn+jnUDcWwasK/cgsdSmTej/V0rhiP//+NfKUGvGQEBt9oHJaFlg1IHVWEph4STDKiz5mb
+	 lP3qOKm6kwy/nKuLlpWS/Yv4W/DxqNFE1BJt34Z2OLVxOYtxQ15K8yVjGoX2OjqmxRtnQL
+	 gWhmeFrdBSh23gOQ60667OHISzY2N+vznbMV9ospIIhBMr6jnnMXgi7HMlPry53+5COm3T
+	 9Dn2o59TYJQYFr32hLEHUBy1YAiif2IQIjQofKsAlhXV3pwXI0Tu8wENtGvDUT==
+Date: Sat, 21 Nov 2026 14:22:31 +0000
+From: "Amazon.com" <shipment-tracking@amazon.com>
+To: daniel.katz.home@gmail.com
+Message-ID: <0100019a469f5bef-14cba08e-8d86-d933-c135-1fdfb50acf09-000000@email.amazonses.com>
+Subject: Your Amazon.com order #113-4829177-2290614 has shipped
+Bounces-to: 20261121142237b4a64938f@bounces.amazon.com
+X-AMAZON-MAIL-RELAY-TYPE: notification
+X-AMAZON-RTE-VERSION: 2.0
+Feedback-ID: 1.us-east-1.RsJU4Al9kG1KBUGUne5htJsbYZBDOlmxAN/NSWrTYS1=:AmazonSES
+Content-Type: multipart/alternative;
+ boundary="----=_Part_5781720_131486799.1795270951569"
+MIME-Version: 1.0
+
+------=_Part_5781720_131486799.1795270951569
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Amazon.com
+
+Hello Daniel,
+
+Your package with Anker 735 Charger (Nano II 65W) has shipped.
+
+Arriving: Thursday, November 27
+
+Track your package:
+https://www.amazon.com/gp/r.html?C=3D2PZ9X4K1M8QZ&K=3D3RD8Q0C1NWAE6&M=3Durn=
+:rtn:msg:2026112114223165de6b4217bb&R=3D1M4KL8B1T0VZQ&T=3DC&U=3Dhttps%3A%2F=
+%2Fwww.amazon.com%2Fprogress-tracker%2Fpackage%3ForderId%3D113-4829177-2290=
+614%26ref_%3Dpe_shipconf&H=3DXQ2B8LMZ0KQPRFOJ1ZW6YVHTE4AA&ref_=3Dpe_shipconf
+
+Order #113-4829177-2290614
+Ship to: Daniel Katz, Tel Aviv, Israel
+Order total: $41.99
+
+Your orders: https://www.amazon.com/gp/r.html?C=3D2PZ9X4K1M8QZ&K=3D3RD8Q0C1=
+NWAE6&R=3D1M4KL8B1T0VZQ&T=3DC&U=3Dhttps%3A%2F%2Fwww.amazon.com%2Fgp%2Fcss%2=
+Forder-history%3Fref_%3Dpe_shipconf&H=3DPLT0QK9WZLEX3RAN8UUJ2FYDCE0A
+
+This email was sent from a notification-only address that cannot accept inc=
+oming email. Please do not reply to this message.
+
+------=_Part_5781720_131486799.1795270951569
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html><head><meta http-equiv=3D"Content-Type" content=3D"text/html; charset=
+=3Dutf-8"></head>
+<body style=3D"margin:0;background:#ffffff;font-family:Amazon Ember,Arial,s=
+ans-serif;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0"><tr><td align=3D"=
+center">
+<table width=3D"600" cellpadding=3D"0" cellspacing=3D"0">
+<tr><td style=3D"padding:16px;border-bottom:1px solid #dddddd;"><span style=
+=3D"font-size:22px;font-weight:bold;color:#232f3e;">amazon</span></td></tr>
+<tr><td style=3D"padding:20px 16px;font-size:14px;color:#0f1111;">
+<p style=3D"font-size:20px;">Hello Daniel,</p>
+<p>Your package with <b>Anker 735 Charger (Nano II 65W)</b> has shipped.</p>
+<p style=3D"font-size:18px;color:#007600;"><b>Arriving: Thursday, November =
+27</b></p>
+<p><a href=3D"https://www.amazon.com/gp/r.html?C=3D2PZ9X4K1M8QZ&K=3D3RD8Q0C=
+1NWAE6&M=3Durn:rtn:msg:2026112114223165de6b4217bb&R=3D1M4KL8B1T0VZQ&T=3DC&U=
+=3Dhttps%3A%2F%2Fwww.amazon.com%2Fprogress-tracker%2Fpackage%3ForderId%3D11=
+3-4829177-2290614%26ref_%3Dpe_shipconf&H=3DXQ2B8LMZ0KQPRFOJ1ZW6YVHTE4AA&ref=
+_=3Dpe_shipconf" style=3D"background:#ffd814;color:#0f1111;padding:9px 34px=
+;border-radius:20px;text-decoration:none;">Track package</a></p>
+<table cellpadding=3D"4" style=3D"font-size:13px;color:#565959;"><tr><td>Or=
+der #</td><td>113-4829177-2290614</td></tr>
+<tr><td>Ship to</td><td>Daniel Katz, Tel Aviv, Israel</td></tr><tr><td>Orde=
+r total</td><td>$41.99</td></tr></table>
+<p><a href=3D"https://www.amazon.com/gp/r.html?C=3D2PZ9X4K1M8QZ&K=3D3RD8Q0C=
+1NWAE6&R=3D1M4KL8B1T0VZQ&T=3DC&U=3Dhttps%3A%2F%2Fwww.amazon.com%2Fgp%2Fcss%=
+2Forder-history%3Fref_%3Dpe_shipconf&H=3DPLT0QK9WZLEX3RAN8UUJ2FYDCE0A" styl=
+e=3D"color:#007185;">Your Orders</a></p></td></tr>
+<tr><td style=3D"padding:16px;font-size:11px;color:#565959;border-top:1px s=
+olid #dddddd;">This email was sent from a notification-only address that ca=
+nnot accept incoming email. Please do not reply to this message.<br>
+=C2=A9 2026 Amazon.com, Inc. or its affiliates. Amazon and all related mark=
+s are trademarks of Amazon.com, Inc. or its affiliates. Amazon.com, Inc., 4=
+10 Terry Avenue N., Seattle, WA 98109.</td></tr>
+</table></td></tr></table>
+<img width=3D"1" height=3D"1" src=3D"https://www.amazon.com/gp/r.html?C=3D2=
+PZ9X4K1M8QZ&K=3D3RD8Q0C1NWAE6&R=3D1M4KL8B1T0VZQ&T=3DE&U=3Dhttps%3A%2F%2Fima=
+ges-na.ssl-images-amazon.com%2Fimages%2FG%2F01%2Fnav%2Ftransp.gif&H=3D0J4QE=
+XH6RRQ8TXBWVZKVAZ3E1SKA" alt=3D"">
+</body></html>
+------=_Part_5781720_131486799.1795270951569--

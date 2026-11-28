@@ -108,7 +108,7 @@ pre code { background: none; border: 0; padding: 0; }
   border-bottom: 1px solid var(--line);
 }
 .topbar-inner {
-  max-width: 1180px;
+  max-width: 1440px; /* the same width as the chapter tabs' row under it */
   margin: 0 auto;
   padding: 10px 20px 0;
   display: flex;
@@ -138,27 +138,39 @@ pre code { background: none; border: 0; padding: 0; }
   cursor: pointer;
 }
 .theme-switch:hover { border-color: var(--accent); }
-.tabs { max-width: 1180px; margin: 0 auto; padding: 8px 20px 12px; }
-.tab-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.topbar-inner:last-child { padding-bottom: 10px; } /* the home page: no tab bar under it */
+/* The chapter tabs: ONE compact row; a narrow window scrolls it sideways (tab-bar.js shows the current one) */
+.tabs { max-width: 1440px; margin: 0 auto; padding: 8px 20px 10px; }
+.tab-buttons {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding-bottom: 2px;
+}
 .tab-group {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  flex: 0 0 auto;
   align-items: center;
-  gap: 6px;
-  padding-inline-start: 14px;
+  gap: 3px;
+  padding-inline-start: 8px;
   border-inline-start: 1px solid var(--line);
 }
-.tab-group-title { font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-inline-end: 2px; }
+.tab-group-title { font-size: 0.7rem; font-weight: 700; color: var(--muted); margin-inline-end: 2px; white-space: nowrap; }
 .tab-buttons a {
   display: inline-flex;
+  flex: 0 0 auto;
   align-items: center;
-  gap: 7px;
-  padding: 6px 12px 6px 14px;
+  gap: 4px;
+  padding: 3px 8px 3px 9px;
   border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--text);
-  font-size: 0.88rem;
+  font-size: 0.78rem;
   line-height: 1.4;
   text-decoration: none;
   white-space: nowrap;
@@ -168,17 +180,18 @@ pre code { background: none; border: 0; padding: 0; }
 .tab-buttons .num {
   display: grid;
   place-items: center;
-  min-width: 22px;
-  height: 22px;
-  padding: 0 5px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
   border-radius: 999px;
   background: var(--surface-2);
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 700;
 }
 .tab-buttons a.current { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 650; }
 .tab-buttons a.current .num { background: rgba(255, 255, 255, 0.25); color: #fff; }
 .tab-menu { display: none; }
+@media (max-width: 1380px) { .tab-group-title { display: none; } } /* the row still fits: the divider line stays */
 @media (max-width: 760px) {
   .tab-buttons { display: none; }
   .tab-menu {
@@ -211,6 +224,22 @@ pre code { background: none; border: 0; padding: 0; }
   font-size: 1.08rem;
 }
 .intro p + p { padding-top: 12px; border-top: 1px dashed var(--line); color: var(--muted); font-size: 1rem; }
+/* Ron's note to the reviewers, right under the intro (OPEN ME.html) - bold, in a highlighted box */
+.ron-note {
+  max-width: 820px;
+  margin-top: 16px;
+  padding: 18px 26px 8px;
+  border: 1px solid var(--accent);
+  border-inline-start-width: 4px;
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  font-size: 1.05rem;
+  font-weight: 650;
+  line-height: 1.75;
+}
+.ron-note p { margin: 0 0 12px; }
+.ron-note-title { font-size: 1.2rem; font-weight: 800; color: var(--accent-text); }
+.ron-note-sign { text-align: end; font-weight: 800; }
 .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 26px 0 0; }
 .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
 .stat b { display: block; font-size: 1.7rem; line-height: 1.2; font-variant-numeric: tabular-nums; }

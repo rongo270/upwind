@@ -1098,3 +1098,43 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
    Checked: `terraform validate` + `plan` (2 to add, 3 to change, 4 to destroy - no guard rebuild), the tools'
    site detection (the load balancer's http address, CloudFront, localhost), the story rendered (one picture,
    no https tab even with `#https`).
+11. **Built 28 Nov - "Try an example" + a clear chosen file** (Ron: reviewers won't have phishing emails at hand;
+   and "Chosen: name" was so small that some won't notice a file was chosen at all).
+   - **The button** "No email at hand? Try an example", centred under the upload box → a window with 20 example
+     emails (`frontend/examples/`): 15 phishing + 5 normal, MIXED, so the list doesn't give the answer away - and
+     their file names neither (`kvish6-trip.eml`, not `bad20.eml`). Copied from `test-mails/`, picked to show
+     different tricks (a 0 for an o, a link that shows apple.com, a Cyrillic "а", a bare IP, a short link, 4
+     dangerous files, a bank-details scam, a targeted Okta mail, 4 in Hebrew) and real-vs-fake pairs of the same
+     brand (Microsoft, Leumi, a supplier's invoice). Each row: the title (English + Hebrew), the language,
+     "📎 with a file". Ron's choice: a click LOADS it (like a chosen file) - the visitor presses Scan.
+   - **The chosen file** (`email-input/chosen-file-card.js`): the drop box turns green and shows a card - an
+     envelope, the file name (big, as plain text), "4 KB · ✓ Ready - press Scan", and ✕ to remove it. The same for
+     a chosen, dropped or example file. ("Chosen: {name}" is gone.)
+   - `backend/tests/test_examples.py` (24 tests): the list matches the files, every title is in both languages,
+     no file name gives the answer, each example is graded as it should (≥ High / Low, with the tests' tiny fake
+     list - the rules alone), the 📎 tag is true, the server hands them out.
+   Checked in headless Chrome (a script clicking through): the button, the window (20 rows), choosing one → the
+   green card, Scan → Very High 100/100, Hebrew (right-to-left), ✕ → "No file chosen". All 947 tests pass.
+12. **28 Nov - the load test on AWS** (`./dev/load-test.sh 10 25 50`, Ron's choice). The first run started while
+   the servers were still being swapped after the apply: one server took the load, and the new one, still cold,
+   answered "too complex" (the 10-second limit) - 10% failed; not a real result. The run after the swap:
+   | Step | Sent | Failed | Normal | Slowest 5% | Servers |
+   |---|---|---|---|---|---|
+   | 10 a second | 600 | 0 | 113 ms | 182 ms | 300 / 300 |
+   | 25 a second | 1,500 | 0 | 115 ms | 170 ms | 751 / 749 |
+   | 50 a second | 3,000 | 0 | 113 ms | 204 ms | 1,499 / 1,501 |
+   Every step held; the busiest server's CPU was at most ~62%; no alarm rang. So the limit is above 50 scans a
+   second - the `traffic-high` alarm still needs a run with bigger steps. Learned: under heavy load the 10-second
+   parse limit can turn a normal email into "too complex" (a performance point for the interview).
+13. **28 Nov - the story's numbers updated**: 5 days (24-28 Nov), 32 commits, 947 tests, 91 AWS resources (the
+   old 99 counted Terraform's whole list - with its 7 lookups and the box-building step), 24 alarms (was 25).
+14. **28 Nov - the story's look + Ron's note + the README's "Start here"** (Ron's requests).
+   - **Tabs:** the home page has NO tab bar any more (2 rows of tabs looked crowded) - its בקצרה cards lead into
+     the chapters. Inside the chapters the tabs are ONE compact row (smaller pills; under 1380px the 2 group labels
+     hide, the divider stays; a narrower window scrolls the row, the current chapter brought into view; a dropdown on
+     phones as before). Checked in Chrome at 1280 / 1366 / 1440: one row, nothing cut.
+   - **Ron's note** to the reviewers on the home page, in a bold highlighted box under the intro, replacing "את כל מה
+     שאתם רואים פה כתבתי לבד…": his own words (only typos fixed), signed "תודה רבה, רון גולן".
+   - **README "Start here":** the live address, "Try an example" → Scan, "📖 How I built it", and the http warning
+     (click Continue to site - https is built but off until AWS verifies the account); the ZIP way after the review.
+     The address changes on every rebuild - update it then (CLAUDE.md "Reminders").

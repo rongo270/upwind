@@ -1,8 +1,9 @@
 <!doctype html>
-<!-- THE HOME PAGE - the page to double-click. In this order: the title, Ron's intro + how the page was made,
+<!-- THE HOME PAGE - the page to double-click. In this order: the title, Ron's intro + his note to the reviewers (bold box),
      the numbers, the Phishing Detection + AWS Monitoring buttons (→ chapters/phishing-detection.html,
      chapters/aws-monitoring.html), the AWS structure, the phishing calculator (+ a button to chapter 5), and the brief - one card per
-     chapter. The chapter tabs at the top come from look/tab-bar.js. Hebrew, right to left.
+     chapter. No chapter tabs here (Ron: too crowded) - the cards lead into the chapters, which have the tabs
+     (look/tab-bar.js). Hebrew, right to left.
      Called by: the reader (double-click), README.md's first line
      Uses:      look/journey.css, look/theme-switch.js, look/tab-bar.js, look/score-calculator.js, chapters/*.html -->
 <html lang="he" dir="rtl">
@@ -20,7 +21,6 @@
     <a class="brand" href="#top"><span class="brand-mark">✉</span> Mail Detector</a>
     <button class="theme-switch" type="button">☾ כהה</button>
   </div>
-  <nav class="tabs" id="tabs"></nav>
 </header>
 
 <main class="wide" id="top">
@@ -30,15 +30,24 @@
   <div class="intro">
     <p>הדף נועד לי וגם לכם, הבודקים, כדי להבין איך אני חושב ואיך אני בונה את המערכת בצורה הטובה ביותר.
       כאן אני אשתף את ההתלבטויות שלי ואת דרך העבודה שלי, ואנסה לעשות את הכי טוב שלי.</p>
-    <p>את כל מה שאתם רואים פה כתבתי לבד, כשנעזרתי בצ׳אט בחיפושים, ברעיונות ובדברים. הדף נעשה ע״י קלוד, מתוך טיוטות גדולות שכתבתי לבד.</p>
+  </div>
+
+  <!-- Ron's note to the reviewers (his words, only typos fixed) -->
+  <div class="ron-note">
+    <p class="ron-note-title">תקראו זה חשוב:</p>
+    <p>במהלך הפרויקט כתבתי הרבה מאוד הערות על איך בניתי את הפרויקט ומה למדתי. כל הסיכומים שלי יצאו מעל 10 עמודים, שבהם אני מרחיב על הדברים שלמדתי וגיליתי תוך כדי העבודה. הדף שאתם רואים עכשיו הוא תוצאה של כל הסיכומים שלי, שקלוד עזר לי לסדר כדי שיהיה הרבה יותר קל לקרוא אותם.</p>
+    <p>עבדתי על הפרויקט בכל הזמן שהיה לי, ויכולתי להמשיך לעבוד עליו עוד הרבה כי תמיד יש דברים שאפשר להוסיף ולשפר.</p>
+    <p>המטלה הייתה מאוד מאתגרת, אבל גם היה לי מאוד כיף ללמוד ולעבוד עליה. אני יודע שיש לי עוד מה ללמוד ואיפה להשתפר, ואני אמשיך לעשות את זה.</p>
+    <p>מקווה שתיהנו גם אתם מהתוצאה!</p>
+    <p class="ron-note-sign">תודה רבה, רון גולן</p>
   </div>
 
   <div class="stats">
-    <div class="stat"><b>4 ימים</b><span>24-27 בנובמבר</span></div>
-    <div class="stat"><b>22</b><span>קומיטים</span></div>
-    <div class="stat"><b>695</b><span>טסטים</span></div>
-    <div class="stat"><b>99</b><span>משאבי AWS ב-Terraform</span></div>
-    <div class="stat"><b>25</b><span>התראות ב-CloudWatch</span></div>
+    <div class="stat"><b>5 ימים</b><span>24-28 בנובמבר</span></div>
+    <div class="stat"><b>32</b><span>קומיטים</span></div>
+    <div class="stat"><b>947</b><span>טסטים</span></div>
+    <div class="stat"><b>91</b><span>משאבי AWS ב-Terraform</span></div>
+    <div class="stat"><b>24</b><span>התראות ב-CloudWatch</span></div>
   </div>
 
   <!-- ===== the two demos, side by side (each its own page, not one of the 10 chapters) ===== -->
@@ -116,7 +125,7 @@
         <text class="t-sub" x="105" y="172" text-anchor="middle" direction="rtl">סיסמת מסד הנתונים</text>
         <rect class="b-watch" x="20" y="230" width="170" height="112" rx="10"/>
         <text class="t-name" x="105" y="260" text-anchor="middle">CloudWatch</text>
-        <text class="t-sub" x="105" y="283" text-anchor="middle" direction="rtl">דשבורד · 25 התראות</text>
+        <text class="t-sub" x="105" y="283" text-anchor="middle" direction="rtl">דשבורד · 24 התראות</text>
         <text class="t-sub" x="105" y="303" text-anchor="middle" direction="rtl">לוגים מכל שרת</text>
         <text class="t-sub" x="105" y="323" text-anchor="middle" direction="rtl">שאילתות מוכנות</text>
 
@@ -199,7 +208,7 @@
         <text class="t-sub" x="105" y="172" text-anchor="middle" direction="rtl">סיסמת מסד הנתונים</text>
         <rect class="b-watch" x="20" y="230" width="170" height="112" rx="10"/>
         <text class="t-name" x="105" y="260" text-anchor="middle">CloudWatch</text>
-        <text class="t-sub" x="105" y="283" text-anchor="middle" direction="rtl">דשבורד · 25 התראות</text>
+        <text class="t-sub" x="105" y="283" text-anchor="middle" direction="rtl">דשבורד · 24 התראות</text>
         <text class="t-sub" x="105" y="303" text-anchor="middle" direction="rtl">לוגים מכל שרת</text>
         <text class="t-sub" x="105" y="323" text-anchor="middle" direction="rtl">שאילתות מוכנות</text>
 

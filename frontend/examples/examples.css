@@ -1,0 +1,130 @@
+/* Look of the "Try an example" button (under the upload box) and its window with the list of example emails.
+   Code: examples/examples-window.js */
+
+/* The button: quiet, centred under the drop box */
+.examples-start {
+  text-align: center;
+}
+
+.examples-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 6px 12px;
+  border: 1px dashed #93b4f0;
+  border-radius: 8px;
+  background: #f5f8ff;
+  color: #1d4ed8;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.examples-button:hover {
+  background: #e8efff;
+}
+
+/* The dark area + the window */
+.examples-window {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(15, 23, 42, 0.6);
+}
+
+.examples-window[hidden] {
+  display: none;
+}
+
+.examples-window-box {
+  display: flex;
+  flex-direction: column;
+  width: min(620px, 100%);
+  max-height: min(760px, 100%);
+  padding: 16px 20px 20px;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.examples-window-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.examples-window-top h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.examples-close {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: #eef2f6;
+  color: #1f2933;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.examples-note {
+  margin: 8px 0 12px;
+  font-size: 13px;
+  color: #52606d;
+}
+
+.examples-error {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: #b42318;
+}
+
+/* The list: one row per example */
+.examples-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+}
+
+.example-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-bottom: 1px solid #eef2f6;
+  background: none;
+  color: #1f2933;
+  font-size: 14px;
+  text-align: start;
+  cursor: pointer;
+}
+
+.example-item:hover,
+.example-item:focus-visible {
+  background: #f5f8ff;
+}
+
+.example-title {
+  flex: 1;
+  font-weight: 600;
+}
+
+.example-tag {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #eef2f6;
+  color: #52606d;
+  font-size: 12px;
+  white-space: nowrap;
+}

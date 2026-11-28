@@ -1,0 +1,64 @@
+Delivered-To: daniel.katz.home@gmail.com
+Received: by 2002:a05:6a10:835a:b0:a6e:347c:5cd7 with SMTP id ot02csp6828025mdb;
+        Wed, 11 Nov 2026 18:12:43 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IJ9ZNUn7wutHjXzuCWf4lYA9Mq0gjPYmYa29m2t4BzoJAPRCbciqnxeh+6RCtU8
+X-Received: by 2002:a17:90b:f75b:b0:f80:fa1e:da7a with SMTP id zbaax78vulvt.935.1794449563349;
+        Wed, 11 Nov 2026 18:12:43 -0800 (PST)
+Return-Path: <bounce@support-case.ru>
+Received: from mail.support-case.ru (mail.support-case.ru. [198.51.100.204])
+        by mx.google.com with ESMTPS id d8454aca22-3f9x0l472hsi5739861.292.2026.11.11.18.12.43
+        for <daniel.katz.home@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 11 Nov 2026 18:12:43 -0800 (PST)
+Received-SPF: pass (google.com: domain of bounce@support-case.ru designates 198.51.100.204 as permitted sender) client-ip=198.51.100.204;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@support-case.ru header.s=mail header.b=XGHgJh4C;
+       spf=pass (google.com: domain of bounce@support-case.ru designates 198.51.100.204 as permitted sender) smtp.mailfrom=bounce@support-case.ru;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=id.apple.com.support-case.ru
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=support-case.ru;
+	s=mail; t=1794449560;
+	bh=SIg2k172G/DJcbCZUBtRKjBMFOa4nKaAH9NXb8wVe7c=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
+	b=Xkz2AhSATAaoxuWLv8wC2hdFAnruKO541MR4x8UfyjI6U+AhneTotxfTUHly1ZkZjbnOag
+	 FPM2Zj4c4Lupb27BsqejkP8jRTO68ElKQtr40jNrP8lVv4v/Dw8OPvQbn2837gy2mOHIwa
+	 SAWKdZrHUOFYzLU6MoPeTs8EWC6b2kgAEm+FZIvfcfk0XypV8zvGBQ/KqRO+jqGpm4hMGc
+	 k7Sp4wP9oVbOi2gkDni0EAkrdM7wHRh977uyu69x74J3V2VhNnZvgvGqaF0UevKkGKShYK
+	 mowWLZgw1ycQKqgYjZLYJe8vtdGhRWf0oGJ4QsfQ3uJk9v6dOJDeK/Ns6vID4a==
+From: Apple <noreply@id.apple.com.support-case.ru>
+To: daniel.katz.home@gmail.com
+Subject: Your Apple ID has been locked for security reasons
+Date: Thu, 12 Nov 2026 05:12:40 +0300
+Message-ID: <e054079ef40c5858368f96d06ab66e91@support-case.ru>
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<html><head><meta charset=3D"utf-8"></head>
+<body style=3D"font-family:-apple-system,Helvetica,Arial,sans-serif;backgro=
+und:#ffffff;color:#333333;">
+<div style=3D"max-width:640px;margin:0 auto;padding:30px;">
+<div style=3D"text-align:right;font-size:24px;color:#999999;">&#63743;</div>
+<p style=3D"font-size:24px;">Your Apple ID has been locked</p>
+<p style=3D"font-size:14px;">Dear Customer,</p>
+<p style=3D"font-size:14px;">Your Apple ID (daniel.katz.home@gmail.com) was=
+ used to sign in to iCloud via a web browser.</p>
+<p style=3D"font-size:14px;">Date and Time: November 12, 2026, 2:12 AM GMT<=
+br>Browser: Chrome<br>Operating System: Windows<br>Location: Moscow, Russia=
+</p>
+<p style=3D"font-size:14px;">If you did not sign in recently, your Apple ID=
+ has been temporarily locked for security reasons. To unlock it, please ver=
+ify your identity at <a href=3D"https://appleid.apple.com-unlock-account.cl=
+ick/verify?session=3Da8F3kQ2xLm9P">https://appleid.apple.com</a></p>
+<p style=3D"font-size:14px;"><a href=3D"https://appleid.apple.com-unlock-ac=
+count.click/verify?session=3Da8F3kQ2xLm9P" style=3D"color:#0070c9;">Verify =
+Apple ID &gt;</a></p>
+<p style=3D"font-size:14px;">Apple Support</p>
+<p style=3D"font-size:11px;color:#888888;border-top:1px solid #dddddd;paddi=
+ng-top:12px;">
+<a href=3D"https://appleid.apple.com/" style=3D"color:#888888;">Apple ID</a=
+> | <a href=3D"https://support.apple.com/" style=3D"color:#888888;">Support=
+</a> | <a href=3D"https://www.apple.com/legal/privacy/" style=3D"color:#888=
+888;">Privacy Policy</a><br>
+Copyright =C2=A9 2026 Apple Distribution International Ltd. All rights rese=
+rved.</p>
+</div></body></html>
