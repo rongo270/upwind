@@ -1,0 +1,36 @@
+Received: from AM9P195MB1180.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:3a1::17)
+ by AM9P195MB0944.EURP195.PROD.OUTLOOK.COM with HTTPS; Fri, 27 Nov 2026 09:15:43 +0000
+Received: from DB8PEPF00000447.eurprd03.prod.outlook.com
+ (2603:10a6:10:e8f::41) by AM9P195MB1180.eurprd04.prod.outlook.com
+ (2603:10a6:10:1f7::58) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend Transport; Fri, 27 Nov 2026 09:15:43 +0000
+Authentication-Results: spf=pass (sender IP is 192.0.2.150)
+ smtp.mailfrom=secure-docs-hub.com; dkim=pass (signature was verified)
+ header.d=secure-docs-hub.com;dmarc=pass action=none
+ header.from=secure-docs-hub.com;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of secure-docs-hub.com
+ designates 192.0.2.150 as permitted sender) receiver=protection.outlook.com;
+ client-ip=192.0.2.150; helo=mta.secure-docs-hub.com; pr=C
+Received: from mta.secure-docs-hub.com (192.0.2.150) by
+ DB8PEPF00000485.mail.protection.outlook.com (10.167.44.35) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Fri, 27 Nov 2026 09:15:43 +0000
+From: Secure Docs <noreply@secure-docs-hub.com>
+To: dana.mizrahi@orvanta.co.il
+Subject: You have received a secure document
+Date: Fri, 27 Nov 2026 09:15:43 +0000
+Message-ID: <a35fcac12134b6cfca097e645af62f69@secure-docs-hub.com>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+
+<div style=3D"font-family:Arial;font-size:14px">
+<p>You have received a secure document from your business partner.</p>
+<p>Please sign in with your email account to verify your identity and view th=
+e document. The link expires today.</p>
+<p><a href=3D"https://secure-docs-hub.com/view?d=3Da81f22">Sign in to view</a=
+></p>
+<p style=3D"font-size:11px"><a href=3D"https://secure-docs-hub.com/privacy">P=
+rivacy</a> | <a href=3D"https://secure-docs-hub.com/help">Help</a></p></div>

@@ -54,7 +54,7 @@ def inspect_archive(data: bytes, facts: ArchiveFacts | None = None, path: str = 
         codes = {item["code"] for item in file_name_findings(name.rsplit("/", 1)[-1])}   # → file_name_risk.py
         if codes & PROGRAM_CODES:
             facts.programs.append(shown)
-        elif "riskyFile" in codes:
+        elif "riskyFile" in codes or "diskImageFile" in codes:
             facts.risky.append(shown)
         elif "archiveFile" in codes or name.lower().endswith(".zip"):
             open_inner_zip(zip_file, info, facts, shown, depth)

@@ -1,0 +1,39 @@
+Received: from AM9P195MB1180.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:3a1::17)
+ by AM9P195MB0944.EURP195.PROD.OUTLOOK.COM with HTTPS; Wed, 25 Nov 2026 08:44:44 +0000
+Received: from DB8PEPF00000511.eurprd03.prod.outlook.com
+ (2603:10a6:10:e8f::84) by AM9P195MB1180.eurprd04.prod.outlook.com
+ (2603:10a6:10:1f7::52) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend Transport; Wed, 25 Nov 2026 08:44:44 +0000
+Authentication-Results: spf=pass (sender IP is 198.51.100.66)
+ smtp.mailfrom=isracard-alerts.com; dkim=pass (signature was verified)
+ header.d=isracard-alerts.com;dmarc=pass action=none
+ header.from=isracard-alerts.com;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of isracard-alerts.com
+ designates 198.51.100.66 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.51.100.66; helo=out.isracard-alerts.com; pr=C
+Received: from out.isracard-alerts.com (198.51.100.66) by
+ DB8PEPF00000488.mail.protection.outlook.com (10.167.44.94) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Wed, 25 Nov 2026 08:44:44 +0000
+From: =?utf-8?b?15nXqdeo15DXm9eo15g=?= <service@isracard-alerts.com>
+To: daniel.katz.home@gmail.com
+Subject: =?utf-8?b?15TXqteo15DXlDog16LXoden15Qg15fXqNeZ15LXlCDXkdeb16jXmNeZ?=
+ =?utf-8?b?16Eg15TXnteh16rXmdeZ150g15EtNDQxNw==?=
+Date: Wed, 25 Nov 2026 08:44:44 +0000
+Message-ID: <05ecce97289fc2c7756e67499bc802c1@isracard-alerts.com>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: base64
+MIME-Version: 1.0
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+
+PGRpdiBkaXI9InJ0bCIgc3R5bGU9ImZvbnQtZmFtaWx5OkFyaWFsO2ZvbnQtc2l6ZToxNXB4Ij4K
+PHA+15zXp9eV15cv15Qg15nXp9eoL9eULDwvcD4KPHA+15bXldeU16rXlCDXoteh16fXlCDXkdeh
+15ogPGI+MiwzNDAg16ki15c8L2I+INeR15HXmdeqINeU16LXodenIEFMSUVYUFJFU1MuQ09NINeR
+15vXqNeY15nXoSDXlNee16HXqteZ15nXnSDXkdeh16TXqNeV16ogNDQxNy48L3A+CjxwPteQ150g
+15zXkCDXkdeZ16bXoteqINeQ16og15TXoteh16fXlCwg15nXqSDXnNeR15jXnCDXkNeV16rXlCDX
+oteV15Mg15TXmdeV1506PC9wPgo8cD48YSBocmVmPSJodHRwczovL2lzcmFjYXJkLWFsZXJ0cy5j
+b20vY2FuY2VsP3R4PTg4MTIwMDQiPteR15nXmNeV15wg15TXoteh16fXlDwvYT48L3A+CjxwPteQ
+150g15HXmdem16LXqiDXkNeqINeU16LXoden15QsINeQ15nXnyDXpteV16jXmiDXnNei16nXldeq
+INeT15HXqC48L3A+CjxwPteZ16nXqNeQ15vXqNeYIC0g16nXmdeo15XXqiDXnNen15XXl9eV16o8
+L3A+PC9kaXY+Cg==

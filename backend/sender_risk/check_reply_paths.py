@@ -7,6 +7,8 @@ Owners are compared, never full names: mail.shop.example and shop.example are th
   strong  replyToLookAlike    replies go to a LOOK-ALIKE of the From domain - company → cornpany
   medium  replyToOtherDomain  replies go to another domain (some newsletters do this innocently)
   weak    replyToService      replies go to a help desk service (Zendesk …) - normal
+  weak    replyToPersonViaService  "Shira Golan via DocuSign" <dse@docusign.net>, replies go to Shira - normal:
+                              a sending service (data/sending_services.txt) sends FOR a person, who gets the reply
   weak    bouncesTo           bounces go to another domain - very normal with sending services
   weak    senderOnBehalf      "Sender:" is another domain - mail programs show "on behalf of"
 
@@ -15,12 +17,15 @@ Uses:       ../risk_common/look_alike_letters.py, ../risk_common/letters_apart.p
             ../risk_common/risk_levels.py, sender_lists.py, ../email_parsing/limits.py
 """
 
+import re
+
 from email_parsing.limits import MAX_SENDER_ADDRESSES
 from risk_common.letters_apart import letters_apart
 from risk_common.look_alike_letters import skeleton
 from risk_common.risk_levels import finding
 from sender_risk.sender_lists import is_free_mail, sending_service
 
+VIA = re.compile(r"\svia\s", re.IGNORECASE)   # "Shira Golan via DocuSign"
 SHORTEST_LOOK_ALIKE = 5   # letters - shorter names are too often 1-2 letters apart by chance
 LONG_NAME = 9             # letters - from here, 2 letters apart still looks alike
 
@@ -55,6 +60,9 @@ def reply_findings(reply, sender) -> list[dict]:
     service = sending_service(reply.domain)
     if service:
         return [finding("replyToService", "weak", service=service)]
+    sent_by = sending_service(sender.domain)
+    if sent_by and VIA.search(sender.name or ""):
+        return [finding("replyToPersonViaService", "weak", address=reply.address, service=sent_by)]
     return [finding("replyToOtherDomain", "medium", address=reply.address)]
 
 

@@ -27,8 +27,8 @@ from domain_lists.look_up_domain import list_date
 from email_parsing.limits import FEW_WORDS
 from verdict.grade_rules import at_least
 
-FILE_NOT_CHECKED = {"fileNotFullyChecked", "fileCantBeRead", "lockedArchive", "lockedDocument", "pdfLocked",
-                    "tooManyFilesInArchive", "archiveTooDeep"}
+FILE_NOT_CHECKED = {"archiveNotOpened", "fileNotFullyChecked", "fileCantBeRead", "lockedArchive", "lockedDocument",
+                    "pdfLocked", "tooManyFilesInArchive", "archiveTooDeep"}
 SENDER_NOT_CONFIRMED = {"noAuthResults", "authUnconfirmed"}
 MOST_NAMES = 3
 WORD = re.compile(r"\w+")

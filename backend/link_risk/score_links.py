@@ -22,6 +22,7 @@ from link_risk.check_alphabets import check_alphabets
 from link_risk.check_bad_list import check_bad_list
 from link_risk.check_brand_lookalike import check_brand_lookalike
 from link_risk.check_file_link import check_file_link
+from link_risk.check_open_redirect import check_open_redirect
 from link_risk.check_risky_places import check_risky_places
 from link_risk.check_text_mismatch import check_text_mismatch
 from risk_common.brand_match import all_brands
@@ -37,6 +38,7 @@ CHECKS = [
     check_brand_lookalike,
     check_risky_places,
     check_text_mismatch,
+    check_open_redirect,
 ]
 
 # Places where a reader can CLICK the link (not pictures, scripts or CSS inside the HTML).

@@ -1,0 +1,64 @@
+Received: from AM9P195MB1180.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:3a1::17)
+ by AM9P195MB0944.EURP195.PROD.OUTLOOK.COM with HTTPS; Tue, 24 Nov 2026 08:20:01 +0000
+Received: from DB8PEPF00000771.eurprd03.prod.outlook.com
+ (2603:10a6:10:e8f::11) by AM9P195MB1180.eurprd04.prod.outlook.com
+ (2603:10a6:10:1f7::79) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend Transport; Tue, 24 Nov 2026 08:20:01 +0000
+Authentication-Results: spf=pass (sender IP is 40.107.22.98)
+ smtp.mailfrom=brightwave-supply.com; dkim=pass (signature was verified)
+ header.d=brightwave-supply.com;dmarc=pass action=none
+ header.from=brightwave-supply.com;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of brightwave-supply.com
+ designates 40.107.22.98 as permitted sender) receiver=protection.outlook.com;
+ client-ip=40.107.22.98; helo=EUR02-AM0-obe.outbound.protection.outlook.com; pr=C
+Received: from EUR02-AM0-obe.outbound.protection.outlook.com (40.107.22.98) by
+ DB8PEPF00000649.mail.protection.outlook.com (10.167.44.21) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Tue, 24 Nov 2026 08:20:01 +0000
+From: Mark Ellison <mark.ellison@brightwave-supply.com>
+To: dana.mizrahi@orvanta.co.il
+Subject: Invoice INV-30512 - November deliveries
+Date: Tue, 24 Nov 2026 08:20:01 +0000
+Message-ID: <adca5fc19fd60c163bf227ce597327a2@brightwave-supply.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============5874092868145907208=="
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+
+--===============5874092868145907208==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hi Dana,
+
+Attached is invoice INV-30512 for the November deliveries (14 pallets).
+Payment is due by 15/12 per our net-30 terms, to the same account as always.
+
+Let me know if you need anything else.
+
+Best,
+Mark Ellison
+Accounts | Brightwave Supply
+
+--===============5874092868145907208==
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="INV-30512.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjcKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4K
+ZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4K
+ZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAg
+MCA2MTIgNzkyXSAvQ29udGVudHMgNCAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNSAw
+IFIgPj4gPj4gPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCAyMTcgPj4Kc3RyZWFtCkJUIC9G
+MSAxMyBUZiA2MCA3NDAgVGQgKEJyaWdodHdhdmUgU3VwcGx5IC0gSW52b2ljZSBJTlYtMzA1MTIp
+IFRqIDAgLTE4IFRkIChCaWxsIHRvOiBPcnZhbnRhIExvZ2lzdGljcykgVGogMCAtMTggVGQgKDE0
+IHBhbGxldHMgLSBOb3ZlbWJlciBkZWxpdmVyaWVzKSBUaiAwIC0xOCBUZCAoVG90YWw6IFVTRCA5
+LDg2MC4wMCAgIER1ZTogMTUvMTIvMjAyNikgVGogMCAtMTggVGQgRVQKZW5kc3RyZWFtCmVuZG9i
+ago1IDAgb2JqCjw8IC9UeXBlIC9Gb250IC9TdWJ0eXBlIC9UeXBlMSAvQmFzZUZvbnQgL0hlbHZl
+dGljYSA+PgplbmRvYmoKeHJlZgowIDYKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDE1IDAw
+MDAwIG4gCjAwMDAwMDAwNjQgMDAwMDAgbiAKMDAwMDAwMDEyMSAwMDAwMCBuIAowMDAwMDAwMjQ3
+IDAwMDAwIG4gCjAwMDAwMDA1MTUgMDAwMDAgbiAKdHJhaWxlcgo8PCAvU2l6ZSA2IC9Sb290IDEg
+MCBSID4+CnN0YXJ0eHJlZgo1ODUKJSVFT0YK
+
+--===============5874092868145907208==--

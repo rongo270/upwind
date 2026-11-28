@@ -1,0 +1,49 @@
+Received: from AM9P195MB1180.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:3a1::17)
+ by AM9P195MB0944.EURP195.PROD.OUTLOOK.COM with HTTPS; Fri, 27 Nov 2026 12:20:44 +0000
+Received: from DB8PEPF00000172.eurprd03.prod.outlook.com
+ (2603:10a6:10:e8f::18) by AM9P195MB1180.eurprd04.prod.outlook.com
+ (2603:10a6:10:1f7::23) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend Transport; Fri, 27 Nov 2026 12:20:44 +0000
+Authentication-Results: spf=pass (sender IP is 198.51.100.44)
+ smtp.mailfrom=westgate-trading.com; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none
+ header.from=westgate-trading.com;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of westgate-trading.com
+ designates 198.51.100.44 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.51.100.44; helo=mail.westgate-trading.com; pr=C
+Received: from mail.westgate-trading.com (198.51.100.44) by
+ DB8PEPF00000478.mail.protection.outlook.com (10.167.44.80) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Fri, 27 Nov 2026 12:20:44 +0000
+From: Westgate Trading - Billing <billing@westgate-trading.com>
+To: dana.mizrahi@orvanta.co.il
+Subject: Invoice 88231
+Date: Fri, 27 Nov 2026 12:20:44 +0000
+Message-ID: <e2695abb615591d0515042a7cb15f2a8@westgate-trading.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============8401137634121938342=="
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+
+--===============8401137634121938342==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Dear Dana,
+
+Kindly settle the attached invoice today to avoid a hold on your shipments.
+
+Westgate Trading - Billing
+
+--===============8401137634121938342==
+Content-Type: application/rtf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Invoice_88231.rtf"
+MIME-Version: 1.0
+
+e1xydGYxXGFuc2lcZGVmZjB7XGZvbnR0Ymx7XGYwIEFyaWFsO319XGYwXGZzMjIgSW52b2ljZSA4
+ODIzMVxwYXIgQW1vdW50IGR1ZTogVVNEIDQsMTIwLjAwXHBhciB7XGZpZWxke1wqXGZsZGluc3Qg
+SFlQRVJMSU5LICJodHRwczovL2ludm9pY2UtcGF5LXBvcnRhbC5jb20vcGF5Lzg4MjMxIn17XGZs
+ZHJzbHQgUGF5IGludm9pY2V9fVxwYXIgfQ==
+
+--===============8401137634121938342==--

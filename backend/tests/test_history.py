@@ -60,6 +60,16 @@ def test_the_cookie_is_secure_behind_https(browser):
     assert "Secure" in reply.headers["set-cookie"]
 
 
+def test_the_cookie_is_secure_behind_cloudfront(browser):
+    # On AWS the load balancer only saw CloudFront's plain http - CloudFront's own note says the browser used https.
+    reply = browser.get("/api/history", headers={"X-Forwarded-Proto": "http", "CloudFront-Forwarded-Proto": "https"})
+    assert "Secure" in reply.headers["set-cookie"]
+
+
+def test_the_cookie_is_not_secure_on_plain_http(browser):
+    assert "Secure" not in browser.get("/api/history").headers["set-cookie"]  # the Mac: http://localhost
+
+
 # --- Saving and listing -------------------------------------------------------------------------
 
 def test_every_scan_is_saved_and_listed_newest_first(browser):

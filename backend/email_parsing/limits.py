@@ -37,6 +37,7 @@ MAX_NAME_WORDS = 30                  # look at most at this many words of a send
 
 # Checking the wording (backend/content_risk/)
 MAX_WORDING_CHARS = 100_000          # check at most this much text per piece (subject / body / HTML version)
+SHORT_NEW_TEXT_WORDS = 40            # a reply / forward whose OWN new text is shorter (and asks to act): its "> quoted" lines count fully
 MAX_MATCHES_PER_KIND = 100           # stop counting one kind of phrase after this many in one piece
 MAX_EXAMPLES = 3                     # show at most this many found phrases in one reason
 MAX_EXAMPLE_CHARS = 80               # a found phrase longer than this is cut when shown

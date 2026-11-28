@@ -128,8 +128,8 @@ def read_steps(value):
 
 
 def find_our_aws_site():
-    """Our load balancer's address, by the SAME rules the other tools use (dev/our-aws-site.sh refuses any
-    other site). send-traffic.sh needs it written out - the other tools find it by themselves."""
+    """Our AWS site's address (https, CloudFront), by the SAME rules the other tools use (dev/our-aws-site.sh
+    refuses any other site). send-traffic.sh needs it written out - the other tools find it by themselves."""
     try:
         answer = subprocess.run(
             ["bash", "-c", "source ./dev/our-aws-site.sh && site=\"$(find_our_website)\" && is_aws_site \"$site\""

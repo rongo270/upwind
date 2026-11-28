@@ -1,0 +1,86 @@
+Received: from AM9P195MB1180.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:3a1::17)
+ by AM9P195MB0944.EURP195.PROD.OUTLOOK.COM with HTTPS; Tue, 24 Nov 2026 07:41:58 +0000
+Received: from DB8PEPF00000512.eurprd03.prod.outlook.com
+ (2603:10a6:10:e8f::93) by AM9P195MB1180.eurprd04.prod.outlook.com
+ (2603:10a6:10:1f7::22) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend Transport; Tue, 24 Nov 2026 07:41:58 +0000
+Authentication-Results: spf=pass (sender IP is 198.51.100.77)
+ smtp.mailfrom=hollowayfarms-co.com; dkim=pass (signature was verified)
+ header.d=hollowayfarms-co.com;dmarc=pass action=none
+ header.from=hollowayfarms-co.com;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of hollowayfarms-co.com
+ designates 198.51.100.77 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.51.100.77; helo=mail.hollowayfarms-co.com; pr=C
+Received: from mail.hollowayfarms-co.com (198.51.100.77) by
+ DB8PEPF00000189.mail.protection.outlook.com (10.167.44.90) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Tue, 24 Nov 2026 07:41:58 +0000
+From: IT Security Team <noreply@hollowayfarms-co.com>
+To: roni.adler@orvanta.co.il
+Subject: Action Required: Re-register Multi-Factor Authentication before 28/11
+Date: Tue, 24 Nov 2026 07:41:58 +0000
+Message-ID: <d289593310035bd5ea48f7c83cd0103f@hollowayfarms-co.com>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============8042697566422897825=="
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+
+--===============8042697566422897825==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Your multi-factor authentication registration expires on 28/11/2026.
+
+To keep access to Outlook, Teams and OneDrive, scan the QR code with your pho=
+ne camera
+and complete the re-registration. It takes less than 2 minutes.
+
+IT Security Team
+
+--===============8042697566422897825==
+MIME-Version: 1.0
+Content-Type: multipart/related;
+ boundary="===============8506263869925908789=="
+
+--===============8506263869925908789==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div style=3D"font-family:Segoe UI,Arial;font-size:14px;color:#222">
+<p><b>Multi-Factor Authentication - re-registration required</b></p>
+<p>Your MFA registration for <b>roni.adler@orvanta.co.il</b> expires on <b>28=
+/11/2026</b>.</p>
+<p>To keep access to Outlook, Teams and OneDrive, scan the QR code below with=
+ your phone camera and complete the re-registration. It takes less than 2 min=
+utes.</p>
+<p><img src=3D"cid:mfa-qr" width=3D"174" height=3D"174" alt=3D""></p>
+<p style=3D"color:#777;font-size:12px">This message was sent by your organiza=
+tion's IT Security Team.</p></div>
+
+--===============8506263869925908789==
+Content-Type: image/png
+Content-Transfer-Encoding: base64
+Content-ID: <mfa-qr>
+MIME-Version: 1.0
+Content-Disposition: inline
+
+iVBORw0KGgoAAAANSUhEUgAAAK4AAACuCAIAAAAgbqG5AAAC9ElEQVR42u3aMZKEMAwEQP7/afYB
+JFsuSyNDO94zltUEc+K6out+rLW/WlvT6vr0QsFCwULBQsFC4VgKd9mqe3rnznXnmdYLFFBAAQUU
+UEABBRRQ6AxCnReUDa6d7FrDLQoooIACCiiggAIKKIynUBfe6tjVRVAUUEABBRRQQAEFFFBA4ayo
+lm0zCiiggAIKKKCAAgoonEih7iOq+Tt/pwoUVIGCKlBQBQqqQEEVm5JI68qGwLoqjmwGCiiggAIK
+KKCAAgooNJa6VnxdC088cydfFFBAAQUUUEABBRRQqNu6LixlBznZW911z4u1o4ACCiiggAIKKKCA
+QuMnbnVtzobAaUO18OdrKKCAAgoooIACCih8nsK00c6JY7bsEGvbPaOAAgoooIACCiiggEJ0BFJ3
+HXUNy56nczT417NQQAEFFFBAAQUUUEDh8Zu64usOPf/pna/Ttn8ZoIACCiiggAIKKKCAQuM8KBs4
+s5FvVyw8oM0ooIACCiiggAIKKHyewrShyLRL7IyyYawooIACCiiggAIKKKCwdM+dFOpiYTYrzR9Z
+oYACCiiggAIKKKCAwrQh1vxSs+fpHOCFp5cooIACCiiggAIKKKDQeOjOmJo9czaQo4ACCiiggAIK
+KKCAwtrO0+LTtEFXdtTUeocooIACCiiggAIKKKDw2KcuX2Z37oSYHX1tOw8KKKCAAgoooIACCihs
+6k7hFKssTJ441sq+BiiggAIKKKCAAgoooJAdPtUFobcOsbJhGwUUUEABBRRQQAEFFKKpMHytndcx
+7enXiQsFFFBAAQUUUEABhWMpzG/G/PNkq9h2ZhRQQAEFFFBAAQUUUFii8I4B1a7fZMdIrTujgAIK
+KKCAAgoooIDCeAqdzegMgdmmooACCiiggAIKKKCAgjA56Mqir0EhRBRQQAEFFFBAAQUUUGh8fN2w
+J/v0tcZ3fmC3DSsKKKCAAgoooIACCihU7XxNO2LdB23TxkjTkKGAAgoooIACCiig8GoKPy7EBxe1
+uLJIAAAAAElFTkSuQmCC
+
+--===============8506263869925908789==--
+
+--===============8042697566422897825==--

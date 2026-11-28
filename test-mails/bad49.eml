@@ -1,0 +1,37 @@
+Received: from AM9P195MB1180.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:3a1::17)
+ by AM9P195MB0944.EURP195.PROD.OUTLOOK.COM with HTTPS; Tue, 24 Nov 2026 13:27:56 +0000
+Received: from DB8PEPF00000646.eurprd03.prod.outlook.com
+ (2603:10a6:10:e8f::31) by AM9P195MB1180.eurprd04.prod.outlook.com
+ (2603:10a6:10:1f7::46) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend Transport; Tue, 24 Nov 2026 13:27:56 +0000
+Authentication-Results: spf=pass (sender IP is 198.51.100.180)
+ smtp.mailfrom=baylinemarine.com; dkim=pass (signature was verified)
+ header.d=baylinemarine.com;dmarc=pass action=none
+ header.from=baylinemarine.com;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of baylinemarine.com
+ designates 198.51.100.180 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.51.100.180; helo=mail.baylinemarine.com; pr=C
+Received: from mail.baylinemarine.com (198.51.100.180) by
+ DB8PEPF00000886.mail.protection.outlook.com (10.167.44.85) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Tue, 24 Nov 2026 13:27:56 +0000
+From: Sarah Collins <s.collins@baylinemarine.com>
+To: dana.mizrahi@orvanta.co.il
+Subject: Sarah Collins shared "Signed_Contract_Orvanta.pdf" with you
+Date: Tue, 24 Nov 2026 13:27:56 +0000
+Message-ID: <a5fe0151775bd186bdf4dc7e6706ac79@baylinemarine.com>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+
+<div style=3D"font-family:Arial;font-size:14px">
+<p>Sarah Collins shared a file with you</p>
+<p style=3D"font-size:18px">&#128196; <b>Signed_Contract_Orvanta.pdf</b></p>
+<p>Hi Dana, please find the countersigned contract. Let me know if anything i=
+s missing.</p>
+<p><a href=3D"https://www.google.com/amp/s/sharedocs-viewer.net/doc/88124" st=
+yle=3D"background:#1a73e8;color:#fff;padding:8px 18px;text-decoration:none">O=
+pen</a></p>
+<p>Sarah Collins<br>Contracts Manager | Bayline Marine Services</p></div>

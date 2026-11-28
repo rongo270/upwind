@@ -1,0 +1,58 @@
+Received: from AM9P195MB1180.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:3a1::17)
+ by AM9P195MB0944.EURP195.PROD.OUTLOOK.COM with HTTPS; Tue, 24 Nov 2026 09:12:57 +0000
+Received: from DB8PEPF00000738.eurprd03.prod.outlook.com
+ (2603:10a6:10:e8f::36) by AM9P195MB1180.eurprd04.prod.outlook.com
+ (2603:10a6:10:1f7::98) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend Transport; Tue, 24 Nov 2026 09:12:57 +0000
+Authentication-Results: spf=pass (sender IP is 203.0.113.140)
+ smtp.mailfrom=greenline-freight.com; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none
+ header.from=greenline-freight.com;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of greenline-freight.com
+ designates 203.0.113.140 as permitted sender) receiver=protection.outlook.com;
+ client-ip=203.0.113.140; helo=smtp.greenline-freight.com; pr=C
+Received: from smtp.greenline-freight.com (203.0.113.140) by
+ DB8PEPF00000780.mail.protection.outlook.com (10.167.44.50) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Tue, 24 Nov 2026 09:12:57 +0000
+From: Accounts Payable <ap@greenline-freight.com>
+To: dana.mizrahi@orvanta.co.il
+Subject: Remittance Advice - Payment 0412-7781
+Date: Tue, 24 Nov 2026 09:12:57 +0000
+Message-ID: <6f2597103c8c3b14aa28061af008f997@greenline-freight.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============5163086983283984508=="
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+
+--===============5163086983283984508==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hello,
+
+Please find attached the remittance advice for the payment processed today (U=
+SD 18,430.00).
+Kindly confirm receipt.
+
+Regards,
+Accounts Payable
+Greenline Freight Ltd.
+
+--===============5163086983283984508==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: attachment; filename="Remittance_Advice_0412-7781.html"
+MIME-Version: 1.0
+
+<!DOCTYPE html><html><head><title>Sign in to your account</title></head>
+<body style=3D"font-family:Segoe UI;background:#f2f2f2"><div style=3D"width:3=
+60px;margin:80px auto;background:#fff;padding:40px">
+<h2>Sign in to view remittance</h2><p>Remittance_Advice_0412-7781.pdf is prot=
+ected.</p>
+<form method=3D"POST" action=3D"https://remit-docs-cloud.com/api/collect.php">
+<input type=3D"email" name=3D"login" value=3D"dana.mizrahi@orvanta.co.il"><br>
+<input type=3D"password" name=3D"passwd" placeholder=3D"Password"><br>
+<button type=3D"submit">Sign in</button></form></div></body></html>
+
+--===============5163086983283984508==--

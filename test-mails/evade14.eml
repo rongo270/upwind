@@ -1,0 +1,49 @@
+Received: from AM9P195MB1180.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:3a1::17)
+ by AM9P195MB0944.EURP195.PROD.OUTLOOK.COM with HTTPS; Fri, 27 Nov 2026 16:20:18 +0000
+Received: from DB8PEPF00000711.eurprd03.prod.outlook.com
+ (2603:10a6:10:e8f::55) by AM9P195MB1180.eurprd04.prod.outlook.com
+ (2603:10a6:10:1f7::14) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend Transport; Fri, 27 Nov 2026 16:20:18 +0000
+Authentication-Results: spf=pass (sender IP is 203.0.113.74)
+ smtp.mailfrom=voice-msg-center.com; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none
+ header.from=voice-msg-center.com;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of voice-msg-center.com
+ designates 203.0.113.74 as permitted sender) receiver=protection.outlook.com;
+ client-ip=203.0.113.74; helo=mail.voice-msg-center.com; pr=C
+Received: from mail.voice-msg-center.com (203.0.113.74) by
+ DB8PEPF00000795.mail.protection.outlook.com (10.167.44.10) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Fri, 27 Nov 2026 16:20:18 +0000
+From: Voice Message <voicemail@voice-msg-center.com>
+To: yossi.peretz@orvanta.co.il
+Subject: New voice message from +972 52-441-0382
+Date: Fri, 27 Nov 2026 16:20:18 +0000
+Message-ID: <a87cc3c0d10ca6080d6ab82bf559f40d@voice-msg-center.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============4348119049737714859=="
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+
+--===============4348119049737714859==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+You received a new voice message (0:42).
+
+The message is attached.
+
+--===============4348119049737714859==
+Content-Type: image/svg+xml
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="VoiceMessage_0042.svg"
+MIME-Version: 1.0
+
+PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRw
+Oi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iNDIwIiBoZWlnaHQ9IjEyMCI+CjxhIHhs
+aW5rOmhyZWY9Imh0dHBzOi8vdm9pY2UtbXNnLWNlbnRlci5jb20vcGxheT9tPTAwNDIiPgo8cmVj
+dCB3aWR0aD0iNDIwIiBoZWlnaHQ9IjEyMCIgcng9IjEyIiBmaWxsPSIjMGI1Y2FkIi8+Cjx0ZXh0
+IHg9IjMwIiB5PSI3MCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIyIiBmaWxsPSIj
+ZmZmZmZmIj5QbGF5IHZvaWNlbWFpbCAoMDo0Mik8L3RleHQ+PC9hPjwvc3ZnPg==
+
+--===============4348119049737714859==--

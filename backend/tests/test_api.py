@@ -1,6 +1,8 @@
-"""Tests for the server itself: POST /api/parse, size limit, errors, health check, the page, X-Served-By."""
+"""Tests for the server itself: POST /api/parse, size limit, errors, health check, the page, X-Served-By,
+"How I built it" at /how-i-built-it/."""
 
 import random
+from pathlib import Path
 
 from activity_log.server_name import SERVER_NAME
 from api.served_by_header import header_safe_name
@@ -66,3 +68,26 @@ def test_served_by_name_can_never_break_a_header():
     assert header_safe_name("evil\r\nSet-Cookie: visitor=x") == "evilSet-Cookievisitorx"
     assert header_safe_name("שרת") == "unknown"
     assert len(header_safe_name("a" * 500)) == 64
+
+
+# --- "How I built it" at /how-i-built-it/ (api/story_pages.py) ---------------------------------------
+
+def test_how_i_built_it_is_served(client):
+    home = client.get("/how-i-built-it/")
+    assert home.status_code == 200 and home.headers["content-type"].startswith("text/html")
+    assert client.get("/how-i-built-it", follow_redirects=False).headers["location"] == "/how-i-built-it/"
+    assert client.get("/how-i-built-it/look/journey.css").status_code == 200           # its look
+    assert client.get("/how-i-built-it/chapters/01-first-steps.html").status_code == 200  # a chapter
+    assert client.get("/how-i-built-it/screenshots/01.png").headers["content-type"] == "image/png"
+    assert client.get("/how-i-built-it/no-such-page.html").status_code == 404
+
+
+def test_the_page_links_to_how_i_built_it(client):
+    page = client.get("/").text
+    assert 'href="/how-i-built-it/"' in page and 'data-i18n="howIBuiltIt"' in page
+
+
+def test_how_i_built_it_goes_into_the_box():
+    root = Path(__file__).resolve().parents[2]
+    assert "!00 - HOW I BUILT IT/" in (root / ".dockerignore").read_text().splitlines()       # let in
+    assert 'COPY ["00 - HOW I BUILT IT/", "00 - HOW I BUILT IT/"]' in (root / "Dockerfile").read_text()

@@ -1,0 +1,80 @@
+Received: from AM9P195MB1180.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:3a1::17)
+ by AM9P195MB0944.EURP195.PROD.OUTLOOK.COM with HTTPS; Fri, 27 Nov 2026 08:03:37 +0000
+Received: from DB8PEPF00000440.eurprd03.prod.outlook.com
+ (2603:10a6:10:e8f::31) by AM9P195MB1180.eurprd04.prod.outlook.com
+ (2603:10a6:10:1f7::81) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend Transport; Fri, 27 Nov 2026 08:03:37 +0000
+Authentication-Results: spf=pass (sender IP is 198.51.100.91)
+ smtp.mailfrom=doc-review-center.com; dkim=pass (signature was verified)
+ header.d=doc-review-center.com;dmarc=pass action=none
+ header.from=doc-review-center.com;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of doc-review-center.com
+ designates 198.51.100.91 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.51.100.91; helo=mail.doc-review-center.com; pr=C
+Received: from mail.doc-review-center.com (198.51.100.91) by
+ DB8PEPF00000271.mail.protection.outlook.com (10.167.44.17) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Fri, 27 Nov 2026 08:03:37 +0000
+From: Document Center <notify@doc-review-center.com>
+To: dana.mizrahi@orvanta.co.il
+Subject: Document 88-12
+Date: Fri, 27 Nov 2026 08:03:37 +0000
+Message-ID: <5ba8eb2114f78b047cc6294a5bf9d525@doc-review-center.com>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============2225722555512412664=="
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+
+--===============2225722555512412664==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Document 88-12
+
+Open: https://doc-review-center.com/s/8812
+
+--===============2225722555512412664==
+MIME-Version: 1.0
+Content-Type: multipart/related;
+ boundary="===============4333364637840802935=="
+
+--===============4333364637840802935==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div><a href=3D"https://doc-review-center.com/s/8812"><img src=3D"cid:doc-ban=
+ner" width=3D"600" height=3D"260" alt=3D""></a></div>
+<p style=3D"font-size:11px;color:#999"><a href=3D"https://doc-review-center.c=
+om/s/8812">Open</a></p>
+
+--===============4333364637840802935==
+Content-Type: image/png
+Content-Transfer-Encoding: base64
+Content-ID: <doc-banner>
+MIME-Version: 1.0
+Content-Disposition: inline
+
+iVBORw0KGgoAAAANSUhEUgAAAlgAAAEECAIAAAB7oN2aAAAD50lEQVR42u3bwQ3AIAwEweu/6aSF
+vAL2zZRgIdZCIg8AFIsRACCEACCEACCEACCEACCEACCEACCEACCEACCEACCEACCEACCEACCEACCE
+ACCEACCEACCEACCEACCEACCEACCEACCEACCEACCEACCEACCEACCEACCEACCEAFASwgBwMSEUQgDN
+E0IhBNA8IRRCAM0TQiEE0DwhBAAhBAAhBAAhBAAhBAAhBAAhBAAhBAAhBAAhBAAhBAAhBAAhBAAh
+BAAhBAAhBAAhBAAhBIDKEAaAjYRQCAE0TwiFEEDzhFAIATRPCIUQQPOEUAgBNE8IhRBA84RQCAE0
+TwiFEEDzhNCZBtA8IQTQPIQQQPMQQgDNQwgBNA8hBNA8hBBA8xBCAM1DCAE0j5UhBAAhBAAhBAAh
+BAAhBAAhBAAhBAAhBAAhBAAhBAAhBAAhBAAhBAAhBAAhBAAhBAAhBAAhBIApIQxANxESQgDNQwgB
+NA8hBNA8hBBA8xBCAM1DCAE0DyEE0DyEEEDzEEIAzUMIAc0DIQQ0D4QQ0DwQQgDsQ0IIgOYJIQCa
+J4QAaJ4QAqB5g0IIAEIIAEIIAEIIAEIIAEIIAEIIAEIIAEIIAEIIAEIIAEIIAEIIAEIIAEIIAEII
+AEIIAEIIAFNCGIBvXNYIIaB5IISA5oEQAmAfEkIANE8IAdA8IQRA84QQAM0TQgA0TwgB0DwhBEDz
+hBBA8xBCAM1DCAE0DyEE0DyEEEDzEEIAzUMIATSP4yEEACEEACEEACEEACEEACEEACEEACEEACEE
+ACEEACEEACEEACEEACEEACEEACEEACEEACEEgCkhDAB/ETwhBNA8hBBA8xBCAM1DCAE0DyEE0Dwh
+FEIAzRNCIQTQPCEUQgDNE0IhBNA8IRRCQPMQQiEENA8hFEJA8xBCIQQ0DyEUQkDzEEIhBDQPIRRC
+QPMQQiEENA8hBAAhBAAhBAAhBAAhBAAhBAAhBAAhBAAhBAAhBAAhBAAhBAAhBAAhBAAhBAAhBAAh
+BAAhBICSEAbgPsIghEIIaB5CKISA5iGEQghoHkIohIDmIYRCCGgeQiiEgOYhhEIIaB5CKIQAbNmH
+hBCA6jcAIQSgpXlCCEB184QQgOrmCSEA1c0TQgCqmyeEAPi7KYQAmocQAmge50MIAEIIAEIIAEII
+AEIIAEIIAEIIAEIIAEIIAEIIAEIIAEIIAEIIAEIIAEIIAEIIAEIIAEIIAEIIAEIIAEIIAEIIAEII
+AEIIAEIIAEIIAEIIgBAaAQBCCABCCABCCABCCABCCABCCABCCABCCABCCABCCABCCABCCABCCABC
+CABCCABCCACTvO+sweya7+VFAAAAAElFTkSuQmCC
+
+--===============4333364637840802935==--
+
+--===============2225722555512412664==--

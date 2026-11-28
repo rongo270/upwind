@@ -17,6 +17,13 @@ password expir*
 mailbox|inbox|email storage ~ is full|is almost full|quota|exceeded|storage limit
 reset your password ~ immediately|now|today|within|urgently
 account verification|identity verification ~ required|needed|pending|failed
+# added 28/11/2026 (the fresh test emails): MFA re-registration, "keep access", mailbox-quota lures
+re-register|reregister|re-enroll|reenroll|re-verify|re-validate ~ mfa|multi-factor|multifactor|two-factor|2fa|authenticator|authentication|your device|your account
+keep|retain|maintain|restore ~ access to ~ outlook|teams|onedrive|sharepoint|your mailbox|your email|your account|your inbox
+mailbox|inbox|email account ~ has reached|reached|is over|exceeded ~ storage|quota|limit|allocated space|allocation|capacity
+reconfirm|re-confirm ~ your ~ allocation|quota|storage|mailbox|email|account
+retain|recover ~ your ~ messages|emails|mails|folders|mailbox
+release|recover ~ your|the|held|pending|quarantined ~ messages|emails|mail
 
 [asksForPrivateData]
 send|enter|provide|confirm|submit|fill in|reply with|share|type ~ your ~ card number|credit card number|debit card number|card details|credit card details|full card details|cvv|cvc|cvv2|security code|expiry date|expiration date
@@ -32,6 +39,10 @@ unusual|suspicious|unauthorized|unauthorised|unrecognized|unrecognised|irregular
 legal action|lawsuit|arrest warrant|court order|criminal charges
 if you do not|if you don't|if you fail to|failure to|failing to|unless you ~ verify|confirm|validate|update|reactivate|respond   # not "sign in": Google's real "if you don't recognize this sign-in"
 lose|losing ~ access|your account|your data|your files|your emails
+# added 28/11/2026: held / quarantined mail, licenses and cars
+held|quarantined|pending|incoming|undelivered ~ messages|emails ~ will be deleted|may not be delivered|will not be delivered|could not be delivered|in quarantine
+license|licence|registration|vehicle|car ~ will be|may be|could be ~ suspended|revoked|blocked|impounded|towed|seized
+avoid|prevent ~ a hold|suspension|disruption|interruption ~ on|of|to ~ your ~ shipments|account|services|deliveries|orders
 
 [moneyTrick]
 bank details|account details|banking details|payment details|wire instructions|payment instructions|remittance details ~ have changed|has changed|changed|have been updated|has been updated|were updated|are changing|will change
@@ -43,6 +54,13 @@ pay|send|transfer|deposit ~ in|via|using|with|through ~ bitcoin|btc|crypto|crypt
 overdue|unpaid|outstanding|past due ~ invoice|invoices|payment|balance|bill|amount
 pay|cover|only pay ~ a small|small|the small|a tiny|tiny|just ~ fee|shipping fee|shipping cost|handling fee|processing fee|delivery fee
 refund|tax refund|reimbursement ~ pending|waiting|available|due|approved ~ click|claim|confirm|verify|fill|submit|provide
+# added 28/11/2026: fines / tolls / fees, payroll diversion
+unpaid|outstanding|overdue|pending ~ fine|fines|toll|tolls|penalty|penalties|ticket|parking ticket|speeding ticket|license fee|registration fee|vehicle tax
+pay|settle ~ the|your ~ fine|toll|penalty|ticket
+update|change ~ my ~ salary|payroll|direct deposit|salary deposit|bank account|bank details|banking details
+changed|switched|moved ~ banks|my bank|bank account|to a new bank
+to receive ~ the|your ~ money|funds|payment|transfer ~ approve|accept|confirm
+settle|pay ~ the|this|attached|enclosed ~ invoice|invoices|balance ~ today|immediately|now|asap|urgently
 
 [bossFraud]
 are you available?|are you free?|are you at your desk?|are you around?|are you in the office?|are you busy?|got a minute?
@@ -94,3 +112,9 @@ dear * customer|dear * user|dear * member|dear * client|dear * account holder|he
 
 [clickHere]
 click here|click below|click the link|click on the link|click this link|click the button|click on the button|click the secure link|tap here|tap the link|follow the link|follow this link|use the link below|open the link|open the attached|open the attachment|open attached|download the attached|download the attachment|see attached document|view document|review document|view the document|access the document
+
+[scanQrCode]
+# a QR code to scan instead of a link ("quishing") - weak alone (shops print QR codes too);
+# with a login request it becomes the strong qrCodeLogin (../check_phrases.py COMBINATIONS)
+scan|use your phone to scan|use your phone camera to scan ~ the|this ~ qr code|qr|qr-code|barcode|code below|code above|code with your phone
+qr code ~ below|above|attached|with your phone|with your camera|phone camera

@@ -1,7 +1,8 @@
 # security-groups.tf - the guards: WHO may talk to WHOM, all on one page.
 #
-#   anyone ──80──► load balancer ──8000──► servers ──5432──► database
-#                                          servers ──443───► the internet (out through the NAT)
+#   anyone ──https──► CloudFront ──80──► load balancer ──8000──► servers ──5432──► database
+#                                                                servers ──443───► the internet (out through the NAT)
+#   (CloudFront isn't in our network, so it has no guard here - https.tf)
 #
 # Nothing else gets in. No SSH (port 22 stays closed): to get into a server we use
 # Session Manager in the AWS website (step 5), which needs no open port.
@@ -11,26 +12,28 @@
 # (The guards are free.)
 #
 # Used by:  load-balancer.tf, servers.tf, database.tf (each puts its guard on)
-# Uses:     network.tf (the VPC), setup.tf (var.project, local.app_port, local.database_port)
+# Uses:     network.tf (the VPC), https.tf (CloudFront's addresses), setup.tf (var.project, local.app_port,
+#           local.database_port)
 
 # ── The load balancer's guard ──────────────────────────────────────────────────────────
 
 resource "aws_security_group" "load_balancer" {
   name        = "${var.project}-load-balancer"
-  description = "The load balancer: http from anyone, out only to the servers"
+  description = "The load balancer: http only from CloudFront, out only to the servers"
   vpc_id      = aws_vpc.main.id
 
   tags = { Name = "${var.project}-load-balancer" }
 }
 
-# http (port 80) from anyone. Not https: that needs our own domain name + a certificate.
-resource "aws_vpc_security_group_ingress_rule" "load_balancer_from_anyone" {
+# http (port 80) ONLY from CloudFront's addresses (AWS's own list, kept up to date - https.tf). Visitors use
+# the https address; CloudFront brings their visits here. (The list counts as ~55 of a guard's 60 rules.)
+resource "aws_vpc_security_group_ingress_rule" "load_balancer_from_cloudfront" {
   security_group_id = aws_security_group.load_balancer.id
-  description       = "http from anyone"
+  description       = "http only from CloudFront"
   ip_protocol       = "tcp"
   from_port         = 80
   to_port           = 80
-  cidr_ipv4         = "0.0.0.0/0"
+  prefix_list_id    = data.aws_ec2_managed_prefix_list.cloudfront.id
 }
 
 # Out only to the servers' app port (the visitors' requests + the health checks).

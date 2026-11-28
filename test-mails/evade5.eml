@@ -1,0 +1,40 @@
+Received: from AM9P195MB1180.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:3a1::17)
+ by AM9P195MB0944.EURP195.PROD.OUTLOOK.COM with HTTPS; Fri, 27 Nov 2026 10:30:06 +0000
+Received: from DB8PEPF00000636.eurprd03.prod.outlook.com
+ (2603:10a6:10:e8f::21) by AM9P195MB1180.eurprd04.prod.outlook.com
+ (2603:10a6:10:1f7::19) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend Transport; Fri, 27 Nov 2026 10:30:06 +0000
+Authentication-Results: spf=pass (sender IP is 203.0.113.66)
+ smtp.mailfrom=hilan-online.net; dkim=pass (signature was verified)
+ header.d=hilan-online.net;dmarc=pass action=none
+ header.from=hilan-online.net;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of hilan-online.net
+ designates 203.0.113.66 as permitted sender) receiver=protection.outlook.com;
+ client-ip=203.0.113.66; helo=mail.hilan-online.net; pr=C
+Received: from mail.hilan-online.net (203.0.113.66) by
+ DB8PEPF00000318.mail.protection.outlook.com (10.167.44.75) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Fri, 27 Nov 2026 10:30:06 +0000
+From: =?utf-8?b?15fXmdec158gLSDXntei16jXm9eqINep15vXqA==?=
+ <noreply@hilan-online.net>
+To: eitan.barak@orvanta.co.il
+Subject: =?utf-8?b?16rXnNeV16kg15TXqdeb16gg16nXnNeaINec15fXldeT16kg16DXldeR?=
+ =?utf-8?b?157XkdeoINeW157XmdefINec16bXpNeZ15nXlA==?=
+Date: Fri, 27 Nov 2026 10:30:06 +0000
+Message-ID: <a4823b21f8b173f73aca1e43ea3aed72@hilan-online.net>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: base64
+MIME-Version: 1.0
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+
+PGRpdiBkaXI9InJ0bCIgc3R5bGU9ImZvbnQtZmFtaWx5OkFyaWFsO2ZvbnQtc2l6ZToxNXB4Ij4K
+PHA+16nXnNeV150sPC9wPgo8cD7Xqtec15XXqSDXlNep15vXqCDXqdec15og15zXl9eV15PXqSDX
+oNeV15HXnteR16ggMjAyNiDXltee15nXnyDXnNem16TXmdeZ15Qg15HXkNeW15XXqCDXlNeQ15nX
+qdeZLjwvcD4KPHA+15zXptek15nXmdeUINeR16rXnNeV16kg15nXqSDXnNeU15nXm9eg16Eg16LX
+nSDXqdedINeU157Xqdeq157XqSDXldeU16HXmdeh157XlCDXqdecINeX15nXnNefLjwvcD4KPHA+
+PGEgaHJlZj0iaHR0cHM6Ly93d3cuYmluZy5jb20vY2svYT8hJiZwPTRkMWYwYzJiN2E5MWUzJnB0
+bj0zJnZlcj0yJmhzaD0zJmZjbGlkPTFlZjBhN2MyJnU9YTFhSFIwY0hNNkx5OW9hV3hoYmkxdmJt
+eHBibVV1Ym1WMEwyeHZaMmx1UDJNOWIzSjJZVzUwWVEmbnRiPTEiPtec16bXpNeZ15nXlCDXkdeq
+15zXldepPC9hPjwvcD4KPHA+15fXmdec158gLSDXntei16jXm9eV16og16nXm9eoINeV16DXldeb
+15fXldeqPC9wPjwvZGl2Pgo=

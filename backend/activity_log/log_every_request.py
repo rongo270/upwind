@@ -10,9 +10,10 @@ terraform/monitoring-logs.tf) and rings "one-visitor-flooding" when one browser 
   the browser SENT a proper one. A first visit, or a robot that keeps no cookies, has none.
 - "path": WITHOUT the part after "?", and cut to 200 letters - a robot's junk (…?username=admin&psd=admin)
   stays out of the log.
-- "ip": the visitor's address as the load balancer saw it. Uvicorn believes the load balancer's
-  "X-Forwarded-For" only from inside our own network (FORWARDED_ALLOW_IPS, terraform/server-startup.sh),
-  so a visitor can't fake it.
+- "ip": the visitor's address as CloudFront saw it (on AWS: browser → CloudFront → the load balancer → us,
+  each one adding the address it saw to "X-Forwarded-For"). Uvicorn believes those additions only from our
+  own network (the load balancer) and CloudFront's addresses (FORWARDED_ALLOW_IPS, terraform/servers.tf:
+  believed_forwarders), so a visitor can't fake it.
 - The load balancer's SUCCESSFUL health checks are left out (about 8 a minute per server would drown the
   real visits); a FAILING one is still written.
 It replaces uvicorn's own plain-text visit lines (switched off: --no-access-log in the Dockerfile and

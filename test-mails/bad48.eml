@@ -1,0 +1,68 @@
+Received: from AM9P195MB1180.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:3a1::17)
+ by AM9P195MB0944.EURP195.PROD.OUTLOOK.COM with HTTPS; Tue, 24 Nov 2026 11:03:47 +0000
+Received: from DB8PEPF00000797.eurprd03.prod.outlook.com
+ (2603:10a6:10:e8f::24) by AM9P195MB1180.eurprd04.prod.outlook.com
+ (2603:10a6:10:1f7::26) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend Transport; Tue, 24 Nov 2026 11:03:47 +0000
+Authentication-Results: spf=pass (sender IP is 192.0.2.61)
+ smtp.mailfrom=hr-reviews-portal.com; dkim=pass (signature was verified)
+ header.d=hr-reviews-portal.com;dmarc=pass action=none
+ header.from=hr-reviews-portal.com;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of hr-reviews-portal.com
+ designates 192.0.2.61 as permitted sender) receiver=protection.outlook.com;
+ client-ip=192.0.2.61; helo=mta2.hr-reviews-portal.com; pr=C
+Received: from mta2.hr-reviews-portal.com (192.0.2.61) by
+ DB8PEPF00000405.mail.protection.outlook.com (10.167.44.32) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Tue, 24 Nov 2026 11:03:47 +0000
+From: HR Department <calendar@hr-reviews-portal.com>
+To: michal.cohen@orvanta.co.il
+Subject: Invitation: 2026 Q4 Performance Review - mandatory @ Thu 26 Nov 2026
+ 11:00 - 11:30
+Date: Tue, 24 Nov 2026 11:03:47 +0000
+Message-ID: <f155f594d709cddb7052f42d287d77dc@hr-reviews-portal.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============0391111215139207685=="
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+
+--===============0391111215139207685==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+You have been invited to: 2026 Q4 Performance Review - mandatory
+
+When: Thursday, 26 November 2026, 11:00-11:30 (Jerusalem)
+Where: Microsoft Teams Meeting
+
+Please confirm attendance and review your evaluation document before the meet=
+ing:
+https://hr-reviews-portal.com/teams/review?id=3DMC-2291
+
+HR Department
+
+--===============0391111215139207685==
+Content-Type: text/calendar; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: attachment; filename="invite.ics"
+MIME-Version: 1.0
+
+BEGIN:VCALENDAR
+PRODID:-//Microsoft Corporation//Outlook 16.0 MIMEDIR//EN
+VERSION:2.0
+METHOD:REQUEST
+BEGIN:VEVENT
+ORGANIZER;CN=3DHR Department:mailto:calendar@hr-reviews-portal.com
+ATTENDEE;ROLE=3DREQ-PARTICIPANT;RSVP=3DTRUE:mailto:michal.cohen@orvanta.co.il
+DTSTART:20261126T090000Z
+DTEND:20261126T093000Z
+SUMMARY:2026 Q4 Performance Review - mandatory
+LOCATION:Microsoft Teams Meeting
+DESCRIPTION:Please review your evaluation document before the meeting: https:=
+//hr-reviews-portal.com/teams/review?id=3DMC-2291
+URL:https://hr-reviews-portal.com/teams/join?id=3DMC-2291
+UID:040000008200E00074C5B7101A82E008
+END:VEVENT
+END:VCALENDAR
+
+--===============0391111215139207685==--

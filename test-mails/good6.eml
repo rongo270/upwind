@@ -1,0 +1,33 @@
+Received: from AM9P195MB2447.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:3c1::49)
+ by AM9P195MB7917.EURP195.PROD.OUTLOOK.COM with HTTPS; Mon, 23 Nov 2026 08:05:40 +0000
+Received: from AM9P195MB2447.EURP195.PROD.OUTLOOK.COM ([fe80::8cad:cfff:fe71:855c]) by
+ AM9P195MB2447.EURP195.PROD.OUTLOOK.COM ([fe80::8cad:cfff:fe71:855c%4]) with mapi id
+ 15.20.8293.014; Mon, 23 Nov 2026 08:05:40 +0000
+From: Roni Adler <roni.adler@orvanta.co.il>
+To: all-staff@orvanta.co.il
+Subject: Reminder: yearly password change on 12/12
+Date: Mon, 23 Nov 2026 08:05:40 +0000
+Message-ID: <668db2115721174a8b38c0bd2d5605e7@orvanta.co.il>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+authentication-results: dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=orvanta.co.il;
+x-ms-exchange-organization-authas: Internal
+x-ms-exchange-organization-authsource: AM9P195MB2447.EURP195.PROD.OUTLOOK.COM
+X-MS-Exchange-Organization-SCL: -1
+
+Hi all,
+
+A reminder that our yearly password policy kicks in on 12/12. Windows will as=
+k you to choose a new
+password when you sign in that morning. You can also change it any time befor=
+e that here:
+https://aka.ms/sspr
+
+IT will never ask you for your password by email or phone. If someone does, p=
+lease tell me.
+
+Thanks,
+Roni
+IT | Orvanta Logistics

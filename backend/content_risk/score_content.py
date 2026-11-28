@@ -8,6 +8,7 @@
   normalize_text.py    one simple form first, so tricks can't hide words
   check_phrases.py     the phrases phishing uses - English and Hebrew lists in data/
   check_text_tricks.py words that mix alphabets, invisible characters inside words
+  check_callback.py    "call us to cancel" - a phone number + cancel + money (callback scams have no link)
 The level uses the SAME rules as links and the sender (../risk_common/risk_levels.py):
 any strong finding → high · 2 different medium → high · 1 medium → medium · otherwise low.
 A check that crashes is logged and skipped - the scan always finishes.
@@ -21,6 +22,7 @@ Uses:       the check_*.py files, content_text.py, ../risk_common/brand_match.py
 import logging
 from dataclasses import dataclass
 
+from content_risk.check_callback import check_callback
 from content_risk.check_phrases import check_phrases
 from content_risk.check_text_tricks import check_text_tricks
 from content_risk.content_text import content_pieces
@@ -28,7 +30,7 @@ from email_parsing.limits import MAX_HIGHLIGHTS
 from risk_common.brand_match import all_brands
 from risk_common.risk_levels import STRENGTHS, decide_level, finding, sort_findings
 
-CHECKS = [check_phrases, check_text_tricks]
+CHECKS = [check_phrases, check_text_tricks, check_callback]
 log = logging.getLogger(__name__)
 
 

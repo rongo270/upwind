@@ -304,3 +304,57 @@ def test_a_crashing_check_does_not_break_the_scan(monkeypatch):
 def test_an_email_without_text():
     wording = split_email(b"From: a@example.com\nSubject: nothing\n")["wording"]
     assert wording == {"level": "low", "reasons": [], "highlights": []}
+
+
+# ---------- added 28/11/2026: scams the fresh test emails showed the lists missed ----------
+
+@pytest.mark.parametrize("body, code", [
+    ("Thank you for renewing. Amount charged: $489.99. If you did not authorize this renewal, call our billing "
+     "department within 24 hours: +1 (808) 555-0143", "callbackScam"),                               # bad55
+    ("חויבת בסך 899 ש\"ח עבור חידוש המנוי. לביטול התקשרו למוקד: 03-555-0143", "callbackScam"),
+    ("Re-register your multi-factor authentication: scan the QR code with your phone to keep access to "
+     "Outlook.", "qrCodeLogin"),                                                                      # bad46
+    ("I changed banks this month. Can you please update my salary deposit before the next payroll run?",
+     "moneyTrick"),                                                                                   # bad62
+    ("You have an unpaid toll of 37.20 ILS.", "moneyTrick"),
+    ("Your mailbox has reached 98% of its allocated space. Please reconfirm your allocation.", "asksForLogin"),
+    ("6 held messages will be deleted in 72 hours. Release messages.", "threatens"),                  # bad50
+    ("נרשם לחובתך דוח מהירות. אי תשלום יגרור תוספת פיגורים והגבלת רישיון הנהיגה.", "threatens"),       # bad51
+    ("יש להסדיר את התשלום תוך 48 שעות כדי למנוע את השבתת הרכב.", "moneyTrick"),                        # bad61
+    ("על מנת להמשיך להשתמש בשירות, יש להשלים את תהליך הזיהוי שהתחלת.", "asksForLogin"),               # evade12
+])
+def test_new_scam_kinds_are_found(body, code):
+    assert code in codes(wording_of(body)), wording_of(body)
+
+
+@pytest.mark.parametrize("body", [
+    "Scan the QR code to download our app and get 10% off.",            # a QR code alone is only a note
+    "Questions about your order? Call us at +1 (800) 555-0100.",         # a phone number, no "cancel" + charge
+    "Your invoice INV-30512 is attached. Payment is due by 15/12.",
+    "תודה שהזמנת! לשאלות אפשר להתקשר למוקד: 03-555-0100",
+])
+def test_normal_qr_codes_phone_numbers_and_invoices_stay_low(body):
+    assert wording_of(body)["level"] == "low", wording_of(body)
+
+
+def test_a_request_hidden_in_quoted_lines_counts_fully():
+    """A short "please take care of it today" + the whole lure in "> quoted" lines (evade7)."""
+    body = ("Dana, see below - please take care of it today, thanks.\n\n"
+            "> Your vendor account will be suspended unless you sign in within 24 hours.\n"
+            "> Failure to verify will result in all pending payments being frozen.")
+    assert wording_of(body)["level"] != "low", wording_of(body)
+
+
+def test_quoted_lines_of_a_real_reply_count_one_level_lower():
+    own = " ".join(["We received the shipment and everything looks fine, thanks for the quick handling."] * 4)
+    body = own + "\n\n> Your account will be suspended if you do not reply."
+    wording = wording_of(body)
+    assert wording["level"] == "low" and {r["strength"] for r in wording["reasons"]} <= {"weak"}, wording
+
+
+@pytest.mark.parametrize("body, code", [
+    ("כדי לקבל את הכסף לחשבון הבנק שלך, יש לאשר את ההעברה תוך 24 שעות.", "moneyTrick"),     # bad26 (Bit)
+    ("Kindly settle the attached invoice today to avoid a hold on your shipments.", "moneyTrick"),  # evade8
+])
+def test_money_waiting_and_pay_today_are_found(body, code):
+    assert code in codes(wording_of(body)), wording_of(body)

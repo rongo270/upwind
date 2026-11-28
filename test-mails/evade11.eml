@@ -1,0 +1,35 @@
+Received: from AM9P195MB1180.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:3a1::17)
+ by AM9P195MB0944.EURP195.PROD.OUTLOOK.COM with HTTPS; Fri, 27 Nov 2026 14:15:36 +0000
+Received: from DB8PEPF00000613.eurprd03.prod.outlook.com
+ (2603:10a6:10:e8f::80) by AM9P195MB1180.eurprd04.prod.outlook.com
+ (2603:10a6:10:1f7::92) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend Transport; Fri, 27 Nov 2026 14:15:36 +0000
+Authentication-Results: spf=pass (sender IP is 198.51.100.29)
+ smtp.mailfrom=cloud-sso-portal.com; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none
+ header.from=cloud-sso-portal.com;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of cloud-sso-portal.com
+ designates 198.51.100.29 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.51.100.29; helo=mta.cloud-sso-portal.com; pr=C
+Received: from mta.cloud-sso-portal.com (198.51.100.29) by
+ DB8PEPF00000774.mail.protection.outlook.com (10.167.44.55) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Fri, 27 Nov 2026 14:15:36 +0000
+From: Single Sign-On <sso@cloud-sso-portal.com>
+To: roni.adler@orvanta.co.il
+Subject: SSO certificate renewal
+Date: Fri, 27 Nov 2026 14:15:36 +0000
+Message-ID: <a0a771642664b2ce6f088285e7b48d0c@cloud-sso-portal.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+
+Hello,
+
+The SSO certificate for your organization will be renewed tonight.
+Administrators should review the new configuration here:
+https://sso-portal-3381.azurewebsites.net/admin/review
+
+Single Sign-On

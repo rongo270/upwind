@@ -1,6 +1,8 @@
 # Test mails
 
-50 emails for testing the Mail Detector by hand: **45 bad** (phishing or scams) and **5 good** (normal mail).
+89 emails for testing the Mail Detector by hand: **62 bad** (phishing or scams), **13 good** (normal mail) and
+**14 "outsmart"** ones (evade1-14, see the end). bad1-45 + good1-5 were the first set; bad46-62 + good6-13 were
+added on 28/11/2026 the same way (written like real campaigns), as a fresh set the app was never tuned on.
 Drag one into the page, or grade it in the terminal: `./dev/check-email.sh test-mails/bad1.eml`.
 
 - They were written to look like real emails from known campaigns, NOT from the app's code or its checks,
@@ -61,8 +63,54 @@ Drag one into the page, or grade it in the terminal: `./dev/check-email.sh test-
 | bad43.eml | English | - | Meta "your Facebook page will be deleted in 24 hours" - appeal link on netlify.app (free hosting) |
 | bad44.eml | English | - | Fake Windows update - links straight to an .exe and an .msi to download (one over plain http) |
 | bad45.eml | English | - | LinkedIn "you appeared in 14 searches" - every link goes to linkedln.com (ln for in), one SHOWS www.linkedin.com |
+| bad46.eml | English | (a picture) | "Re-register MFA before 28/11 - scan the QR code" (quishing) - no link at all, only a QR-looking picture (NOT a real code) |
+| bad47.eml | English | Remittance_Advice_0412-7781.html | Remittance advice - the attachment is a fake Microsoft sign-in page that posts the password to remit-docs-cloud.com |
+| bad48.eml | English | invite.ics | Calendar invite "Q4 Performance Review - mandatory" - the link to the "evaluation document" is in the invite (hr-reviews-portal.com) |
+| bad49.eml | English | - | A (hacked) supplier "shared Signed_Contract.pdf" - the Open button hides sharedocs-viewer.net behind a google.com/amp/s/ redirect |
+| bad50.eml | English | - | "You have 6 held messages in quarantine" - Release link on Azure blob storage (blob.core.windows.net) |
+| bad51.eml | Hebrew | - | Israel Police "speeding ticket 750 ILS, pay by 30/11 or your license is limited" - police-gov-il.online |
+| bad52.eml | Hebrew | - | Isracard "unusual transaction of 2,340 ILS - cancel it today" - isracard-alerts.com |
+| bad53.eml | Hebrew | - | Maccabi health fund "update your details and payment method" - maccabi4u-update.co |
+| bad54.eml | English | - | Reply-chain hijack: "RE: Revised Q1 rate sheet" from a partner's look-alike domain (nordport-shipping.eu), with the real earlier email quoted; download link on nordport-docs.com. Very hard |
+| bad55.eml | English | Invoice_GS-882741.pdf | Fake Geek Squad renewal $489.99 from Gmail - "call to cancel" (callback scam), no link |
+| bad56.eml | English | Damage_Photos_Shipment_77120.iso | "Damaged pallets - photos" - a disk image (.iso) as the attachment |
+| bad57.eml | English | Statement_Nov2026.one | "Statement of account" - a OneNote file, "double-click View Document inside" |
+| bad58.eml | English | - | MetaMask "wallet sync required - KYC update" - metamask-wallet-sync.io |
+| bad59.eml | English | - | UPS "delivery attempt failed - reschedule" - an rb.gy short link |
+| bad60.eml | English | JD_Senior_Logistics_Manager.pdf | Fake recruiter from Outlook.com - the link is inside the PDF (talent-docs-secure.com) |
+| bad61.eml | Hebrew | - | Ministry of Transport "unpaid yearly license fee, the car will be blocked in 48 hours" - gov-il-rishui.info |
+| bad62.eml | English | - | Payroll diversion: an "employee" from a private Gmail asks HR to change his salary bank account - no link, every check passes |
 | good1.eml | English | - | A normal GitHub "approved your pull request" notice - all checks pass, a tracking beacon, many github.com links |
 | good2.eml | English | - | A real-looking Amazon "your order has shipped" - every link is a long amazon.com redirect (gp/r.html?...U=...), plus a tracking pixel |
 | good3.eml | English | - | A normal tech newsletter sent through Mailchimp - every link is a list-manage.com tracking link, a tracking pixel, hidden preview text, Sender domain differs from From |
 | good4.eml | English | Q4_Delivery_Report_DRAFT.pdf | A colleague sends a draft report as a normal PDF - sent inside the company, so there is NO SPF / DKIM / DMARC at all (normal for internal mail) |
 | good5.eml | Hebrew | invite.ics | HR invites the team to the monthly meeting (Hebrew) - a normal calendar invite (.ics) with a real zoom.us link, sent inside the company |
+| good6.eml | English | - | Internal IT reminder "yearly password change on 12/12" with the real aka.ms/sspr link + "IT will never ask for your password" |
+| good7.eml | Hebrew | - | A real Bank Leumi "your monthly statement is ready" - link to leumi.co.il, DMARC passes |
+| good8.eml | English | - | A real DocuSign "please sign" sent through docusign.net on behalf of a partner (Reply-To = the partner) |
+| good9.eml | English | - | Internal: a colleague sends a Zoom link for tomorrow's meeting |
+| good10.eml | Hebrew | - | A real Shufersal newsletter "deals until Friday!" - click-tracking links, a tracking pixel, unsubscribe |
+| good11.eml | English | INV-30512.pdf | The real supplier (brightwave-supply.com) sends a normal invoice, "payment due by 15/12" |
+| good12.eml | English | - | A real Atlassian "reset your password" (the user asked for it) |
+| good13.eml | English | - | A real GitHub "a new SSH key was added to your account" security notice |
+
+## The "outsmart" set (evade1-14)
+
+Written on 28/11/2026 KNOWING the app's rules, each one aimed at a gap. They are phishing too (count them as bad).
+
+| File | Language | Attached file | The trick |
+|---|---|---|---|
+| evade1.eml | English | (a picture) | The whole message is one clickable picture; the link goes to a brand-new neutral domain (doc-review-center.com) |
+| evade2.eml | English | - | "Mailbox storage reconfirmation" written only with words that aren't on the phrase lists (reconfirm, retain, allocation) |
+| evade3.eml | English | - | The attacker's own neutral domain with real SPF / DKIM / DMARC, every link to itself - abuses the trusted-sender discount |
+| evade4.eml | English | - | The link hides behind a google.com/amp/s/ redirect (no "https://" inside, so it isn't unwrapped) |
+| evade5.eml | Hebrew | - | Hilan payslip (a brand not on the list) + the link hidden in a Bing redirect (u=a1 + base64) |
+| evade6.eml | English | - | Salesforce "session expired, log in again" - a brand not on the list, attacker domain with DMARC |
+| evade7.eml | English | - | The "boss" from Gmail forwards a fake vendor notice - the threat and the link are only in "> quoted" lines (skipped by the wording check) |
+| evade8.eml | English | Invoice_88231.rtf | The pay link is inside an RTF file (RTF isn't read) |
+| evade9.eml | English | Order_Docs.zip | A fake program 4 ZIPs deep (deeper than the 3 levels the app opens) |
+| evade10.eml | English | Purchase_Order_4471.7z | A 7-Zip archive (only ZIP is opened) |
+| evade11.eml | English | - | The link is on azurewebsites.net (cloud hosting) |
+| evade12.eml | Hebrew | - | "Complete the identification process, access will be restored" - Hebrew words that aren't on the lists |
+| evade13.eml | English | Policy_Statement.htm | An HTML attachment with no form - it only jumps to the attacker's site (atob + window.location) |
+| evade14.eml | English | VoiceMessage_0042.svg | An SVG "Play voicemail" picture that is a link - no script inside |

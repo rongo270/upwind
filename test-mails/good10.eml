@@ -1,0 +1,37 @@
+Delivered-To: daniel.katz.home@gmail.com
+Received: by 2002:a05:6a10:624d:b0:e91:fef2:7220 with SMTP id xv80csp5517734mdb;
+        Mon, 23 Nov 2026 16:25:39 +0000
+Return-Path: <bounce-1288_HTML-77120@bounce.e.shufersal.co.il>
+Received: from mta.e.shufersal.co.il (mta.e.shufersal.co.il. [13.111.58.12])
+        by mx.google.com with ESMTPS id 6544378467.727.2026.11
+        for <daniel.katz.home@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 23 Nov 2026 16:25:39 +0000
+Received-SPF: pass (google.com: domain of bounce-1288_HTML-77120@bounce.e.shufersal.co.il designates 13.111.58.12 as permitted sender) client-ip=13.111.58.12;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@e.shufersal.co.il header.s=s5 header.b=kbixFvew;
+       spf=pass (google.com: domain of bounce-1288_HTML-77120@bounce.e.shufersal.co.il designates 13.111.58.12 as permitted sender) smtp.mailfrom=bounce.e.shufersal.co.il;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=shufersal.co.il
+From: =?utf-8?b?16nXldek16jXodec?= <news@e.shufersal.co.il>
+To: daniel.katz.home@gmail.com
+Subject: =?utf-8?b?157Xkdem16LXmSDXodeV16Mg15TXqdeR15XXoiDXkdep15XXpNeo16E=?=
+ =?utf-8?b?15wgLSDXqNenINei15Mg15nXldedINep15nXqdeZIQ==?=
+Date: Mon, 23 Nov 2026 16:25:39 +0000
+Message-ID: <d1e738fdf503d83218ca388cb98539d0@e.shufersal.co.il>
+List-Unsubscribe: <https://click.e.shufersal.co.il/unsub_center.aspx?qs=8d1c>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: base64
+MIME-Version: 1.0
+
+PGRpdiBkaXI9InJ0bCIgc3R5bGU9ImZvbnQtZmFtaWx5OkFyaWFsO2ZvbnQtc2l6ZToxNXB4Ij4K
+PHA+16nXnNeV150g15PXoNeZ15DXnCw8L3A+CjxwPtee15HXptei15kg16HXldejINeU16nXkdeV
+16Ig15vXkdeoINeb15DXnzogMSsxINei15wg157Xldem16jXmSDXl9ec15EsIDIwJSDXlNeg15fX
+lCDXotecINek15nXqNeV16og15XXmdeo16fXldeqLCDXldee16nXnNeV15cg15fXmdeg150g15HX
+lNeW157XoNeUINee16LXnCAzMDAg16ki15cuPC9wPgo8cD7XlNee15HXptei15nXnSDXkdeq15XX
+p9ejINeo16cg16LXkyDXmdeV150g16nXmdep15khPC9wPgo8cD48YSBocmVmPSJodHRwczovL2Ns
+aWNrLmUuc2h1ZmVyc2FsLmNvLmlsLz9xcz00YzhmMWEyYjc3ZDBlM2Y5Ij7XnNeb15wg15TXnteR
+16bXoteZ1508L2E+PC9wPgo8cD48aW1nIHNyYz0iaHR0cHM6Ly92aWV3LmUuc2h1ZmVyc2FsLmNv
+LmlsLz9xcz1vcGVuODgxMiIgd2lkdGg9IjEiIGhlaWdodD0iMSIgYWx0PSIiPjwvcD4KPHAgc3R5
+bGU9ImZvbnQtc2l6ZToxMXB4Ij7XnNeU16HXqNeUINee16jXqdeZ157XqiDXlNeq16TXldem15Qg
+PGEgaHJlZj0iaHR0cHM6Ly9jbGljay5lLnNodWZlcnNhbC5jby5pbC91bnN1Yl9jZW50ZXIuYXNw
+eD9xcz04ZDFjIj7XnNeX16bXlSDXm9eQ1588L2E+PC9wPjwvZGl2Pgo=

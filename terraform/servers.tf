@@ -66,8 +66,10 @@ resource "aws_launch_template" "servers" {
     main_secret_arn = aws_db_instance.main.master_user_secret[0].secret_arn
     app_secret_arn  = aws_secretsmanager_secret.app_user.arn
     app_port        = local.app_port
-    # the app believes "X-Forwarded-For" (the visitor's address) only from here - where the load balancer is
-    our_network = aws_vpc.main.cidr_block
+    # the app believes "X-Forwarded-For" (the visitor's address) only from these: our network (the load
+    # balancer) + CloudFront's addresses (https.tf) - so the address CloudFront saw is the one in the logs
+    believed_forwarders = join(",", concat([aws_vpc.main.cidr_block],
+    sort([for entry in data.aws_ec2_managed_prefix_list.cloudfront.entries : entry.cidr])))
     # step 7: where the logs and numbers go (monitoring-logs.tf)
     app_log_group     = aws_cloudwatch_log_group.app.name
     startup_log_group = aws_cloudwatch_log_group.startup.name

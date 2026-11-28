@@ -1,0 +1,32 @@
+Received: from AM9P195MB1180.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:3a1::17)
+ by AM9P195MB0944.EURP195.PROD.OUTLOOK.COM with HTTPS; Thu, 26 Nov 2026 11:14:50 +0000
+Received: from DB8PEPF00000118.eurprd03.prod.outlook.com
+ (2603:10a6:10:e8f::61) by AM9P195MB1180.eurprd04.prod.outlook.com
+ (2603:10a6:10:1f7::61) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend Transport; Thu, 26 Nov 2026 11:14:50 +0000
+Authentication-Results: spf=pass (sender IP is 203.0.113.200)
+ smtp.mailfrom=quantum-dispatch.net; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none
+ header.from=quantum-dispatch.net;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of quantum-dispatch.net
+ designates 203.0.113.200 as permitted sender) receiver=protection.outlook.com;
+ client-ip=203.0.113.200; helo=smtp.quantum-dispatch.net; pr=C
+Received: from smtp.quantum-dispatch.net (203.0.113.200) by
+ DB8PEPF00000744.mail.protection.outlook.com (10.167.44.23) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Thu, 26 Nov 2026 11:14:50 +0000
+From: UPS <ups@quantum-dispatch.net>
+To: michal.cohen@orvanta.co.il
+Subject: UPS: Delivery attempt failed - reschedule
+Date: Thu, 26 Nov 2026 11:14:50 +0000
+Message-ID: <f1ae0fb9b4888ef058262b084f53ecc2@quantum-dispatch.net>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+
+UPS: We attempted to deliver your package 1Z 8V2 41X 66 1048 2271 today but n=
+o one was available.
+Reschedule your delivery here: https://rb.gy/7xk2qp
+The package will be returned to the sender after 2 attempts.

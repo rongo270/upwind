@@ -1,0 +1,41 @@
+Received: from AM9P195MB1180.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:3a1::17)
+ by AM9P195MB0944.EURP195.PROD.OUTLOOK.COM with HTTPS; Tue, 24 Nov 2026 15:50:56 +0000
+Received: from DB8PEPF00000535.eurprd03.prod.outlook.com
+ (2603:10a6:10:e8f::53) by AM9P195MB1180.eurprd04.prod.outlook.com
+ (2603:10a6:10:1f7::49) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend Transport; Tue, 24 Nov 2026 15:50:56 +0000
+Authentication-Results: spf=pass (sender IP is 203.0.113.9)
+ smtp.mailfrom=mail-quarantine-notice.com; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none
+ header.from=mail-quarantine-notice.com;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of mail-quarantine-notice.com
+ designates 203.0.113.9 as permitted sender) receiver=protection.outlook.com;
+ client-ip=203.0.113.9; helo=smtp.mail-quarantine-notice.com; pr=C
+Received: from smtp.mail-quarantine-notice.com (203.0.113.9) by
+ DB8PEPF00000830.mail.protection.outlook.com (10.167.44.90) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Tue, 24 Nov 2026 15:50:56 +0000
+From: Mail Delivery System <postmaster@mail-quarantine-notice.com>
+To: dana.mizrahi@orvanta.co.il
+Subject: You have 6 held messages in quarantine
+Date: Tue, 24 Nov 2026 15:50:56 +0000
+Message-ID: <8602158cd33d56fd4be0bff393c9a39d@mail-quarantine-notice.com>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+
+<div style=3D"font-family:Segoe UI,Arial;font-size:14px">
+<p><b>Quarantine summary for dana.mizrahi@orvanta.co.il</b></p>
+<p>The following messages were held and will be deleted in 72 hours:</p>
+<table border=3D"1" cellpadding=3D"4" style=3D"border-collapse:collapse;font-=
+size:13px">
+<tr><th>From</th><th>Subject</th></tr>
+<tr><td>billing@kfr-logistics.com</td><td>Invoice 2026-11-4471</td></tr>
+<tr><td>tamar.shapiro@orvanta.co.il</td><td>RE: Q4 delivery report</td></tr>
+<tr><td>no-reply@docusign.net</td><td>Completed: Service Agreement</td></tr>
+<tr><td>3 more messages</td><td></td></tr></table>
+<p><a href=3D"https://orvquarantine01.blob.core.windows.net/release/index.htm=
+l#dana.mizrahi@orvanta.co.il">Release messages</a></p>
+<p style=3D"color:#888;font-size:12px">Exchange Online Protection</p></div>

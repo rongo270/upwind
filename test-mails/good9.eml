@@ -1,0 +1,26 @@
+Received: from AM9P195MB2447.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:3c1::49)
+ by AM9P195MB7917.EURP195.PROD.OUTLOOK.COM with HTTPS; Mon, 23 Nov 2026 14:00:14 +0000
+Received: from AM9P195MB2447.EURP195.PROD.OUTLOOK.COM ([fe80::8cad:cfff:fe71:855c]) by
+ AM9P195MB2447.EURP195.PROD.OUTLOOK.COM ([fe80::8cad:cfff:fe71:855c%4]) with mapi id
+ 15.20.8293.014; Mon, 23 Nov 2026 14:00:14 +0000
+From: Tamar Shapiro <tamar.shapiro@orvanta.co.il>
+To: michal.cohen@orvanta.co.il
+Subject: Zoom for tomorrow's carrier review
+Date: Mon, 23 Nov 2026 14:00:14 +0000
+Message-ID: <6fafb81da8155dcce12f00b9641b1c48@orvanta.co.il>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+authentication-results: dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=orvanta.co.il;
+x-ms-exchange-organization-authas: Internal
+x-ms-exchange-organization-authsource: AM9P195MB2447.EURP195.PROD.OUTLOOK.COM
+X-MS-Exchange-Organization-SCL: -1
+
+Hi Michal,
+
+Here's the link for tomorrow at 10:00 with the carriers:
+https://us06web.zoom.us/j/84412203391?pwd=Q2Z4cVNnbm1oT3FxL2xwVEZ2bz09
+
+I'll share the Q4 numbers on screen. See you then,
+Tamar

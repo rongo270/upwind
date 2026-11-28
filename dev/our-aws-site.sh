@@ -2,15 +2,19 @@
 # Read in (source) by the test tools - not run by itself.
 #
 #   find_our_website [address]   the address given, or the one `terraform apply` printed (terraform output
-#                                website). Refuses any other site: the tools only ever test OUR load balancer
-#                                (mail-detector-….eu-north-1.elb.amazonaws.com) or this Mac (localhost)
-#   is_aws_site <address>        yes (exit 0) for our load balancer, no for this Mac - the AWS checks are skipped
+#                                website). Refuses any other site: the tools only ever test OUR site - exactly
+#                                the https address Terraform printed (https://….cloudfront.net) - or this Mac
+#                                (localhost)
+#   is_aws_site <address>        yes (exit 0) for our AWS site, no for this Mac - the AWS checks are skipped
+#   our_load_balancer            the load balancer's own address (terraform output load_balancer) - closed to
+#                                everyone but our CloudFront; check-site.sh tries it
 #   require_aws_login            stops with "run aws login first" when the AWS command line isn't signed in
 #   hide_account_number          (a filter) any 12-digit number → <account>, so the account ID never shows on
 #                                screen or in a screenshot (it hides inside AWS's ARNs and error messages)
 #
-# Called by:  check-site.sh, break-it.sh, load-test.sh, check-destroyed.sh
-# Uses:       terraform/ (terraform output -raw website)
+# Called by:  check-site.sh, break-it.sh, load-test.sh, custom-traffic.sh, check-destroyed.sh,
+#             test-panel/tool_commands.py (send-traffic's site)
+# Uses:       terraform/ (terraform output -raw website / load_balancer)
 
 PROJECT="mail-detector"                         # the name on everything we build (terraform/setup.tf: var.project)
 export AWS_REGION="${AWS_REGION:-eu-north-1}"   # Stockholm (terraform/setup.tf: var.region)
@@ -18,29 +22,35 @@ export AWS_PAGER=""                             # the AWS command line prints st
 TERRAFORM_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../terraform" && pwd)"
 
 find_our_website() {
-  local site="${1:-}"
-  if [ -z "$site" ]; then
-    site="$(cd "$TERRAFORM_DIR" && terraform output -raw website 2>/dev/null)" || site=""
-  fi
+  local site="${1:-}" ours=""
+  case "$site" in
+    http://localhost:* | http://127.0.0.1:*) echo "${site%/}"; return 0 ;;   # this Mac
+  esac
+  ours="$(cd "$TERRAFORM_DIR" && terraform output -raw website 2>/dev/null)" || ours=""
+  ours="${ours%/}"
+  [ -n "$site" ] || site="$ours"
   if [ -z "$site" ]; then
     echo "No website found: nothing is built (run 'terraform apply' in terraform/ first), or give the address." >&2
     return 1
   fi
   site="${site%/}"
-  case "$site" in
-    "http://$PROJECT-"*".$AWS_REGION.elb.amazonaws.com" | http://localhost:* | http://127.0.0.1:*)
-      echo "$site" ;;
-    *)
-      echo "Refusing $site - these tools only test OUR site (our load balancer's address, or localhost)." >&2
-      return 1 ;;
-  esac
+  if [ -n "$ours" ] && [ "$site" = "$ours" ]; then
+    echo "$site"
+  else
+    echo "Refusing $site - these tools only test OUR site (the https address terraform printed, or localhost)." >&2
+    return 1
+  fi
 }
 
 is_aws_site() {
   case "$1" in
-    *.elb.amazonaws.com) return 0 ;;
+    https://*.cloudfront.net) return 0 ;;
     *) return 1 ;;
   esac
+}
+
+our_load_balancer() {
+  (cd "$TERRAFORM_DIR" && terraform output -raw load_balancer 2>/dev/null) || true
 }
 
 require_aws_login() {

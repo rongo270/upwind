@@ -1,8 +1,11 @@
 """Does a WEB ADDRESS imitate a brand (data/brands.json) or the recipient's own company?
 Shared by the link checks and the sender checks, so links and senders follow exactly the same rules.
 
-A domain the brand really owns is never flagged (login.paypal.com is PayPal's).
+A domain the brand really owns is never flagged (login.paypal.com is PayPal's) - and a domain ANY brand really
+owns never imitates another one: leumi.co.il is Bank Leumi's, not "1 letter off Leumit".
 For any other owner, in this order:
+  strong  fakeGovernmentSite     writes gov.il into a name that isn't under gov.il   police-gov-il.online
+                                 (fake_government.py - no brand is named, so it comes first)
   strong  brandWrongEnding       the brand's exact name, another ending          paypal.co
   strong  brandLookAlike          the same after undoing look-alike letters       paypa1, pаypal, pay-pal
   strong  brandTypo               1 letter off a long brand (6+ letters)          paypall, paypla
@@ -25,11 +28,13 @@ Worst cases handled:
 Called by:  ../link_risk/check_brand_lookalike.py, ../link_risk/score_links.py (all_brands),
             ../sender_risk/score_sender.py (all_brands), ../sender_risk/check_sender_domain.py,
             ../sender_risk/check_display_name.py (is_owned_by)
-Uses:       look_alike_letters.py, letters_apart.py, recipient_company.py, risk_lists.py, risk_levels.py
+Uses:       look_alike_letters.py, letters_apart.py, recipient_company.py, risk_lists.py, risk_levels.py,
+            fake_government.py
 """
 
 import re
 
+from risk_common.fake_government import pretends_government
 from risk_common.letters_apart import letters_apart
 from risk_common.look_alike_letters import skeleton
 from risk_common.recipient_company import recipient_brands
@@ -55,7 +60,9 @@ def is_owned_by(parts, brand: dict) -> bool:
 
 
 def domain_findings(parts, brands: list[dict]) -> list[dict]:
-    found = []
+    if any(is_owned_by(parts, brand) for brand in brands if not brand.get("isRecipient")):
+        return []                         # a real brand's own domain - never a look-alike of another brand
+    found = [finding("fakeGovernmentSite", "strong", owner=parts.owner)] if pretends_government(parts) else []
     for brand in brands:
         if not is_owned_by(parts, brand):
             found += findings_for_brand(brand, parts)

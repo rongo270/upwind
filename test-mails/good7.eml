@@ -1,0 +1,35 @@
+Delivered-To: daniel.katz.home@gmail.com
+Received: by 2002:a05:6a10:624d:b0:e91:fef2:7220 with SMTP id xv80csp9467632mdb;
+        Mon, 23 Nov 2026 10:40:12 +0000
+Return-Path: <noreply@leumi.co.il>
+Received: from mta1.leumi.co.il (mta1.leumi.co.il. [212.150.54.21])
+        by mx.google.com with ESMTPS id 4454269561.438.2026.11
+        for <daniel.katz.home@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 23 Nov 2026 10:40:12 +0000
+Received-SPF: pass (google.com: domain of noreply@leumi.co.il designates 212.150.54.21 as permitted sender) client-ip=212.150.54.21;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@leumi.co.il header.s=s1 header.b=jBcmGABb;
+       spf=pass (google.com: domain of noreply@leumi.co.il designates 212.150.54.21 as permitted sender) smtp.mailfrom=leumi.co.il;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=leumi.co.il
+From: =?utf-8?b?15HXoNenINec15DXldee15k=?= <noreply@leumi.co.il>
+To: daniel.katz.home@gmail.com
+Subject: =?utf-8?b?15TXk9eV15cg15TXl9eV15PXqdeZINep15zXmiDXnNeX15XXk9epINeQ?=
+ =?utf-8?b?15XXp9eY15XXkdeoINee15XXm9ef?=
+Date: Mon, 23 Nov 2026 10:40:12 +0000
+Message-ID: <bcd9500ccc6d8ac40278187adae888e2@leumi.co.il>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: base64
+MIME-Version: 1.0
+
+PGRpdiBkaXI9InJ0bCIgc3R5bGU9ImZvbnQtZmFtaWx5OkFyaWFsO2ZvbnQtc2l6ZToxNXB4Ij4K
+PHA+16nXnNeV150g15PXoNeZ15DXnCw8L3A+CjxwPteU15PXldeXINeU15fXldeT16nXmSDXqdec
+INeX16nXkdeV16DXmiDXnNeX15XXk9epINeQ15XXp9eY15XXkdeoIDIwMjYg157Xldeb158g15zX
+ptek15nXmdeULjwvcD4KPHA+16DXmdeq158g15zXptek15XXqiDXkdeVINeR15DXqteoINeR16DX
+pyDXnNeQ15XXnteZINeQ15Ug15HXkNek15zXmden16bXmdeULCDXqteX16ogItee16HXnteb15nX
+nSDXldeT15XXl9eV16oiLjwvcD4KPHA+PGEgaHJlZj0iaHR0cHM6Ly93d3cubGV1bWkuY28uaWwv
+aGUvZGlnaXRhbC1kb2N1bWVudHMiPtec15DXqteoINeR16DXpyDXnNeQ15XXnteZPC9hPjwvcD4K
+PHA+15zXqtep15XXnteqINec15HXmjog15HXoNenINec15DXldee15kg15zXoteV15zXnSDXnNeQ
+INeZ15HXp9epINee157XmiDXkNeqINeU16HXmdeh157XlCDXkNeVINeQ16og15TXp9eV15Mg15TX
+l9eTLdek16LXnteZINeR157XmdeZ15wuPC9wPgo8cD7Xkdeg16cg15zXkNeV157XmTwvcD48L2Rp
+dj4K

@@ -17,6 +17,8 @@
   4. KEEP ONE (Ron's idea): a name is left out when a name above it (the same owner) is on the list too -
      the lookup checks the name above anyway: 0046.paypal-merchant.ru → paypal-merchant.ru.
      Never under a softer site: there the page's own line keeps it Very High.  (6,281 names)   drop_covered
+  6. (after 5) write data/known-sites.txt too - the owners of Tranco's top 100,000, used only to TRUST a
+     sender (build_known_sites.py, known_sites.py)
   5. write data/bad-domains.txt (write_list_file): made under a new name first, then swapped in - never half
      a file. Its format:
        # the header: the date, the counts, the licenses
@@ -30,7 +32,7 @@ then says "not checked: the list of known bad sites".
   python -m domain_lists.build_domain_list        (from backend/ - the refresh command does this)
 
 Called by:  ../../dev/update-domain-lists.sh, ../tests/conftest.py (make_list, write_list_file - a tiny fake list)
-Uses:       download_sources.py, read_sources.py, look_up_domain.py (LIST_FILE),
+Uses:       download_sources.py, read_sources.py, look_up_domain.py (LIST_FILE), build_known_sites.py,
             ../risk_common/owner_domain.py (suffix_list - who owns a name), ../risk_common/risk_lists.py (brands.json)
 """
 
@@ -45,6 +47,7 @@ from pathlib import Path
 
 from domain_lists.download_sources import (BAD_LIST_NAME, PHISHING_DATABASE_LICENSE, SOURCES, TRANCO_ID_URL,
                                            DownloadError, download, download_source)
+from domain_lists.build_known_sites import known_site_names, write_known_sites
 from domain_lists.look_up_domain import LIST_FILE
 from domain_lists.read_sources import read_domain_lines, read_ranked_zip
 from risk_common.owner_domain import suffix_list
@@ -202,6 +205,7 @@ def main() -> int:
 
     made = make_list(bad_names, ranks, busy_hosts)
     write_list_file(made, datetime.date.today().isoformat(), tranco_id, LIST_FILE)
+    write_known_sites(known_site_names(ranks), datetime.date.today().isoformat(), tranco_id)   # → build_known_sites.py
 
     print(f"\nThe safety filter left out {sum(len(names) for names in made.dropped.values()):,} 'bad' names that are real:")
     for why, names in sorted(made.dropped.items()):

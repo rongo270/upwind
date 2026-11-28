@@ -13,6 +13,7 @@ Uses Python's built-in "email" library to read the email, then:
   ../link_finding/find_links.py        → links (from every place a link can hide)
   ../link_risk/score_links.py          → each link's risk (low / medium / high + reasons)
   ../reader_view/make_reader_view.py   → readerView (a safe copy, shown like a mail app)
+  ../content_risk/check_picture_message.py  → a picture-only message that links elsewhere: one more wording sign
   ../verdict/score_email.py            → verdict: ONE grade for the whole email (score 0-100 + level) - last
 Problems that don't stop the reading become "warnings" (parse_warnings.py).
 
@@ -22,6 +23,7 @@ Called by:  api/parse_route.py - for every email sent to POST /api/parse
 from email.parser import BytesParser
 from email.policy import Compat32
 
+from content_risk.check_picture_message import add_picture_sign
 from content_risk.score_content import score_content
 from email_parsing.decode_text import decode_bytes
 from email_parsing.parse_warnings import ParseWarnings
@@ -105,6 +107,7 @@ def split_email(raw_email: bytes) -> dict:
             "links": links,
             "readerView": make_reader_view(message, links, warnings),  # → ../reader_view/make_reader_view.py
         }
+        add_picture_sign(result, message)                              # → ../content_risk/check_picture_message.py
         note_structure_problems(message, warnings)
     except RecursionError as error:
         raise EmailTooComplexError from error

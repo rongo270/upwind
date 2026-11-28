@@ -23,6 +23,10 @@ terraform {
       source  = "hashicorp/aws"
       version = "~> 6.74" # any 6.x from 6.74 on, never 7 (a new main version can change things)
     }
+    random = {
+      source  = "hashicorp/random"
+      version = "~> 3.7" # makes the door key CloudFront shows the load balancer (https.tf) - runs on the Mac
+    }
   }
 }
 

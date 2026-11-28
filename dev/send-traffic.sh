@@ -3,7 +3,7 @@
 # Only point it at our own site.
 #
 #   ./dev/send-traffic.sh "$(cd terraform && terraform output -raw website)"        3 rounds
-#   ./dev/send-traffic.sh http://mail-detector-123.eu-north-1.elb.amazonaws.com 10    10 rounds
+#   ./dev/send-traffic.sh https://d111111abcdef8.cloudfront.net 10                    10 rounds
 #
 # Each round, like one browser: the page → the 22 sample emails scanned (each one saved to this "browser's"
 # History) → the History list → 2 bad requests ON PURPOSE (an empty email → 422, a missing page → 404),
@@ -14,7 +14,7 @@
 
 set -euo pipefail
 
-SITE="${1:?Give the website address, e.g. http://mail-detector-123.eu-north-1.elb.amazonaws.com}"
+SITE="${1:?Give the website address, e.g. https://d111111abcdef8.cloudfront.net}"
 SITE="${SITE%/}"
 ROUNDS="${2:-3}"
 SAMPLES="$(cd "$(dirname "$0")/../backend/tests/sample_emails" && pwd)"

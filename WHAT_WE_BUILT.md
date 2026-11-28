@@ -731,9 +731,9 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
 | The script | saves nothing (page only) |
 | Git | Ron commits and pushes himself |
 | AWS network | option B: the servers in PRIVATE subnets (no public address), one NAT for their trips out (~$1.20/day) |
-| AWS guards | all in one file (`security-groups.tf`): anyone → 80 → load balancer → 8000 → servers → 5432 → database |
+| AWS guards | all in one file (`security-groups.tf`): CloudFront's addresses ONLY → 80 → load balancer → 8000 → servers → 5432 → database |
 | Getting into a server | no SSH (port 22 closed) - Session Manager in the AWS website |
-| https | not yet - it needs our own domain + a certificate; the site is plain http for now. Maybe after monitoring: CloudFront in front (its own `https://…cloudfront.net` address, no domain needed) |
+| https | CloudFront in front (`terraform/https.tf`, 28 Nov): its own `https://…cloudfront.net` address with a free certificate - no domain to buy. Ron's choice: "the locked public door" - the load balancer stays public, but only CloudFront's addresses get in AND only with our secret header (the door key); not the fully private load balancer (a "VPC origin": safest, but AWS cleans up after it slowly, so `destroy` could fail in the live demo). Why now: Chrome warns before plain-http sites, and a Gmail add-on needs https |
 | Terraform state | the local `terraform.tfstate` (gitignored - holds secrets); no shared S3 state |
 | AWS database | RDS PostgreSQL 16, `db.t4g.micro`, 20 GB encrypted, private, SSL required, 1 day of backups (the Free plan refused 7) |
 | Database zones | ONE (zone a) - two zones (Multi-AZ) isn't in the Free plan |
@@ -746,7 +746,7 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
 | Monitoring | CloudWatch only (AWS's own tools, as the PDF asks): ONE dashboard with a row per PDF question, 24 alarms (step 7: 10, step 7b: 14 more - Ron: "think on more things that will alert us"), logs kept 7 days, 7 saved searches |
 | Alarm sensitivity | "balanced": each rings after a few minutes of CLEAR trouble (e.g. failed scans over 30% for 10 minutes, only with 20+ scans) - few false alarms |
 | "One user sends too many" | counted per BROWSER (its cookie's fingerprint), with CloudWatch Contributor Insights: more than 300 requests a minute, 2 minutes in a row. Ron's choice over "per address" (robots without cookies aren't counted - the saved search shows addresses too) |
-| The visitor's address | the app believes `X-Forwarded-For` only from our own network (the load balancer) - it used to trust `*`, so anyone could fake their address |
+| The visitor's address | the app believes `X-Forwarded-For` only from our own network (the load balancer) and CloudFront's addresses - it used to trust `*`, so anyone could fake their address |
 | The outside check | planned as a CloudWatch Synthetics robot every 15 minutes; DROPPED on 28 Nov (Ron's choice) - the Free plan allows AWS Lambda at most 512 MB, a robot needs at least 960 MB. A small Lambda check (fits in 512 MB) could replace it later |
 | CPU above the free 10% | "unlimited" (never slowed down - better for availability) + an alarm when a server borrows more than 30 CPU credits (the extra would be charged) |
 | All visitors together (a flood) | waits for a load test: its alarm (`traffic-high`) is set at ~70% of the measured limit |
@@ -798,8 +798,10 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
   down until it's back (scans still work). The fix on a Paid plan: `multi_az = true` in `terraform/database.tf`.
 - **AWS: backups only 1 day back** - the Free plan refuses more (`FreeTierRestrictionError`); a Paid plan allows
   up to 35 days (`backup_retention_period` in `terraform/database.tf`).
-- **AWS: plain http, no https** - https needs our own domain name + a certificate (or CloudFront in front, which
-  has its own https address - a possible later step). So the visitor cookie isn't marked `Secure` on AWS yet.
+- **AWS: CloudFront → the load balancer is plain http** - the visitor ↔ CloudFront part is https, but the load
+  balancer has no certificate (that needs our own domain). Only our CloudFront can reach it (its guard + the door
+  key). Fully private would be a "VPC origin" (no public load balancer at all) - not chosen: AWS cleans up after
+  it slowly, so `terraform destroy` could fail in the live demo.
 - **AWS: no alert emails** - an alarm only turns red on the dashboard; someone has to look. Adding email is one
   SNS topic + a subscription (the address in the gitignored `terraform.tfvars`).
 - **AWS: app log lines can be lost** if CloudWatch can't take them for a while (non-blocking on purpose: the app
@@ -998,3 +1000,45 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
    Checked on the Mac: every wrong option refused with a clear sentence, a mixed run (200 / 404 / 422 as asked),
    test-mails, 6 requests spread over 1 minute (one every 10 s), no site (000 → ✗), Ctrl+C (the answers so far,
    exit 130), and the panel's card through its server (the command built, wrong boxes refused). Not yet: on AWS.
+
+8. **Built 28 Nov - https (CloudFront)** (`terraform/https.tf`). Why: Chrome now shows a warning page before a
+   plain-http site (bad for the reviewers' first look), and a Gmail add-on needs https. Ron chose "the locked
+   public door" (not a fully private load balancer), and runs `apply` himself.
+   - **The door:** CloudFront gives the site `https://….cloudfront.net` with a free certificate (no domain to
+     buy); `http://` is sent on to `https://` (301). Nothing is kept: every visit goes to our servers (answers
+     are per browser; scans are POSTs), and error answers aren't kept either (CloudFront's default: 10 s).
+     Cost $0 - CloudFront's always-free part (1 TB, 10 million visits a month).
+   - **Two locks on the load balancer:** its guard lets in only CloudFront's addresses (AWS's own list,
+     `com.amazonaws.global.cloudfront.origin-facing`), and its door on port 80 passes on only visits carrying
+     our secret header `X-Origin-Verify` (the "door key": 40 random letters, made on the Mac by the `random`
+     add-on, kept only in the state - not in git); anything else → 403. Someone else's CloudFront comes from
+     the same addresses but doesn't know the key.
+   - **The app** (2 small changes): the servers now also believe `X-Forwarded-For` from CloudFront's addresses
+     (`believed_forwarders` in `servers.tf` → FORWARDED_ALLOW_IPS), so the log's `ip` is still the visitor's
+     real address, never a fake; the cookie gets `Secure` from CloudFront's note `CloudFront-Forwarded-Proto`
+     (the load balancer only sees CloudFront's plain http). The page itself: nothing (its addresses are short,
+     `/api/...`).
+   - **The tools:** `terraform output website` is the https address; `load_balancer` is the load balancer's own
+     (closed) one. `our-aws-site.sh` accepts EXACTLY our https address (or localhost); `check-site.sh` checks
+     https, http → https, and that a direct visit to the load balancer gets nothing; `check-destroyed.sh` asks
+     about CloudFront too (30 questions - CloudFront is worldwide, so the Stockholm tag search can't see it).
+   - **The first apply needs `destroy` → `apply`:** the load balancer's guard got a new description, and AWS
+     can't change one in place - on a running site Terraform would get stuck deleting the old guard while the
+     load balancer still uses it. CloudFront adds ~3-5 minutes to `apply` and ~5-15 to `destroy`.
+   Checked: `terraform validate` + `terraform plan` (read-only: 7 to add, 5 to change, 4 to destroy), the new
+   backend tests (the cookie behind CloudFront, the address CloudFront saw is the one believed), the site finder
+   (our address / localhost / another CloudFront refused), check-site on the Mac (all ✓). Not yet: on AWS.
+
+9. **Built 28 Nov - "How I built it" on the site** (Ron: reviewers may only look at the repo and never download
+   the story). The same pages, now ALSO at `https://<the site>/how-i-built-it/`, and a **📖 How I built it**
+   button at the top of the app (next to History, English + Hebrew, opens a new tab). The ZIP way in the README
+   stays - it works after `destroy` too.
+   - `backend/api/story_pages.py` serves the folder: `/how-i-built-it` → `/how-i-built-it/` (the pages' links
+     are relative, so the address needs the "/"), `/how-i-built-it/` → `OPEN ME.html`, everything else as it is.
+     No folder → no pages; the app works the same.
+   - Into the box: `.dockerignore` lets `00 - HOW I BUILT IT/` in, the Dockerfile copies it (~12 MB, mostly
+     screenshots - nothing for an 8 GB disk), and the box's fingerprint (`container-registry.tf`) counts its
+     files, so a change to the story makes a new box.
+   Checked: 3 new tests (served, the page's link, in the box), all 802 tests pass; a real server on the Mac:
+   the home page, a chapter, the look, a screenshot, and all 97 links in the pages answer 200. Not yet: on AWS
+   (the next `destroy` → `apply`).

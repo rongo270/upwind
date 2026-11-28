@@ -1,7 +1,7 @@
 # container-registry.tf - the SHELF (ECR) for our Docker box, and putting the box on it.
 #
 #   Every box gets a name (a "tag") that is a fingerprint of everything that goes INTO it (Dockerfile,
-#   backend/, frontend/). Same code → same name → nothing to do. Changed code → a new name → during
+#   backend/, frontend/, the story's pages). Same code → same name → nothing to do. Changed code → a new name → during
 #   `terraform apply` the new box is built on your Mac and uploaded (push-image.sh), and the servers
 #   are replaced one at a time (servers.tf).
 #   A name can never be reused for a different box (IMMUTABLE): a name always means exactly one box.
@@ -9,7 +9,8 @@
 # Cost: a few cents a month (we keep only the last 5 boxes). `terraform destroy` deletes the shelf AND the boxes.
 #
 # Used by:  servers.tf (the box's full name: local.image_uri), server-permissions.tf (the shelf)
-# Uses:     push-image.sh, ../Dockerfile, ../backend/, ../frontend/, setup.tf (var.project, var.region)
+# Uses:     push-image.sh, ../Dockerfile, ../backend/, ../frontend/, ../00 - HOW I BUILT IT/,
+#           setup.tf (var.project, var.region)
 
 resource "aws_ecr_repository" "app" {
   name                 = var.project
@@ -48,6 +49,7 @@ locals {
     [for f in fileset("${path.module}/..", "backend/**") : f
     if !can(regex("^backend/(\\.venv|tests|\\.pytest_cache)/|__pycache__|\\.log$|\\.DS_Store$", f))],
     [for f in fileset("${path.module}/..", "frontend/**") : f if !can(regex("\\.DS_Store$", f))],
+    [for f in fileset("${path.module}/..", "00 - HOW I BUILT IT/**") : f if !can(regex("\\.DS_Store$", f))],
   )
 
   # The box's name = the first 16 letters of a fingerprint of every file's name + content.

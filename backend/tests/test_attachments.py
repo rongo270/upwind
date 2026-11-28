@@ -100,7 +100,8 @@ NORMAL_EXCEL = zip_of({"[Content_Types].xml": b"<Types/>", "xl/worksheets/sheet1
     ("report.lnk", "fileIsProgram", "high"),
     ("page.hta", "fileIsProgram", "high"),
     (f"invoice{RIGHT_TO_LEFT_OVERRIDE}fdp.exe", "nameHidesEnding", "high"),   # SHOWS as "invoiceexe.pdf"
-    ("disk.iso", "fileIsRisky", "medium"),
+    ("disk.iso", "fileIsDiskImage", "high"),   # strong since 28/11/2026
+        ("report.docm", "fileIsRisky", "medium"),
     ("photos.zip", "fileIsArchive", "medium"),
 ])
 def test_dangerous_names(name, code, level):
@@ -248,9 +249,20 @@ def test_page_files_that_are_high(name, data, code):
     assert code in codes(risk) and risk["level"] == "high", risk
 
 
-def test_a_page_that_moves_you_is_medium():
+def test_a_page_that_sends_you_away_is_high():
+    """An HTML file whose code only sends you to another site (evade13): a file has no reason to do that."""
     risk = risk_of("open.html", b'<html><script>window.location = "https://x.example";</script></html>', "text/html")
+    assert codes(risk) == {"pageSendsYouAway"} and risk["level"] == "high"
+
+
+def test_a_page_that_only_hides_itself_is_medium():
+    risk = risk_of("open.html", b'<html><script>document.write(unescape("%3Cp%3Ehi"));</script></html>', "text/html")
     assert codes(risk) == {"pageRunsCode"} and risk["level"] == "medium"
+
+
+def test_an_archive_we_cant_open_says_so():
+    risk = risk_of("order.7z", b"7z\xbc\xaf\x27\x1c\x00\x04" + b"x" * 100, "application/x-7z-compressed")
+    assert codes(risk) == {"fileIsArchive", "archiveNotOpened"} and risk["level"] == "medium"
 
 
 # ---------- normal files stay LOW ----------
@@ -346,3 +358,11 @@ def test_the_sample_emails_with_files():
     normal = split_sample("22-normal-attachments.eml")
     assert {file["risk"]["level"] for file in normal["files"]} == {"low"}
     assert {link["risk"]["level"] for link in normal["links"]} == {"low"}
+
+
+def test_a_picture_file_that_is_a_link_is_medium():
+    """evade14: an SVG "Play voicemail" button - no script, only a link."""
+    svg = (b'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">'
+           b'<a xlink:href="https://x.example/play"><text>Play voicemail</text></a></svg>')
+    risk = risk_of("VoiceMessage.svg", svg, "image/svg+xml")
+    assert "linkInPicture" in codes(risk) and risk["level"] == "medium", risk

@@ -1,0 +1,37 @@
+Received: from AM9P195MB1180.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:3a1::17)
+ by AM9P195MB0944.EURP195.PROD.OUTLOOK.COM with HTTPS; Fri, 27 Nov 2026 15:00:42 +0000
+Received: from DB8PEPF00000724.eurprd03.prod.outlook.com
+ (2603:10a6:10:e8f::80) by AM9P195MB1180.eurprd04.prod.outlook.com
+ (2603:10a6:10:1f7::32) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend Transport; Fri, 27 Nov 2026 15:00:42 +0000
+Authentication-Results: spf=pass (sender IP is 203.0.113.18)
+ smtp.mailfrom=service-center-il.com; dkim=pass (signature was verified)
+ header.d=service-center-il.com;dmarc=pass action=none
+ header.from=service-center-il.com;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of service-center-il.com
+ designates 203.0.113.18 as permitted sender) receiver=protection.outlook.com;
+ client-ip=203.0.113.18; helo=mail.service-center-il.com; pr=C
+Received: from mail.service-center-il.com (203.0.113.18) by
+ DB8PEPF00000505.mail.protection.outlook.com (10.167.44.85) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Fri, 27 Nov 2026 15:00:42 +0000
+From: =?utf-8?b?16bXldeV16og15TXqtee15nXm9eU?= <support@service-center-il.com>
+To: noa.friedman@orvanta.co.il
+Subject: =?utf-8?b?15TXqdec157XqiDXqteU15zXmdeaINeU15bXmdeU15XXmSDXkdep15k=?=
+ =?utf-8?b?16jXldeq?=
+Date: Fri, 27 Nov 2026 15:00:42 +0000
+Message-ID: <7a9f3f370079a028db60d0d8b9947dba@service-center-il.com>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: base64
+MIME-Version: 1.0
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+
+PGRpdiBkaXI9InJ0bCIgc3R5bGU9ImZvbnQtZmFtaWx5OkFyaWFsO2ZvbnQtc2l6ZToxNXB4Ij4K
+PHA+16nXnNeV150sPC9wPgo8cD7XotecINee16DXqiDXnNeU157XqdeZ15og15zXlNep16rXntep
+INeR16nXmdeo15XXqiwg15nXqSDXnNeU16nXnNeZ150g15DXqiDXqteU15zXmdeaINeU15bXmdeU
+15XXmSDXqdeU16rXl9ec16ouPC9wPgo8cD7XnNeQ15fXqCDXlNep15zXnteqINeU16rXlNec15nX
+miDXlNeS15nXqdeUINec15fXqdeR15XXnyDXqteX15XXk9epINeR15DXldek158g157XmdeZ15PX
+mS48L3A+CjxwPjxhIGhyZWY9Imh0dHBzOi8vc2VydmljZS1jZW50ZXItaWwuY29tL3ppaHVpIj7X
+nNeU16nXnNee16og15TXqteU15zXmdeaPC9hPjwvcD4KPHA+16bXldeV16og15TXqtee15nXm9eU
+PC9wPjwvZGl2Pgo=

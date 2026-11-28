@@ -2,7 +2,9 @@
 
   invoice.pdf.exe   → doubleExtension (strong)  a harmless-looking ending hides a program
   setup.exe         → programFile (strong)      a program or script
-  disk.iso          → riskyFile (medium)        disk images, documents with macros (.docm)
+  disk.iso          → diskImageFile (strong)    a disk image (.iso .img .vhd): opens like a folder and runs what's
+                                                inside - real email practically never sends one (28/11/2026)
+  report.docm       → riskyFile (medium)        a document with macros
   photos.zip        → archiveFile (medium)      archives can hide anything inside
 Dots and spaces at the very end are ignored, like Windows does ("invoice.exe." is an .exe).
 The endings are listed in data/file_endings.json.
@@ -32,7 +34,10 @@ def file_name_findings(name: str) -> list[dict]:
     if last in lists["programs"]:
         code = "doubleExtension" if hides_behind_harmless else "programFile"
         return [finding(code, "strong", file=name.strip())]
-    if last in lists["diskImages"] or last in lists["macroDocuments"]:
+    if last in lists["diskImages"]:
+        code = "doubleExtension" if hides_behind_harmless else "diskImageFile"
+        return [finding(code, "strong", file=name.strip())]
+    if last in lists["macroDocuments"]:
         if hides_behind_harmless:
             return [finding("doubleExtension", "strong", file=name.strip())]
         return [finding("riskyFile", "medium", file=name.strip())]

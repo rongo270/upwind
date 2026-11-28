@@ -64,6 +64,7 @@ button {
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
+  text-decoration: none; /* "How I built it" is a link (<a>) - it looks like the buttons */
 }
 
 .top-button:hover {

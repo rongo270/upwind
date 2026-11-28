@@ -23,8 +23,11 @@ ZIP (archive_file.py)
 HTML / SVG (page_file.py)
   strong  fakeLoginPage          a password field - a login page sent as a file
   strong  scriptInPicture        an SVG picture with code in it
+  medium  linkInPicture          an SVG picture that is a link - a "Play voicemail" button sent as a file (evade14)
   strong  buildsFileInPage       builds a file and downloads it ("HTML smuggling")
-  medium  pageRunsCode           code that hides or moves the page: {words}
+  strong  pageSendsYouAway       an HTML page whose code sends you to another site (window.location, a
+                                 "refresh") - a file has no reason to do that but to get past web filters
+  medium  pageRunsCode           code that hides the page: {words}
 Any file
   weak    linksInFile            {count} links inside - they are in the Links tab
   weak    fileCantBeRead         broken: we couldn't look inside
@@ -39,6 +42,8 @@ from risk_common.risk_levels import finding
 
 PROGRAM_CODES = {"doubleExtension", "programFile"}
 MOST_NAMES_SHOWN = 3
+# The code words of page_file.py that SEND you elsewhere (the rest only hide or rewrite the page).
+SENDS_AWAY = {"window.location", "location.href", "location.replace", "http-equiv=\"refresh\"", "http-equiv='refresh'"}
 
 
 def check_inside(facts) -> list[dict]:
@@ -117,8 +122,12 @@ def page_findings(page) -> list[dict]:
         found.append(finding("fakeLoginPage", "strong"))
     if page.picture_script:
         found.append(finding("scriptInPicture", "strong"))
+    elif page.picture_link:
+        found.append(finding("linkInPicture", "medium"))
     if page.builds_file:
         found.append(finding("buildsFileInPage", "strong"))
+    elif any(word in SENDS_AWAY for word in page.code_words):
+        found.append(finding("pageSendsYouAway", "strong", words=", ".join(page.code_words[:MOST_NAMES_SHOWN])))
     elif page.code_words:
         found.append(finding("pageRunsCode", "medium", words=", ".join(page.code_words[:MOST_NAMES_SHOWN])))
     return found

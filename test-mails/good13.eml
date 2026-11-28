@@ -1,0 +1,43 @@
+Delivered-To: daniel.katz.home@gmail.com
+Received: by 2002:a05:6a10:624d:b0:e91:fef2:7220 with SMTP id xv80csp5048365mdb;
+        Wed, 25 Nov 2026 07:12:24 +0000
+Return-Path: <noreply@github.com>
+Received: from out-22.smtp.github.com (out-22.smtp.github.com. [192.30.252.205])
+        by mx.google.com with ESMTPS id 5862972259.118.2026.11
+        for <daniel.katz.home@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 25 Nov 2026 07:12:24 +0000
+Received-SPF: pass (google.com: domain of noreply@github.com designates 192.30.252.205 as permitted sender) client-ip=192.30.252.205;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@github.com header.s=s4 header.b=MSYXrWXq;
+       spf=pass (google.com: domain of noreply@github.com designates 192.30.252.205 as permitted sender) smtp.mailfrom=github.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=github.com
+From: GitHub <noreply@github.com>
+To: daniel.katz.home@gmail.com
+Subject:
+ [GitHub] A new SSH authentication public key was added to your account
+Date: Wed, 25 Nov 2026 07:12:24 +0000
+Message-ID: <16c6f7dffffb0becb659b483edbd0a3c@github.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hey dkatz-dev!
+
+The following SSH key was added to your account:
+
+MacBook-2026
+SHA256:q8V4rT0l1bN2zXc7yP5wK3sE9dF6gH0jL1mN2oP3qR4
+
+If you believe this key was added in error, you can remove the key and disabl=
+e access at the following location:
+https://github.com/settings/keys
+
+To see this and other security events for your account, visit https://github.=
+com/settings/security-log
+
+If you run into problems, please contact support by visiting https://github.c=
+om/contact
+
+Thanks,
+The GitHub Team

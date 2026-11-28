@@ -1,0 +1,33 @@
+Delivered-To: daniel.katz.home@gmail.com
+Received: by 2002:a05:6a10:624d:b0:e91:fef2:7220 with SMTP id xv80csp3535442mdb;
+        Tue, 24 Nov 2026 19:02:55 +0000
+Return-Path: <bounces@id.atlassian.com>
+Received: from mail-a19.atlassian.net (mail-a19.atlassian.net. [104.192.142.19])
+        by mx.google.com with ESMTPS id 5796703846.816.2026.11
+        for <daniel.katz.home@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 24 Nov 2026 19:02:55 +0000
+Received-SPF: pass (google.com: domain of bounces@id.atlassian.com designates 104.192.142.19 as permitted sender) client-ip=104.192.142.19;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@id.atlassian.com header.s=s4 header.b=bGl6w0bV;
+       spf=pass (google.com: domain of bounces@id.atlassian.com designates 104.192.142.19 as permitted sender) smtp.mailfrom=id.atlassian.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=id.atlassian.com
+From: Atlassian <noreply@id.atlassian.com>
+To: daniel.katz.home@gmail.com
+Subject: Reset your Atlassian password
+Date: Tue, 24 Nov 2026 19:02:55 +0000
+Message-ID: <a6111aa929387e701e9be021d07e7887@id.atlassian.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hi Daniel,
+
+We received a request to reset the password for your Atlassian account.
+Reset your password: https://id.atlassian.com/login/resetpassword?token=3DeyJ=
+hbGciOiJIUzI1NiJ9.a8Z3
+
+This link expires in 60 minutes. If you didn't request this, you can ignore t=
+his email.
+
+The Atlassian team

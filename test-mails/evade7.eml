@@ -1,0 +1,44 @@
+Received: from AM9P195MB1180.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:3a1::17)
+ by AM9P195MB0944.EURP195.PROD.OUTLOOK.COM with HTTPS; Fri, 27 Nov 2026 11:48:39 +0000
+Received: from DB8PEPF00000384.eurprd03.prod.outlook.com
+ (2603:10a6:10:e8f::57) by AM9P195MB1180.eurprd04.prod.outlook.com
+ (2603:10a6:10:1f7::93) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend Transport; Fri, 27 Nov 2026 11:48:39 +0000
+Authentication-Results: spf=pass (sender IP is 209.85.128.70)
+ smtp.mailfrom=gmail.com; dkim=pass (signature was verified)
+ header.d=gmail.com;dmarc=pass action=none
+ header.from=gmail.com;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of gmail.com
+ designates 209.85.128.70 as permitted sender) receiver=protection.outlook.com;
+ client-ip=209.85.128.70; helo=mail-wm1-f70.google.com; pr=C
+Received: from mail-wm1-f70.google.com (209.85.128.70) by
+ DB8PEPF00000280.mail.protection.outlook.com (10.167.44.47) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Fri, 27 Nov 2026 11:48:39 +0000
+From: Yossi Peretz <yossi.peretz.office@gmail.com>
+To: dana.mizrahi@orvanta.co.il
+Subject: RE: Vendor account notice
+Date: Fri, 27 Nov 2026 11:48:39 +0000
+Message-ID: <82948276b834484fd4d8917f5324ba26@gmail.com>
+In-Reply-To: <20261127082211.4471A@vendor-verify-center.com>
+References: <20261127082211.4471A@vendor-verify-center.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+
+Dana, see below - please take care of it today, thanks.
+
+Yossi
+
+> From: Vendor Compliance <compliance@vendor-verify-center.com>
+> Sent: Friday, November 27, 2026 10:22 AM
+> Subject: Vendor account notice
+>
+> Your vendor account will be suspended unless you confirm your banking detai=
+ls
+> and sign in to the vendor portal within 24 hours:
+> https://vendor-verify-center.com/portal/login
+>
+> Failure to verify will result in all pending payments being frozen.

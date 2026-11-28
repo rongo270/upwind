@@ -1,23 +1,24 @@
 # load-balancer.tf - THE FRONT DOOR: one web address for the whole site, shared by the 2 servers.
 #
-#   browser ──80──► the load balancer (public subnets, zone a + b)
-#                        │  sends each visit to a HEALTHY server, one after the other
-#                        ▼
-#                   server 1 (zone a)  or  server 2 (zone b)   ──8000── the app in its Docker box
+#   browser ──https──► CloudFront ──80 + the door key──► the load balancer (public subnets, zone a + b)
+#                                                             │  sends each visit to a HEALTHY server, one after the other
+#                                                             ▼
+#                                        server 1 (zone a)  or  server 2 (zone b)   ──8000── the app in its Docker box
 #
 #   The load balancer = the reception desk.  The target group = the desk's list of servers, and how it
 #   checks them (every 15 seconds: "GET /api/health - are you OK?").  The listener = the rule
-#   "a visit on port 80 → hand it to someone on the list".
+#   "a visit on port 80 WITH our CloudFront's door key → hand it to someone on the list" (https.tf).
 #   A server that stops answering is taken off the list in about 30 seconds; the other one takes every visit.
 #   The Auto Scaling group (servers.tf) puts its servers on the list by itself - also the new ones.
 #
 # Cost: about $0.85 a day while it exists (the load balancer + its 2 public addresses, plus a tiny bit per
 #       visit). `terraform destroy` removes it.
 #
-# Used by:  servers.tf (the Auto Scaling group joins the target group), outputs.tf (the website address),
-#           later monitoring.tf
+# Used by:  servers.tf (the Auto Scaling group joins the target group), https.tf (CloudFront sends the visits
+#           here), outputs.tf (its own address), monitoring-*.tf (its numbers)
 # Uses:     network.tf (the VPC, the public subnets), security-groups.tf (the load balancer's guard),
-#           setup.tf (var.project, local.app_port), ../backend/api/health_route.py (the health check)
+#           https.tf (the door key), setup.tf (var.project, local.app_port),
+#           ../backend/api/health_route.py (the health check)
 
 resource "aws_lb" "main" {
   name               = var.project # → the address: mail-detector-<number>.eu-north-1.elb.amazonaws.com
@@ -61,16 +62,42 @@ resource "aws_lb_target_group" "servers" {
   tags = { Name = "${var.project}-servers" }
 }
 
-# The rule at the door: everything on port 80 → the list of servers.
+# The door on port 80. Plain http: CloudFront ↔ load balancer (the visitor ↔ CloudFront part is https -
+# https here would need our own domain name + a certificate). With no door key → 403.
 resource "aws_lb_listener" "http" {
   load_balancer_arn = aws_lb.main.arn
   port              = 80
-  protocol          = "HTTP" # not https: that needs our own domain name + a certificate (later, maybe CloudFront)
+  protocol          = "HTTP"
 
   default_action {
+    type = "fixed-response"
+    fixed_response {
+      content_type = "text/plain"
+      message_body = "Forbidden - use the site's https address."
+      status_code  = "403"
+    }
+  }
+
+  tags = { Name = "${var.project}-http" }
+}
+
+# The rule at the door: a visit carrying OUR CloudFront's door key (https.tf) → the list of servers.
+# Only CloudFront can reach this door at all (its guard, security-groups.tf); only ours knows the key.
+resource "aws_lb_listener_rule" "from_our_cloudfront" {
+  listener_arn = aws_lb_listener.http.arn
+  priority     = 1
+
+  condition {
+    http_header {
+      http_header_name = local.door_key_header
+      values           = [random_password.door_key.result]
+    }
+  }
+
+  action {
     type             = "forward"
     target_group_arn = aws_lb_target_group.servers.arn
   }
 
-  tags = { Name = "${var.project}-http" }
+  tags = { Name = "${var.project}-from-our-cloudfront" }
 }

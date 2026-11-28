@@ -13,7 +13,7 @@ Uses:       link_list.py           - LinkList: one list per email; every link fo
 Places searched:
 - headers:  List-Unsubscribe & co, and any header that contains "://"
 - the message: EVERY text and HTML version (an attacker can put different links in each)
-- attachments: HTML / SVG pages, text files (.txt, .ics, .url, …), attached emails
+- attachments: HTML / SVG pages, text files (.txt, .ics, .url, .rtf …), attached emails
   (searched like a full email, up to MAX_ATTACHED_EMAIL_DEPTH levels), and the links INSIDE
   PDF / Word / Excel / PowerPoint files (read by ../file_risk/ - found in: "fileLink")
 Not yet: QR codes in pictures (a later step).
@@ -37,7 +37,7 @@ IN_ANGLE_BRACKETS = re.compile(r"<([^<>]+)>")
 
 HTML_FILE_TYPES = {"text/html", "application/xhtml+xml", "image/svg+xml"}
 HTML_FILE_ENDINGS = (".html", ".htm", ".xhtml", ".shtml", ".svg", ".svgz")
-TEXT_FILE_ENDINGS = (".txt", ".csv", ".ics", ".vcf", ".url", ".json", ".xml", ".md", ".log")
+TEXT_FILE_ENDINGS = (".txt", ".csv", ".ics", ".vcf", ".url", ".json", ".xml", ".md", ".log", ".rtf")   # .rtf: its links are plain text
 
 
 def find_links(message, all_headers, warnings, inspected=None) -> list[dict]:

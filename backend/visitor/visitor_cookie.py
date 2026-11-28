@@ -6,7 +6,7 @@ doesn't matter which of the two servers answers.
 
 The cookie:   HttpOnly  - the page's JavaScript can't read it (a script can't steal it)
               SameSite  - other websites can't use it to act for the person
-              Secure    - only sent over https (when the site is on https)
+              Secure    - only sent over https (when the site is on https - on AWS it is: CloudFront)
               renewed on every visit, so an active person's History never disappears; the emails
               themselves are still deleted after 60 days.
 A cookie that isn't a proper random ID is ignored and replaced.
@@ -50,5 +50,9 @@ def valid_visitor_id(value: str | None) -> str | None:
 
 
 def is_https(request: Request) -> bool:
-    # On AWS the load balancer talks to the server over plain http and says what the browser used.
-    return request.url.scheme == "https" or request.headers.get("x-forwarded-proto") == "https"
+    # On AWS: browser ─https─► CloudFront ─http─► load balancer ─http─► this server. The load balancer's note
+    # ("X-Forwarded-Proto") only knows CloudFront's plain http; CloudFront's own note says what the BROWSER used
+    # (terraform/https.tf). A faked note can only lock the faker's own cookie.
+    return (request.url.scheme == "https"
+            or request.headers.get("x-forwarded-proto") == "https"
+            or request.headers.get("cloudfront-forwarded-proto") == "https")

@@ -1,0 +1,70 @@
+Received: from AM9P195MB1180.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:3a1::17)
+ by AM9P195MB0944.EURP195.PROD.OUTLOOK.COM with HTTPS; Thu, 26 Nov 2026 13:40:06 +0000
+Received: from DB8PEPF00000528.eurprd03.prod.outlook.com
+ (2603:10a6:10:e8f::79) by AM9P195MB1180.eurprd04.prod.outlook.com
+ (2603:10a6:10:1f7::21) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend Transport; Thu, 26 Nov 2026 13:40:06 +0000
+Authentication-Results: spf=pass (sender IP is 40.92.18.71)
+ smtp.mailfrom=outlook.com; dkim=pass (signature was verified)
+ header.d=outlook.com;dmarc=pass action=none
+ header.from=outlook.com;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of outlook.com
+ designates 40.92.18.71 as permitted sender) receiver=protection.outlook.com;
+ client-ip=40.92.18.71; helo=EUR05-DB8-obe.outbound.protection.outlook.com; pr=C
+Received: from EUR05-DB8-obe.outbound.protection.outlook.com (40.92.18.71) by
+ DB8PEPF00000111.mail.protection.outlook.com (10.167.44.55) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Thu, 26 Nov 2026 13:40:06 +0000
+From: Rachel Green - Talent Partner <rachel.green.talent@outlook.com>
+To: michal.cohen@orvanta.co.il
+Subject: Senior Logistics Manager role - confidential
+Date: Thu, 26 Nov 2026 13:40:06 +0000
+Message-ID: <74a520bdf6a307f5924895a7038a6456@outlook.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============6030369049121292189=="
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+
+--===============6030369049121292189==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi Michal,
+
+I came across your profile and think you'd be a great fit for a Senior Logist=
+ics Manager role with one of
+our clients in Tel Aviv (hybrid, 2 days office). The package is very competit=
+ive.
+
+The job description is attached; salary details are behind the secure link in=
+side the document.
+
+Best,
+Rachel Green
+Talent Partner
+
+--===============6030369049121292189==
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="JD_Senior_Logistics_Manager.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjcKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4K
+ZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4K
+ZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAg
+MCA2MTIgNzkyXSAvQ29udGVudHMgNCAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNSAw
+IFIgPj4gPj4gL0Fubm90cyBbNiAwIFJdID4+CmVuZG9iago0IDAgb2JqCjw8IC9MZW5ndGggMTgy
+ID4+CnN0cmVhbQpCVCAvRjEgMTMgVGYgNjAgNzQwIFRkIChTZW5pb3IgTG9naXN0aWNzIE1hbmFn
+ZXIgLSBKb2IgRGVzY3JpcHRpb24pIFRqIDAgLTE4IFRkIChMb2NhdGlvbjogVGVsIEF2aXYgKGh5
+YnJpZCkpIFRqIDAgLTE4IFRkIChTYWxhcnkgZGV0YWlsczogY2xpY2sgaGVyZSB0byB2aWV3IHNl
+Y3VyZWx5KSBUaiAwIC0xOCBUZCBFVAplbmRzdHJlYW0KZW5kb2JqCjUgMCBvYmoKPDwgL1R5cGUg
+L0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhID4+CmVuZG9iago2IDAg
+b2JqCjw8IC9UeXBlIC9Bbm5vdCAvU3VidHlwZSAvTGluayAvUmVjdCBbNjAgNTAwIDMwMCA1MzBd
+IC9Cb3JkZXIgWzAgMCAwXSAvQSA8PCAvUyAvVVJJIC9VUkkgKGh0dHBzOi8vdGFsZW50LWRvY3Mt
+c2VjdXJlLmNvbS92aWV3P2pkPTE4ODIpID4+ID4+CmVuZG9iagp4cmVmCjAgNwowMDAwMDAwMDAw
+IDY1NTM1IGYgCjAwMDAwMDAwMTUgMDAwMDAgbiAKMDAwMDAwMDA2NCAwMDAwMCBuIAowMDAwMDAw
+MTIxIDAwMDAwIG4gCjAwMDAwMDAyNjMgMDAwMDAgbiAKMDAwMDAwMDQ5NiAwMDAwMCBuIAowMDAw
+MDAwNTY2IDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgNyAvUm9vdCAxIDAgUiA+PgpzdGFydHhy
+ZWYKNzIyCiUlRU9GCg==
+
+--===============6030369049121292189==--

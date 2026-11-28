@@ -1,0 +1,38 @@
+Received: from AM9P195MB1180.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:3a1::17)
+ by AM9P195MB0944.EURP195.PROD.OUTLOOK.COM with HTTPS; Thu, 26 Nov 2026 17:48:12 +0000
+Received: from DB8PEPF00000552.eurprd03.prod.outlook.com
+ (2603:10a6:10:e8f::65) by AM9P195MB1180.eurprd04.prod.outlook.com
+ (2603:10a6:10:1f7::66) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend Transport; Thu, 26 Nov 2026 17:48:12 +0000
+Authentication-Results: spf=pass (sender IP is 209.85.128.52)
+ smtp.mailfrom=gmail.com; dkim=pass (signature was verified)
+ header.d=gmail.com;dmarc=pass action=none
+ header.from=gmail.com;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of gmail.com
+ designates 209.85.128.52 as permitted sender) receiver=protection.outlook.com;
+ client-ip=209.85.128.52; helo=mail-wm1-f52.google.com; pr=C
+Received: from mail-wm1-f52.google.com (209.85.128.52) by
+ DB8PEPF00000130.mail.protection.outlook.com (10.167.44.79) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Thu, 26 Nov 2026 17:48:12 +0000
+From: Eitan Barak <eitan.barak.personal@gmail.com>
+To: noa.friedman@orvanta.co.il
+Subject: Change of bank account for salary
+Date: Thu, 26 Nov 2026 17:48:12 +0000
+Message-ID: <1287bda94d69323f1094a13be8905208@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+
+Hi Noa,
+
+I changed banks this month. Can you please update my salary deposit before th=
+e next payroll run?
+
+Bank Hapoalim (12), branch 612, account 338821
+
+I'm writing from my personal email since I can't log in from home right now.
+Thanks a lot,
+Eitan

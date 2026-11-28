@@ -1,0 +1,61 @@
+Received: from AM9P195MB1180.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:3a1::17)
+ by AM9P195MB0944.EURP195.PROD.OUTLOOK.COM with HTTPS; Fri, 27 Nov 2026 13:37:44 +0000
+Received: from DB8PEPF00000237.eurprd03.prod.outlook.com
+ (2603:10a6:10:e8f::59) by AM9P195MB1180.eurprd04.prod.outlook.com
+ (2603:10a6:10:1f7::55) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend Transport; Fri, 27 Nov 2026 13:37:44 +0000
+Authentication-Results: spf=pass (sender IP is 192.0.2.33)
+ smtp.mailfrom=alder-industrial.com; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none
+ header.from=alder-industrial.com;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of alder-industrial.com
+ designates 192.0.2.33 as permitted sender) receiver=protection.outlook.com;
+ client-ip=192.0.2.33; helo=mail.alder-industrial.com; pr=C
+Received: from mail.alder-industrial.com (192.0.2.33) by
+ DB8PEPF00000387.mail.protection.outlook.com (10.167.44.45) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Fri, 27 Nov 2026 13:37:44 +0000
+From: Purchasing <purchasing@alder-industrial.com>
+To: michal.cohen@orvanta.co.il
+Subject: Purchase order 4471
+Date: Fri, 27 Nov 2026 13:37:44 +0000
+Message-ID: <7fe6164f148a102945a97ef651e420d8@alder-industrial.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============0018362102867617071=="
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+
+--===============0018362102867617071==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+Purchase order 4471 is attached.
+
+Purchasing
+
+--===============0018362102867617071==
+Content-Type: application/x-7z-compressed
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Purchase_Order_4471.7z"
+MIME-Version: 1.0
+
+N3q8ryccAATHTQhQ7ldW7Dc2rt7IKA12FHxANQYTWeN69jTrOGhSanAW1cf5W7QSnlUC4FLYH1YQ
+ZzIpCPvFP1AVIu7lGWakzRiiDUj+E8rnMVxmwnq1Y3UAY7s3XRkr8A1BqfpCwDpxsmEZZvm81s7b
+FIp2/ZiQ9TC5indIREJ5yYHNqyJPaBnzNhc+McNOcidKmWTXvJpeG9XwAsrriP/K6F4+CmmEll0H
+IZL3jjEQGsR7DfHs7AEkDmnxnTIRyrUFUVp1io8/sWhlsBjjUNnbRwObpLN2fU4dC43MQjKPirmE
+ssglB4kWtP8EsHz8cA1Wy1clu5nf9w8ApOY6TB9ZejPBjCsBxjFdYl+AdGqNWmaQ30QZNPycE5a4
+i6VK95gqlBLMJW0Dkx+ZqeX+lu40FVnwA1F1A1874noSZNIWSguKAP5Ut+bmqMeJO4wzXSpIS098
+AR3nFvqMuNU7MZLPZtqTnEGS6ycCOwPiwRNTg9mNA+FVFeEZaZUqXRVwA7sSol3BELLxaycFK88Z
+dDuSfEWBI4ovTzos4/8J1HvWd+0WQzZD4ImhEj4o5FUt1bXIGhh2jCa3u3MAWZ4rbV2GOf+ZuTbR
+Qn/XuVTRfZWdriaVR8vpfJA2ds44YcTmkn7PPqfLIxsrfDhkzbZBE7IdmD6KgomxJ9+ILtzoDoNW
+q6w7vN7SQwd9dMh4JC9GT9rP8lxtTV1oovrZ9kCs7nH1YwUZjS3GnW+DXIs/kxRrkx8U5WZ56Gwq
+BeV0A41bZVPJ7iIDF62j7kq1zmjxN3OVIIFqmd+qVwelblHTArH7A7gvogHSsp6zcAHpa7IoqS8o
+TbjssB9TtmdM8+WWOER12GigEM9atKI9OR1xlWLP00EMzeKzUdIudwWANFk+HGaisvlsda+yXeIN
+kbRW6Ypt5RzkLBTkckx+rb5OvQwQ1bgS92JGdNz9GkdFnYqoo4DFjXFzYNxfG0cHHYckUcDqxU8N
+qOGOZbmaVgNjrqTfYE3qBiDb2noi7hFybHwRbL9U6aDm867P0vG6noZWxsNs/Dxs/XOKoXiAW9+w
+qEPcUZ/e9/vHeLy+8xRXB96zYJ3+GUoplWUj4OcmeK+WihIjWholba5w++vQLbw/aBqIk2ZRs8Uv
+h3sSNlJuu4ER3LGpfnURVp/524dH8GD9E5JiBtxFY+qMD0CeWyjdbSh6AMicpslOU2Brxig=
+
+--===============0018362102867617071==--

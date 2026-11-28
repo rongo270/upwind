@@ -288,3 +288,17 @@ def test_data_link_inside_data_link_stops():
     email = b"From: a@example.com\nContent-Type: text/html\n\n" + page.encode()
     result = split_email(email)
     assert len(result["links"]) <= 25
+
+
+# ---------- added 28/11/2026 ----------
+
+def test_links_inside_an_rtf_attachment_are_found():
+    """evade8: the pay link hid inside an RTF file."""
+    rtf = (r'{\rtf1\ansi Invoice 88231\par {\field{\*\fldinst HYPERLINK "https://pay.example/invoice/88231"}'
+           r'{\fldrslt Pay invoice}}\par }')
+    email = ("From: a@example.com\nSubject: Invoice\nMIME-Version: 1.0\n"
+             'Content-Type: multipart/mixed; boundary="b"\n\n--b\nContent-Type: text/plain\n\nSee attached.\n'
+             '--b\nContent-Type: application/rtf; name="Invoice.rtf"\nContent-Disposition: attachment; '
+             'filename="Invoice.rtf"\n\n' + rtf + "\n--b--\n")
+    urls = [link["url"] for link in split_email(email.encode())["links"]]
+    assert any("pay.example/invoice/88231" in url for url in urls), urls

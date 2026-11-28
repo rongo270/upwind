@@ -1,0 +1,40 @@
+Received: from AM9P195MB1180.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:3a1::17)
+ by AM9P195MB0944.EURP195.PROD.OUTLOOK.COM with HTTPS; Wed, 25 Nov 2026 10:02:58 +0000
+Received: from DB8PEPF00000199.eurprd03.prod.outlook.com
+ (2603:10a6:10:e8f::95) by AM9P195MB1180.eurprd04.prod.outlook.com
+ (2603:10a6:10:1f7::10) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend Transport; Wed, 25 Nov 2026 10:02:58 +0000
+Authentication-Results: spf=pass (sender IP is 203.0.113.88)
+ smtp.mailfrom=maccabi4u-update.co; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none
+ header.from=maccabi4u-update.co;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of maccabi4u-update.co
+ designates 203.0.113.88 as permitted sender) receiver=protection.outlook.com;
+ client-ip=203.0.113.88; helo=mail.maccabi4u-update.co; pr=C
+Received: from mail.maccabi4u-update.co (203.0.113.88) by
+ DB8PEPF00000566.mail.protection.outlook.com (10.167.44.33) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Wed, 25 Nov 2026 10:02:58 +0000
+From: =?utf-8?b?157Xm9eR15kg16nXmdeo15XXqteZINeR16jXmdeQ15XXqg==?=
+ <info@maccabi4u-update.co>
+To: noa.friedman@orvanta.co.il
+Subject: =?utf-8?b?16LXk9eb15XXnyDXpNeo15jXmdedINeg15PXqNepIC0g15fXqdeR15U=?=
+ =?utf-8?b?158g157Xm9eR15kg15DXldeg15zXmdeZ158=?=
+Date: Wed, 25 Nov 2026 10:02:58 +0000
+Message-ID: <357d63d265a8e4241808206af89fbf62@maccabi4u-update.co>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: base64
+MIME-Version: 1.0
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+
+PGRpdiBkaXI9InJ0bCIgc3R5bGU9ImZvbnQtZmFtaWx5OkFyaWFsO2ZvbnQtc2l6ZToxNXB4Ij4K
+PHA+16nXnNeV150g16DXldei15QsPC9wPgo8cD7Xkdee16HXkteo16og16nXk9eo15XXkiDXntei
+16jXm9eV16og157Xm9eR15kg15DXldeg15zXmdeZ158sINeZ16kg15zXoteT15vXnyDXkNeqINek
+16jXmNeZINeU15TXqten16nXqNeV16og15XXkNee16bXoteZINeU16rXqdec15XXnSDXqdec15og
+16LXkyAzMC8xMS48L3A+CjxwPteX16nXkdeV16DXldeqINep15zXkCDXmdei15XXk9eb16DXlSDX
+nNeQINeZ15XXm9ec15Ug15zXlNeW157XmdefINeq15XXqNeZ150g15XXnNen15HXnCDXnteo16nX
+nteZ150g15PXqNeaINeU15DXqteoINeV15TXkNek15zXmden16bXmdeULjwvcD4KPHA+PGEgaHJl
+Zj0iaHR0cHM6Ly9tYWNjYWJpNHUtdXBkYXRlLmNvL2xvZ2luIj7XnNei15PXm9eV158g15TXpNeo
+15jXmdedPC9hPjwvcD4KPHA+157Xm9eR15kg16nXmdeo15XXqteZINeR16jXmdeQ15XXqjwvcD48
+L2Rpdj4K

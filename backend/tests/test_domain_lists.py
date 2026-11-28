@@ -292,3 +292,42 @@ def test_a_lookup_is_fast():
     for number in range(2000):
         look_up(f"www.login.site{number}.example")
     assert time.perf_counter() - started < 1.0
+
+
+# ---------- the list of KNOWN sites (28/11/2026): used only to trust a sender, never to call something bad ----------
+
+from domain_lists.build_known_sites import KNOWN_TOP, known_site_names, write_known_sites   # noqa: E402
+from domain_lists.known_sites import KNOWN_SITES_FILE, is_known_site, read_known_sites       # noqa: E402
+from risk_common.owner_domain import owner_parts                                             # noqa: E402
+
+
+def test_known_sites_are_the_registrable_names_of_the_top_ones():
+    ranks = {"bigshop.example": 10, "www.bigshop.example": 11, "tiny.example": KNOWN_TOP + 1, "co.uk": 5}
+    assert known_site_names(ranks) == ["bigshop.example"]      # not a www. host, not a famous ending, not the tail
+
+
+def test_the_known_sites_file_is_written_whole_and_read_back(tmp_path):
+    path = tmp_path / "known-sites.txt"
+    write_known_sites(["a.example", "b.example"], "2026-11-28", "TEST", path)
+    assert path.read_text().splitlines()[-2:] == ["a.example", "b.example"]
+    assert read_known_sites(path) == {"a.example", "b.example"}
+    assert read_known_sites(tmp_path / "missing.txt") == frozenset()     # no file: nothing is known, no crash
+
+
+@pytest.mark.parametrize("host, known", [
+    ("id.atlassian.com", True), ("www.google.com", True), ("leumi.co.il", True),
+    ("secure-docs-hub.example", False),
+    ("sso-portal-3381.azurewebsites.net", False),       # a customer's page on a famous platform stays unknown
+])
+def test_is_known_site(host, known):
+    if not KNOWN_SITES_FILE.is_file():
+        pytest.skip("no list of known sites yet - ./dev/update-domain-lists.sh")
+    assert is_known_site(owner_parts(host)) is known
+
+
+def test_the_known_sites_list_goes_into_git_and_into_the_box_and_is_sorted():
+    assert "known-sites" not in (PROJECT / ".gitignore").read_text()
+    assert "known-sites" not in (PROJECT / ".dockerignore").read_text()
+    if KNOWN_SITES_FILE.is_file():
+        names = [line for line in KNOWN_SITES_FILE.read_text("ascii").splitlines() if not line.startswith("#")]
+        assert names == sorted(set(names)) and len(names) > 50_000

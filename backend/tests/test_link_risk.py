@@ -40,6 +40,10 @@ def codes(risk: dict) -> set[str]:
     ("https://evil.example/files/invoice.pdf.exe", "doubleExtension"),
     ("https://evil.example/files/invoice.pdf%252Eexe", "doubleExtension"),   # dot hidden twice
     ("https://evil.example/invoice.exe.", "programFile"),                     # Windows drops the end dot
+    ("https://evil.example/disk.iso", "diskImageFile"),                       # strong since 28/11/2026
+    ("https://police-gov-il.online/doch", "fakeGovernmentSite"),              # pretends to be gov.il (bad51)
+    ("https://gov-il-rishui.info/pay", "fakeGovernmentSite"),
+    ("https://taxes.gov.il.refund.top/", "fakeGovernmentSite"),
     ("https://evil.example/setup.exe", "programFile"),
     ("https://evil.example/download?file=report.pdf.js", "doubleExtension"),  # in a parameter
     ("http://3232235777/", "ipDisguised"),
@@ -93,7 +97,7 @@ def test_wrapper_takes_the_risk_of_the_link_it_hides():
     ("https://evil-user.github.io/page", "freeHosting"),
     ("https://site.example:8443/", "unusualPort"),
     ("https://evil.example/photos.zip", "archiveFile"),
-    ("https://evil.example/disk.iso", "riskyFile"),
+    ("https://evil.example/report.docm", "riskyFile"),
     ("https://185.12.3.4/page", "ipAddress"),
     ("http://user@site.example/", "atSign"),
     ("http://shop.example/my-account", "loginOnHttp"),
@@ -278,3 +282,46 @@ def test_a_crashing_check_does_not_break_the_scan(monkeypatch):
         raise RuntimeError("bug in a check")
     monkeypatch.setattr(score_links, "CHECKS", [broken_check, *score_links.CHECKS])
     assert risk_of("https://paypa1.com")["level"] == "high"
+
+
+# ---------- added 28/11/2026: what the fresh test emails (test-mails/bad46-62, evade1-14) slipped past ----------
+
+@pytest.mark.parametrize("url, site", [
+    ("https://www.google.com/amp/s/sharedocs-viewer.net/doc/88124", "sharedocs-viewer.net"),     # bad49
+    ("https://www.bing.com/ck/a?!&&p=4d1f&ptn=3&u=a1aHR0cHM6Ly9ldmlsLmV4YW1wbGUvbG9naW4&ntb=1", "evil.example"),
+])
+def test_a_search_engine_redirect_to_another_site_is_medium(url, site):
+    risk = risk_of(url)
+    assert risk["level"] == "medium" and "redirectToOtherSite" in codes(risk), risk
+    assert next(r for r in risk["reasons"] if r["code"] == "redirectToOtherSite")["values"]["site"] == site
+
+
+@pytest.mark.parametrize("url", [
+    "https://www.google.com/url?q=https://example.com/page",     # Google's own notifications use /url?q=
+    "https://www.google.com/maps/place/Haifa",
+    "https://www.bing.com/search?q=orvanta",
+])
+def test_other_google_and_bing_links_are_not_redirect_signs(url):
+    assert "redirectToOtherSite" not in codes(risk_of(url))
+
+
+@pytest.mark.parametrize("url", [
+    "https://police.gov.il/", "https://www.gov.il/he/departments", "https://taxes.gov.il/refund",
+    "https://www.governor.com/", "https://gov-ilan.example/", "https://www.clalbit.co.il",
+])
+def test_real_government_sites_and_lookalike_words_are_not_fake_government(url):
+    assert "fakeGovernmentSite" not in codes(risk_of(url))
+
+
+def test_your_company_on_a_well_known_site_is_your_own_page():
+    """github.com/orvanta/… is the recipient's company's own project (good1) - but on an unknown site it counts."""
+    to = "dana@orvanta.co.il"
+    assert "brandInPath" not in codes(risk_of("https://github.com/orvanta/route-planner/pull/214", to=to))
+    assert "brandInPath" in codes(risk_of("https://evil.example/orvanta/login", to=to))
+
+
+def test_one_brands_own_site_is_never_another_brands_lookalike():
+    """leumi.co.il is Bank Leumi's - not "1 letter off Leumit" (a brand added on 28/11/2026)."""
+    assert risk_of("https://www.leumi.co.il/he/digital-documents")["level"] == "low"
+    assert risk_of("https://www.leumit.co.il/")["level"] == "low"
+    assert risk_of("https://leumit-update.example/")["level"] != "low"      # a real Leumit look-alike still counts

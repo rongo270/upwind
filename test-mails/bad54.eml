@@ -1,0 +1,53 @@
+Received: from AM9P195MB1180.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:3a1::17)
+ by AM9P195MB0944.EURP195.PROD.OUTLOOK.COM with HTTPS; Wed, 25 Nov 2026 12:31:23 +0000
+Received: from DB8PEPF00000401.eurprd03.prod.outlook.com
+ (2603:10a6:10:e8f::51) by AM9P195MB1180.eurprd04.prod.outlook.com
+ (2603:10a6:10:1f7::54) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend Transport; Wed, 25 Nov 2026 12:31:23 +0000
+Authentication-Results: spf=pass (sender IP is 198.51.100.140)
+ smtp.mailfrom=nordport-shipping.eu; dkim=pass (signature was verified)
+ header.d=nordport-shipping.eu;dmarc=pass action=none
+ header.from=nordport-shipping.eu;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of nordport-shipping.eu
+ designates 198.51.100.140 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.51.100.140; helo=mail.nordport-shipping.eu; pr=C
+Received: from mail.nordport-shipping.eu (198.51.100.140) by
+ DB8PEPF00000954.mail.protection.outlook.com (10.167.44.91) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Wed, 25 Nov 2026 12:31:23 +0000
+From: Helena Novak <h.novak@nordport-shipping.eu>
+To: dana.mizrahi@orvanta.co.il
+Subject: RE: Revised Q1 rate sheet
+Date: Wed, 25 Nov 2026 12:31:23 +0000
+Message-ID: <b90f69f2ca858fe2982fdee645aa2804@nordport-shipping.eu>
+In-Reply-To: <AM9P195MB24471QRATE@AM9P195MB2447.EURP195.PROD.OUTLOOK.COM>
+References: <AM9P195MB24471QRATE@AM9P195MB2447.EURP195.PROD.OUTLOOK.COM>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+
+Hi Dana,
+
+As discussed, the updated rate sheet is now on our document portal. Please do=
+wnload it before Friday
+so we can lock the Q1 rates for your Haifa-Rotterdam lanes:
+
+https://nordport-docs.com/share/ratesheet-Q1-2027
+
+Best regards,
+Helena Novak
+Key Account Manager | Nordport Shipping
+
+From: Dana Mizrahi <dana.mizrahi@orvanta.co.il>
+Sent: Monday, November 23, 2026 4:12 PM
+To: Helena Novak
+Subject: Revised Q1 rate sheet
+
+Hi Helena,
+Could you send the revised rate sheet for Q1? We need it for the budget meeti=
+ng.
+
+Thanks,
+Dana

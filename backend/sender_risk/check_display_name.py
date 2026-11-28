@@ -18,6 +18,8 @@ False alarms: a brand word is often also a person's name or a word (Mizrahi, Cha
 So a brand counts only when the REST of the name is company words (data/company_words.txt,
 data/team_words.txt):  "Mizrahi Bank Support" → the bank;  "Dana Mizrahi" → a person.
 The recipient's OWN company counts next to any name ("Dana Cohen | Upwind" is CEO fraud's favourite).
+A brand's full sender NAME ("names" in brands.json - mostly Hebrew: "משטרת ישראל", "בנק לאומי") counts next to
+any words too: it is long and specific, never a person's name ("משטרת ישראל - אגף התנועה").
 
 Called by:  score_sender.py
 Uses:       ../risk_common/look_alike_letters.py, ../risk_common/alphabets.py, ../risk_common/brand_match.py,
@@ -81,6 +83,9 @@ def brand_findings(brand: dict, sender) -> list[dict]:
 
 
 def named_brand(name: str, brands: list[dict]) -> dict | None:
+    brand = brand_by_full_name(name, brands)
+    if brand:
+        return brand
     views = {tuple(words_of(skeleton(name))), tuple(words_of(skeleton(name, keep_case=True)))}
     allowed = company_words()
     for brand in brands:
@@ -93,6 +98,17 @@ def named_brand(name: str, brands: list[dict]) -> dict | None:
                 rest = words[:span[0]] + words[span[1]:]
                 if brand.get("isRecipient") or all(word in allowed or word.isdigit() for word in rest):
                     return brand
+    return None
+
+
+def brand_by_full_name(name: str, brands: list[dict]) -> dict | None:
+    """A brand's full sender name, word for word, anywhere in the name ("משטרת ישראל - אגף התנועה")."""
+    words = words_of(unicodedata.normalize("NFKC", name))
+    for brand in brands:
+        for full_name in brand.get("names", ()):
+            target = words_of(full_name)
+            if any(words[at:at + len(target)] == target for at in range(len(words) - len(target) + 1)):
+                return brand
     return None
 
 

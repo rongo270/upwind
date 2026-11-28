@@ -338,6 +338,8 @@ def scan(headers: str, body: str) -> dict:
 
 
 RAFFLE = "Congratulations, you have won the raffle prize! See the winners: https://raffle.example/winners"
+# The discount is only for a WELL-KNOWN sender (trust.py rule 6) - eventbrite.com is one of the top 100,000 sites.
+KNOWN_RAFFLE = "Congratulations, you have won the raffle prize! See the winners: https://www.eventbrite.com/winners"
 
 
 def test_ceo_fraud_with_no_link_and_no_file_is_very_high():
@@ -351,26 +353,39 @@ def test_ceo_fraud_with_no_link_and_no_file_is_very_high():
 
 
 def test_a_real_raffle_from_a_confirmed_sender_is_lowered_one_level():
-    verdict = scan(your_server_says_pass("raffle.example") + "From: news@raffle.example", RAFFLE)["verdict"]
+    verdict = scan(your_server_says_pass("eventbrite.com") + "From: news@eventbrite.com", KNOWN_RAFFLE)["verdict"]
     assert verdict["areas"]["wording"] == {"level": "medium", "count": 0, "risky": 0, "lowered": True}
     assert (verdict["score"], verdict["level"]) == (30, "medium")
     assert "wordingLowered" in {note["code"] for note in verdict["notes"]}
 
 
 def test_a_password_reset_from_a_confirmed_sender_is_low():
-    verdict = scan(your_server_says_pass("shop.example") + "From: accounts@shop.example",
-                   "You asked to reset your password. Reset your password now: https://accounts.shop.example/reset"
+    verdict = scan(your_server_says_pass("atlassian.com") + "From: noreply@id.atlassian.com",
+                   "You asked to reset your password. Reset your password now: https://id.atlassian.com/reset"
                    )["verdict"]
     assert (verdict["score"], verdict["level"]) == (0, "low"), verdict
 
 
 def test_footer_links_to_well_known_brands_keep_the_discount():
-    verdict = scan(your_server_says_pass("raffle.example") + "From: news@raffle.example",
-                   RAFFLE + "\nFollow us: https://www.facebook.com/raffle.example")["verdict"]
+    verdict = scan(your_server_says_pass("eventbrite.com") + "From: news@eventbrite.com",
+                   KNOWN_RAFFLE + "\nFollow us: https://www.facebook.com/eventbrite")["verdict"]
     assert verdict["areas"]["wording"]["lowered"]
 
 
 # How the discount can NOT be abused:
+
+def test_an_unknown_domain_with_a_real_dmarc_gets_no_discount():
+    """An attacker's own brand-new domain: real SPF / DKIM / DMARC, every link to itself (evade3)."""
+    verdict = scan(your_server_says_pass("raffle.example") + "From: news@raffle.example", RAFFLE)["verdict"]
+    assert not verdict["areas"]["wording"]["lowered"] and verdict["level"] == "high", verdict
+
+
+def test_the_boss_from_a_confirmed_gmail_gets_no_discount():
+    """A real gmail.com DMARC pass only proves it came from Gmail - not who wrote it (bad6, bad27)."""
+    verdict = scan(your_server_says_pass("gmail.com") + 'From: "Avi Levi" <avi.levi.ceo@gmail.com>',
+                   "Are you at your desk? I need a favor from you, keep this between us.")["verdict"]
+    assert not verdict["areas"]["wording"]["lowered"] and verdict["level"] != "low", verdict
+
 
 def test_a_fake_pass_written_by_someone_else_gets_no_discount():
     fake = your_server_says_pass("raffle.example", writer="mx.attacker.example")
@@ -419,3 +434,29 @@ def test_a_crashing_check_is_listed_and_the_rest_still_counts(monkeypatch):
     verdict = split_sample("01-simple-phishing.eml")["verdict"]
     assert verdict["level"] == "veryHigh"
     assert "checkFailed" in not_checked(verdict)
+
+
+# ---------- added 28/11/2026: a message that is only a picture ----------
+
+PICTURE = '<a href="{link}"><img src="https://cdn.{host}/banner.png" width="600" height="260"></a>'
+
+
+def scan_html(headers: str, html: str) -> dict:
+    head = headers.strip("\n") + ("\nTo: dana@northwind.example\nSubject: Document\nMIME-Version: 1.0\n"
+                                  "Content-Type: text/html; charset=utf-8\n")
+    return split_email((head + "\n" + html).encode())
+
+
+def test_a_picture_only_message_from_an_unknown_sender_is_a_wording_sign():
+    """evade1: the whole message is one picture that links to the attacker's own new domain."""
+    result = scan_html(your_server_says_pass("doc-review.example") + "From: notify@doc-review.example",
+                       PICTURE.format(link="https://doc-review.example/s/8812", host="doc-review.example"))
+    assert "textOnlyInPicture" in {r["code"] for r in result["wording"]["reasons"]}
+    assert result["verdict"]["level"] != "low", result["verdict"]
+
+
+def test_a_picture_newsletter_from_a_well_known_sender_linking_home_stays_low():
+    result = scan_html(your_server_says_pass("eventbrite.com") + "From: news@eventbrite.com",
+                       PICTURE.format(link="https://www.eventbrite.com/e/1", host="eventbrite.com"))
+    assert "textOnlyInPicture" not in {r["code"] for r in result["wording"]["reasons"]}
+    assert result["verdict"]["level"] == "low", result["verdict"]

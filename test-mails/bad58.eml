@@ -1,0 +1,33 @@
+Delivered-To: daniel.katz.home@gmail.com
+Received: by 2002:a05:6a10:624d:b0:e91:fef2:7220 with SMTP id xv80csp7126241mdb;
+        Thu, 26 Nov 2026 09:30:06 +0000
+Return-Path: <support@metamask-wallet-sync.io>
+Received: from mx1.metamask-wallet-sync.io (mx1.metamask-wallet-sync.io. [198.51.100.12])
+        by mx.google.com with ESMTPS id 1084490367.220.2026.11
+        for <daniel.katz.home@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 26 Nov 2026 09:30:06 +0000
+Received-SPF: pass (google.com: domain of support@metamask-wallet-sync.io designates 198.51.100.12 as permitted sender) client-ip=198.51.100.12;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@metamask-wallet-sync.io header.s=s6 header.b=SIA1xeMK;
+       spf=pass (google.com: domain of support@metamask-wallet-sync.io designates 198.51.100.12 as permitted sender) smtp.mailfrom=metamask-wallet-sync.io;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=metamask-wallet-sync.io
+From: MetaMask <support@metamask-wallet-sync.io>
+To: daniel.katz.home@gmail.com
+Subject: Wallet sync required - KYC update
+Date: Thu, 26 Nov 2026 09:30:06 +0000
+Message-ID: <31441aa43b86e71ec1450dd130da6624@metamask-wallet-sync.io>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<div style=3D"font-family:Arial;font-size:14px;text-align:center">
+<h2>Your wallet needs to be synchronized</h2>
+<p>Due to new KYC regulations, all MetaMask wallets must be re-synchronized b=
+y 30 November 2026.</p>
+<p>Wallets that are not synchronized will be restricted from sending and rece=
+iving funds.</p>
+<p><a href=3D"https://metamask-wallet-sync.io/sync" style=3D"background:#f685=
+1b;color:#fff;padding:10px 24px;text-decoration:none">Sync wallet</a></p>
+<p style=3D"font-size:12px;color:#888">MetaMask - A ConsenSys Formation</p></=
+div>

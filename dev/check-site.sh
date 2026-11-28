@@ -5,8 +5,9 @@
 #   ./dev/check-site.sh                          our AWS site (the address `terraform apply` printed)
 #   ./dev/check-site.sh http://localhost:8000    the app on this Mac (the AWS parts are skipped)
 #
-#   1. The site       it answers, the page opens, BOTH servers answer (the load balancer takes turns -
-#                     the X-Served-By header says which server answered)
+#   1. The site       https (the lock - CloudFront), http:// is sent on to https://, the load balancer's own
+#                     address is closed to everyone else; it answers, the page opens, BOTH servers answer
+#                     (the load balancer takes turns - the X-Served-By header says which server answered)
 #   2. The servers    both "healthy" on the load balancer's list, 2 of 2 running in the server group
 #   3. A scan         a fake phishing sample → High / Very High; the list of known bad sites is inside the box
 #   4. The database   the scan was saved, and History shows it
@@ -33,6 +34,32 @@ echo "Checking $SITE"
 
 
 heading "1. The site"
+
+if is_aws_site "$SITE"; then
+  # The https door (terraform/https.tf): the lock, http:// → https://, and nobody gets past CloudFront.
+  case "$SITE" in
+    https://*) passed "https - the address has the lock (CloudFront)" ;;
+    *)         failed "not https: $SITE" ;;
+  esac
+  redirect="$(curl -s -o /dev/null --max-time 10 -w '%{http_code} %{redirect_url}' "http://${SITE#https://}/")"
+  if [ "${redirect%% *}" = 301 ] && [ "${redirect#* }" = "$SITE/" ]; then
+    passed "http:// is sent on to https://"
+  else
+    failed "http:// isn't sent on to https:// (answer: $redirect)"
+  fi
+  door="$(our_load_balancer)"
+  if [ -z "$door" ]; then
+    warned "the load balancer's own address wasn't found (terraform output load_balancer) - not tried"
+  else
+    direct="$(curl -s -o /dev/null --max-time 5 -w '%{http_code}' "$door/api/health")"
+    if [ "$direct" = 000 ] || [ "$direct" = 403 ]; then
+      passed "the load balancer is closed to everyone but our CloudFront"
+    else
+      failed "the load balancer answers a direct visit ($direct) - its guard or the door key isn't working"
+    fi
+    if [ "$direct" = 000 ]; then detail "$door - a direct visit gets no answer"; else detail "$door - a direct visit: $direct"; fi
+  fi
+fi
 
 if [ "$(curl -s --max-time 10 "$SITE/api/health" | jq -r '.status' 2>/dev/null)" = "ok" ]; then
   passed "it answers (/api/health says ok)"

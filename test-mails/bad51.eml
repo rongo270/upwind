@@ -1,0 +1,43 @@
+Received: from AM9P195MB1180.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:3a1::17)
+ by AM9P195MB0944.EURP195.PROD.OUTLOOK.COM with HTTPS; Wed, 25 Nov 2026 06:18:38 +0000
+Received: from DB8PEPF00000248.eurprd03.prod.outlook.com
+ (2603:10a6:10:e8f::65) by AM9P195MB1180.eurprd04.prod.outlook.com
+ (2603:10a6:10:1f7::24) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend Transport; Wed, 25 Nov 2026 06:18:38 +0000
+Authentication-Results: spf=pass (sender IP is 192.0.2.201)
+ smtp.mailfrom=police-gov-il.online; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none
+ header.from=police-gov-il.online;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of police-gov-il.online
+ designates 192.0.2.201 as permitted sender) receiver=protection.outlook.com;
+ client-ip=192.0.2.201; helo=mail.police-gov-il.online; pr=C
+Received: from mail.police-gov-il.online (192.0.2.201) by
+ DB8PEPF00000598.mail.protection.outlook.com (10.167.44.77) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Wed, 25 Nov 2026 06:18:38 +0000
+From: =?utf-8?b?157XqdeY16jXqiDXmdep16jXkNecIC0g15DXktejINeU16rXoNeV16LXlA==?=
+ <no-reply@police-gov-il.online>
+To: eitan.barak@orvanta.co.il
+Subject: =?utf-8?b?15PXldeXINee15TXmdeo15XXqiDXntehJyA0Ny0yMjkxLTg4MzQgLSA=?=
+ =?utf-8?b?15zXqtep15zXldedINei15M=?= 30/11/2026
+Date: Wed, 25 Nov 2026 06:18:38 +0000
+Message-ID: <78106fc7415af259a4e25ee9c334fe60@police-gov-il.online>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: base64
+MIME-Version: 1.0
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+
+PGRpdiBkaXI9InJ0bCIgc3R5bGU9ImZvbnQtZmFtaWx5OkFyaWFsO2ZvbnQtc2l6ZToxNXB4Ij4K
+PHA+PGI+157XqdeY16jXqiDXmdep16jXkNecIC0g15DXktejINeU16rXoNeV16LXlDwvYj48L3A+
+CjxwPtep15zXldedINeo15EsPC9wPgo8cD7Xkdeq15DXqNeZ15ogMTIvMTEvMjAyNiDXoNeo16nX
+nteUINec15fXldeR16rXmiDXoteR15nXqNeqINee15TXmdeo15XXqiDXkdeb15HXmdepIDIgKNeg
+16rXmdeR15kg15DXmdeZ15zXldefKSwg16DXodeZ16LXlCDXkdee15TXmdeo15XXqiAxMTIg16fX
+niLXqSDXkdeQ15bXldeoINep15HXlSDXlNee15TXmdeo15XXqiDXlNee15XXqteo16ogOTAg16fX
+niLXqS48L3A+CjxwPteh15vXldedINeU16fXoNehOiA8Yj43NTAg16ki15c8L2I+LiDXpteZ15zX
+ldedINeU16jXm9eRINeV15TXpNeo15jXmdedINeU157XnNeQ15nXnSDXltee15nXoNeZ150g15HX
+kNeq16guPC9wPgo8cD7XkNeZINeq16nXnNeV150g16LXkyDXlNee15XXoteTINeZ15LXqNeV16gg
+16rXldeh16TXqiDXpNeZ15LXldeo15nXnSDXldeU15LXkdec16og16jXmdep15nXldefINeU16DX
+lNeZ15LXlC48L3A+CjxwPjxhIGhyZWY9Imh0dHBzOi8vcG9saWNlLWdvdi1pbC5vbmxpbmUvZG9j
+aD9pZD00Ny0yMjkxLTg4MzQiPtec16bXpNeZ15nXlCDXkdeT15XXlyDXldec16rXqdec15XXnTwv
+YT48L3A+CjxwPteR15HXqNeb15QsPGJyPtee16nXmNeo16og15nXqdeo15DXnDwvcD48L2Rpdj4K

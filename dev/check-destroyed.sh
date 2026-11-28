@@ -7,7 +7,8 @@
 #
 #   Terraform's notebook     empty?
 #   Servers                  EC2 servers, the server group, its template
-#   Front door + network     the load balancer + its list, the NAT + its public address, the VPC (and all inside it)
+#   Front door + network     the https door (CloudFront), the load balancer + its list, the NAT + its public
+#                            address, the VPC (and all inside it)
 #   Database                 RDS, its snapshots and kept backups, its settings + subnet group
 #   Box + secrets            the Docker shelf (ECR), the app's password, the database's main password
 #   Monitoring               alarms, dashboard, busiest-browsers rule, every log book with our name (also the
@@ -64,6 +65,9 @@ expect_none "the servers' template" aws ec2 describe-launch-templates \
 
 
 heading "Front door + network"
+# CloudFront is worldwide (not in Stockholm), so AWS's tag search below can't see it - it is asked directly.
+expect_none "the https door (CloudFront)" aws cloudfront list-distributions \
+  --query "DistributionList.Items[?Comment=='$PROJECT'].join(' ', [Id, DomainName, Status])"
 expect_none "the load balancer" aws elbv2 describe-load-balancers \
   --query "LoadBalancers[?LoadBalancerName=='$PROJECT'].LoadBalancerName"
 expect_none "the load balancer's list of servers" aws elbv2 describe-target-groups \

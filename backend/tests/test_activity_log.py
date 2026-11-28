@@ -286,6 +286,14 @@ def test_a_faked_forwarded_address_is_ignored():
     assert address_seen_by_the_app("*", header) == "1.2.3.4"                # the old "*" believed the fake
 
 
+def test_the_address_cloudfront_saw_is_the_one_believed():
+    # browser → CloudFront (adds the address it saw) → the load balancer (adds CloudFront's address) → us.
+    header = b"1.2.3.4, 203.0.113.7, 130.176.88.1"     # a fake, the real visitor, CloudFront
+    believed = "10.0.0.0/16,130.176.0.0/16"            # our network + CloudFront's addresses (one of them here)
+    assert address_seen_by_the_app(believed, header) == "203.0.113.7"        # the real one - never the fake
+    assert address_seen_by_the_app("10.0.0.0/16", header) == "130.176.88.1"  # without CloudFront's list: CloudFront
+
+
 def test_the_box_trusts_forwarded_addresses_only_from_our_network():
     recipe = (Path(__file__).resolve().parents[2] / "Dockerfile").read_text()
     assert '"--forwarded-allow-ips", "*"' not in recipe  # the network comes from FORWARDED_ALLOW_IPS instead

@@ -1,0 +1,59 @@
+Delivered-To: daniel.katz.home@gmail.com
+Received: by 2002:a05:6a10:624d:b0:e91:fef2:7220 with SMTP id xv80csp1305199mdb;
+        Wed, 25 Nov 2026 14:09:59 +0000
+Return-Path: <billing.geeksquad.renew@gmail.com>
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
+        by mx.google.com with ESMTPS id 5536642540.919.2026.11
+        for <daniel.katz.home@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 25 Nov 2026 14:09:59 +0000
+Received-SPF: pass (google.com: domain of billing.geeksquad.renew@gmail.com designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=s2 header.b=nUDBTzoq;
+       spf=pass (google.com: domain of billing.geeksquad.renew@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=gmail.com;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=gmail.com
+From: Geek Squad Billing <billing.geeksquad.renew@gmail.com>
+To: daniel.katz.home@gmail.com
+Subject: Your Order Confirmation #GS-882741
+Date: Wed, 25 Nov 2026 14:09:59 +0000
+Message-ID: <a28732de1850922009a47c7a487b15ee@gmail.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============0029966157824347490=="
+
+--===============0029966157824347490==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Dear Customer,
+
+Thank you for renewing your Geek Squad Total Protection plan for 3 devices.
+Amount charged: $489.99
+Invoice: attached
+
+If you did not authorize this renewal, call our billing department within 24 =
+hours:
++1 (808) 555-0143
+
+Geek Squad Billing Team
+
+--===============0029966157824347490==
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Invoice_GS-882741.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjcKJeLjz9MKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4K
+ZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4K
+ZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAg
+MCA2MTIgNzkyXSAvQ29udGVudHMgNCAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNSAw
+IFIgPj4gPj4gPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCAxODQgPj4Kc3RyZWFtCkJUIC9G
+MSAxMyBUZiA2MCA3NDAgVGQgKEdlZWsgU3F1YWQgVG90YWwgUHJvdGVjdGlvbiAtIFJlbmV3YWwp
+IFRqIDAgLTE4IFRkIChPcmRlciAjR1MtODgyNzQxICAgQW1vdW50OiAkNDg5Ljk5KSBUaiAwIC0x
+OCBUZCAoVG8gY2FuY2VsIG9yIGRpc3B1dGUgY2FsbCArMSAoODA4KSA1NTUtMDE0MykgVGogMCAt
+MTggVGQgRVQKZW5kc3RyZWFtCmVuZG9iago1IDAgb2JqCjw8IC9UeXBlIC9Gb250IC9TdWJ0eXBl
+IC9UeXBlMSAvQmFzZUZvbnQgL0hlbHZldGljYSA+PgplbmRvYmoKeHJlZgowIDYKMDAwMDAwMDAw
+MCA2NTUzNSBmIAowMDAwMDAwMDE1IDAwMDAwIG4gCjAwMDAwMDAwNjQgMDAwMDAgbiAKMDAwMDAw
+MDEyMSAwMDAwMCBuIAowMDAwMDAwMjQ3IDAwMDAwIG4gCjAwMDAwMDA0ODIgMDAwMDAgbiAKdHJh
+aWxlcgo8PCAvU2l6ZSA2IC9Sb290IDEgMCBSID4+CnN0YXJ0eHJlZgo1NTIKJSVFT0YK
+
+--===============0029966157824347490==--

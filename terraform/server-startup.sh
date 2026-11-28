@@ -8,7 +8,8 @@
 #   4. the database setup, ONCE per server (tables + the limited user) - as the MAIN user, only here
 #   5. start the app - as the LIMITED user, read-only, restarted by itself if it crashes; its lines go
 #      to the log book /mail-detector/app (stream = this server's ID). It believes the visitor's address
-#      ("X-Forwarded-For") only from our own network, where the load balancer is (FORWARDED_ALLOW_IPS).
+#      ("X-Forwarded-For") only from our own network (the load balancer) and CloudFront's addresses
+#      (FORWARDED_ALLOW_IPS, from servers.tf: believed_forwarders).
 #   If a step fails: one line "START-UP FAILED at step …" → the alarm startup-failed.
 #
 # The passwords are never printed (never add "set -x" here) and touch the disk only in one root-only file.
@@ -120,7 +121,7 @@ cat > /etc/mail-detector/app.env <<SETTINGS
 DATABASE_URL=$DATABASE user=$APP_USER
 PGPASSWORD=$APP_PASSWORD
 SERVER_NAME=$SERVER_NAME
-FORWARDED_ALLOW_IPS=${our_network}
+FORWARDED_ALLOW_IPS=${believed_forwarders}
 SETTINGS
 unset APP_PASSWORD
 

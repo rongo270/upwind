@@ -281,3 +281,39 @@ def test_domain_reasons_say_they_are_about_the_senders_domain():
 def test_fake_reply_names_the_prefix_it_found(subject, prefix):
     reason = next(r for r in sender_of("From: billing@shop.example", subject)["reasons"] if r["code"] == "fakeReply")
     assert reason["values"]["prefix"] == prefix
+
+
+# ---------- added 28/11/2026: brands' full sender names (mostly Hebrew), services that send for a person ----------
+
+@pytest.mark.parametrize("headers", [
+    'From: "משטרת ישראל - אגף התנועה" <no-reply@traffic-notice.example>',     # bad51 (+ any words around it)
+    'From: "ישראכרט" <service@alerts.example>',
+    'From: "מכבי שירותי בריאות" <info@update.example>',
+    'From: "חילן - מערכת שכר" <noreply@payslip.example>',
+])
+def test_a_brands_hebrew_name_from_another_address_is_high(headers):
+    sender = sender_of(headers)
+    assert sender["level"] == "high" and "brandNameWrongAddress" in codes(sender), sender
+
+
+@pytest.mark.parametrize("headers", [
+    'From: "בנק לאומי" <noreply@leumi.co.il>',               # the brand's own domain
+    'From: "Dana Levi" <dana@shop.example>',
+    'From: "מכבי" <coach@sport.example>',                    # "Maccabi" alone (a sports club, a name) - not the HMO
+])
+def test_the_real_brand_and_people_stay_low(headers):
+    assert sender_of(headers)["level"] == "low", sender_of(headers)
+
+
+def test_a_fake_government_sender_domain_is_high():
+    sender = sender_of('From: "Notice" <no-reply@police-gov-il.example>')
+    assert "fakeGovernmentSite" in codes(sender) and sender["level"] == "high", sender
+
+
+def test_a_service_sending_for_a_person_with_replies_to_them_is_normal():
+    """ "Shira Golan via DocuSign" <dse@docusign.net>, Reply-To: Shira (good8) - only a weak note."""
+    sender = sender_of('From: "Shira Golan via DocuSign" <dse_na4@docusign.net>\n'
+                       'Reply-To: Shira Golan <shira.golan@partner.example>')
+    assert sender["level"] == "low" and "replyToPersonViaService" in codes(sender), sender
+    other = sender_of('From: "Billing" <billing@docusign.net>\nReply-To: <collect@partner.example>')
+    assert "replyToOtherDomain" in codes(other), other          # no "via": still a medium sign
