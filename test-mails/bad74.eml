@@ -1,0 +1,56 @@
+Received: from AM9P195MB1180.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:3a1::17)
+ by AM9P195MB0944.EURP195.PROD.OUTLOOK.COM with HTTPS; Sat, 28 Nov 2026 13:58:26 +0000
+Received: from DB8PEPF00000197.eurprd03.prod.outlook.com
+ (2603:10a6:10:e8f::97) by AM9P195MB1180.eurprd04.prod.outlook.com
+ (2603:10a6:10:1f7::49) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend Transport; Sat, 28 Nov 2026 13:58:26 +0000
+Authentication-Results: spf=pass (sender IP is 203.0.113.230)
+ smtp.mailfrom=harrington-ip-law.com; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none
+ header.from=harrington-ip-law.com;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of harrington-ip-law.com
+ designates 203.0.113.230 as permitted sender) receiver=protection.outlook.com;
+ client-ip=203.0.113.230; helo=mail.harrington-ip-law.com; pr=C
+Received: from mail.harrington-ip-law.com (203.0.113.230) by
+ DB8PEPF00000983.mail.protection.outlook.com (10.167.44.71) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Sat, 28 Nov 2026 13:58:26 +0000
+From: Harrington & Cole IP Law <notices@harrington-ip-law.com>
+To: yossi.peretz@orvanta.co.il
+Subject: Copyright infringement notice - images on orvanta.co.il
+Date: Sat, 28 Nov 2026 13:58:26 +0000
+Message-ID: <3e70f0a5966a4d14cdf15fb4949a4c22@harrington-ip-law.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============0812513340541091817=="
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+
+--===============0812513340541091817==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Dear Sir or Madam,
+
+We represent a photographer whose images appear on your website without a lic=
+ense.
+The evidence and the list of images are in the attached archive. Please respo=
+nd within 7 days
+to avoid legal proceedings.
+
+Harrington & Cole IP Law
+
+--===============0812513340541091817==
+Content-Type: application/zip
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Evidence_Infringement_Orvanta.zip"
+MIME-Version: 1.0
+
+UEsDBBQAAAAIACIkfF1PC4ggJwAAACUAAAAfAAAARXZpZGVuY2Vfb2ZfSW5mcmluZ2VtZW50LnBk
+Zi5qc9PXV8hILMrNSS0uVihJLS5RSMvMSVXQVcjLVyhKTcxRSM5PSeUCAFBLAwQUAAAACAAiJHxd
+RFribDgAAAA3AAAACgAAAE5vdGljZS50eHRzzi+oLMpMzyhRyMxLK8rMS0/NTc0rUcjLL8lMTlXQ
+VShOTVUoyUhVSC3LTEnNAwqlZeak6nEBAFBLAQIUAxQAAAAIACIkfF1PC4ggJwAAACUAAAAfAAAA
+AAAAAAAAAACAAQAAAABFdmlkZW5jZV9vZl9JbmZyaW5nZW1lbnQucGRmLmpzUEsBAhQDFAAAAAgA
+IiR8XURa4mw4AAAANwAAAAoAAAAAAAAAAAAAAIABZAAAAE5vdGljZS50eHRQSwUGAAAAAAIAAgCF
+AAAAxAAAAAAA
+
+--===============0812513340541091817==--

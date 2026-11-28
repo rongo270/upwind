@@ -1,0 +1,31 @@
+Delivered-To: daniel.katz.home@gmail.com
+Received: by 2002:a05:6a10:624d:b0:e91:fef2:7220 with SMTP id xv80csp2674860mdb;
+        Sat, 28 Nov 2026 19:30:11 +0000
+Return-Path: <bounce-md_31050260.68f2@mandrillapp.com>
+Received: from mail180-21.suw21.mandrillapp.com (mail180-21.suw21.mandrillapp.com. [198.2.180.21])
+        by mx.google.com with ESMTPS id 7702431768.736.2026.11
+        for <daniel.katz.home@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 19:30:11 +0000
+Received-SPF: pass (google.com: domain of bounce-md_31050260.68f2@mandrillapp.com designates 198.2.180.21 as permitted sender) client-ip=198.2.180.21;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@wolt.com header.s=s7 header.b=dU4ePpkX;
+       spf=pass (google.com: domain of bounce-md_31050260.68f2@mandrillapp.com designates 198.2.180.21 as permitted sender) smtp.mailfrom=mandrillapp.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=wolt.com
+From: Wolt <info@wolt.com>
+To: daniel.katz.home@gmail.com
+Subject: Your Wolt order receipt
+Date: Sat, 28 Nov 2026 19:30:11 +0000
+Message-ID: <005f9ba53557cbfbf555b7be8ace34ad@wolt.com>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<div style=3D"font-family:Arial;font-size:14px">
+<p>Thanks for your order, Daniel!</p>
+<p>Pizza Tony - Tel Aviv =C2=B7 2 items =C2=B7 118.00 ILS (charged to Visa =
+=E2=80=A2=E2=80=A2=E2=80=A2=E2=80=A2 4417)</p>
+<p><a href=3D"https://wolt.com/en/me/order-history/6512c">View your order</a>=
+</p>
+<p style=3D"font-size:11px;color:#888">Questions? <a href=3D"https://wolt.com=
+/en/help">Visit our help center</a></p></div>

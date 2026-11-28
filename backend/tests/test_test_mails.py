@@ -24,6 +24,12 @@ KNOWN_MISSES = {
     "bad48": "a calendar invite whose link goes to a brand-new neutral domain - needs the domain's age",
     "bad54": "a hijacked reply chain from a look-alike of a partner the app can't know - needs the domain's age",
     "bad60": "a recruiter on Outlook.com, the link inside a PDF to a neutral domain - needs the domain's age",
+    # The second fresh set (bad63-74), written after the fixes and graded once - its misses, left as they were:
+    "bad63": '"Microsoft Teams" as the name - a brand + a PRODUCT word (Teams) isn\'t seen as the brand yet',
+    "bad64": '"המוסד לביטוח לאומי" - the Hebrew prefix (לביטוח) hides the brand name "ביטוח לאומי"',
+    "bad66": '"Adobe Acrobat Sign" - brand + product word again; echosign isn\'t one of Adobe\'s words',
+    "bad67": "an HTML file that jumps away with a meta refresh and NO script - only pages with a script are read",
+    "bad71": "a friendly crypto-scam opener, no link, no ask yet - needs a wording kind for investment lures",
 }
 
 

@@ -1000,6 +1000,36 @@ links in attachments · tracking pixels · **risky attachments** · **normal att
    Checked on the Mac: every wrong option refused with a clear sentence, a mixed run (200 / 404 / 422 as asked),
    test-mails, 6 requests spread over 1 minute (one every 10 s), no site (000 → ✗), Ctrl+C (the answers so far,
    exit 130), and the panel's card through its server (the command built, wrong boxes refused). Not yet: on AWS.
+8. **Done 28 Nov - detection tested on fresh emails, then improved** (Ron: "make more mail, some knowing the rules
+   to outsmart them, check them all, learn, then improve - all of it").
+   - **The test:** 39 new emails in `test-mails/` - bad46-62 (written like real 2025-2026 campaigns), good6-13
+     (normal), evade1-14 (written KNOWING the rules, each aimed at a gap). Result: the first 45 were 71% High,
+     the fresh 17 only 29% - the rules had been tuned to the first set. 2 of the 13 good ones were false alarms.
+   - **The fixes** (each with tests):
+     1. trust only a WELL-KNOWN sender (a brand's own domain or Tranco's top 100,000 - `domain_lists/known_sites.py`,
+        `known-sites.txt`, made by the refresh) and never free mail: a confirmed Gmail "CEO" and an attacker's
+        own new domain with a real DMARC got the discount (0/100)
+     2. `risk_common/fake_government.py`: a name with gov.il / gov-il that isn't under gov.il → strong
+     3. brands.json: Hebrew sender names ("names": משטרת ישראל, בנק לאומי …) + Maccabi, Clalit, Leumit, Clal,
+        Hilan, Salesforce, Okta, AliExpress (tried on Tranco's 1M); one brand's own domain never imitates another
+     4. wording: fines / tolls / license fees, payroll account changes, mailbox-quota and quarantine scares,
+        "money waiting - approve it", "pay the attached invoice today", Hebrew identification lures; a QR code +
+        a login request → High (qrCodeLogin); "call us to cancel" scams (`content_risk/check_callback.py`);
+        "> quoted" lines are read one level lower instead of skipped (fully, when a short new text asks to act)
+     5. links: Google AMP and Bing redirects unwrapped + `link_risk/check_open_redirect.py`; links inside RTF files
+     6. files: disk images (.iso .img) strong; an HTML file whose code sends you away strong; an SVG that is a link
+        medium; .7z / .rar → "not checked: we open only ZIP"
+     7. a message that is only a picture linking elsewhere → a wording sign (`content_risk/check_picture_message.py`)
+     8. the 2 false alarms: "X via DocuSign" with Reply-To to X is normal; your company's name in a GitHub path
+     9. THE SCOREBOARD `tests/test_test_mails.py`: every good one LOW, every bad / evade one at least MEDIUM,
+        except a written list of known misses (each with why)
+   - **After the fixes:** first 45: 37 High+ (was 32), 1 Low (was 7) · fresh 17: 12 High+ (was 5), 2 Low (was 9)
+     · outsmart 14: 7 High+ (was 2), 0 Low (was 10) · good 13: all Low (2 false alarms gone).
+   - **The honest measure:** 16 MORE emails (bad63-74, good14-17) written after the fixes and graded once, NOT
+     tuned on: 6 of 12 High+, 1 Medium, 5 Low; all 4 good ones Low. The 5 misses are on the scoreboard's
+     KNOWN_MISSES: a brand + product word as the sender's name ("Microsoft Teams", "Adobe Acrobat Sign"), a Hebrew
+     prefix hiding a brand name ("לביטוח לאומי"), a meta refresh with no script, a crypto-scam opener.
+   Tests: 921 (was 748).
 
 8. **Built 28 Nov - https (CloudFront)** (`terraform/https.tf`). Why: Chrome now shows a warning page before a
    plain-http site (bad for the reviewers' first look), and a Gmail add-on needs https. Ron chose "the locked

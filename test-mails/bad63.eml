@@ -1,0 +1,37 @@
+Received: from AM9P195MB1180.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:3a1::17)
+ by AM9P195MB0944.EURP195.PROD.OUTLOOK.COM with HTTPS; Sat, 28 Nov 2026 07:10:22 +0000
+Received: from DB8PEPF00000775.eurprd03.prod.outlook.com
+ (2603:10a6:10:e8f::35) by AM9P195MB1180.eurprd04.prod.outlook.com
+ (2603:10a6:10:1f7::72) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend Transport; Sat, 28 Nov 2026 07:10:22 +0000
+Authentication-Results: spf=pass (sender IP is 203.0.113.151)
+ smtp.mailfrom=teams-msg-notify.com; dkim=pass (signature was verified)
+ header.d=teams-msg-notify.com;dmarc=pass action=none
+ header.from=teams-msg-notify.com;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of teams-msg-notify.com
+ designates 203.0.113.151 as permitted sender) receiver=protection.outlook.com;
+ client-ip=203.0.113.151; helo=mail.teams-msg-notify.com; pr=C
+Received: from mail.teams-msg-notify.com (203.0.113.151) by
+ DB8PEPF00000557.mail.protection.outlook.com (10.167.44.90) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Sat, 28 Nov 2026 07:10:22 +0000
+From: Microsoft Teams <noreply@teams-msg-notify.com>
+To: tamar.shapiro@orvanta.co.il
+Subject: You have 2 unread messages from Noa Friedman (HR)
+Date: Sat, 28 Nov 2026 07:10:22 +0000
+Message-ID: <8163f5cd199a1a613389b095ce22ad1d@teams-msg-notify.com>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+
+<div style=3D"font-family:Segoe UI,Arial;font-size:14px">
+<p><b>Noa Friedman</b> sent you 2 messages in Microsoft Teams</p>
+<p style=3D"background:#f3f2f1;padding:10px">"Hi Tamar, please review the upd=
+ated bonus structure before Monday..."</p>
+<p><a href=3D"https://teams-msg-notify.com/l/chat/19:a8f2" style=3D"backgroun=
+d:#5b5fc7;color:#fff;padding:8px 18px;text-decoration:none">Reply in Teams</a=
+></p>
+<p style=3D"font-size:11px;color:#777">You are receiving this email because y=
+ou have unread messages.</p></div>

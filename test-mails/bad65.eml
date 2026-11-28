@@ -1,0 +1,37 @@
+Received: from AM9P195MB1180.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:3a1::17)
+ by AM9P195MB0944.EURP195.PROD.OUTLOOK.COM with HTTPS; Sat, 28 Nov 2026 08:30:57 +0000
+Received: from DB8PEPF00000980.eurprd03.prod.outlook.com
+ (2603:10a6:10:e8f::92) by AM9P195MB1180.eurprd04.prod.outlook.com
+ (2603:10a6:10:1f7::33) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend Transport; Sat, 28 Nov 2026 08:30:57 +0000
+Authentication-Results: spf=pass (sender IP is 198.51.100.203)
+ smtp.mailfrom=wise-transfer-notice.com; dkim=pass (signature was verified)
+ header.d=wise-transfer-notice.com;dmarc=pass action=none
+ header.from=wise-transfer-notice.com;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of wise-transfer-notice.com
+ designates 198.51.100.203 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.51.100.203; helo=smtp.wise-transfer-notice.com; pr=C
+Received: from smtp.wise-transfer-notice.com (198.51.100.203) by
+ DB8PEPF00000242.mail.protection.outlook.com (10.167.44.19) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Sat, 28 Nov 2026 08:30:57 +0000
+From: Wise <notifications@wise-transfer-notice.com>
+To: dana.mizrahi@orvanta.co.il
+Subject: You received 2,300.00 EUR - action needed to release funds
+Date: Sat, 28 Nov 2026 08:30:57 +0000
+Message-ID: <b621a9b18d99c64f5c4c8cb7ef0748bc@wise-transfer-notice.com>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+
+<div style=3D"font-family:Arial;font-size:14px">
+<p>Hi Dana,</p>
+<p>KFR Logistics GmbH sent you <b>2,300.00 EUR</b>.</p>
+<p>For your security, the transfer is on hold until you confirm the receiving=
+ account details.</p>
+<p><a href=3D"https://wise-transfer-notice.com/release?t=3D88412" style=3D"ba=
+ckground:#9fe870;color:#163300;padding:10px 20px;text-decoration:none">Releas=
+e funds</a></p>
+<p>The Wise team</p></div>

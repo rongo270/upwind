@@ -1,0 +1,32 @@
+Delivered-To: daniel.katz.home@gmail.com
+Received: by 2002:a05:6a10:624d:b0:e91:fef2:7220 with SMTP id xv80csp8674800mdb;
+        Sat, 28 Nov 2026 07:45:40 +0000
+Return-Path: <noreply@israelpost.co.il>
+Received: from mail.israelpost.co.il (mail.israelpost.co.il. [212.150.32.11])
+        by mx.google.com with ESMTPS id 2664176866.629.2026.11
+        for <daniel.katz.home@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 07:45:40 +0000
+Received-SPF: pass (google.com: domain of noreply@israelpost.co.il designates 212.150.32.11 as permitted sender) client-ip=212.150.32.11;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@israelpost.co.il header.s=s3 header.b=s6pc+/TO;
+       spf=pass (google.com: domain of noreply@israelpost.co.il designates 212.150.32.11 as permitted sender) smtp.mailfrom=israelpost.co.il;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=israelpost.co.il
+From: =?utf-8?b?15PXldeQ16gg15nXqdeo15DXnA==?= <noreply@israelpost.co.il>
+To: daniel.katz.home@gmail.com
+Subject: =?utf-8?b?15TXl9eR15nXnNeUINep15zXmiDXlNeS15nXoteUINec16HXoNeZ16Mg?=
+ =?utf-8?b?15TXk9eV15DXqA==?=
+Date: Sat, 28 Nov 2026 07:45:40 +0000
+Message-ID: <79d7616e5a312c28eaf36242c5da2959@israelpost.co.il>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: base64
+MIME-Version: 1.0
+
+PGRpdiBkaXI9InJ0bCIgc3R5bGU9ImZvbnQtZmFtaWx5OkFyaWFsO2ZvbnQtc2l6ZToxNXB4Ij4K
+PHA+16nXnNeV150g15PXoNeZ15DXnCw8L3A+CjxwPteU15fXkdeZ15zXlCBSUjEyMzQ1Njc4OUlM
+INeU15LXmdei15Qg15zXodeg15nXoyDXk9eV15DXqCDXqNee16og15DXkdeZ15Eg15XXqteX15vX
+lCDXnNeaINep150gMTQg15nXnteZ150uPC9wPgo8cD7XmdepINec15TXpteZ15Ig16rXoteV15PX
+lCDXnteW15TXlCDXkdeQ15nXodeV16MuPC9wPgo8cD48YSBocmVmPSJodHRwczovL2RvYXIuaXNy
+YWVscG9zdC5jby5pbC9kZWxpdmVyeXRyYWNraW5nP2l0ZW1jb2RlPVJSMTIzNDU2Nzg5SUwiPtec
+157Xoten15Eg15DXl9eoINeU157Xqdec15XXlzwvYT48L3A+CjxwPteT15XXkNeoINeZ16nXqNeQ
+15w8L3A+PC9kaXY+Cg==

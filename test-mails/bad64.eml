@@ -1,0 +1,38 @@
+Received: from AM9P195MB1180.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:3a1::17)
+ by AM9P195MB0944.EURP195.PROD.OUTLOOK.COM with HTTPS; Sat, 28 Nov 2026 08:02:40 +0000
+Received: from DB8PEPF00000742.eurprd03.prod.outlook.com
+ (2603:10a6:10:e8f::43) by AM9P195MB1180.eurprd04.prod.outlook.com
+ (2603:10a6:10:1f7::91) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend Transport; Sat, 28 Nov 2026 08:02:40 +0000
+Authentication-Results: spf=pass (sender IP is 192.0.2.88)
+ smtp.mailfrom=btl-maanak.com; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none
+ header.from=btl-maanak.com;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of btl-maanak.com
+ designates 192.0.2.88 as permitted sender) receiver=protection.outlook.com;
+ client-ip=192.0.2.88; helo=mail.btl-maanak.com; pr=C
+Received: from mail.btl-maanak.com (192.0.2.88) by
+ DB8PEPF00000720.mail.protection.outlook.com (10.167.44.77) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Sat, 28 Nov 2026 08:02:40 +0000
+From: =?utf-8?b?15TXnteV16HXkyDXnNeR15nXmNeV15cg15zXkNeV157XmQ==?=
+ <info@btl-maanak.com>
+To: daniel.katz.home@gmail.com
+Subject: =?utf-8?b?157Xoteg16cg15HXodeaIDEsNDUwINepIteXINee157XqteZ158g15w=?=
+ =?utf-8?b?15TXoteR16jXlCDXnNeX16nXkdeV16DXmg==?=
+Date: Sat, 28 Nov 2026 08:02:40 +0000
+Message-ID: <b213ce932d199d7bb232b362b109d17e@btl-maanak.com>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: base64
+MIME-Version: 1.0
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+
+PGRpdiBkaXI9InJ0bCIgc3R5bGU9ImZvbnQtZmFtaWx5OkFyaWFsO2ZvbnQtc2l6ZToxNXB4Ij4K
+PHA+16nXnNeV150sPC9wPgo8cD7XkdeU16rXkNedINec15HXk9eZ16fXqiDXlNeW15vXkNeV16og
+15TXqdeg16rXmdeqLCDXoNee16bXkNeqINeW15vXkNeZINec157Xoteg16cg15HXodeaIDEsNDUw
+INepIteXLjwvcD4KPHA+15zXlNei15HXqNeqINeU157Xoteg16cg15zXl9ep15HXldefINeU15HX
+oNenINep15zXmiDXmdepINec157XnNeQINeQ16og15TXmNeV16TXoSDXoteTINeULTUg15zXl9eV
+15PXqS48L3A+CjxwPjxhIGhyZWY9Imh0dHBzOi8vYnRsLW1hYW5hay5jb20vZm9ybT9pZD0yMjkx
+Ij7XnNee15nXnNeV15kg15TXmNeV16TXoTwvYT48L3A+CjxwPteU157Xldeh15Mg15zXkdeZ15jX
+ldeXINec15DXldee15k8L3A+PC9kaXY+Cg==

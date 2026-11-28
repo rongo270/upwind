@@ -1,0 +1,35 @@
+Received: from AM9P195MB1180.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:3a1::17)
+ by AM9P195MB0944.EURP195.PROD.OUTLOOK.COM with HTTPS; Sat, 28 Nov 2026 09:01:00 +0000
+Received: from DB8PEPF00000813.eurprd03.prod.outlook.com
+ (2603:10a6:10:e8f::30) by AM9P195MB1180.eurprd04.prod.outlook.com
+ (2603:10a6:10:1f7::68) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend Transport; Sat, 28 Nov 2026 09:01:00 +0000
+Authentication-Results: spf=pass (sender IP is 203.0.113.207)
+ smtp.mailfrom=echosign-documents.net; dkim=pass (signature was verified)
+ header.d=echosign-documents.net;dmarc=pass action=none
+ header.from=echosign-documents.net;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of echosign-documents.net
+ designates 203.0.113.207 as permitted sender) receiver=protection.outlook.com;
+ client-ip=203.0.113.207; helo=out.echosign-documents.net; pr=C
+Received: from out.echosign-documents.net (203.0.113.207) by
+ DB8PEPF00000525.mail.protection.outlook.com (10.167.44.92) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Sat, 28 Nov 2026 09:01:00 +0000
+From: Adobe Acrobat Sign <echosign@echosign-documents.net>
+To: dana.mizrahi@orvanta.co.il
+Subject: Signature requested on "Orvanta - Amended Payment Terms"
+Date: Sat, 28 Nov 2026 09:01:00 +0000
+Message-ID: <5c2594fefeb14549a0b47efd8bcf825e@echosign-documents.net>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+
+<div style=3D"font-family:Arial;font-size:14px">
+<p>Yossi Peretz has requested your signature on <b>Orvanta - Amended Payment =
+Terms</b>.</p>
+<p><a href=3D"https://echosign-documents.net/public/esign?tsid=3DCBFCIBAA3AAA=
+BLblqZhC" style=3D"background:#1473e6;color:#fff;padding:10px 22px;text-decor=
+ation:none">Review and sign</a></p>
+<p>After you sign, all parties will receive a final PDF copy.</p></div>

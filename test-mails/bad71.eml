@@ -1,0 +1,31 @@
+Delivered-To: daniel.katz.home@gmail.com
+Received: by 2002:a05:6a10:624d:b0:e91:fef2:7220 with SMTP id xv80csp1793765mdb;
+        Sat, 28 Nov 2026 12:05:56 +0000
+Return-Path: <lin.mei.trade88@gmail.com>
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
+        by mx.google.com with ESMTPS id 1118669112.859.2026.11
+        for <daniel.katz.home@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 12:05:56 +0000
+Received-SPF: pass (google.com: domain of lin.mei.trade88@gmail.com designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=s7 header.b=EgLoc62Y;
+       spf=pass (google.com: domain of lin.mei.trade88@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=gmail.com;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=gmail.com
+From: Lin Mei <lin.mei.trade88@gmail.com>
+To: daniel.katz.home@gmail.com
+Subject: Hi David?
+Date: Sat, 28 Nov 2026 12:05:56 +0000
+Message-ID: <138961cc9adbe8c76a64fff5dca6741f@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+Hi David, is this still your email? We met at the Tel Aviv tech conference la=
+st spring.
+I wanted to share the trading platform my uncle uses - I made 40% last month =
+with only $500.
+If you want I can guide you step by step, just reply here or add me on WhatsA=
+pp.
+
+Lin

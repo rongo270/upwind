@@ -35,6 +35,10 @@ SMOKING_GUNS = {"disguisedProgram", "doubleExtension", "nameHidesEnding", "progr
 ON_A_BAD_LIST = {"onBadList"}
 # Wording that the trusted-sender discount never lowers.
 NEVER_LOWERED = {"asksForPrivateData"}
+# Wording that is NORMAL from a trusted sender, so the discount drops it altogether (28/11/2026): a real bank's
+# fraud alert from its own confirmed domain says "if this wasn't you, call us at 03-…" - exactly what a
+# "call us to cancel" scam says. (The price: a scammer's note sent through PayPal's own invoices - bad41 - too.)
+NORMAL_FROM_TRUSTED = {"callbackScam"}
 MOST_TOP_REASONS = 5
 
 

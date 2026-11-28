@@ -18,7 +18,8 @@ Uses:       areas.py, trust.py, grade_rules.py, stories.py, top_reasons.py, cove
 
 from verdict.areas import read_areas
 from verdict.coverage import not_checked, notes
-from verdict.grade_rules import combined_score, level_of, one_level_lower, story_bonus
+from risk_common.risk_levels import decide_level
+from verdict.grade_rules import NORMAL_FROM_TRUSTED, combined_score, level_of, one_level_lower, story_bonus
 from verdict.stories import complete_stories
 from verdict.top_reasons import top_reasons
 from verdict.trust import is_trusted
@@ -28,8 +29,10 @@ def score_email(result: dict) -> dict:
     areas = read_areas(result)                                          # → areas.py
     trusted = is_trusted(result, areas)                                 # → trust.py
     if trusted and areas["wording"].level not in ("none", "low"):
-        areas["wording"].level = one_level_lower(areas["wording"].level)
-        areas["wording"].lowered = True
+        wording = areas["wording"]
+        wording.signs = [sign for sign in wording.signs if sign["code"] not in NORMAL_FROM_TRUSTED]   # → grade_rules.py
+        wording.level = one_level_lower(decide_level(wording.signs))
+        wording.lowered = True
 
     stories = complete_stories(areas)                                   # → stories.py
     raw = combined_score([area.share for area in areas.values()])       # → grade_rules.py

@@ -1,0 +1,38 @@
+Received: from AM9P195MB1180.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:3a1::17)
+ by AM9P195MB0944.EURP195.PROD.OUTLOOK.COM with HTTPS; Sat, 28 Nov 2026 10:15:59 +0000
+Received: from DB8PEPF00000512.eurprd03.prod.outlook.com
+ (2603:10a6:10:e8f::26) by AM9P195MB1180.eurprd04.prod.outlook.com
+ (2603:10a6:10:1f7::31) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend Transport; Sat, 28 Nov 2026 10:15:59 +0000
+Authentication-Results: spf=pass (sender IP is 198.51.100.71)
+ smtp.mailfrom=hot-billing-il.com; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none
+ header.from=hot-billing-il.com;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of hot-billing-il.com
+ designates 198.51.100.71 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.51.100.71; helo=mail.hot-billing-il.com; pr=C
+Received: from mail.hot-billing-il.com (198.51.100.71) by
+ DB8PEPF00000400.mail.protection.outlook.com (10.167.44.13) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Sat, 28 Nov 2026 10:15:59 +0000
+From:
+ HOT - =?utf-8?b?157Xl9ec16fXqiDXkteR15nXmdeU?= <billing@hot-billing-il.com>
+To: daniel.katz.home@gmail.com
+Subject: =?utf-8?b?15fXqdeR15XXnyDXlNeX15XXk9epINep15zXmiDXnNeQINep15XXnNed?=
+ - =?utf-8?b?15TXqdeZ16jXldeqINei15zXldecINec15TXmdeV16og157XoNeV16rXpw==?=
+Date: Sat, 28 Nov 2026 10:15:59 +0000
+Message-ID: <87ffb31c0b76fb6c99e7008f24055c49@hot-billing-il.com>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: base64
+MIME-Version: 1.0
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+
+PGRpdiBkaXI9InJ0bCIgc3R5bGU9ImZvbnQtZmFtaWx5OkFyaWFsO2ZvbnQtc2l6ZToxNXB4Ij4K
+PHA+15zXp9eV15cg15nXp9eoLDwvcD4KPHA+15TXl9eZ15XXkSDXlNeX15XXk9ep15kg15HXodea
+IDI4OS45MCDXqSLXlyDXoteR15XXqCDXqdeZ16jXldeq15kg15TXkNeZ16DXmNeo16DXmCDXldeU
+15jXnNeV15XXmdeW15nXlCDXnNeQINei15HXqC48L3A+CjxwPteb15PXmSDXnNeU15nXnteg16Ig
+157XoNeZ16rXldenINeU16nXmdeo15XXqiwg15nXqSDXnNei15PXm9efINeQ16og15DXntem16LX
+mSDXlNeq16nXnNeV150g16LXkyDXnteX16guPC9wPgo8cD48YSBocmVmPSJodHRwczovL2hvdC1i
+aWxsaW5nLWlsLmNvbS9wYXkiPtec16LXk9eb15XXnyDXkNee16bXoteZINeU16rXqdec15XXnTwv
+YT48L3A+CjxwPkhPVCAtINep15nXqNeV16og15zXp9eV15fXldeqPC9wPjwvZGl2Pgo=

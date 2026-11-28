@@ -1,0 +1,37 @@
+Received: from AM9P195MB1180.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:3a1::17)
+ by AM9P195MB0944.EURP195.PROD.OUTLOOK.COM with HTTPS; Sat, 28 Nov 2026 11:22:51 +0000
+Received: from DB8PEPF00000165.eurprd03.prod.outlook.com
+ (2603:10a6:10:e8f::50) by AM9P195MB1180.eurprd04.prod.outlook.com
+ (2603:10a6:10:1f7::26) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend Transport; Sat, 28 Nov 2026 11:22:51 +0000
+Authentication-Results: spf=pass (sender IP is 203.0.113.44)
+ smtp.mailfrom=orv-it-helpdesk.com; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none
+ header.from=orv-it-helpdesk.com;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of orv-it-helpdesk.com
+ designates 203.0.113.44 as permitted sender) receiver=protection.outlook.com;
+ client-ip=203.0.113.44; helo=mail.orv-it-helpdesk.com; pr=C
+Received: from mail.orv-it-helpdesk.com (203.0.113.44) by
+ DB8PEPF00000278.mail.protection.outlook.com (10.167.44.80) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Sat, 28 Nov 2026 11:22:51 +0000
+From: IT Helpdesk <helpdesk@orv-it-helpdesk.com>
+To: eitan.barak@orvanta.co.il
+Subject: Mandatory: install the new VPN client before Monday
+Date: Sat, 28 Nov 2026 11:22:51 +0000
+Message-ID: <8c4455fd3aba46315981955b5b6919ec@orv-it-helpdesk.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+
+Hi,
+
+As part of the security upgrade, everyone must install the new VPN client bef=
+ore Monday.
+Download: https://orv-it-helpdesk.com/downloads/GlobalProtect-6.2-setup.msi
+
+After Monday the old client will stop working.
+
+IT Helpdesk

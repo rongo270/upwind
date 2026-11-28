@@ -1,0 +1,36 @@
+Received: from AM9P195MB1180.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:3a1::17)
+ by AM9P195MB0944.EURP195.PROD.OUTLOOK.COM with HTTPS; Sat, 28 Nov 2026 13:15:31 +0000
+Received: from DB8PEPF00000882.eurprd03.prod.outlook.com
+ (2603:10a6:10:e8f::50) by AM9P195MB1180.eurprd04.prod.outlook.com
+ (2603:10a6:10:1f7::24) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8293.14 via Frontend Transport; Sat, 28 Nov 2026 13:15:31 +0000
+Authentication-Results: spf=pass (sender IP is 198.51.100.152)
+ smtp.mailfrom=icloud-storage-alerts.com; dkim=pass (signature was verified)
+ header.d=icloud-storage-alerts.com;dmarc=pass action=none
+ header.from=icloud-storage-alerts.com;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of icloud-storage-alerts.com
+ designates 198.51.100.152 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.51.100.152; helo=mail.icloud-storage-alerts.com; pr=C
+Received: from mail.icloud-storage-alerts.com (198.51.100.152) by
+ DB8PEPF00000126.mail.protection.outlook.com (10.167.44.59) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8293.14 via Frontend Transport; Sat, 28 Nov 2026 13:15:31 +0000
+From: iCloud <noreply@icloud-storage-alerts.com>
+To: daniel.katz.home@gmail.com
+Subject: Your iCloud storage is full - your photos will be deleted
+Date: Sat, 28 Nov 2026 13:15:31 +0000
+Message-ID: <1e36fe61813f98c4f37914bb604aa0f1@icloud-storage-alerts.com>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Exchange-Organization-SCL: 1
+
+<div style=3D"font-family:-apple-system,Arial;font-size:14px;text-align:cente=
+r">
+<h2>Your iCloud storage is full.</h2>
+<p>Your photos and videos are no longer being backed up and will be deleted i=
+n 3 days.</p>
+<p>As a loyal customer you can get 50 GB of extra storage for free.</p>
+<p><a href=3D"https://icloud-storage-alerts.com/upgrade">Get free storage</a>=
+</p></div>

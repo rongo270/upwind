@@ -1,8 +1,10 @@
 # Test mails
 
-89 emails for testing the Mail Detector by hand: **62 bad** (phishing or scams), **13 good** (normal mail) and
+105 emails for testing the Mail Detector by hand: **74 bad** (phishing or scams), **17 good** (normal mail) and
 **14 "outsmart"** ones (evade1-14, see the end). bad1-45 + good1-5 were the first set; bad46-62 + good6-13 were
-added on 28/11/2026 the same way (written like real campaigns), as a fresh set the app was never tuned on.
+added on 28/11/2026 the same way (written like real campaigns), as a fresh set the app was never tuned on; then
+the rules were improved, and bad63-74 + good14-17 were written AFTER that and graded once - the honest measure.
+`backend/tests/test_test_mails.py` grades them all on every test run (the scoreboard).
 Drag one into the page, or grade it in the terminal: `./dev/check-email.sh test-mails/bad1.eml`.
 
 - They were written to look like real emails from known campaigns, NOT from the app's code or its checks,
@@ -80,6 +82,18 @@ Drag one into the page, or grade it in the terminal: `./dev/check-email.sh test-
 | bad60.eml | English | JD_Senior_Logistics_Manager.pdf | Fake recruiter from Outlook.com - the link is inside the PDF (talent-docs-secure.com) |
 | bad61.eml | Hebrew | - | Ministry of Transport "unpaid yearly license fee, the car will be blocked in 48 hours" - gov-il-rishui.info |
 | bad62.eml | English | - | Payroll diversion: an "employee" from a private Gmail asks HR to change his salary bank account - no link, every check passes |
+| bad63.eml | English | - | "Microsoft Teams: 2 unread messages from HR" - teams-msg-notify.com, DMARC passes |
+| bad64.eml | Hebrew | - | National Insurance "a 1,450 ILS grant is waiting, fill in the form" - btl-maanak.com |
+| bad65.eml | English | - | Wise "you received 2,300 EUR - confirm your details to release the funds" - wise-transfer-notice.com |
+| bad66.eml | English | - | "Adobe Acrobat Sign" signature request from echosign-documents.net (EchoSign = Adobe Sign's old name) |
+| bad67.eml | English | Invoice_77120.pdf.html | "Invoice reminder" - an HTML attachment that only jumps to another site with a meta refresh (no script) |
+| bad68.eml | Hebrew | - | HOT "your bill wasn't paid, the service may be cut - update your payment method" - hot-billing-il.com |
+| bad69.eml | English | - | A REAL Google Docs share (google.com, everything passes) from a scammer's Gmail - "pay the outstanding balance by Friday". Very hard |
+| bad70.eml | English | - | Fake IT helpdesk "install the new VPN client before Monday" - a link straight to an .msi |
+| bad71.eml | English | - | "Hi David, is this still your email?" - a crypto "pig butchering" opener from Gmail, no link. Very hard |
+| bad72.eml | Hebrew | - | Shufersal club "you won a 500 ILS voucher, pay only 4.90 ILS shipping" - shufersal-gift.top |
+| bad73.eml | English | - | iCloud "storage full, your photos will be deleted - get 50 GB free" - icloud-storage-alerts.com |
+| bad74.eml | English | Evidence_Infringement_Orvanta.zip | "Copyright infringement notice" from a fake law firm - ZIP with Evidence_of_Infringement.pdf.js |
 | good1.eml | English | - | A normal GitHub "approved your pull request" notice - all checks pass, a tracking beacon, many github.com links |
 | good2.eml | English | - | A real-looking Amazon "your order has shipped" - every link is a long amazon.com redirect (gp/r.html?...U=...), plus a tracking pixel |
 | good3.eml | English | - | A normal tech newsletter sent through Mailchimp - every link is a list-manage.com tracking link, a tracking pixel, hidden preview text, Sender domain differs from From |
@@ -93,6 +107,10 @@ Drag one into the page, or grade it in the terminal: `./dev/check-email.sh test-
 | good11.eml | English | INV-30512.pdf | The real supplier (brightwave-supply.com) sends a normal invoice, "payment due by 15/12" |
 | good12.eml | English | - | A real Atlassian "reset your password" (the user asked for it) |
 | good13.eml | English | - | A real GitHub "a new SSH key was added to your account" security notice |
+| good14.eml | Hebrew | - | A real Israel Post "your parcel is at the post office" - link to israelpost.co.il |
+| good15.eml | English | - | A real Microsoft "new sign-in to your account" alert from accountprotection.microsoft.com |
+| good16.eml | English | INV-30588.pdf | Internal: the CEO forwards a real overdue supplier invoice - "please pay it today" |
+| good17.eml | English | - | A real Wolt order receipt (wolt.com, sent through Mandrill) |
 
 ## The "outsmart" set (evade1-14)
 
